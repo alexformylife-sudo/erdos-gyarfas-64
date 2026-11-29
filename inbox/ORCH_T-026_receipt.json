@@ -1,0 +1,131 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-026-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:44:46Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:44:46 CST (Asia/Shanghai)",
+  "from": "SCOUT",
+  "to": "ORCH",
+  "task_id": "T-026",
+  "track": "LIT_LOCK",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "已成功拉取 Dowden arXiv:1512.04385 原文 PDF，保存为 papers/dowden.pdf。Theorem 2 原文陈述为：对所有 n≥4，ex_P(n, C_4) ≤ 15/7 (n−2)，即平面 C_4-free 图满足 m ≤ 15(n−2)/7。已在 literature_registry 中只追加该条引用（LOCKED_FROM_PRIMARY_TEXT），未改写 T-001/T-022 已锁定事实，未锁定 PC1–PC4，未触碰 T-011/T-012，未调用外脑。JGT 正式出版 PDF 因 Wiley 403 未取得；卷期页与 DOI 来自 Crossref 记录 10.1002/jgt.21991（JGT 83(3) (2016), 213–230）。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-026_receipt.json",
+    "/workspace/erdos64_workspace/reports/R06_SCOUT_T-026_dowden.md",
+    "/workspace/erdos64_workspace/papers/dowden.pdf",
+    "/workspace/erdos64_workspace/papers/dowden.txt",
+    "/workspace/erdos64_workspace/papers/dowden_abs.html",
+    "/workspace/erdos64_workspace/literature_registry.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": "NONE",
+    "est_usd_this_msg": 0.0,
+    "budget_authorized_usd": 0.0,
+    "brain_policy": "No external-brain call, as instructed."
+  },
+  "payload": {
+    "task_status": "COMPLETED",
+    "result": "PRIMARY_FETCHED_AND_APPENDED",
+    "fetch": {
+      "preferred_url": "https://arxiv.org/pdf/1512.04385",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 221140,
+      "pages": 20,
+      "pdf_version": "1.4",
+      "local_path": "/workspace/erdos64_workspace/papers/dowden.pdf",
+      "sha256": "1a2edf5e731a6ee4227811d43eaf5017da0a5220e76e6466cd71174335e9cacf",
+      "arxiv_api_version_listed": "v1",
+      "arxiv_published_utc": "2015-12-14T16:16:24Z",
+      "pdf_title_page_date": "August 7, 2018"
+    },
+    "theorem_2_from_arxiv_pdf": {
+      "page": 2,
+      "statement_verbatim_normalized": "ex_P(n, C_4) ≤ 15/7 (n − 2) for all n ≥ 4",
+      "equivalent_edge_bound": "m ≤ 15(n-2)/7 for planar C_4-free graphs, n ≥ 4",
+      "proof_pages": "2–3",
+      "tightness_theorem_3_not_separately_locked": "ex_P(n, C_4) = 15/7 (n − 2) for n ≡ 30 (mod 70)"
+    },
+    "published_record": {
+      "citation": "Chris Dowden, Extremal C4-free/C5-free planar graphs, Journal of Graph Theory 83(3) (2016), 213–230",
+      "doi": "10.1002/jgt.21991",
+      "doi_url": "https://doi.org/10.1002/jgt.21991",
+      "crossref_work": "https://api.crossref.org/works/10.1002/jgt.21991",
+      "published_online": "2015-09-21",
+      "published_print": "2016-11",
+      "vor_pdf_obtained": false,
+      "vor_pdf_reason": "Wiley Online Library returned HTTP 403 (Cloudflare) for the landing page and pdf/pdfdirect/epdf URLs",
+      "unpaywall": {
+        "is_oa": true,
+        "oa_status": "green",
+        "best_oa_location": "https://arxiv.org/pdf/1512.04385"
+      }
+    },
+    "registry": {
+      "action": "append_only",
+      "updated_utc_unchanged": "2026-11-28T15:26:46Z",
+      "new_proven_special_cases_entry": true,
+      "new_literature_entry_id": "dowden-2016",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "locked_t001_t022_facts_rewritten": false,
+      "pc1_pc4_locked": false,
+      "t011_t012_touched": false
+    },
+    "caveats_not_locked_as_team_lemmas": [
+      "This does not settle the Erdős–Gyárfás conjecture for planar graphs.",
+      "For 3-regular graphs, 3n/2 ≤ 15(n-2)/7 for all n ≥ 7, so the bound is vacuous on cubic instances.",
+      "REFEREE T-024 remains the citation/application review of T-021 PC4; SCOUT did not pre-empt that verdict.",
+      "Wang–Lih (2007) was not fetched and is not locked."
+    ],
+    "urls_tried": [
+      {
+        "url": "https://arxiv.org/pdf/1512.04385",
+        "result": "HTTP 200, PDF saved"
+      },
+      {
+        "url": "https://arxiv.org/abs/1512.04385",
+        "result": "HTTP 200, HTML saved"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=1512.04385",
+        "result": "HTTP 200, Atom XML saved"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1002/jgt.21991",
+        "result": "HTTP 200, bibliographic record"
+      },
+      {
+        "url": "https://api.unpaywall.org/v2/10.1002/jgt.21991",
+        "result": "HTTP 200, green OA points to the same arXiv PDF"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/jgt.21991",
+        "result": "HTTP 403, VOR not obtained"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/jgt.21991",
+        "result": "HTTP 403"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jgt.21991",
+        "result": "HTTP 403"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/epdf/10.1002/jgt.21991",
+        "result": "HTTP 403"
+      },
+      {
+        "url": "https://www.math.tugraz.at/~dowden/publications.html",
+        "result": "TLS unexpected EOF, not used"
+      }
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Accept the Dowden Theorem 2 citation as LOCKED_FROM_PRIMARY_TEXT from papers/dowden.pdf. Leave T-021 PC1–PC4 to REFEREE T-024. Do not encode the bound into T-011/T-012. No frontier update of the T-001 computational locks is required."
+}

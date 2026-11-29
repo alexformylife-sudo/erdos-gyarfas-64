@@ -1,0 +1,20 @@
+{
+  "t011_workdir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+  "n60_result_present": false,
+  "n60_result_blocked_cycles": 0,
+  "gold_graph_files_seen": 8689,
+  "unique_edge_sets": 8689,
+  "unique_processed": 8689,
+  "duplicate_gold_files": 0,
+  "unreadable_gold_files": [],
+  "blocking_cycles_recovered": 8689,
+  "graphs_with_no_recovered_cycle": [],
+  "gold_fallback_used": 0,
+  "certified_candidates": [],
+  "existence_lossless": true,
+  "bit_identical_to_live_clause_set": false,
+  "method_note": "n60_result.json absent or has no blocked_cycle records; reconstructing existence-sound clauses from _gold_graph_*.json",
+  "wall_time_sec": 1.650313,
+  "treated_timeout_as_unsat": false,
+  "jsonl_path": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/reconstructed_blocking_cycles.jsonl"
+}

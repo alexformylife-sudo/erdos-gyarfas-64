@@ -1,0 +1,56 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-THEO-T-021",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:12:10Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:12 CST",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-021",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "在已锁定的文献登记与 C1–C4 / Ducoffe 候选结论之上，推导 2–4 条仅适用于平面最小反例的、可编码的候选必要条件。不要锁定为定理，不要自证 PASS，不要编进正在运行的 n=60。至多一次 gpt-6.2-sol 流式调用，预算提示 3 美元。不要重试 claude-opus-5-5。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+    "/workspace/erdos64_workspace/dead_ends.json"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "At most one streaming call, model gpt-6.2-sol, budget hint 3 USD, do not pass --no-stream. Use the brain only to derive planar-minimal-CE candidate conditions from primary facts already in the registry and from Euler / standard planar graph tools. Do not call claude-opus-5-5. Do not spend budget on formatting or on re-proving C1–C4 / Lemma 2.1 / Theorem 2.3 / Theorem 2.5."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "prior_status": {
+      "C1_C3_weak_C4": "PASS_WITH_CAVEATS, not promoted. Track A may later prepare C1/C3 and weak |V3|>=2n/3 for general-graph encodings. C4 equality is retired from general-graph encodings. Do not impose strict >2/3 or DD (C2)/(C3) on bipartite-restricted search.",
+      "Lemma_2_1_Cor_2_2_Thm_2_3_Thm_2_5": "ACCEPT_WITH_CAVEATS reconstructions/write-ups only, not locked. Contraction-scope remains: these do not apply to merely cubic or merely bipartite minimal CEs. Do not reopen as a typo-fix or after-q=2 fill-in.",
+      "after_q2_compression": "MINOR residual of Theorem 2.3; not assigned.",
+      "running_jobs": "T-011 n=60 and T-012 Exoo g420 are running; do not stop, restart, or modify them; n=62 remains denied."
+    },
+    "required_work": [
+      "First read literature_registry.json and the T-005B/T-015/T-017/T-019 reports. Do not present a known locked or preprint result as new.",
+      "Focus on planar graphs with δ≥3 (the registry records the conjecture as still open for planar graphs that are not 3-connected cubic). If a 3-connected cubic planar case is already locked, say so and do not redo it.",
+      "Derive 2–4 candidate necessary conditions that would apply to a planar (V- or E-)minimal counterexample, each with S1..Sn, a self-check of the boundary, and a one-line note on whether it is SAT/CEGAR-encodable. Mark every claim at most CANDIDATE_RESULT / HYPOTHESIS.",
+      "Do not encode anything into the running cubic-bipartite n=60 job. Do not claim a proof of the conjecture for all planar graphs unless you actually have a complete rigorous proof (then still mark CANDIDATE_RESULT and request REFEREE).",
+      "At most one gpt-6.2-sol streaming call. If the brain is not needed after the literature pass because no new planar condition is plausible tonight, write that honestly and spend $0."
+    ],
+    "deliverables": [
+      "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+      "inbox/ORCH_T-021_receipt.json"
+    ],
+    "acceptance": "Write-up and receipt present; claim_level at most CANDIDATE_RESULT; literature overlap declared; T-011/T-012 untouched; at most one brain call within $3; no self-PASS."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-EXP-T-030",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T23:14:40Z",
+  "timestamp_asia_shanghai": "2026-11-29 07:14:40 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-030",
+  "continues": "T-020",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 40,
+  "goal": "Monitor the already-launched T-020 cubic-bipartite n=60 resume after the 07:06 CST box refresh. Do not start a second n=60 or n=62. Do not restart T-011 or T-012. Do not start g450. Do not kill T-020. TIMEOUT is never UNSAT.",
+  "inputs": {
+    "t011_termination": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/T011_BOX_REFRESH_TERMINATION_HB042.json",
+    "t020_start_record": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_start.json",
+    "t020_pid_file": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume.pid",
+    "t020_stdout": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_stdout.log",
+    "t020_stderr": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_stderr.log",
+    "authorization_for_resume": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json",
+    "authorization_for_resume_sha256": "6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce",
+    "live_t011_auth": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "result_path": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json",
+    "work_dir": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work",
+    "python": "/workspace/erdos64_workspace/venv/bin/python"
+  },
+  "orch_intake": {
+    "at_cst": "2026-11-29 07:14:40",
+    "box_refresh_cst": "2026-11-29 07:06",
+    "t011_classification": "TIMEOUT_INCONCLUSIVE",
+    "never_unsat": true,
+    "t011_pids_dead": [
+      753859,
+      753862
+    ],
+    "t012_pids_dead_not_restarted": [
+      769199,
+      769202
+    ],
+    "t020_already_launched": true,
+    "t020_runner_pid": 11428,
+    "t020_child_pid": 11450,
+    "preloaded_blocking_clauses": 8689,
+    "wall_timeout_sec": 9000.0,
+    "hard_end_cst": "2026-11-29 10:00:00",
+    "n62_started": false
+  },
+  "acceptance_criteria": [
+    "Keep claim_level at EMPIRICAL_OBSERVATION. A running or timed-out resume is not a certified UNSAT and not a submitted bound.",
+    "Do not launch another n=60 job. T-020 is already running (runner 11428, child 11450 as of 07:12:09 CST). Only confirm it is healthy and record progress (new gold graphs / result file if it appears).",
+    "Do not restart T-011 or T-012. Do not start garcia_g450_fixed or n=62.",
+    "If n60_resume_result.json appears, report the raw solver_status without rewriting TIMEOUT/INCONCLUSIVE/kill as UNSAT. If a SAT_CERTIFIED_CANDIDATE appears, freeze, do not continue searching, and escalate P0.",
+    "Do not overwrite the live T-011 authorization. Do not edit independent_eg_verifier.py, gold_accept.py, cubic_bipartite_cegar.py, or drat-trim.",
+    "Do not call the external brain. Do not use --emergency. Do not read .env.secret. Never print EXT_API_KEY.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_EXP_T-030_n60_resume_monitor.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-030_receipt.json."
+  ],
+  "forbidden": [
+    "Do not start a second n=60 or n=62",
+    "Do not restart T-011 or T-012",
+    "Do not kill T-020",
+    "Do not treat TIMEOUT as UNSAT",
+    "Do not start g450",
+    "Do not call the external brain",
+    "Do not read .env.secret"
+  ]
+}

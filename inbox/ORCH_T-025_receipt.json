@@ -1,0 +1,110 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VERIFIER-T-025-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:45:44Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:45:44 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-025",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立审查 T-020 的 n=60 续跑脚手架：T-011 仍活着时 dry-check / dry-guards 拒绝启动；现场授权未被覆盖；锁定文件哈希一致；从 _gold_graph_*.json 重建只是存在性可靠，06:22 快照已过时且不是启动时集合。未启动续跑，未改黄金验证器或锁定编码器，未停 T-011/T-012。本 PASS 只针对脚手架与护栏，不是 n=60 提交下界。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R06_VER_T-025_n60_resume.md",
+    "/workspace/erdos64_workspace/verifiers/t025_repro/dry_check_auth.json",
+    "/workspace/erdos64_workspace/verifiers/t025_repro/dry_guards.json",
+    "/workspace/erdos64_workspace/verifiers/t025_repro/independent_reconstruct_audit.json",
+    "/workspace/erdos64_workspace/verifiers/t025_repro/audit_reconstruct.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-025_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json --dry-check-auth; /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json --dry-guards; /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t025_repro/audit_reconstruct.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-025 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "target_artifact_id": "code/runs/T-020_n60_resume (launch_n60_resume.sh, run_n60_resume.py, resume_cegar.py, reconstruct_blocking_clauses.py, AUTHORIZATION_FOR_RESUME.json)",
+    "authorization_n60_n62": "RESUME_AFTER_T011_TIMEOUT_ONLY_N62_DENIED",
+    "n60_n62_started_by_this_task": false,
+    "resume_launched_by_this_task": false,
+    "t011_n60_left_running": true,
+    "t011_n60_pids_at_end": [
+      753859,
+      753862
+    ],
+    "t012_left_running": true,
+    "t012_pids_at_end": [
+      769199,
+      769202
+    ],
+    "gold_verifier_modified": false,
+    "pinned_encoder_modified": false,
+    "live_t011_auth_overwritten": false,
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "resume_auth_sha256": "6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce",
+    "resume_auth_is_separate_file": true,
+    "gold_sha256_current": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "required_live_sha256_ok": true,
+    "report_path": "/workspace/erdos64_workspace/reports/R06_VER_T-025_n60_resume.md",
+    "report_sha256": "13300b75b720ae1832692bc5b5c365377b7c85026fd070ba4edfcfb1c0b0e220",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/t025_repro/",
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json --dry-check-auth; /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json --dry-guards; /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t025_repro/audit_reconstruct.py",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "dry_check_auth_path": "/workspace/erdos64_workspace/verifiers/t025_repro/dry_check_auth.json",
+    "dry_check_auth_sha256": "5de973a8ac69bf4c4cafff5316463aa37b499dd070fff63dd2d62c958aa1ffd3",
+    "dry_guards_path": "/workspace/erdos64_workspace/verifiers/t025_repro/dry_guards.json",
+    "dry_guards_sha256": "9a2ba3b240cfaa373a3bcdc3a69f8899b862e31132d43cb64157f10cc73187f4",
+    "audit_log_path": "/workspace/erdos64_workspace/verifiers/t025_repro/independent_reconstruct_audit.json",
+    "audit_log_sha256": "366012cbd73068217689ee4764d3a9311867f0261c3acbe05d4002e1bd2f301b",
+    "audit_script_sha256": "7e8a38c38a4432860715021dc65550a80c30f287734dc010ee98a5bc3c3f7ce5",
+    "measured_at_utc": "2026-11-28T22:45:44Z",
+    "measured_at_asia_shanghai": "2026-11-29 06:45:44 CST",
+    "checklist_results": {
+      "claim_level_empirical_only": {
+        "ok": "TRUE",
+        "evidence": "claim_level=EMPIRICAL_OBSERVATION, lemma_verdict=NONE, submitted_bound=False. PASS applies only to the resume scaffold and guards, not to a certified n=60 UNSAT or a submitted bound."
+      },
+      "independent_dry_check_refuses_while_t011_alive": {
+        "ok": "TRUE",
+        "evidence": "Independently ran --dry-check-auth (exit 0, will_solve=false, ok_to_launch=false) and --dry-guards (exit 3, ok_to_launch=false) against AUTHORIZATION_FOR_RESUME.json. Reason: T-011 still running: 753859, 753862. Outputs saved under verifiers/t025_repro/. Did not execute launch_n60_resume.sh or a non-dry runner. launch_n60_resume.sh runs dry-guards under set -e before nohup; the actual launch path also refuses if ok_to_launch is false."
+      },
+      "reconstruction_existence_sound_not_bit_identical": {
+        "ok": "TRUE",
+        "evidence": "n60_result.json was still absent, so blocked_cycle records are unavailable. Official 06:22 snapshot (7353/7353 C8, bit_identical_to_live_clause_set=false) was independently verified: 7353/7353 cycles are simple C8s on their gold graphs. At 2026-11-29 06:44:11 CST the live gold_graph count was 8023 (670 new graphs, all independently found to contain a C8). The 06:22 snapshot is stale and is not the launch-time set; run_n60_resume.py rescan at launch (limit=None)."
+      },
+      "launch_guards_timeout_never_unsat": {
+        "ok": "TRUE",
+        "evidence": "Guards refuse a concurrent second n=60, refuse n=62, allow launch only after T-011 TIMEOUT/INCONCLUSIVE, freeze+P0-escalate on SAT_CERTIFIED_CANDIDATE, refuse auto-resume if UNSAT was already recorded, and refuse if remaining budget to hard_end_cst 2026-11-29 10:00:00 is <120s (grace 120s, wrapper kill about 10:02). treated_timeout_as_unsat is hardcoded False; process-level TimeoutExpired is TIMEOUT; unverified or inconsistent DRAT is not certified_unsat. Zero recovered cycles refuse a from-scratch second n=60 as INCONCLUSIVE, never UNSAT."
+      },
+      "live_t011_auth_not_overwritten_and_hashes_match": {
+        "ok": "TRUE",
+        "evidence": "Live T-011 authorization is a separate inode from AUTHORIZATION_FOR_RESUME.json, sha256 still 96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df, mtime still 2026-11-28 23:56:14 CST. required_live_sha256 for the gold verifier, gold_accept.py, cubic_bipartite_cegar.py, and drat-trim all match the live files."
+      },
+      "no_launch_no_n62_no_second_n60_t011_t012_left_alone": {
+        "ok": "TRUE",
+        "evidence": "Did not launch the resume, did not start n=62 or a second n=60, did not stop/restart/modify T-011 or T-012, did not edit independent_eg_verifier.py or the pinned encoder, did not use --emergency, did not call the external brain, did not read .env.secret. PIDs 753859, 753862, 769199, 769202 were still alive after this review. Official T-020 snapshot mtime remains 2026-11-29 06:22:14 CST."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "residual_notes": [
+      "--dry-guards calls launch_guards(may_launch=False), so after T-011 dies a dry-guards check may omit a stray live resume process; the actual launch path still refuses before solving.",
+      "_solve_with_wall_limit still cannot interrupt a mid-flight Cadical195.solve(); process-level kill is the wall-clock backstop. A returned False is genuine solver UNSAT; a kill is TIMEOUT.",
+      "C2 refinements, C4-equality, and Ducoffe strict >2/3 are not hard constraints in the resume loop."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "T-011 以 TIMEOUT/INCONCLUSIVE 结束后，才可由后续心跳启动续跑；必须在启动时重新扫描阻断子句，不要用 06:22 的 7353 条快照当最终集合。若出现认证候选则冻结并按 P0 升级，不要续跑。n=62 仍禁止。本审查不得晋升为 n=60 提交下界。"
+}

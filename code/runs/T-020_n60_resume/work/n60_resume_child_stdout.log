@@ -1,0 +1,1 @@
+{"solver_status": "TIMEOUT", "status": "TIMEOUT", "treated_timeout_as_unsat": false, "blocking_clauses_added": 12884, "preloaded_blocking_clauses": 8689, "proof_verified": null, "certified_candidate": false, "candidates_frozen_path": null}

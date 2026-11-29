@@ -1,0 +1,239 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-037-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:30:00Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:30:00 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-037",
+  "continues": "T-031",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "VERIFICATION_VERDICT",
+  "priority": "P1",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "verdict": "PASS",
+  "target_artifact_id": "reports/FINAL_REPORT.md#sections-5-6",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "t011_classification": "TIMEOUT_INCONCLUSIVE",
+  "t012_classification": "INCONCLUSIVE",
+  "t020_classification": "STILL_RUNNING_NO_RESULT",
+  "t011_classified_as_unsat": false,
+  "t012_classified_as_excluded_or_counterexample": false,
+  "t020_classified_as_unsat": false,
+  "t020_classified_as_bound": false,
+  "external_brain_called": false,
+  "signals_sent_to_t020": false,
+  "summary": "T-037 Phase 4 清单完成。四份工具哈希与 ORCH 信封及 FINAL_REPORT 草稿全部 MATCH。T-020 只读快照（10:29:26 CST）：PID 11428/11450/94717 均存活，黄金图 4088 张，无 n60_resume_result.json；不得写成 UNSAT 或下界。T-011 保持 TIMEOUT/INCONCLUSIVE。T-012 g420 按 10:20 规则为 INCONCLUSIVE。Markström n=24 有 C16，Exoo g78_correct 有 C32 与 C64，都不是反例。lemma_verdict=NONE。",
+  "artifact_refs": [
+    "reports/R06_VER_T-037_phase4_inventory.md",
+    "verifiers/t037_repro/independent_phase4_inventory.json",
+    "reports/FINAL_REPORT.md",
+    "code/runs/T-020_n60_resume/logs/n60_resume_start.json",
+    "code/runs/T-008_n60_scaffold/logs/T011_BOX_REFRESH_TERMINATION_HB042.json",
+    "code/runs/T-012/gold_exoo_g420.stdout.log",
+    "code/runs/T-012/gold_markstrom_n24_planar_hog51419.json",
+    "code/runs/T-012/gold_exoo_g78_correct.json"
+  ],
+  "reproducibility_cmd": "python3 -c 'import hashlib,pathlib; paths=[\"verifiers/independent_eg_verifier.py\",\"code/gold_accept.py\",\"code/cubic_bipartite_cegar.py\",\"tools/checkers/drat-trim\"];\nroot=pathlib.Path(\"/workspace/erdos64_workspace\");\n[print(p, hashlib.sha256((root/p).read_bytes()).hexdigest()) for p in paths]'",
+  "independent_verifier_path": "verifiers/t037_repro/independent_phase4_inventory.json",
+  "external_api_usage": {
+    "calls_made": 0,
+    "est_usd_this_msg": 0.0,
+    "note": "allow_external_brain=false; no external-brain call."
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "report": "reports/R06_VER_T-037_phase4_inventory.md",
+    "report_sha256": "37a0d7df9c89e27bf95ea8a8d4d8e289cb5e8decc7eb42bdd4c73ff0657abc13",
+    "snapshot_cst": "2026-11-29 10:29:26 CST",
+    "snapshot_json": "verifiers/t037_repro/independent_phase4_inventory.json",
+    "snapshot_json_sha256": "2f470db93ca09775a8353b51da534df983ff2c87631ec5ad836cd2ecd8b70f94",
+    "tool_hashes": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+      "all_match_orch_envelope": true,
+      "all_match_final_report_draft": true,
+      "mismatches": []
+    },
+    "t020_snapshot": {
+      "snapshot_cst": "2026-11-29 10:29:26 CST",
+      "runner_pid_11428_alive": true,
+      "child_pid_11450_alive": true,
+      "archive_pid_94717_alive": true,
+      "gold_graph_count": 4088,
+      "newest_gold_mtime_cst": "2026-11-29 10:29:24 CST",
+      "n60_resume_result_present": false,
+      "official_start_cst": "2026-11-29 07:12:09 CST",
+      "hard_end_cst": "2026-11-29 10:00:00",
+      "wall_timeout_sec": 9000,
+      "official_process_level_expiry_cst": "2026-11-29 09:42:09",
+      "still_running_after_deadlines": true,
+      "signals_sent": false,
+      "killed_or_restarted": false,
+      "orch_snapshot_cst": "2026-11-29 10:26:19",
+      "orch_gold_count": 3996,
+      "count_grew_because_job_still_writing": true,
+      "gold_graphs_are_rejected_sat_models_not_counterexamples": true,
+      "allowed_terminal_classification_if_no_result": "INCONCLUSIVE_OR_TIMEOUT",
+      "classified_as_unsat": false,
+      "classified_as_bound": false
+    },
+    "t011": {
+      "classification": "TIMEOUT_INCONCLUSIVE",
+      "historic_pids_753859_753862_dead": true,
+      "n60_result_present": false,
+      "gold_graph_count": 8689,
+      "certified_candidate": false,
+      "never_unsat": true,
+      "not_a_bound": true,
+      "not_restarted": true
+    },
+    "t012": {
+      "classification": "INCONCLUSIVE",
+      "rule": "No g420 result file by 10:20 CST => INCONCLUSIVE, never already excluded and never a counterexample.",
+      "historic_pids_769199_769202_dead": true,
+      "g420_result_file_present": false,
+      "stdout_only_start": true,
+      "not_restarted": true,
+      "markstrom_n24": {
+        "is_counterexample": false,
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "cycles": "C16 from both algorithms",
+        "dfs_witness": [
+          0,
+          1,
+          18,
+          15,
+          9,
+          5,
+          6,
+          4,
+          10,
+          8,
+          17,
+          20,
+          3,
+          23,
+          22,
+          2
+        ],
+        "sat_witness": [
+          3,
+          20,
+          17,
+          8,
+          7,
+          13,
+          14,
+          19,
+          18,
+          15,
+          9,
+          11,
+          16,
+          21,
+          22,
+          23
+        ]
+      },
+      "exoo_g78_correct": {
+        "is_counterexample": false,
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "cycles": "C32 and C64 from both algorithms"
+      },
+      "g450_started": false
+    },
+    "existing_verifier_pass_inventory": {
+      "note": "All listed PASS items remain EMPIRICAL_OBSERVATION only; none is a locked lemma or a submitted bound.",
+      "items": {
+        "T-007": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "receipt_sha256": "85f5c4a9ec4fb725c0d62d4066cd0b30b36ef409e0ec6e8121d942251de1fe9d"
+        },
+        "T-013": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "submitted_bound": false,
+          "receipt_sha256": "ff5d1715c7b4810001bbc38d9af267693f87980cbc9440ecd852014c2207bad2"
+        },
+        "T-025": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "submitted_bound": false,
+          "receipt_sha256": "1bf367595b8f05b72b89fdfd4e965c7eae1a1c6a377fd1d1aceff4c48c10a96e"
+        },
+        "T-029": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "submitted_bound": false,
+          "receipt_sha256": "645b2495aca0f431dad7cf0940e2b268378f7f568a9fac77beca8b54386ca6d3"
+        },
+        "T-031": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "submitted_bound": false,
+          "receipt_sha256": "71d55231bbe227083df20afa356810431d8e0777ccc4c0ba262137b0e2b2ae62"
+        },
+        "T-034": {
+          "verdict": "PASS",
+          "lemma_verdict": "NONE",
+          "submitted_bound": false,
+          "receipt_sha256": "10cf70333f970d05967d92eeb16c4af819c11aa9ba25142a20cec6ab7e6910f6"
+        }
+      }
+    },
+    "checklist_results": {
+      "tool_hashes_match": {
+        "result": true,
+        "evidence": "Independent SHA-256 of all four files MATCH the ORCH envelope and the FINAL_REPORT draft."
+      },
+      "t020_read_only_snapshot": {
+        "result": true,
+        "evidence": "At 10:29:26 CST, PIDs 11428/11450/94717 alive; 4088 gold graphs; n60_resume_result.json absent. No signals sent."
+      },
+      "t020_timeout_not_rewritten_as_unsat": {
+        "result": true,
+        "evidence": "No result file; allowed terminal classification is INCONCLUSIVE or TIMEOUT only."
+      },
+      "t011_timeout_inconclusive": {
+        "result": true,
+        "evidence": "Historic PIDs dead; no n60_result.json; 8689 gold graphs; never UNSAT, not a bound."
+      },
+      "t012_inconclusive_by_1020_rule": {
+        "result": true,
+        "evidence": "No g420 result file after 10:20 CST; stdout only START; not restarted."
+      },
+      "markstrom_and_g78_not_counterexamples": {
+        "result": true,
+        "evidence": "Existing gold results: Markström n=24 has C16; Exoo g78_correct has C32 and C64; both REJECTED_HAS_POWER_OF_TWO_CYCLE."
+      },
+      "verifier_pass_items_empirical_only": {
+        "result": true,
+        "evidence": "T-007/T-013/T-025/T-029/T-031/T-034 inventoried; lemma_verdict=NONE; no submitted bound."
+      },
+      "no_external_brain": {
+        "result": true,
+        "evidence": "calls_made=0"
+      },
+      "no_second_n60_or_n62": {
+        "result": true,
+        "evidence": "No launch; T-020 left running."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "residual_notes": [
+      "ps lstart for 11428/11450 displays 08:03:05/08:03:07 after clock/refresh artifacts; official start remains 07:12:09 CST and /proc/11450 dir mtime is 07:12:11. Same PIDs, not a restart.",
+      "Gold-graph count is a live moving number; 4088 is the 10:29:26 CST freeze. ORCH's 3996 at 10:26:19 is an earlier consistent snapshot."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Accept T-037 as a Phase 4 inventory EMPIRICAL_OBSERVATION only. Keep T-011 as TIMEOUT/INCONCLUSIVE and T-012 as INCONCLUSIVE. Do not write T-020 as UNSAT or a bound; leave pids 11428/11450/94717 running. If T-020 later dies with no result file, record INCONCLUSIVE or TIMEOUT only. Update FINAL_REPORT sections 5-6 with the 10:29:26 CST live counts (4088 gold graphs) rather than the earlier 3996. n=62 remains forbidden."
+}

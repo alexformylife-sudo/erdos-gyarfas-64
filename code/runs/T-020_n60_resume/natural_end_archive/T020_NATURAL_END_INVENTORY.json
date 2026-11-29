@@ -1,0 +1,42 @@
+{
+  "written_cst": "2026-11-29 10:33:13",
+  "task_id": "T-020",
+  "classification": "TIMEOUT_INCONCLUSIVE",
+  "raw_solver_status": "TIMEOUT",
+  "certified_candidate": false,
+  "never_unsat_promotion": true,
+  "pids_alive": {
+    "11428": false,
+    "11450": false
+  },
+  "n60_resume_result_present": true,
+  "n60_wrapper_result_present": false,
+  "preloaded_blocking_clauses": 8689,
+  "new_gold_graph_count": 4195,
+  "total_blocking_assets": 12884,
+  "gold_dir": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work",
+  "result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+  "wrapper_sha256": null,
+  "start_record_sha256": "d04b9c4316e470cbc40a557a28c0e0817ea77be079998796e2bc678ae95be01d",
+  "stdout_sha256": "0f88f0542b45352f82150e826f7b98081d8306c4b4343887a39526d46878749d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initial_cycles_sha256": "d8c6e5805d5b637c004bcf19fa8eb1e2fb9ea72f6935dbba2822563e0dc3c939",
+  "reconstruction_summary_sha256": "b566a15e0d2d722d2a8a752481a0dd004c6c265e16c986fc51e359b38c63665c",
+  "honesty": {
+    "TIMEOUT_is_never_UNSAT": true,
+    "kill_or_missing_result_is_INCONCLUSIVE": true,
+    "this_archive_is_not_a_bound": true,
+    "do_not_start_a_second_n60": true
+  },
+  "note": "Logs and gold graphs are left in place as the resume-ready P2/P3 asset. This file is an inventory, not a new n=60 launch.",
+  "phase": "ARCHIVED",
+  "copied_sidecar_files": [
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/n60_resume_start.json",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/n60_resume_stdout.log",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/n60_resume_stderr.log",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/n60_resume.pid",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/reconstructed_blocking_cycles_summary.json",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive/n60_resume_result.json"
+  ],
+  "archive_dir": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/natural_end_archive"
+}

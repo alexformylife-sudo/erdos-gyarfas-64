@@ -1,0 +1,26 @@
+{
+  "task_id": "T-020",
+  "n": 60,
+  "n62_started": false,
+  "resume": true,
+  "started_utc": "2026-11-28T23:12:09.403083+00:00",
+  "started_asia_shanghai": "2026-11-29 07:12:09 CST",
+  "hard_end_cst": "2026-11-29 10:00:00",
+  "wall_timeout_sec": 9000.0,
+  "grace_sec": 120.0,
+  "export_proof": true,
+  "check_proof": true,
+  "gold_sat_time_limit_sec": null,
+  "preloaded_blocking_clauses": 8689,
+  "reconstruction_summary_path": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/reconstructed_blocking_cycles_summary.json",
+  "hashes_checked": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "authorize_file": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json",
+  "runner_pid": 11428,
+  "treated_timeout_as_unsat": false,
+  "live_t011_auth_not_overwritten": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json"
+}

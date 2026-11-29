@@ -1,0 +1,239 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-REF-T-005-RECEIPT",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:59:00.384Z",
+  "timestamp_asia_shanghai": "2026-11-28 23:59:00 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-005",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "C1–C4 均为 PASS_WITH_CAVEATS，均不得写入 verified_results。Carr 4/7 标 GAP（不等式成立但计数偏松）；Ducoffe 的 ≥2n/3 与 ℓ≥2n/3+1、以及 1-clique-sum 二分在预印本层面 ACCEPT，但 Lemma 2.1 有行文 GAP，且严格 >2/3 不得并入 C4 或硬编码。T-006 仅作经验观察，未用于放行。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-005_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/reports/R01_REFEREE_T-005_C1C4_review.md",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE — this continuation is a primary-text and written-S-step audit. Earlier streamed claude-opus-5-5 calls (high, then one medium fallback) returned EMPTY_CONTENT; no third call was made.",
+  "external_api_usage": {
+    "calls_made": 0,
+    "calls_made_earlier_in_T005": 2,
+    "successful_calls": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 5.0,
+    "preferred_model": "claude-opus-5-5",
+    "brain_policy": "Continuation followed prefer-primary-text. No additional brain call. Prior T-005 attempts: two EMPTY_CONTENT on claude-opus-5-5, booked $0, origin billing unknown."
+  },
+  "payload": {
+    "verdict": "PASS_WITH_CAVEATS",
+    "target_artifact_id": "R01_THEO_T-003_minimal_ce_conditions_draft",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "report_path": "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "supersedes": "/workspace/erdos64_workspace/reports/R01_REFEREE_T-005_C1C4_review.md",
+    "promoted_to_verified_results": false,
+    "per_candidate": {
+      "C1": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S2 edge-deletion is sound for E-minimal CEs. Originality not awarded. Markström 2004 PDF was not re-quoted tonight (HTTP 500).",
+        "blocking_issues": [
+          "C1-ATTR (MINOR)"
+        ]
+      },
+      "C2": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S4 close the stated 2-connected-or-two-equal-order-blocks dichotomy, including d_B(x)=2 and no-bridge via the block-sum count. Remains a candidate; overlaps Ducoffe Thm 2.3 (preprint, not locked).",
+        "blocking_issues": [
+          "C2-PREPRINT (MINOR)"
+        ]
+      },
+      "C3": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S3 are sound pruning inequalities and do not detect C8. The Alon–Hoory–Linial citation is not a necessary ingredient.",
+        "blocking_issues": [
+          "C3-CITE (MINOR)"
+        ]
+      },
+      "C4": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1 total domination is sound for V-minimal CEs, including vertices already in V3, and upgrades the count to |V3|>=2n/3. S1 is not a general delta>=3 fact (K_{3,4} is a non-CE witness). Do not encode strict >2/3. T-006 was not used as a lemma PASS.",
+        "blocking_issues": [
+          "C4-SCOPE (MINOR)",
+          "C4-NO-STRICT (MINOR)"
+        ]
+      }
+    },
+    "primary_text_verdicts": {
+      "carr_cor_0_1_1_every_vertex_adjacent_to_deg3": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "quoted_claim": "Every vertex of G is adjacent to a vertex of degree exactly 3.",
+        "note": "Same deletion argument as C4 S1; formal statement is total domination, though the prose says 'dominating set'."
+      },
+      "carr_thm_0_1_four_sevenths": {
+        "verdict": "GAP",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "quoted_claim": "Then at least 4/7 of the vertices of G have degree exactly 3.",
+        "note": "The inequality is valid under the slack estimate e<=3|V3|, but Cor. 0.1(1) already yields e<=2|V3| and |V3|>=2n/3. Tightness gap, not a false bound."
+      },
+      "ducoffe_prop_3_4_two_thirds": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "quoted_claim": "For any minimal counter-example G=(V,E), ell >= 2n/3 holds.",
+        "note": "Same double count as C4 S2 after Lemma 3.2(2)."
+      },
+      "ducoffe_thm_3_7_strict_greater_than_two_thirds": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED_NOT_ADOPTED_INTO_C4",
+        "quoted_claim": "For any minimal counter-example G=(V,E), ell >= 2n/3 + 1 holds.",
+        "note": "This is the numbered form of the abstract's >2/3. Written Lemma 3.5 / Thm 3.7 argument appears to close on this reading. It is a separate argument from the THEORIST draft and must not be hard-wired or used to upgrade C4."
+      },
+      "ducoffe_thm_2_3_one_clique_sum": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "quoted_claim": "If G is a minimal counter-example and it is not biconnected, then it has a unique cut-vertex, exactly two equal-order sides, and attachment degree 2 on each side, plus further refinements.",
+        "note": "Dichotomy and equal-order / d_B(c)=2 appear recoverable and match C2. Extra refinements (|E(A)|=|E(B)|, attachment neighbours degree 3, 2-degenerate blocks) are not independently passed here. Inherits a write-up GAP from Lemma 2.1 (same-side neighbours of the contracted vertex omitted). C2 does not use that contraction path."
+      },
+      "ducoffe_lemma_2_1_odd_cycle_through_every_edge": {
+        "verdict": "GAP",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "quoted_claim": "Every edge is contained in a cycle of length 2^k+1 for some integer k>=1.",
+        "note": "Write-up omits the case where both cycle-neighbours of the contracted vertex lie on the same side of the contracted edge. That case would already yield a 2^k-cycle in G, so it is probably not a counterexample to the claim, but the lemma is not a clean locked step."
+      }
+    },
+    "step_by_step_audit": [
+      {
+        "step_id": "C1.S1",
+        "status": "SOUND",
+        "critique": "Deleting an edge between two vertices of degree at least 4 preserves delta>=3 and creates no cycle."
+      },
+      {
+        "step_id": "C1.S2",
+        "status": "SOUND",
+        "critique": "Contradicts E-minimality; V3 is nonempty; a regular E-minimal CE is cubic."
+      },
+      {
+        "step_id": "C2.S1",
+        "status": "SOUND",
+        "critique": "A disconnected CE has a smaller CE component."
+      },
+      {
+        "step_id": "C2.S2",
+        "status": "SOUND",
+        "critique": "Leaf blocks are not bridges; d_B(x)=2. Internal bridges are not ruled out at this step."
+      },
+      {
+        "step_id": "C2.S3",
+        "status": "SOUND",
+        "critique": "1-clique-sum of two copies of a smallest leaf block is a CE on 2|V(B)|-1 vertices; a simple cycle cannot use interiors of both copies."
+      },
+      {
+        "step_id": "C2.S4",
+        "status": "SOUND",
+        "critique": "Block-sum count plus S3 forces exactly two equal-order blocks; an internal bridge would make the inequality strict."
+      },
+      {
+        "step_id": "C3.S1",
+        "status": "SOUND",
+        "critique": "Two length-2 paths from v to the same vertex would be a C4."
+      },
+      {
+        "step_id": "C3.S2",
+        "status": "SOUND",
+        "critique": "G[N(v)] is a matching; remaining stubs go to distinct vertices outside the closed neighbourhood."
+      },
+      {
+        "step_id": "C3.S3",
+        "status": "SOUND",
+        "critique": "Factor-2 Moore bound holds when 2r<girth and delta>=3; it does not detect C8."
+      },
+      {
+        "step_id": "C4.S1",
+        "status": "SOUND",
+        "critique": "Deletion argument applies to vertices already in V3, but only under V-minimality. K_{3,4} shows the claim is false for general delta>=3 graphs and is not a CE, so it does not refute the V-minimal case."
+      },
+      {
+        "step_id": "C4.S2",
+        "status": "SOUND",
+        "critique": "Contingent on C1 and S1, the cut gives |V3|>=2n/3."
+      },
+      {
+        "step_id": "C4.S3",
+        "status": "SOUND",
+        "critique": "In the equality case, G minus a matched cubic pair fails to be a CE only by a degree drop; exactly one common high-degree neighbour follows."
+      }
+    ],
+    "adversarial_tests_run": [
+      "K4, two K4s sharing a vertex, two subdivided K4s joined by a bridge, 1-clique-sum of two subdivided K4s (local check: zero crossing simple cycles), three-leaf-block order comparison, Petersen, C5, K5 / wheel plus chord, K_{3,4}, K5-e, K_{2,4} plus a 4-side matching, T-006 n<=12 search (0 CE, not a proof)."
+    ],
+    "t006_used_as_lemma_acceptance": false,
+    "do_not_encode_strict_two_thirds": true,
+    "do_not_promote_to_verified_results": true,
+    "approved_statement_wording": {
+      "C1": "In every E-minimal counterexample, V_{>=4} is an independent set, V3 is nonempty, and every edge meets V3. A regular E-minimal counterexample is cubic. This does not force a non-regular counterexample to be cubic. Candidate only; not a theorem.",
+      "C2": "Every V-minimal counterexample is connected and either 2-connected, or the 1-clique-sum of two 2-connected blocks of equal order whose unique shared vertex has degree 2 in each block. In particular it has no bridge. Candidate only; not a theorem.",
+      "C3": "In every counterexample, the triangle-corrected radius-2 inequality and the factor-2 Moore bound for 2r<g(G) both hold. They may be used as pruning constraints. They do not encode the absence of C8 or C16. Candidate only; not a theorem.",
+      "C4": "In every E-minimal counterexample, |V3|>=2n/3. The bound uses V-minimality to obtain that V3 is a total dominating set, together with C1. It is not asserted for arbitrary graphs of minimum degree at least 3, and it is not a strict inequality. If equality holds, then G[V3] is a perfect matching, every vertex of V_{>=4} has degree 4, and each matching edge has exactly one common neighbour in V_{>=4}. Candidate only; not a theorem."
+    }
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "C1-ATTR",
+      "severity": "MINOR",
+      "exact_location": "C1 attribution to Markström, Congr. Numer. 171 (2004), §4",
+      "counterexample_or_gap": "Primary PDF could not be re-fetched tonight (HTTP 500 / TLS unexpected EOF). S-steps do not depend on the citation.",
+      "required_fix": "If a page-level quote is required for the lock log, refetch the posted PDF later. Do not award originality."
+    },
+    {
+      "issue_id": "C2-PREPRINT",
+      "severity": "MINOR",
+      "exact_location": "C2 formal statement vs Ducoffe–Dumitru arXiv:2609.28594, Theorem 2.3",
+      "counterexample_or_gap": "The dichotomy and the equal-order / attachment-degree refinements overlap a preprint.",
+      "required_fix": "Keep C2 at candidate level; do not cite it as a new or locked theorem."
+    },
+    {
+      "issue_id": "C3-CITE",
+      "severity": "MINOR",
+      "exact_location": "C3 provenance, Alon–Hoory–Linial, Graphs Combin. 18 (2002)",
+      "counterexample_or_gap": "S3 is standard min-degree-3 Moore counting and is self-contained. Treating AHL 2002 as a necessary ingredient or as an 8-cycle theorem would be an over-claim.",
+      "required_fix": "Downgrade the citation to an optional pointer; keep the 'pruning only, does not detect C8' wording."
+    },
+    {
+      "issue_id": "C4-SCOPE",
+      "severity": "MINOR",
+      "exact_location": "C4 S1 formal statement",
+      "counterexample_or_gap": "K_{3,4} is a non-CE graph in which S1 fails and |V3|<2n/3, while G-v still has delta=3. This shows S1 is not a general delta>=3 fact; it does not refute S1 for V-minimal CEs.",
+      "required_fix": "Any later write-up must state that S1 and the 2/3 bound are for V-minimal / E-minimal counterexamples only."
+    },
+    {
+      "issue_id": "C4-NO-STRICT",
+      "severity": "MINOR",
+      "exact_location": "C4 formal statement vs Ducoffe–Dumitru, Theorem 3.7",
+      "counterexample_or_gap": "The draft's S-steps reach only |V3|>=2n/3. Theorem 3.7 (ell>=2n/3+1) is a separate preprint argument.",
+      "required_fix": "Do not encode or announce a strict >2/3 constraint from this draft, and do not promote Theorem 3.7 into verified_results."
+    },
+    {
+      "issue_id": "CARR-4-7-SLACK",
+      "severity": "MINOR",
+      "exact_location": "Carr, arXiv:2605.22844, Theorem 0.1, using e<=3|V3| after Corollary 0.1(1)",
+      "counterexample_or_gap": "The 4/7 inequality is valid but slack: the same note's Cor. 0.1(1) upgrades the count to 2/3.",
+      "required_fix": "Record as GAP in tightness. Do not list C4 as Carr's 4/7. Do not lock the preprint."
+    },
+    {
+      "issue_id": "DUCOFFE-LEM-2-1-WRITEUP",
+      "severity": "MAJOR",
+      "exact_location": "Ducoffe–Dumitru, Lemma 2.1, contraction lift of a 2^k-cycle in G/e",
+      "counterexample_or_gap": "The write-up omits the case in which both cycle-neighbours of the contracted vertex lie in N(u) or both in N(v). That case would already be a 2^k-cycle in G, so it probably does not break the claim, but the lemma is not a clean locked step. C2 does not depend on it.",
+      "required_fix": "If the contraction lemma is to be used, write the same-side case. Do not lock Lemma 2.1 or Corollary 2.2 until then."
+    }
+  ],
+  "recommended_next_action": "Do not promote C1–C4 into verified_results. Track A may prepare encodings for C1 and for C3 as pruning, and may prepare the weak C4 bound as a contingent constraint, but must not hard-wire C2 refinements, C4 equality structure, or a strict >2/3 cut. Optionally refetch Markström 2004 for a page-level quote. Lemma 2.1 remains a write-up GAP if the contraction path is needed later."
+}

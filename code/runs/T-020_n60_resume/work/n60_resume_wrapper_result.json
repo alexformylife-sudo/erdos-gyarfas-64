@@ -1,0 +1,23 @@
+{
+  "solver_status": "TIMEOUT",
+  "timed_out": false,
+  "treated_timeout_as_unsat": false,
+  "certified_unsat": false,
+  "returncode": 0,
+  "wall_time_sec": 9001.398376775,
+  "preloaded_blocking_clauses": 8689,
+  "child_payload": {
+    "solver_status": "TIMEOUT",
+    "status": "TIMEOUT",
+    "treated_timeout_as_unsat": false,
+    "blocking_clauses_added": 12884,
+    "preloaded_blocking_clauses": 8689,
+    "proof_verified": null,
+    "certified_candidate": false,
+    "candidates_frozen_path": null
+  },
+  "stdout_tail": "{\"solver_status\": \"TIMEOUT\", \"status\": \"TIMEOUT\", \"treated_timeout_as_unsat\": false, \"blocking_clauses_added\": 12884, \"preloaded_blocking_clauses\": 8689, \"proof_verified\": null, \"certified_candidate\": false, \"candidates_frozen_path\": null}\n",
+  "stderr_tail": "",
+  "finished_utc": "2026-11-29T02:33:08.773215+00:00",
+  "finished_asia_shanghai": "2026-11-29 10:33:08 CST"
+}

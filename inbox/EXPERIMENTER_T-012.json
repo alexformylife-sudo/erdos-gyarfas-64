@@ -1,0 +1,55 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-EXP-T-012",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T15:57:02Z",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-012",
+  "track": "TRACK_B_HEURISTIC",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "在已用 launch_n60.sh 后台启动 T-011（仅 n=60）之后，做 Track B 清单：定位并黄金验证已知近反例（Markstrom n=24 四图、Exoo 78/420、可重建的 Garcia 修复构造）。它们仍含更长的 2^k 环，不是反例。不要启动 n=62，不要启动第二个 n=60 作业，不要调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json",
+    "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-011.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "authorization_n60_n62": "N60_AUTHORIZED_ONLY_VIA_T-011_N62_DENIED",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "gold_sha256_expected": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "use_patched_gold": "T-007 replaced Cadical195.solve(time_limit=...) with a process-level --sat-time-limit. TIMEOUT is not UNSAT. Pin gold_accept.py to the hash above.",
+    "target_family": [
+      "Markström 2004: the four smallest cubic graphs on 24 vertices with no C4 and no C8 (all still have C16; the unique planar one is the Markström graph). Primary data page: http://abel.math.umu.se/~klasm/Data/cubicavoid.html (HTTP 500/TLS issues were seen earlier tonight; try mirrors or graph6 archives, and record fetch failures honestly).",
+      "Exoo arXiv:1403.5636: the 78-vertex cubic graph with no C4, C8 or C16, and the 3-connected cubic planar 420-vertex graph with no C4, C8 or C16.",
+      "Garcia arXiv:2609.04686: only the repaired f(5)<=450 construction if it can be reconstructed from the preprint/Zenodo without guesswork. Do not build the claimed f(6)<=32640 graph tonight."
+    ],
+    "required_work": [
+      "Inventory first: for each target, record a concrete source URL or file, or a precise reason it could not be obtained. Do not invent adjacency lists.",
+      "For every obtained simple graph, run the patched gold verifier (venv Python). Record n, delta, and every 2^k length that is SAT or UNSAT under both algorithms. These graphs are known near-misses; the expected outcome is REJECTED_HAS_POWER_OF_TWO_CYCLE (typically C16 or longer).",
+      "If any obtained graph with delta>=3 is reported as is_candidate_counterexample=True, stop immediately, write a CANDIDATE_COUNTEREXAMPLE receipt, and do not start any other search. That would trigger P0 freeze.",
+      "Launch T-011 n=60 first if it is not already running (single authorized job, launch_n60.sh). Do not start n=62 and do not start a second n=60 job. Do not write a second AUTHORIZATION_FROM_ORCH.json.",
+      "Do not hard-wire C2 refinements, C4 equality, or Ducoffe strict >2/3.",
+      "Time-box: prefer n=24 and n=78 first; 420 is allowed if the construction is explicit; skip anything that cannot be built faithfully in this cycle.",
+      "Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-012_receipt.json. Store graphs under /workspace/erdos64_workspace/candidates/T-012/ and a short report at /workspace/erdos64_workspace/reports/R03_EXP_T-012_near_miss_inventory.md."
+    ],
+    "coordination_with_t011": "T-011 (inbox/EXPERIMENTER_T-011.json) already authorizes a single cubic-bipartite n=60 CEGAR run via launch_n60.sh and AUTHORIZATION_FROM_ORCH.json (19800s wall, n=62 denied). Launch that background job first if it is not already running, then do this inventory. Do not revoke the authorization, do not start n=62, and do not start a second n=60 solver."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a sourced inventory plus gold-verifier cycle profiles for the graphs you actually obtained, then stop."
+}

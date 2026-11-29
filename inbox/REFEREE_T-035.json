@@ -1,0 +1,68 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-035",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:26:19Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:26:19 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-035",
+  "continues": "T-033",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 6,
+  "brain_model": "claude-opus-5-5",
+  "reasoning_effort": "high",
+  "timeout_min": 50,
+  "goal": "User-authorized Phase 4 final academic audit (one claude-opus-5-5 high call) of the night's candidate-result portfolio and of the honesty of reports/FINAL_REPORT.md. Do not promote, do not lock, do not invent new lemmas, do not open new hypotheses, do not encode anything into T-020, and do not touch T-020/T-011/T-012.",
+  "authorization": {
+    "source": "user t41u in person, user_sprint_20261129_0941; schedule amendment 2026-11-29 06:02 CST; HB-055 Phase 4 trigger at 10:20 CST",
+    "opus_reauthorized_for": "Phase 4 final academic audit only (this task). T-033 already used its one authorized T-032-patch review call.",
+    "no_opus_retry_otherwise": true
+  },
+  "inputs": {
+    "final_report_draft": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "research_state": "/workspace/erdos64_workspace/research_state.json",
+    "t032": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_dd_residuals.md",
+    "t032_sha256": "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e",
+    "t033_report": "/workspace/erdos64_workspace/reports/R06_REF_T-033_t032_residuals.md",
+    "t033_report_sha256": "44d275371eb4cc1130cc065ba6650bc7af3e3fa30fd5f8d5c767bda77693d083",
+    "t034_report": "/workspace/erdos64_workspace/reports/R06_VER_T-034_t032_selftest.md",
+    "t027": "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "t027_sha256": "1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec",
+    "t028_report": "/workspace/erdos64_workspace/reports/R06_REF_T-028_planar_pc1_repair.md",
+    "t023_report": "/workspace/erdos64_workspace/reports/R06_REF_T-023_thm25_opus.md",
+    "t017_report": "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "literature_registry": "/workspace/erdos64_workspace/literature_registry.json"
+  },
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 6,
+    "preferred_model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "stream": true,
+    "brain_policy": "Exactly one user-authorized claude-opus-5-5 high streamed call for the Phase 4 final academic audit. Call with --reasoning-effort high and default SSE streaming; do not pass --no-stream; do not pass --emergency. If the call returns EMPTY_CONTENT or HTTP 524 / Cloudflare timeout, record the observed result (the tool should append a ledger row) and stop: no second attempt, no medium/low fallback, no model switch, no non-stream retry. Stay inside the $6 hint. Never read or print .env.secret or EXT_API_KEY."
+  },
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-035 --round 6 --system-file /workspace/erdos64_workspace/brain_io/T035_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T035_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T035_opus_high_out.md --model claude-opus-5-5 --reasoning-effort high",
+  "acceptance_criteria": [
+    "You MUST make exactly one claude-opus-5-5 high streamed call as specified. A local-only rubber-stamp is a failed delivery. If EMPTY_CONTENT or HTTP 524, record and stop; do not retry.",
+    "Audit the portfolio, not a new proof. Confirm that verified_results.theorems_and_lemmas is correctly empty and that no ACCEPT_WITH_CAVEATS item may be promoted or locked in Phase 4.",
+    "Confirm T-033: THM-2-3-AFTER-Q2-AT-LEAST-TWO is only candidately closed, conditional on Corollary 2.2 / Lemma 2.1 (contraction-scope) and imported q=2; not transferable to cubic- or bipartite-restricted minimal CEs.",
+    "Confirm the three MAJOR Theorem 2.5 caveats remain LEFT_STANDING (reconstruction, encoding scope, not a locked theorem). MINOR write-up repairs accepted in T-033 do not close them.",
+    "Confirm PC1 is a classical Euler fact, not a new team theorem; PC2/PC3/PC4 remain unpromoted; Corollary 2.2 must not be applied in Model CP.",
+    "Confirm the draft FINAL_REPORT.md is honest on: no proof, no certified counterexample, TIMEOUT is never UNSAT, T-012 INCONCLUSIVE, T-020 still running / no-result would be INCONCLUSIVE. Flag any overclaim in sections 3, 4, 8, or 9, with file:line or section anchors.",
+    "Do not open new hypotheses, do not request new theory patches, do not encode anything into the solver, and do not touch T-020/T-011/T-012. Never read .env.secret.",
+    "Write the audit to /workspace/erdos64_workspace/reports/R06_REF_T-035_phase4_final_audit.md and the official receipt to /workspace/erdos64_workspace/inbox/ORCH_T-035_receipt.json."
+  ],
+  "standing": {
+    "do_not_kill_or_restart_t011_t012": true,
+    "do_not_kill_t020": true,
+    "no_second_n60_or_n62": true,
+    "no_unlocked_lemmas_in_solver": true,
+    "do_not_promote_accept_with_caveats": true,
+    "no_opus_retry": true
+  }
+}

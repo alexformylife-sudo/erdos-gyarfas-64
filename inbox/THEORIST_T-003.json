@@ -1,0 +1,56 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-THEORIST-T-003",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:22:52Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-003",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "推导顶点数极小与边数极小反例的 3–5 条候选结构必要条件（禁止未经证明假设 3-正则）；产出暂标待 T-001 文献比对，不得写成定理。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-003_receipt.json"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0,
+    "cumulative_usd_after": 0.0089,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "brain_policy": "必须通过 call_external_brain.py 调用高强度 gpt-6.2-sol 做推导，预算 ≤ $3；禁止在对话里硬算超长证明。外脑结论不是事实。"
+  },
+  "payload": {
+    "workspace": "/workspace/erdos64_workspace/",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "brain_tool": "/workspace/erdos64_workspace/tools/call_external_brain.py",
+    "secret_rule": "严禁读取、cat、grep 或打印 /workspace/erdos64_workspace/.env.secret，严禁回显 EXT_API_KEY。",
+    "hard_constraints": [
+      "严禁不经证明假设图为 3-正则",
+      "产出最高标记为 HYPOTHESIS 或 CANDIDATE_RESULT，不得写成定理或已验证引理",
+      "待 T-001 锁定 literature_registry.json 后，必须过滤已知结论；本轮先给出完整草稿并明确哪些可能已是已知结果",
+      "禁止把有限验证当一般证明"
+    ],
+    "required_work": [
+      "系统推导「顶点数极小反例」与「边数极小反例」的 3–5 条高价值候选结构必要条件",
+      "建议覆盖但不必强行凑数：度数 ≥ 4 顶点集性质、连通度/桥/割点限制、围长与最小顶点数下界，以及其他你认为 EV 更高的条件",
+      "每条附编号逐步草稿（S1..Sn）、边界自检（反例尝试/极端图/已知小图），以及 Track A（SAT/CEGAR）可编码性分析",
+      "将草稿写入 /workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md"
+    ],
+    "post_lit_lock_plan": "T-001 完成后，由 ORCH 把 literature_registry 交给你或直接过滤；剩余原创候选立即移交 REFEREE（claude-opus-5-5 独立外脑）对抗审稿，并由 VERIFIER 做小图抽检。本轮不要自行宣布 PASS。",
+    "receipt_path": "/workspace/erdos64_workspace/inbox/ORCH_T-003_receipt.json"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "提交候选条件草稿与回执，claim_level 保持 HYPOTHESIS/CANDIDATE_RESULT，等待文献锁定后进入审稿。"
+}

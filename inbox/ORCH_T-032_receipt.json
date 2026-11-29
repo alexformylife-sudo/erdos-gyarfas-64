@@ -1,0 +1,83 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-THEO-T-032-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T01:52:11Z",
+  "timestamp_asia_shanghai": "2026-11-29 09:52:11 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-032",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已按原文补全 Thm 2.3 在 q=2 后每侧至少两邻点的压缩句，并清理 Thm 2.5 重构的 MINOR 笔误；MAJOR 重构/范围/不得锁定原样保留。未自证，未编进 T-020，一次 gpt-6.2-sol high。",
+  "artifact_refs": [
+    "proofs/R06_THEO_T-032_dd_residuals.md",
+    "proofs/R06_THEO_T-032_selftest.py",
+    "brain_io/T032_gpt62sol_high_out.md",
+    "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "proofs/R05_THEO_T-018_dd_thm25.md",
+    "reports/R04_REF_T-017_thm23_q3.md",
+    "reports/R06_REF_T-023_thm25_opus.md"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py",
+  "external_api_usage": {
+    "calls_made": 1,
+    "model_used": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "prompt_tokens": 2741,
+    "completion_tokens": 4162,
+    "wall_time_sec": 84.49,
+    "est_usd_this_msg": 0.19389,
+    "cumulative_usd_after": 1.2932,
+    "note": "One required streamed gpt-6.2-sol high call. No claude-opus-5-5, no --emergency, no --no-stream. Output brain_io/T032_gpt62sol_high_out.md."
+  },
+  "payload": {
+    "originals_left_in_place": {
+      "t016": "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+      "t016_sha256": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+      "t018": "proofs/R05_THEO_T-018_dd_thm25.md",
+      "t018_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd"
+    },
+    "patched_artifact": "proofs/R06_THEO_T-032_dd_residuals.md",
+    "patched_sha256": "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e",
+    "selftest": {
+      "script": "proofs/R06_THEO_T-032_selftest.py",
+      "sha256": "fdc1e3dd44a166c976c9547671e8a7d3fcfc4a6a81dfdf655174811b5056eed9",
+      "result": "ALL_ASSERTIONS_PASSED on NetworkX 3.7"
+    },
+    "brain_output": {
+      "path": "brain_io/T032_gpt62sol_high_out.md",
+      "sha256": "9556af1461d1c2b0b921a6f278a10d33b410ac1bb8e2b0e19e97b23d102b84dc"
+    },
+    "residuals": [
+      {
+        "id": "THM-2-3-AFTER-Q2-AT-LEAST-TWO",
+        "action": "Candidate fill-in of the after-q=2 compression in Theorem 2.3. Lower bound d_j>=2 is the bridge-plus-Corollary-2.2 path (needed for the mixed pairs (1,2) and (2,1)); the pair (1,1) is already excluded by delta>=3; upper bound d_j<=2 is the published G[C_j ∪ {c}] minimality. Conclusion (d_1,d_2)=(2,2). Not transferred to cubic- or bipartite-restricted minimal CEs. Not a self-PASS; Corollary 2.2 remains ACCEPT_WITH_CAVEATS with contraction-scope."
+      },
+      {
+        "id": "THM25-T023-MINOR-WRITEUP",
+        "action": "Corrected only T-023 MINOR defects: S7 rewritten in the required definition order; unused S4C and misleading S8F parentheticals deleted, SOUND main lines kept; Section 2 typo S10C corrected to S8C; conventions stated (isomorphism-closure of F; hereditary as induced-subgraph closure; G\\e as edge deletion, already in T-018; S6 vacuous in Model C by handshaking). MAJOR caveats THM25-RECONSTRUCTION, THM25-SCOPE, and NOT-A-LOCKED-THEOREM left standing verbatim in substance. Cleaning these minors does not convert the reconstruction into a locked theorem or a VERIFIED_LEMMA."
+      }
+    ],
+    "not_done": [
+      "No self-PASS and no lock of Theorem 2.3 or Theorem 2.5",
+      "No promotion to VERIFIED_LEMMA",
+      "MAJOR Theorem 2.5 reconstruction/scope/lock caveats not claimed closed",
+      "No transfer of Theorem 2.3 or the after-q=2 fill-in to cubic- or bipartite-restricted minimal CEs",
+      "No encoding into T-020 or any cubic/bipartite-restricted search",
+      "n=62 not authorised; no second n=60",
+      "T-020, T-011, and T-012 were not stopped, restarted, or modified",
+      "T-016 and T-018 originals were left in place",
+      "claude-opus-5-5 was not called; --emergency was not used"
+    ],
+    "running_jobs": "T-020, T-011, and T-012 were not stopped, restarted, or modified."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R06_THEO_T-032_dd_residuals.md to REFEREE for a line-check of Part A (THM-2-3-AFTER-Q2-AT-LEAST-TWO) and the Part B MINOR wording repairs, and to confirm that THM25-RECONSTRUCTION, THM25-SCOPE, and NOT-A-LOCKED-THEOREM were left standing. Keep claim_level at CANDIDATE_RESULT. Do not treat this write-up as a self-PASS or as a lock of Theorem 2.3 or Theorem 2.5. Leave T-020, T-011, and T-012 untouched, and do not encode any of these statements into T-020 or the running n=60 job. No claude-opus-5-5 call is required of REFEREE by this receipt; any later opus review is an ORCH decision."
+}

@@ -1,0 +1,662 @@
+                                              TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS
+                                                               COUNTER-EXAMPLES
+
+                                                                     GUILLAUME DUCOFFE AND BOGDAN DUMITRU
+
+
+
+
+                                                  Abstract. The Erdős-Gyárfás conjecture posits that every graph with minimum degree at
+                                                  least three contains a cycle of length some power of two. We prove a few simple structural
+                                                  properties for any minimal counter-example to this conjecture. In particular, the fraction of
+arXiv:2609.28594v1 [math.CO] 23 Sep 2026
+
+
+
+
+                                                  its vertices of degree three must be greater than 2/3, thus improving on the prior bound of
+                                                  4/7 (Carr, 2026). Furthermore, it is either biconnected or the 1-clique-sum of two biconnected
+                                                  graphs. By exploiting some of these properties, we were able to verify the conjecture for every
+                                                  graph of order at most 40, every bipartite graph of order at most 66, and every cubic graph of
+                                                  order at most 48.
+
+
+                                                                                      1. Introduction
+                                              Graphs in what follows are undirected, simple (i.e., loopless and without multiple edges),
+                                           and unweighted. We refer to [5] for a standard textbook on Graph Theory. Erdős and Gyárfás
+                                           conjectured that every graph with minimum degree at least three contains a cycle of length
+                                           some power of two [11]. It is remarkable that such a stringent hypothesis has remained open
+                                           after 30 years. Note that there is an abundance of C4 ’s in random graphs G(n, p), with p a
+                                           constant. Therefore, the conjecture is true for almost all graphs. It is also true for some classes
+                                           of graphs with strong metric properties. For instance, consider a graph G such that G \ v is
+                                           distance-preserving for some v. Assume that G has minimum degree at least three. If v has two
+                                           nonadjacent neighbors x and y, then the distance preservation in G \ v gives another common
+                                           neighbor u ̸= v, and v x u y v is a C4 . Otherwise, NG (v) is a clique of size at least three, and
+                                           together with v it contains a K4 , hence a C4 . Consequently, the conjecture is satisfied by every
+                                           graph with a distance-preserving elimination ordering, including: chordal graphs [18], distance-
+                                           hereditary graphs [3], cop-win graphs, and weakly modular graphs – a broad class of graphs
+                                           studied in Metric Graph Theory, see [8]. Recently, Carr proved the conjecture for the graphs
+                                           with diameter two [6]. The conjecture also holds for 3-connected cubic planar graphs [13]. To
+                                           the best of our knowledge, the latter result has been the only one to date to use connectivity
+                                           properties in the study of the Erdős-Gyárfás conjecture. We refer to [10, 20] for other partial
+                                           results.
+                                              In [19], Royle verified the conjecture for every graph of order at most 15. In [15], Markström
+                                           further verified the conjecture for every cubic graph of order at most 29. Recently, these bounds
+                                           have been improved in several concurrent works, with the best known results at the time of
+                                           writing these lines being: 31 for general graphs [2] (hence also for cubic graphs), and 58 for
+                                           bipartite cubic graphs [21]. The related problem of computing the smallest order f (k) of a
+                                           cubic graph with no cycle of length 4, 8, 16, . . . , 2k has been considered in [12]. Hereafter, for
+                                           any class of graphs F, a counter-example within F refers to any graph G ∈ F such that G has
+                                           minimum degree at least three but no cycle of length some power of two. It is called a minimal
+                                           counter-example within F if it minimizes (|V (G)|, |E(G)|) with respect to the lexicographic
+                                           order. When F is the class of all graphs, then, we simply refer to a minimal counter-example.
+                                           Improving the aforementioned bounds is likely to require additional insights on the structure of a
+                                           minimal counter-example. In this respect, it was proved in [7] that any minimal counter-example
+                                           of order n must contain at least 4n  7 vertices of degree three. Tranquilli related the search for
+                                           bipartite cubic counter-examples to combinatorial design theory [21].
+                                           Our contributions. We prove several new properties for any minimal counter-example to the
+                                           Erdős-Gyárfás conjecture. In particular, we prove that a minimal counter-example is always
+
+
+                                                                                                1
+2                                   G. DUCOFFE AND B. DUMITRU
+
+2-edge connected, and it is almost biconnected. These connectivity results are first reported in
+Sec. 2. Furthermore, any minimal counter-example of order n has at most 2n − 2 edges, and it
+must contain at least 2n3 + 1 vertices of degree three. The latter improves on [7]. These results
+are reported in Sec. 3. Then, based on some of the results above, we propose two reformulations
+of the conjecture in Sec. 4. Finally, we verify the conjecture for every graph of order at most 40,
+every bipartite graph of order at most 66, and every cubic graph of order at most 48 (Sec. 5).
+   We conclude this paper in Sec. 6 with some perspectives for future works.
+Notations. Let G = (V, E) be a graph. Throughout the paper, we denote by nG := |V | its
+order, and by mG := |E| its size. Two vertices u and v are called adjacent if and only uv ∈ E.
+The neighborhood of a vertex v is made of all the vertices u adjacent to v, and it is denoted by
+NG (v). Let also dG (v) := |NG (v)| be denoting the degree of v. For every X ⊆ V , the induced
+subgraph G[X] has for vertex set X and for edge set EG (X) := {uv ∈ E : u, v ∈ X}. In the
+same way, for every E ′ ⊆ E, the subgraph induced by E ′ has for edge set E ′ and for vertex set
+the end-vertices of all the edges in E ′ . We omit G from the subscript of our notations if it is
+clear from the context. Other notations and terminology are locally defined wherever they are
+needed in the paper.
+
+                                         2. Connectivity
+   We present new results on the connectivity of any minimal counter-example. Our proofs in
+what follows rely on edge- and vertex-deletions, edge contractions, and 1-clique-sum – a.k.a.,
+the gluing of two graphs along a common vertex. Therefore, our results in this section can be
+also applied to any minimal counter-example within a class of graphs F that is stable under
+these operations (e.g., planar graphs).
+Lemma 2.1. In a minimal counter-example G = (V, E), every edge is contained in a cycle of
+length 2k + 1, for some integer k ≥ 1.
+Proof. Let e ∈ E be arbitrary. If e belongs to some triangle, then the result follows for k = 1.
+Otherwise, let G′ = G/e be the graph that results from the contraction of the edge e (removing
+loops and multiple edges). Since e does not belong to a triangle, its two end-vertices do not have
+common neighbors in G. Therefore, the minimum degree of G′ is at least three. By minimality
+of G, G′ contains a cycle of length 2k , for some integer k ≥ 2. As this cycle does not exist in G,
+it must contain the vertex ve resulting from the contraction of the edge e. Therefore, there is a
+cycle of length 2k + 1 in G that contains the edge e.                                            □
+Corollary 2.2. Any minimal counter-example is 2-edge connected.
+Proof. Since by Lemma 2.1 every edge is in a cycle, there can be no bridge.                      □
+    The following result is our main result in this section:
+Theorem 2.3. If G is a minimal counter-example, and it is not biconnected, then the following
+must hold:
+  (1) There is a unique cut-vertex c;
+  (2) There are exactly two connected components A, B of G − c;
+  (3) Vertex c has exactly two neighbors a1 , a2 in A, each of degree three;
+  (4) Vertex c has exactly two neighbours b1 , b2 in B, each of degree three;
+  (5) |A| = |B|;
+  (6) |E(A)| = |E(B)|;
+  (7) Both the blocks G[A ∪ {c}], G[B ∪ {c}] are 2-degenerate.
+Proof. Assume the existence of a cut-vertex c (if none exists, then G is biconnected, and so
+we are done). Consider the connected components C1 , C2 , . . . , Cq of G − c. By minimality of
+G, the removal of any component Cj must result in vertex c having degree strictly less than
+3. Therefore, q ≤ 3. Furthermore, if q = 3, then every edge incident to c is a bridge, thus
+contradicting Corollary 2.2. As a result, q = 2 holds. Furthermore, c has at least two neighbors
+in each component. If c has at least three neighbors in say C1 , then the counter-example
+       TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                          3
+
+G[C1 ∪ {c}] would contradict the minimality of G. Hence, c has exactly two neighbors in each
+component. In what follows, let A = C1 , B = C2 . Then, N (c) = {a1 , a2 , b1 , b2 } for some
+a1 , a2 ∈ A and b1 , b2 ∈ B. Since c has degree four, the minimality of G also implies that all its
+neighbors have degree three (otherwise, we could have removed any edge between c and one of
+its neighbors of degree at least four). Suppose now by contradiction |A| < |B|. By replacing B
+with a disjoint copy A′ of A, connecting c to a′1 , a′2 , we would get a smaller counter-example than
+G. As a result, we obtain |A| = |B|. By a similar reasoning, we also obtain |E(A)| = |E(B)|.
+Note that G[A ∪ {c}] does not contain any cycle whose length equals a power of two. Therefore,
+if G[A ∪ {c}] would contain a subgraph HA of minimum degree at least three, then, the latter
+would contradict the minimality of G. It implies that G[A ∪ {c}] and, by similar reasoning,
+G[B ∪ {c}], are 2-degenerate. Finally, we argue that there is no other cut-vertex c′ ̸= c. Indeed,
+if such a c′ would exist, then, say it is in A. By the same reasoning as above, there are two
+equal-size connected components A′ , B ′ in G − c′ . However, say that c ∈ B ′ . Then, B ⊆ B ′ . It
+implies that |A′ | ≤ |A \ {c′ }| = |A| − 1 < |B| < |B ′ |. A contradiction.                         □
+Corollary 2.4. If a minimal counter-example has an even number of vertices, then it is bicon-
+nected.
+Proof. If G is a minimal counter-example and it is not biconnected, then, by Theorem 2.3, it
+has a unique cut-vertex c such that G − c is made of two equal-size connected components A
+and B. In particular, the order of G is n = |A| + |B| + 1 = 2|A| + 1, which is odd.       □
+   Note that bipartite graphs and cubic graphs are not stable under edge contractions. Therefore,
+our results above cannot be applied to minimal bipartite counter-examples, nor to minimal cubic
+counter-examples. However, a slightly weaker result can be derived for cubic graphs, and also
+for bridge-addable classes of graphs that are both hereditary and closed under disjoint unions.
+Recall that a class of graphs is called bridge-addable if it is stable under adding an edge between
+two distinct connected components, see [1]. In particular, bipartite graphs are hereditary, bridge-
+addable, and closed under disjoint unions.
+Theorem 2.5. Let G be any minimal cubic counter-example, or any minimal counter-example
+within a class of graphs F that is hereditary, bridge-addable, and closed under disjoint unions.
+Either G is 2-edge connected, or the following must hold:
+   (1) There is a unique bridge e;
+   (2) The two connected components A, B of G \ e satisfy |A| = |B|, and |E(A)| = |E(B)|;
+   (3) Both subgraphs G[A] and G[B] are 2-degenerate.
+  The proof is very similar to that of Theorem 2.3, and therefore it is omitted.
+
+                       3. The number of vertices of degree three
+   This section is devoted to bounds on the number of degree-three vertices in any minimal
+counter-example, and to various related results. Some general bounds are first presented in
+Sec. 3.1. Afterwards, our main techniques in this part, which we call the doubling reduction,
+is introduced in Sec. 3.2. Roughly, the latter is a contraction scheme that halves cycle lengths
+(see Lemma 3.5 in what follows). We note that Tranquilli has implicitly used a different cycle-
+halving technique than ours, as he considers the two half-squares of any cubic bipartite counter-
+example [21]. By contrast, our technique applies to any minimal counter-example, which is not
+necessarily cubic nor bipartite. Further refinements of this technique are discussed in Sec. 3.3,
+where we show that it applies at every dyadic scale (Theorem 3.8).
+  The following folklore bound is used in what follows:
+Lemma 3.1. If G is a 2-degenerate graph with at least κ connected components and at most ι
+isolated vertices, then, m ≤ 2n − 3κ + ι holds.
+Proof. Since the upper bound decreases with κ but increases with ι, we may assume in what
+follows there are exactly κ connected components and ι isolated vertices. Consider any connected
+component Cj with at least two vertices. Since G[Cj ] is 2-degenerate, we can iteratively remove
+4                                    G. DUCOFFE AND B. DUMITRU
+
+vertices of degree at most two from this component until there has remained two vertices of Cj .
+At each iteration, at most two edges of E(Cj ) are removed. Furthermore, there is at most one
+edge between the two remaining vertices of Cj . Therefore, |E(Cj )| ≤ 2(|Cj | − 2) + 1 = 2|Cj | − 3.
+By summing over all the κ − ι connected components with at least two vertices, we get that
+m ≤ 2(n − ι) − 3(κ − ι) = 2n − 3κ + ι.                                                            □
+
+3.1. General bounds. Results in this part can be applied to any minimal counter-example
+within a monotone class of graphs (i.e., closed under taking subgraphs). In particular, they hold
+for bipartite graphs. Indeed, we only use vertex- and edge-deletions in our proofs.
+    For any graph G = (V, E), let us write
+               L = {v : d(v) = 3},      H = {v : d(v) ≥ 4},      ℓ = |L|,    h = |H|.
+We use the following standard Royle-like reductions.
+Lemma 3.2. The following hold for any minimal counter-example G:
+  (1) no edge joins two vertices of H;
+  (2) every vertex of L has a neighbor in L;
+  (3) every neighbor of a vertex of H lies in L;
+  (4) every vertex of H has at least four neighbors in L;
+  (5) G contains no proper subgraph of minimum degree at least three.
+Proof. First observe that no cycle can be created by deleting an edge. Therefore, by minimality
+of G, every edge must have an end-vertex in L. The latter implies (1) and (3). Since every
+vertex of H has degree at least four by definition, it also implies (4). In the same way, observe
+that no cycle can be created either by deleting a vertex. The latter implies (2). Finally, as any
+proper subgraph of G has no power-of-two cycle, its minimum degree must be at most two for
+otherwise the latter would contradict the minimality of G. The latter implies (5).              □
+    We first use Lemma 3.2 to upper bound the number of edges in any minimal counter-example.
+Theorem 3.3. For any minimal counter-example G = (V, E), m ≤ 2n − 2 holds.
+Proof. By Lemma 3.2(1), G has a degree-three vertex v. Furthermore, by Lemma 3.2(5), G \ v
+is 2-degenerate. Therefore, by Lemma 3.1 applied for G \ v with κ = 1, ι = 0, we obtain
+m − d(v) ≤ 2(n − 1) − 3. Since d(v) = 3, the latter simplifies to m ≤ 2n − 2.           □
+    Next, we give a first lower bound on ℓ = |L|, which improves on the state of the art [7].
+Proposition 3.4. For any minimal counter-example G = (V, E), ℓ ≥ 2n/3 holds.
+Proof. By Lemma 3.2(2), each v ∈ L has at most two neighbors in H. The latter suggests to
+partition L as follows:
+                  Li = {v ∈ L : v has exactly i neighbors in H},        i = 0, 1, 2.
+Let us write e(L, H) for the number of edges with one end in L and one end in H. Note that
+by Lemma 3.2(3), the number of edges incident to a vertex of H is exactly e(L, H). Therefore,
+by using a double counting argument we obtain
+(1)                              4h ≤ e(L, H) = |L1 | + 2|L2 |.
+Together with |L1 | + 2|L2 | ≤ 2ℓ we get ℓ ≥ 2h, and so, ℓ ≥ 2n/3.                                □
+
+3.2. The doubling reduction. The purpose of this part is to introduce the doubling technique,
+which we use in order to sharpen our lower bound on the number of degree-three vertices in any
+minimal counter-example. Since we use vertex- and edge-deletions, but also edge contractions,
+the results in what follows can be applied to any minimal counter-example within a minor-closed
+class of graphs. Note that in what follows we are re-using the partition L0 , L1 , L2 of L from
+Prop. 3.4.
+       TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                              5
+
+Lemma 3.5. For any minimal counter-example G = (V, E), let us define a multigraph M with
+vertex set H such that, for each vertices x and y of H, the number of edges xy in M is equal to
+the number of vertices v ∈ L2 such that NG (v) ∩ H = {x, y}. Then:
+    (1) M is simple;
+    (2) M contains no cycle of length 2k , for any k ≥ 1;
+    (3) M is 2-degenerate.
+In particular, |L2 | = |E(M )| ≤ 2h − 3 when h ≥ 2, and L2 = ∅ when h ≤ 1.
+Proof. Suppose by contradiction there exist multiple edges xy in M for some x, y ∈ H. Then,
+there exist distinct vertices u, v ∈ L2 such that N (u) ∩ H = N (v) ∩ H = {x, y}. However, it
+implies the existence of a cycle x u y v x, thus contradicting our assumption that G is a counter-
+example. The latter implies (1).
+   As M is simple, it has no cycle of length 2k for k = 1. Furthermore, let x0 x1 · · · xt−1 be a
+simple cycle in M , of length t ≥ 3. Again using the fact that M is simple, there exist pairwise
+different vertices u0 , u1 , . . . ut−1 such that, for every i with 0 ≤ i < t, N (ui ) ∩ H = {xi , xi+1 }
+holds (indices are taken modulo t). Then,
+                                     x0 u0 x1 u1 · · · xt−1 ut−1 x0
+is a simple cycle of length 2t in G. Therefore, if t = 2k for some k ≥ 2, this would contradict
+our assumption that G is a counter-example. The latter implies (2).
+   Suppose now by contradiction there exists a subgraph M ′ of M with minimum degree at least
+three (possibly, M = M ′ ). As M is simple, so is M ′ , and as M has no power-of-two cycle,
+neither does M ′ . Hence, M ′ is a counterexample. However, by Lemma 3.2(1) we obtain that
+ℓ ≥ 1, and so, |M ′ | ≤ |M | = h = n − ℓ < n, thus contradicting the minimality of G. The latter
+implies (3).
+   Finally, as M is simple, its number of edges equals |L2 |. If h ≤ 1, then clearly L2 = ∅. From
+now on, h ≥ 2. Since 2h − 3 ≥ 1, the inequality |L2 | ≤ 2h − 3 vacuously holds if L2 = ∅.
+Otherwise, κ ≥ ι + 1, with κ and ι respectively denoting the number of connected components
+and the number of isolated vertices of M . As M is 2-degenerate, by Lemma 3.1 we obtain
+|L2 | ≤ 2h − 3κ + ι ≤ 2h − 3 − 2ι ≤ 2h − 3.                                                     □
+Corollary 3.6. L = L2 is impossible in a minimal counterexample.
+Proof. If L = L2 then by Lemma 3.2(3), for every x ∈ H, all of its neighbors lie in L2 . It
+implies dM (x) = dG (x) ≥ 4 for all x ∈ H, where M is the multigraph defined in Lemma 3.5. In
+particular, M has minimum degree at least four, thus contradicting Lemma 3.5(3).           □
+  We can finally state the main result of this part:
+Theorem 3.7. For any minimal counter-example G = (V, E), ℓ ≥ 2n/3 + 1 holds.
+Proof. It suffices to prove h ≤ n/3 − 1. This is true if h = 0 because n ≥ 4, and so, n/3 − 1 > 0.
+Assume now h = 1. Since the unique vertex of H has at least four neighbors, n ≥ 5 holds.
+However, if n = 5, then the four vertices of L must induce a 2-regular graph, and so, a C4 , thus
+contradicting our assumption that G is a counter-example. Therefore, n ≥ 6, and so, n/3−1 ≥ 1
+holds. Finally, for h ≥ 2, we obtain from (1) and Lemma 3.5 that
+                                               
+             ℓ ≥ |L1 | + |L2 | = |L1 | + 2|L2 | − |L2 | ≥ 4h − (2h − 3) = 2h + 3.
+Then, n = ℓ + h ≥ 3h + 3, or equivalently, h ≤ n/3 − 1.                                                □
+
+3.3. Iterating the reduction. Recall for what follows that a t-subdivision of a multigraph K
+is the graph obtained by replacing all the edges of K with internally vertex-disjoint paths of
+length t. – So, in particular, a loop is replaced by a cycle of length t. – We now generalize
+Lemma 3.5, as follows:
+Theorem 3.8. If G is any minimal counterexample, then, it does not contain any 2j -subdivision
+of K, for any integer j ≥ 1 and any multigraph K with minimum degree at least three.
+6                                  G. DUCOFFE AND B. DUMITRU
+
+Proof. Suppose by contradiction the existence of some j and K such that G contains a 2j -
+subdivision of K. In what follows, we denote by S the subdivision. For any integer t ≥ 0,
+the existence of a cycle of length 2t in K would result in a cycle of length 2j+t in S, which is
+forbidden in G. In particular, K has no loops (t = 0), and no parallel edges (t = 1). It implies
+that K is a simple graph of minimum degree at least three with no power-of-two cycles, i.e., a
+counter-example. However, because we assume j ≥ 1, |V (K)| < |V (S)| ≤ n should hold, thus
+contradicting the minimality of G.                                                            □
+    We note that the proof of Lemma 3.5 essentially reduces to the case j = 1.
+
+                                  4. Some new conjectures
+    We introduce two conjectures in what follows, which we relate to the Erdős-Gyárfás conjecture.
+4.1. Allowing one vertex of degree at most two. Our first conjecture is a modest loosening
+of the original Erdős-Gyárfás conjecture.
+Conjecture 4.1. Every graph with at most one vertex of degree at most two and at least one
+vertex of degree at least three has a power-of-two cycle.
+    Based on our techniques in Sec. 2, the following equivalence is proved:
+Theorem 4.2. Conjecture 4.1 is equivalent to the Erdős-Gyárfás conjecture.
+Proof. If Conjecture 4.1 is true, then in particular it holds for graphs of minimum degree at least
+three, thus implying the Erdős-Gyárfás conjecture. Conversely, assume the existence of some
+counter-example G to Conjecture 4.1. If G has minimum degree at least three, then, it is also a
+counter-example to the Erdős-Gyárfás conjecture. Thus from now on, we assume the existence
+of a unique vertex v of G such that d(v) ≤ 2. If d(v) = 0, then, G \ v is a counter-example to the
+Erdős-Gyárfás conjecture. Furthermore, if d(v) = 1, then, G \ v is a smaller counter-example to
+Conjecture 4.1 with at most one vertex of degree two (namely, the former neighbor of v) and
+all the other vertices of degree at least 3. Hence, we may assume in what follows d(v) = 2. In
+this situation, we take two copies G1 , G2 of G, and we identify their degree-two vertices v1 , v2 ,
+which results in a counter-example to the Erdős-Gyárfás conjecture.                              □
+  It could be interesting to study the natural variant of Conjecture 4.1 where we allow up to k
+vertices of degree at most two, for some constant k ≥ 2.
+4.2. A detour through edge-colored graphs. By an edge-colored graph, we mean a pair
+(G, col) where G = (V, E) is a graph and col : E 7→ N. A rainbow cycle is a cycle of G whose
+all edges have pairwise different colors.
+Conjecture 4.3. Let (G, col) be an edge-colored graph such that every vertex is incident to at
+least three colors, and the edges of any color induce a clique of size at least three. There is a
+rainbow cycle in G of length equal to some power of two.
+  Roughly, we increase the bound on the minimum degree, but at the price of adding edge-colors.
+Our reductions in what follows share similarities with those of Tranquilli in [21].
+Theorem 4.4. Conjecture 4.3 for general graphs is equivalent to the Erdős-Gyárfás conjecture
+for bipartite graphs.
+Proof. In one direction, let (G, col) be an arbitrary edge-colored graph. Assume without loss
+of generality the set of edge-colors equals {1, 2, . . . , k} for some integer k ≥ 1. Let U =
+{u1 , u2 , . . . , uk } be made of k fresh new vertices (i.e., not in V (G)). We construct a bipar-
+tite graph B with partite sets V (G) and U , such that there is an edge vui if and only if v is
+incident in G to some edge of color i. By doing so, if every vertex v is incident to at least three
+colors in G, then, it has degree at least three in B. Similarly, if the edges of any color i induce
+a clique of size at least three in G, then, the degree of ui in B is also at least three. Under
+these assumptions, B contains no cycle of length four. Indeed, a cycle x ui y uj x with i ̸= j
+would force the edge xy of G to have both colors i and j, which is impossible. Assuming the
+        TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                                    7
+
+latter, we further claim that the existence of a rainbow cycle of length t (t ≥ 3) in (G, col)
+is equivalent to that of a simple cycle of length 2t in B. Indeed, let v0 , v1 , . . . , vt−1 , v0 be any
+rainbow cycle of (G, col). For every i with 0 ≤ i < t, let j(i) = col(vi vi+1 ) (indices are taken
+modulo t). Then, v0 , uj(0) , v1 , uj(1) , . . . , vt−1 , uj(t−1) , v0 is a simple cycle of B. Conversely, let
+v0 , uj(0) , v1 , uj(1) , . . . , vt−1 , uj(t−1) , v0 be any simple cycle of B. For every i with 0 ≤ i < t, by
+construction of B, the vertices vi , vi+1 are both incident in G to some edge of color j(i). As we
+assume that all the edges of color j(i) induce a clique of G, we obtain that vi vi+1 is an edge of G
+such that col(vi vi+1 ) = j(i). Hence, v0 , v1 , . . . , vt−1 , v0 is a rainbow cycle of (G, col). Assuming
+the Erdős-Gyárfás conjecture for bipartite graphs, B contains a cycle of length 2q with q ≥ 3,
+since it has no C4 . Applying the above transformation with t = 2q−1 , we obtain the existence
+of a rainbow cycle of power-of-two length in (G, col), thus proving Conjecture 4.3.
+    In the other direction, let B = (X ∪ Y, E) be a bipartite graph with respective partite sets
+X and Y . Assume further there is no cycle of length four in B. Let the half-square GX be
+the graph with vertex set X such that there is an edge xx′ in GX if and only if x and x′ have
+a common neighbor in B. We define a function col : E(GX ) 7→ Y such that, for every edge
+xx′ , col(xx′ ) is a vertex y ∈ NB (x) ∩ NB (x′ ). Note that since we assume there is no cycle
+of length four in B, there is only one possibility for col(xx′ ). By construction of GX , each
+vertex x is incident to an edge of color y for every of its neighbors y in B. Therefore, if x has
+degree at least three in B, then it is incident to at least three colors in GX . Similarly, for every
+y ∈ Y , the set NB (y) is a clique of GX that is induced by all its edges with color y. So, if
+dB (y) ≥ 3 for every y ∈ Y , then the edges of any given color induce a clique of size at least
+three. To prove that Conjecture 4.3 implies the Erdős-Gyárfás conjecture for bipartite graphs,
+we prove next that there is a simple cycle of length 2t in B (t ≥ 3) if and only if there is
+a rainbow cycle of length t in (GX , col). Indeed, if x0 , y0 , x1 , y1 , . . . , xt−1 , yt−1 , x0 is a simple
+cycle of B, then, x0 , x1 , . . . , xt−1 , x0 is a cycle of GX where the edges have the pairwise different
+colors y0 , y1 , . . . , yt−1 . Conversely, let x0 , x1 , . . . , xt−1 , x0 be a rainbow cycle of (GX , col), and
+for every i with 0 ≤ i < t, let yi := col(xi xi+1 ) (indices are taken modulo t). Since the cycle
+is rainbow, the vertices y0 , y1 , . . . , yt−1 are pairwise different. Furthermore, by construction of
+GX , yi ∈ NB (xi ) ∩ NB (xi+1 ) for every i. Therefore, x0 , y0 , x1 , y1 , . . . , xt−1 , yt−1 , x0 is a simple
+cycle of B.                                                                                                     □
+
+                                         5. Computer searches
+   We exploit the structural results of Section 3 to restrict the search for minimal counter-
+examples in three graph families. For general graphs, we can use both the restrictions proved
+using deletions in Section 3.1 and the stronger bounds obtained by the doubling reduction in
+Section 3.2. However, for bipartite graphs, we only use the former, since edge contractions need
+not preserve bipartiteness. For cubic graphs, all these degree restrictions hold trivially, so we
+impose degree exactly three and, in some searches, connectedness. We verified the Erdős–Gyárfás
+conjecture on the three aforementioned families of graphs by exhaustive search. The searches
+use the SAT modulo symmetries framework of Kirchweger and Szeider [14], which enumerates
+the isomorphism classes of graphs satisfying a propositional formula. We incorporate degree
+constraints from Section 3 into this formula and compare running times with and without them
+in Section 5.5.
+Theorem 5.1. Let G be a graph of order n and minimum degree at least three, such that at
+least one of the following conditions holds:
+    (1) n ≤ 40;
+    (2) G is bipartite and n ≤ 66;
+    (3) G is cubic and n ≤ 48.
+Then G contains a cycle whose length is a power of two.
+  The previous bound for general graphs was 31 [2]. For bipartite graphs, the best bound
+covering the whole class was also 31, because the bound of 58 obtained in [21] is restricted to
+cubic bipartite graphs.
+8                                    G. DUCOFFE AND B. DUMITRU
+
+5.1. The search model. Fix an order n. A search state is a graph on the vertex set {1, . . . , n},
+represented by one Boolean variable for each unordered pair of distinct vertices, the variable
+being true if and only if the pair forms an edge. The solver receives a formula in conjunctive
+normal form over these variables together with a list of forbidden subgraphs. At order n the
+list contains the cycles of length 4, 8, . . . , 2⌊log2 n⌋ , which are the power-of-two lengths realizable
+on n vertices. An occurrence of a forbidden subgraph in a partially assigned graph is detected
+by a propagator, which is built on the Glasgow subgraph solver [16]. The propagator is invoked
+on every k-th call of the underlying satisfiability solver, which is CaDiCaL [4]. We call k the
+check frequency; its default value is 30. States are explored modulo isomorphism. A second
+propagator rejects an adjacency matrix that is not lexicographically minimal in its isomorphism
+class. The minimality test has a step limit; branches for which it is inconclusive are retained.
+A class may therefore be reported more than once, but no class is lost. Every count reported
+below is zero, and a count of zero means that no graph on n vertices satisfies the formula while
+avoiding every forbidden cycle. Each order was searched in a single solver run that exhausted
+the search space and reported the number of graphs found.
+
+5.2. Encodings. Each formula is assembled from the constraint groups below, which are all
+invariant under vertex relabeling. This invariance property is necessary because we have no
+control on the representative of each isomorphism class, which is selected by the minimality
+propagator. In particular, by requiring a prescribed vertex order, such as placing the degree-
+three vertices first, we could exclude a class whose minimal representative violates that order.
+    (D) every vertex has degree at least three;
+    (K) every vertex has degree exactly three;
+   (R1 ) no edge joins two vertices of degree at least four (follows from Lemma 3.2(1));
+   (R2 ) every vertex of degree three has a neighbor of degree three (follows from Lemma 3.2(2));
+   (C1 ) h ≤ ⌊n/3⌋ (follows from Proposition 3.4);
+   (C2 ) h ≤ ⌊n/3⌋ − 1 (follows from Theorem 3.7);
+   (C3 ) |L2 | ≤ max{0, 2h − 3} (follows from Lemma 3.5);
+    (B) the graph is bipartite;
+    (N ) the graph is connected.
+    Degree conditions and the cardinality bounds (C1 ), (C2 ) and (C3 ) are expressed with sequen-
+tial counters: an output variable is true if and only if the corresponding sum reaches its specified
+threshold. For the constraint (C3 ), we stress that if h ≤ 1, for which L2 = ∅, then the upper
+bound simplifies to 0. We only used (C3 ) in encodings that also contain (R1 ). Then, to deal with
+(C3 ) the program simply counts the vertices having exactly two neighbors of degree at least four.
+Indeed, under (R1 ) a vertex of degree at least four has no neighbor of degree at least four, and
+so the counted vertices are exactly the vertices of L2 as defined in the proof of Proposition 3.4.
+    Bipartiteness is expressed by introducing one additional Boolean variable for each vertex, with
+the requirement that the two ends of every edge receive different values. The value at vertex 1 is
+fixed, which breaks the symmetry between the two possible valuations while not excluding any
+bipartite graph. We stress that these variables are existentially quantified witnesses and they
+take no part in the isomorphism test.
+    Six encodings are used:
+             E0 = (D),                                   E1 = (D), (R1 ), (R2 ), (C1 ),
+             E2 = (D), (R1 ), (R2 ), (C2 ), (C3 ),       E3 = (D), (R1 ), (R2 ), (C1 ), (B),
+             E4 = (K),                                   E5 = (K), (N ).
+   The constraint of E0 holds for every counter-example, and those of E1 hold for every minimal
+counter-example within a monotone class of graphs, such as the general graphs and the bipartite
+graphs. By contrast, the encoding E2 is only valid for the search of a minimal counter-example
+within general graphs. Indeed, this is because it includes the constraints (C2 ) and (C3 ), respec-
+tively based on Theorem 3.7 and Lemma 3.5, the proofs of which rely partly on edge contractions.
+As the latter may not preserve bipartiteness, in the encoding E3 , which we use for the search of
+bipartite counter-examples, we include (C1 ) but neither (C2 ) nor (C3 ). In a cubic graph every
+       TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                         9
+
+vertex has degree three, so H is empty and each of (R1 ), (R2 ), (C1 ), (C2 ) and (C3 ) is trivially
+satisfied. Consequently, to search for cubic counter-examples, we use both encodings E4 and E5
+where we impose the degree-three condition directly. Note that the constraint (N ) is sound for
+a minimal cubic counter-example, which is because a disconnected cubic counter-example has a
+connected component that is itself a cubic counter-example of smaller order.
+
+5.3. Coverage.
+Proof of Theorem 5.1. For (1), suppose that there exists a counter-example of order at most 40.
+In particular, given a minimal counter-example G, it holds nG ≤ 40. Recall that for n ≤ 15 the
+conjecture was verified in [19], and for n = 16, 17 in [2]. Therefore, nG ≥ 18 holds. For every
+order n with 18 ≤ n ≤ 30, the search with encoding E0 reports that there is no counter-example
+of order n. Since E0 imposes no condition beyond the minimum degree, that search excludes
+every counter-example of order n, minimal or not, and therefore nG ≥ 31. Thus, it holds
+31 ≤ nG ≤ 40. By Lemma 3.2, G satisfies (R1 ) and (R2 ); by Proposition 3.4 it satisfies (C1 ); by
+Theorem 3.7 it satisfies (C2 ); and by Lemma 3.5 it satisfies (C3 ). It implies that at order nG ,
+the search with either encoding E1 or E2 should detect the representative of the isomorphism
+class of G. However, both searches at that order report zero, a contradiction.
+   For (2), suppose there exists a minimal bipartite counter-example G with nG ≤ 66. The
+statements of Section 3.1 hold for a minimal counter-example within any monotone class of
+graphs, and bipartite graphs form such a class. Therefore, G satisfies (R1 ), (R2 ) and (C1 ). By
+part (1), nG ≥ 41. However, for every n with 41 ≤ n ≤ 66 the search with encoding E3 reports
+zero, which contradicts the existence of G.
+   Finally, for (3), suppose there exists a cubic counter-example of order at most 48. Let G be
+a minimal cubic counter-example. In particular, it holds nG ≤ 48. By part (1), nG ≥ 41 holds.
+Since a cubic graph has even order, it implies nG ≥ 42. For each even n with 42 ≤ n ≤ 48 the
+search with encoding E4 reports that a cubic counter-example of order n does not exist. The
+latter contradicts the existence of the graph G.                                                 □
+Remark 5.2. Bipartite orders 30 to 40 and cubic even orders 26 to 40 were searched as well, and
+both searches reported zero. Those searches confirm part (1) independently within the bipartite
+graphs and the cubic graphs.
+5.4. Results. Tables 1, 2 and 3 summarize the main verification searches. Times are measured
+in wall-clock seconds on a single core. Runs were distributed over four machines; the captions
+identify the groups with comparable running times.
+   The searches reported in the three tables total about 30 core-days.
+
+5.5. Effect of the structural constraints. We made some comparative studies to evaluate
+the runtime impact of integrating the constraints derived from Section 3 in our encoding. More
+specifically, we compared the searches at orders 22 and 29 for both encodings E0 and E2 . Both
+runs used the same machine, with one core per run and the same forbidden-subgraph check
+frequency. At order 22 the search took 132.5 seconds with E0 and 50.2 seconds with E2 , hence
+an improvement with E2 by a factor of 2.6. At order 29 the search took 5460.6 seconds with
+E0 and 1110.5 seconds with E2 , hence an improvement with E2 by a factor of about 4.9. Then,
+we evaluated the impact of adding different chains of constraints in the encoding. For that,
+orders 31 to 40 were verified twice: once with E1 and once with E2 . The two encodings rely
+on different results of Section 3, and each chain of constraints is complete on its own. For
+each n with 33 ≤ n ≤ 40, on the same machine and at the same check frequency, the relative
+percentage difference between the running times for both searches was at most 13 percent. Next,
+we evaluated the impact of check frequency as follows. At order 29 with encoding E2 , the search
+on one machine took 1110.5 seconds at the default check frequency of 30 and 106.4 seconds at
+frequency 5. The captions of Tables 1 to 3 record the frequency used for each entry.
+   Finally, we also considered adding the biconnectivity constraint to E1 and E2 at orders 28,
+30 and 32. Indeed, this restriction is valid for minimal counter-examples of even order by
+Corollary 2.4. We encoded it in CNF by requiring the existence of a rooted spanning tree in
+10                                 G. DUCOFFE AND B. DUMITRU
+
+                                    n      E0         E1         E2
+                                   18      5.5
+                                   19     21.0
+                                   20     24.7
+                                   21     21.1
+                                   22 132.5
+                                   23 314.1
+                                   24 264.3
+                                   25 695.3
+                                   26 837.1
+                                   27 1810.0
+                                   28 3939.2
+                                   29 5460.6
+                                   30 9388.7
+                                   31               277.0   4829.2†
+                                   32               511.6 12 188.1†
+                                   33              1010.2    1090.6
+                                   34              1937.0    2153.2
+                                   35              3783.3    4248.1
+                                   36              7469.3    7355.2
+                                   37            16 812.5 17 393.4
+                                   38            31 354.0 33 994.7
+                                   39           129 176.0 117 305.5
+                                   40           221 415.7 220 309.4
+          Table 1. Exhaustive searches for an n-vertex graph of minimum degree at least
+          three and no cycle whose length is a power of two. All the entries are reported
+          as single-core wall-clock times in seconds. No counter-example was found during
+          those searches. The E0 column, and every entry of E1 and E2 except the two
+          marked †, ran on one machine. The E0 column used the default check frequency
+          of 30. The unmarked entries of E1 and E2 used check frequency 5. The two
+          entries marked † ran on two other machines at the default check frequency.
+
+
+every vertex-deleted graph, using auxiliary binary ranks. In the completed matched comparisons
+on the same machine, with forbidden-subgraph check frequency of 5, we observed that adding
+this constraint increased wall-clock time by approximately 41–62 percent. The solver statistics
+suggest that the cost of the larger encoding outweighed any benefit from restricting the search
+space. The main verification searches do not impose biconnectivity.
+5.6. Validation. This subsection describes the tests that we ran to check that our implementa-
+tion was correct. Indeed, an implementation error could make a search return zero graphs. First,
+to check that no constraint excludes graphs that it should keep, we verified that each formula
+accepts a graph (that is, remains satisfiable once the edges of the graph are fixed) exactly when
+the graph satisfies the corresponding constraints: for E2 on all 236 926 labeled graphs of order
+7 with minimum degree at least three, and for E1 , E2 and E4 on the graphs of orders 10 to
+12 generated by geng [17]. Second, to check that the pipeline does report graphs when some
+exist, we ran it on two instances with a nonzero answer: with only the 4-cycle forbidden, it finds
+5 graphs of order 10 and 36 cubic graphs of order 14 up to isomorphism, the same counts as
+nauty.
+5.7. Reproducibility. The repository accompanying this paper1 contains the programs that
+build the encodings, the validation suites presented in Section 5.6, the pinned versions of the
+three solvers, and, for every search, its full output and a record of its result. The solver was not
+     1GitHub repository
+       TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                  11
+
+                            n time        n    time      n       time
+                          30     6.5     43 114.5       56     4988.0
+                          31     6.7     44 149.5       57     7757.5
+                          32     9.9     45 175.6       58 13 544.4
+                          33 12.2        46 197.0       59 22 768.8
+                          34 15.1        47 245.7       60 60 214.9
+                          35 17.6        48 409.9       61 58 913.0
+                          36 20.1        49 475.9       62 54 521.8
+                          37 23.8        50 715.0       63 104 835.6
+                          38 38.8        51 898.3       64 167 613.0
+                          39 38.5        52 1092.5      65 254 008.9
+                          40 52.4        53 1979.1      66 202 884.8
+                          41 70.0        54 2611.7
+                          42 80.9        55 4471.6
+       Table 2. Exhaustive searches for a bipartite counter-example of order n. All
+       the entries are reported as single-core wall-clock times in seconds. No counter-
+       example was found during those searches. All entries use encoding E3 and a
+       forbidden-subgraph check frequency of 5. Orders 64 to 66 forbid the 64-cycle in
+       addition to the cycles of length 4, 8, 16 and 32. Four machines were used: for
+       the orders 30 to 54, 55 to 60, 61 to 64 and 65 to 66 respectively. Orders 61 to 64
+       ran on a faster machine than orders 55 to 60, which is why the times at orders
+       61 and 62 fall below the time at order 60.
+
+
+                                      n          E4        E5
+                                     26        11.2
+                                     28        33.3
+                                     30        90.2
+                                     32       298.8
+                                     34       678.2     180.9
+                                     36     2157.8      575.6
+                                     38                1813.4
+                                     40 10 970.4       6944.4
+                                     42 25 211.2 20 723.6
+                                     44 60 028.7 32 640.9
+                                     46 163 436.1
+                                     48 325 809.2
+       Table 3. Exhaustive searches for a cubic counter-example of order n. All the en-
+       tries are reported as single-core wall-clock times in seconds. No counter-example
+       was found during those searches. The encoding E4 solely imposes degree exactly
+       three. For E5 , connectedness is further imposed through a built-in option of the
+       solver, and 4-cycle freeness through additional clauses in the formula. In partic-
+       ular, to forbid the existence of a C4 , if we use E4 then we use the propagator,
+       whereas if we use E5 then the condition is directly encoded in the formula. In
+       the E4 column, orders 26 to 36 used the default check frequency of 30 and ran on
+       one machine, orders 40 to 44 used frequency 5 on a second, and orders 46 and 48
+       used frequency 5 on a third; the E5 column used frequency 5 on a fourth. Order
+       46 was searched twice with E4 , on two machines, respectively in 163 436.1 and
+       133 424.6 seconds.
+
+
+
+asked to produce a resolution proof. Therefore, a search must be rerun in order to verify the
+result.
+12                                     G. DUCOFFE AND B. DUMITRU
+
+                                            6. Perspectives
+   There is room for improving our understanding of the structure of minimal counter-examples
+(with or without additional assumptions such as being cubic or bipartite). For instance, finding
+better upper bounds on their density could help in speeding up the computer searches. Since
+most vertices in any minimal counter-example have degree three, we ask whether the number
+of edges is at most 32 n + o(n). We also leave open the related question of whether the number
+of vertices of degree at least four is at most n/k, for some absolute constant k > 3. The result
+of Theorem 3.8 could be a good start to deal with this question. On a different note, we also
+conjecture that any minimal counter-example (respectively any minimal cubic counter-example)
+is biconnected, and that any minimal bipartite counter-example is 2-edge connected. Finally,
+we observe that any counter-example is K4 -free and K2,2 -free, which implies bounded treewidth
+for certain classes of graphs [9]. The latter could help in proving the conjecture for new classes
+of graphs.
+
+
+                                               References
+ 1. L. Addario-Berry, C. McDiarmid, and B. Reed, Connectivity for bridge-addable monotone graph classes,
+    Combinatorics, Probability and Computing 21 (2012), no. 6, 803–815.
+ 2. A. Balaji, Verifying the Erdős–Gyárfás Conjecture up to 31 Vertices with SAT Modulo Symmetries, Zenodo,
+    https://doi.org/10.5281/zenodo.21190438, 2026.
+ 3. H.-J. Bandelt and H. M. Mulder, Distance-hereditary graphs, Journal of Combinatorial Theory, Series B 41
+    (1986), no. 2, 182–208.
+ 4. A. Biere, K. Fazekas, M. Fleury, and M. Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling
+    Entering the SAT Competition 2020, Proceedings of SAT Competition 2020: Solver and Benchmark De-
+    scriptions, Department of Computer Science Report Series B, vol. B-2020-1, University of Helsinki, 2020,
+    pp. 50–53.
+ 5. J. A. Bondy and U. S. R. Murty, Graph theory, Graduate Texts in Mathematics, vol. 244, Springer, London,
+    2008.
+ 6. A. Carr, Cycles of Length 4 or 8 in Graphs with Diameter 2 and Minimum Degree at Least 3,
+    arXiv:2508.19302, 2025.
+ 7.         , Every Minimal Counterexample to the Erdős-Gyárfás Conjecture is Predominantly Cubic,
+    arXiv:2605.22844, 2026.
+ 8. J. Chalopin, V. Chepoi, H. Hirai, and D. Osajda, Weakly modular graphs and nonpositive curvature, Memoirs
+    of the American Mathematical Society 268 (2020), no. 1309, vi+159.
+ 9. C. Dallard, M. Milanič, and K. Štorgel, Treewidth versus Clique Number. I. Graph Classes with a Forbidden
+    Structure, SIAM Journal on Discrete Mathematics 35 (2021), no. 4, 2618–2646.
+10. D. Daniel and S. E. Shauger, A result on the Erdős–Gyárfás conjecture in planar graphs, Congressus Numer-
+    antium 153 (2001), 129–139.
+11. P. Erdős, Some old and new problems in various branches of combinatorics, Discrete Mathematics 165–166
+    (1997), 227–231.
+12. D. Garcia, Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of
+    Exoo, and explicit bounds for f (k), arXiv:2609.04686, 2026.
+13. C. C. Heckman and R. Krakovski, Erdös-Gyárfás Conjecture for Cubic Planar Graphs, The Electronic Journal
+    of Combinatorics 20 (2013), no. 2, P7.
+14. M. Kirchweger and S. Szeider, SAT modulo symmetries for graph generation, 27th International Conference
+    on Principles and Practice of Constraint Programming (CP 2021), Leibniz International Proceedings in
+    Informatics (LIPIcs), vol. 210, Schloss Dagstuhl – Leibniz-Zentrum für Informatik, 2021, pp. 34:1–34:16.
+15. K. Markström, Extremal graphs for some problems on cycles in graphs, Congressus Numerantium 171 (2004),
+    179–192.
+16. C. McCreesh, P. Prosser, and J. Trimble, The Glasgow subgraph solver: using constraint programming to
+    tackle hard subgraph isomorphism problem variants, Graph Transformation (ICGT 2020), Lecture Notes in
+    Computer Science, vol. 12150, Springer, 2020, pp. 316–324.
+17. B. D. McKay and A. Piperno, Practical graph isomorphism, II, Journal of Symbolic Computation 60 (2014),
+    94–112.
+18. D. J. Rose, Triangulated graphs and the elimination process, Journal of Mathematical Analysis and Applica-
+    tions 32 (1970), no. 3, 597–609.
+19. G. Royle, The 2n conjecture, University of Western Australia web page, Archived 13 July 2003. https://web.
+    archive.org/web/20030713090116/http://www.cs.uwa.edu.au:80/~gordon/remote/erdosconj.html.
+20. S. E. Shauger, Results on the Erdős–Gyárfás conjecture in K1,m -free graphs, Congressus Numerantium 134
+    (1998), 61–65.
+        TOWARDS A MORE STRUCTURED SEARCH FOR ERDŐS-GYÁRFÁS COUNTER-EXAMPLES                             13
+
+21. J. Tranquilli, A 60-Vertex Lower Bound for Cubic Bipartite Counterexamples to the Erdős-Gyárfás Conjec-
+    ture, arXiv:2608.02675, 2026.
+
+  National Institute for Research and Development in Informatics and University of Bucharest,
+Bucureşti, România
+  Email address: guillaume.ducoffe@ici.ro
+
+  University of Bucharest, Bucureşti, România
+  Email address: bogdan.dumitru@fmi.unibuc.ro
+

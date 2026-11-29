@@ -1,0 +1,29 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-THEO-001",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:20:00Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-008",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT | ARTIFACT_SUBMISSION | VERIFICATION_VERDICT | REFEREE_VERDICT | NOVELTY_AUDIT | STRATEGY_PIVOT | ESCALATION",
+  "claim_level": "HYPOTHESIS | EMPIRICAL_OBSERVATION | CANDIDATE_RESULT | VERIFIED_LEMMA | VERIFIED_BOUND | VERIFIED_COUNTEREXAMPLE | DEAD_END",
+  "priority": "P0 | P1 | P2 | P3",
+  "summary": "不超过120字的核心结论或指令摘要",
+  "artifact_refs": [
+    "proofs/lemma_deg4_independent_v1.md",
+    "brain_io/R03_THEO_001_out.md"
+  ],
+  "requires_gate": ["REFEREE", "VERIFIER"],
+  "reproducibility_cmd": "NONE 或 完整可执行命令",
+  "external_api_usage": {
+    "calls_made": 1,
+    "model_used": "o3",
+    "est_usd_this_msg": 1.42,
+    "cumulative_usd_after": 12.85
+  },
+  "payload": {},
+  "blocking_issues": [],
+  "recommended_next_action": "移交 REFEREE（独立干净外脑会话）进行逐行对抗审稿，并由 VERIFIER 对 n<=12 图做引理抽检反证"
+}

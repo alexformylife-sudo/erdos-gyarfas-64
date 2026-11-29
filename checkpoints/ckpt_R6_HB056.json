@@ -1,0 +1,73 @@
+{
+  "id": "ckpt_R6_HB056",
+  "written_cst": "2026-11-29 10:37:35",
+  "written_utc": "2026-11-29T02:37:35Z",
+  "phase": "PHASE_4_WINDDOWN",
+  "round": 6,
+  "spent_usd": 2.4252,
+  "kind": "scheduled_heartbeat_phase4_ingest_t036",
+  "p0_candidate_counterexample": false,
+  "dead_ends": [],
+  "locked_facts": [
+    "Problem #64 remains open; no P0 candidate; no complete proof.",
+    "Phase 4 entered 10:20 CST by time trigger; spend $2.4252 < $85. No new hypotheses.",
+    "T-011 classified TIMEOUT/INCONCLUSIVE, never UNSAT.",
+    "T-012 g420: INCONCLUSIVE (no result by 10:20), not excluded, not a CE.",
+    "T-020 natural end 2026-11-29 10:33:08 CST: status=TIMEOUT, treated_timeout_as_unsat=false, certified_candidate=null, gold 4195, blocking 12884, result sha256 2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12. TIMEOUT_INCONCLUSIVE, never UNSAT, not a bound. Do not start a second n=60.",
+    "T-037 PASS is an empirical inventory only; four tool hashes MATCH; not a lemma PASS and not a bound.",
+    "T-036: NO_MATERIAL_CHANGE since T-022; official page still open; literature_registry not rewritten.",
+    "FINAL_REPORT §2 Markström N≤52 wording is 未找到 (T-001 lock), confirmed by T-036.",
+    "C1–C4, Theorem 2.3 residual, Theorem 2.5 reconstruction, and PC1–PC4 remain CANDIDATE_RESULT / ACCEPT_WITH_CAVEATS, not locked, not encoded into n=60.",
+    "T-035 (authorized one-shot opus-high final audit) still in flight. FINAL_REPORT.md is a working draft due 11:30. Heartbeat deadline 11:45."
+  ],
+  "current_best_boundary": {
+    "t020_running": false,
+    "t020_classification": "TIMEOUT_INCONCLUSIVE",
+    "t020_gold_final": 4195,
+    "t012_g420": "INCONCLUSIVE_NO_RESULT_BY_1020",
+    "ext_api_spent_usd": 2.4252,
+    "ingested": [
+      "T-036",
+      "T-037",
+      "T-020-TERMINAL"
+    ],
+    "pending": [
+      "T-035"
+    ]
+  },
+  "forbidden": [
+    "Do not treat T-011 or T-020 TIMEOUT as UNSAT",
+    "Do not restart T-011 or T-012",
+    "Do not start n=62, a second n=60, or g450",
+    "Do not encode unpromoted lemmas into a search",
+    "Do not promote ACCEPT_WITH_CAVEATS into verified_results or lock Theorem 2.3 / 2.5",
+    "Do not retry claude-opus-5-5 except the already-authorized single T-035 Phase 4 audit call; no --emergency",
+    "Do not re-wake T-035 unless it is clearly unstarted after a long stall",
+    "Do not open new hypotheses in Phase 4",
+    "Do not print EXT_API_KEY"
+  ],
+  "next_queue": [
+    "Ingest T-035 when the official receipt arrives and merge into FINAL_REPORT.md before 11:30 CST",
+    "No new theory or search tasks; no second n=60",
+    "Heartbeat deadline 11:45 CST"
+  ],
+  "event_bits": [
+    "PHASE_4_WINDDOWN",
+    "T036_INGESTED",
+    "T037_PREVIOUSLY_INGESTED",
+    "T020_TIMEOUT_INCONCLUSIVE_CONFIRMED",
+    "MARKSTROM_N52_WORDING_CONFIRMED",
+    "FINAL_REPORT_DRAFT_UPDATED",
+    "T035_STILL_IN_FLIGHT",
+    "NO_P0",
+    "NO_NEW_DEAD_ENDS",
+    "NO_NEW_DISPATCH",
+    "NO_PROMOTION_OF_LEMMAS"
+  ],
+  "deadline_passed": false,
+  "winddown_due": true,
+  "backups": {
+    "state": "/workspace/erdos64_workspace/checkpoints/research_state_pre_HB056_20261129_103735.json",
+    "report": "/workspace/erdos64_workspace/checkpoints/FINAL_REPORT_pre_HB056_20261129_103735.md"
+  }
+}

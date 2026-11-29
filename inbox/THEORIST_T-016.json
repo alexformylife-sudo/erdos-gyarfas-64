@@ -1,0 +1,73 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R04-THEO-T-016",
+  "round": 4,
+  "timestamp_utc": "2026-11-28T16:41:57Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-016",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "补写 Ducoffe–Dumitru Theorem 2.3 证明中偏薄的 q=3 度数清点句，仅作为候选补证。不要锁定为定理，不要把该结论编进正在运行的立方二分 n=60 或任何立方/二分受限搜索。不要在本任务中补写 Theorem 2.5。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-015_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/papers/dd.txt"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "At most one streaming call, model gpt-6.2-sol, budget hint 3 USD, do not pass --no-stream. Use the brain only to write the missing q=3 degree-count sentence of Theorem 2.3 from the primary text (and the earlier degree-drop remark). Do not call claude-opus-5-5, do not reopen T-005/T-005B/T-014/T-015, do not supply the omitted proof of Theorem 2.5, do not spend budget on formatting."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "primary_texts": {
+      "ducoffe_dumitru_arxiv": "https://arxiv.org/abs/2609.28594",
+      "arxiv_id": "2609.28594v1",
+      "local_pdf": "/workspace/erdos64_workspace/papers/dd.pdf",
+      "local_html": "/workspace/erdos64_workspace/papers/dd.html",
+      "local_txt": "/workspace/erdos64_workspace/papers/dd.txt"
+    },
+    "referee_residual_to_close": {
+      "source": "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+      "issue_id": "THM-2-3-Q3-THIN",
+      "severity": "MINOR",
+      "theorem": "Ducoffe-Dumitru Theorem 2.3",
+      "quoted_published_jump": "Furthermore, if q=3, then every edge incident to c is a bridge, thus contradicting Corollary 2.2.",
+      "missing_text": "The jump to 'every incident edge is a bridge' uses that then deg(c)=3 and c has exactly one neighbour in each component, which can be filled from the earlier degree-drop remark, but is not written.",
+      "context": "T-015 candidately repaired Theorem 2.3's inherited dependence on the Lemma 2.1 write-up (via Corollary 2.2, used only to exclude q=3). The thin q=3 sentence is a distinct residual and was explicitly left unfilled. Lemma 2.1 / Corollary 2.2 remain ACCEPT_WITH_CAVEATS, not locked. Equal order and attachment degree 2 are already in the preprint; they are not new T-003 refinements."
+    },
+    "do_not": [
+      "Do not lock Lemma 2.1, Corollary 2.2, or Theorem 2.3 as verified theorems, and do not write them into verified_results.",
+      "Do not encode Lemma 2.1, Corollary 2.2, Theorem 2.3, a strict >2/3 bound, C4 equality, or DD (C2)/(C3) into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search.",
+      "Do not restart, stop, or modify T-011 or T-012.",
+      "Do not authorize n=62 or launch a second n=60 job.",
+      "Do not retry claude-opus-5-5 or reopen T-005/T-005B/T-014/T-015 with a brain call.",
+      "Do not supply the omitted proof of Theorem 2.5 in this task.",
+      "Do not regenerate or re-litigate C1-C4 or the already-reviewed Lemma 2.1 same-side case.",
+      "Do not treat 2026 computational frontiers (n<=40/66/48/58/62) as locked.",
+      "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY."
+    ],
+    "required_work": [
+      "From the primary Ducoffe-Dumitru text, write the missing degree-count that justifies the published q=3 sentence of Theorem 2.3: if q=3, then deg(c)=3 and c has exactly one neighbour in each component, hence every edge incident to c is a bridge, contradicting Corollary 2.2. Keep claim_level at most CANDIDATE_RESULT.",
+      "Quote or pinpoint the earlier degree-drop remark you rely on. State clearly whether the written sentence candidately closes the T-015 THM-2-3-Q3-THIN residual, leaves a residual gap, or fails. Do not self-certify PASS.",
+      "Repeat the authors' scope warning: bipartite and cubic graphs are not stable under the relevant contraction, so this section does not automatically apply to minimal CEs inside those classes, and must not be encoded into the running n=60 job.",
+      "Do not attempt Theorem 2.5 in this task; leave it as a recorded residual GAP.",
+      "Write /workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md and a receipt at /workspace/erdos64_workspace/inbox/ORCH_T-016_receipt.json.",
+      "Record any external-brain usage in /workspace/erdos64_workspace/api_cost_ledger.jsonl (no secrets)."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a candidate write-up of the Theorem 2.3 q=3 degree-count sentence only. REFEREE will review after the receipt. Do not wait for n=60 or T-012, and do not touch those jobs."
+}

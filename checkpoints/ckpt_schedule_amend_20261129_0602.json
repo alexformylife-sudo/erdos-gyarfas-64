@@ -1,0 +1,31 @@
+{
+  "id": "ckpt_schedule_amend_20261129_0602",
+  "kind": "SCHEDULE_AMENDMENT",
+  "written_cst": "2026-11-29 06:03:10",
+  "current_phase": "PHASE_2_EXPLORE",
+  "round": 5,
+  "time_budget": {
+    "start_utc": "2026-11-28T15:15:00Z",
+    "target_end_utc": "2026-11-29T03:30:00Z",
+    "winddown_trigger_utc": "2026-11-29T02:20:00Z",
+    "start_cst": "2026-11-28 23:15",
+    "target_end_cst": "2026-11-29 11:30",
+    "winddown_trigger_cst": "2026-11-29 10:20",
+    "elapsed_rounds": 5,
+    "local_tz": "Asia/Shanghai",
+    "window_note": "Official window 2026-11-28 23:15 to 2026-11-29 11:30 CST (amended 2026-11-29 06:02 CST; old end was 07:15). Phase 4 winddown at 10:20 CST or $85 spend, whichever first. The old 06:05 winddown is cancelled; stay in Phase 2/3 until the new trigger.",
+    "previous_target_end_utc": "2026-11-28T23:15:00Z",
+    "previous_target_end_cst": "2026-11-29 07:15",
+    "previous_winddown_trigger_utc": "2026-11-28T22:05:00Z",
+    "previous_winddown_trigger_cst": "2026-11-29 06:05",
+    "winddown_spend_trigger_usd": 85.0,
+    "schedule_amended_cst": "2026-11-29 06:03",
+    "schedule_amendment_note": "User amendment at 2026-11-29 06:02 CST: cancelled the old 06:05 Phase 4 winddown. Remain in Phase 2/3 until 2026-11-29 10:20 CST or $85.00 spend, whichever first. FINAL_REPORT.md is due 2026-11-29 11:30 CST."
+  },
+  "heartbeat_deadline_cst": "2026-11-29 11:45",
+  "ext_api_spent_usd": 0.2536,
+  "p0_candidate_counterexample": false,
+  "phase4_cancelled": true,
+  "final_report_started": false,
+  "backup": "/workspace/erdos64_workspace/checkpoints/research_state_pre_schedule_amend_20261129_060310.json"
+}

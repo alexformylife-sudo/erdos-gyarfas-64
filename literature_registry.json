@@ -1,0 +1,821 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-11-28T15:26:46Z",
+  "updated_local": "2026-11-28 23:26:46 CST (Asia/Shanghai)",
+  "compiler": "SCOUT",
+  "task_id": "T-001",
+  "method_note": "All numerical bounds and paper metadata were checked against fetched primary pages (erdosproblems.com/64 and /history/64, official forum thread/64, arXiv abs/html, Zenodo, Markström's publicly posted PDF and data page) on 2026-11-28. No entry relies on unaudited model memory. Secondary encyclopedias were used only as pointers. External brain was not called (budget unused). T-001 supplement adds official revision history and class-by-class rows for triangle-free, high-girth/{C4,C8,C16}-avoiding cubic, and planar graphs.",
+  "databases_and_urls_searched": [
+    "https://www.erdosproblems.com/64",
+    "https://www.erdosproblems.com/forum/thread/64",
+    "https://arxiv.org (abs/html fetches listed per entry)",
+    "https://doi.org/10.5281/zenodo.21190438",
+    "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf",
+    "Web search for 2024–2026 preprints, withdrawn claims, Markström/Royle, Heckman–Krakovski, Liu–Montgomery",
+    "https://www.erdosproblems.com/history/64",
+    "http://abel.math.umu.se/~klasm/Data/cubicavoid.html",
+    "https://austegard.com/experiments/erdos-gyarfas/note.html",
+    "https://aixiv.science/abs/aixiv.261126.000002"
+  ],
+  "problem_status": {
+    "is_open": true,
+    "last_checked_url": "https://www.erdosproblems.com/64",
+    "last_checked_utc": "2026-11-28T22:19:26Z",
+    "last_checked_local": "2026-11-29 06:19:26 CST (Asia/Shanghai)",
+    "official_page_last_updated": "2026-04-10 07:13:03 (independently read from https://www.erdosproblems.com/history/64 on 2026-11-28; the history page lists exactly two dated snapshots in the fetched HTML).",
+    "forum_latest_comment_seen": "sallerk, 2026-08-31 06:10, https://www.erdosproblems.com/forum/thread/64",
+    "prize_as_shown_on_official_page": "$1000",
+    "official_statement": "Does every finite graph with minimum degree at least 3 contain a cycle of length 2^k for some k≥2?",
+    "official_citations_as_shown": [
+      "Er93,p.343",
+      "Er94b",
+      "Er95,p.174",
+      "Er96",
+      "Er97b",
+      "Er97c"
+    ],
+    "proof_expositions_on_official_page": 0,
+    "notes": "The official page still presents the problem as an open question and records no accepted proof exposition (0 proof expositions, prize shown as $1000). Official revision history last changed the problem text on 2026-04-10 07:13:03, typographically only. It credits Liu–Montgomery [LiMo20] with disproving the stronger belief that for every r there exists a graph of minimum degree ≥ r with no 2^k-cycle, by proving the conclusion when the average degree is sufficiently large (the official wording also says 'minimum degree larger than some absolute constant'; the paper's actual hypothesis is average degree, with no explicit numeric constant). Two 2026 full-proof claims are recorded as withdrawn (see withdrawn_claims).",
+    "history_url": "https://www.erdosproblems.com/history/64",
+    "revision_history": {
+      "source_url": "https://www.erdosproblems.com/history/64",
+      "fetched_utc": "2026-11-28T15:26:46Z",
+      "snapshots_listed_in_fetched_html": [
+        {
+          "timestamp": "2025-10-20 00:00:00",
+          "note": "Older wording with LaTeX accents (Gy\\'{a}rf\\'{a}s) and {P} paragraph markers; already credits Liu–Montgomery [LiMo20] for the large-degree case and points to Alfaiz's family list. Problem is not marked solved."
+        },
+        {
+          "timestamp": "2026-04-10 07:13:03",
+          "note": "Typography/cleanup relative to the 2025-10-20 text (accent rendering, paragraph breaks). No change of mathematical status, no 'Solved' label, no change to the Liu–Montgomery citation."
+        }
+      ],
+      "current_version_vs_latest_snapshot": "The 'Current version' text fetched on 2026-11-28 matches the 2026-04-10 snapshot in substance (same statement, same Liu–Montgomery remark, same Alfaiz pointer, same #69 cross-reference).",
+      "operator_intel_check": "The prelaunch note 'page last edited 2026-04-10' is CONFIRMED by the official history page. It is not a status change: the δ≥3 problem is still presented as open.",
+      "later_forum_activity_not_in_history": "Forum comments after 2026-04-10 (jul059 2026-07-26; sallerk 2026-08-31) did not appear as new official-text revisions on the history page."
+    }
+  },
+  "verified_computational_bounds": [
+    {
+      "graph_class": "general δ(G)≥3 (simple finite graphs)",
+      "max_verified_n": 15,
+      "implied_ce_order_lower_bound": 16,
+      "what_was_verified": "Markström (2004) reports that Gordon Royle, using a modified makeg generator of C4-free graphs with the minimal-counterexample degree structure (independent set of deg≥4 vertices plus a nonempty set of deg-3 vertices), generated all relevant graphs on fewer than 16 vertices and found no counterexample.",
+      "source_citation": "Klas Markström, Extremal graphs for some problems on cycles in graphs, Congressus Numerantium 171 (2004), 179–192, §4; quoting Royle.",
+      "url": "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf",
+      "peer_reviewed": false,
+      "venue_note": "Congressus Numerantium is a conference-proceedings series; refereeing is not independently confirmed here. The bound is author-reported computer search, with no certificate in the paper.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "LOCKED statement is n<16 (i.e. n≤15), hence any counterexample has at least 16 vertices. Wikipedia, MathWorld and several later papers say 'at least 17 vertices' / 'verified up to 16'. Garcia (arXiv:2609.04686) states that the circulating figure 17 is not supported by any primary source they could locate. Ducoffe–Dumitru also cite Royle as verifying every graph of order at most 15. Royle's original UWA page (archived 13 Jul 2003, cited by Ducoffe as https://web.archive.org/web/20030713090116/http://www.cs.uwa.edu.au:80/~gordon/remote/erdosconj.html) could not be fetched in this session (WebFetch: no stored copy). Do NOT lock 17 until that page or another primary source is read."
+    },
+    {
+      "graph_class": "cubic (3-regular) graphs",
+      "max_verified_n": 28,
+      "implied_ce_order_lower_bound": 30,
+      "what_was_verified": "All cubic graphs on fewer than 29 vertices were generated with Brinkmann's minibaum and checked for cycles of length 4, 8 and 16; no counterexample was found. Cubic graphs exist only at even order, so this exhausts every admissible order through 28 and implies any cubic counterexample has at least 30 vertices.",
+      "source_citation": "Klas Markström, Extremal graphs for some problems on cycles in graphs, Congressus Numerantium 171 (2004), 179–192, §4.",
+      "url": "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf",
+      "peer_reviewed": false,
+      "venue_note": "Same proceedings caveat as above. Author-reported search, no certificate in the paper.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "On 24 vertices Markström found the four smallest cubic graphs with no C4 and no C8 (all still have C16, so they are not counterexamples). Counts: n=24: 4; n=26: 23; n=28: 251 such graphs. The unique planar one among the four n=24 graphs is the Markström graph. This also gives f(3)=24, later cited as such by Exoo (arXiv:1403.5636)."
+    },
+    {
+      "graph_class": "bipartite graphs with δ(G)≥3",
+      "max_verified_n": null,
+      "implied_ce_order_lower_bound": null,
+      "what_was_verified": "NOT LOCKED at a single number. The 2011 workshop abstract of Salehi Nowbandegani and Esfandiari states that any bipartite counterexample has at least 30 vertices. The same authors' 2014 claw-free paper, and Alfaiz's official-page comment (6 Dec 2025), cite that 2011 work as a bound of 32.",
+      "source_citation": "P. Salehi Nowbandegani and H. Esfandiari, An experimental result on the Erdős-Gyárfás conjecture in bipartite graphs, 14th Workshop on Graph Theory (CID), Szklarska Poręba, 2011 (abstract).",
+      "url": "http://cid.uz.zgora.pl/2011/files/AbstractsPdf/Salehi.pdf",
+      "peer_reviewed": false,
+      "venue_note": "Workshop abstract, not a journal article. The full write-up was not retrieved.",
+      "claim_status": "UNVERIFIED_DISCREPANCY",
+      "notes": "Accessible abstract text: 'we prove that any bipartite counter example must have at least 30 vertices.' Alfaiz on the official forum, and the authors' later paper arXiv:1109.5398 / Discuss. Math. Graph Theory 34 (2014), say 32. Tranquilli (arXiv:2608.02675) explicitly flags this 30-vs-32 discrepancy. Do not lock 32 without the 2011 full text."
+    },
+    {
+      "graph_class": "cubic claw-free graphs",
+      "max_verified_n": null,
+      "implied_ce_order_lower_bound": 114,
+      "what_was_verified": "Theorem 3.2 of the 2014 paper: any counterexample to the conjecture in cubic claw-free graphs must have at least 114 vertices. The argument reduces a C4-free cubic claw-free graph G to a cubic graph Ĝ by contracting triangles, then lower-bounds |V(Ĝ)| by 38 under forbidden short cycles, hence |V(G)|≥3×38=114.",
+      "source_citation": "P. Salehi Nowbandegani, H. Esfandiari, M. H. Shirdareh Haghighi and K. Bibak, On the Erdős-Gyárfás conjecture in claw-free graphs, Discussiones Mathematicae Graph Theory 34 (2014), 635–640, Theorem 3.2.",
+      "url": "https://arxiv.org/abs/1109.5398",
+      "peer_reviewed": true,
+      "venue_note": "Discuss. Math. Graph Theory 34 (2014). arXiv:1109.5398 was fetched; the 114-vertex statement is in the fetched HTML as Theorem 3.2.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "This is a lower bound on a cubic claw-free counterexample, not a proof of the conjecture for all claw-free graphs. The same paper's Theorem 2.1 only guarantees a cycle of length 2^k or 3·2^k."
+    },
+    {
+      "graph_class": "general δ(G)≥3",
+      "max_verified_n": 31,
+      "implied_ce_order_lower_bound": 32,
+      "what_was_verified": "Author claim (Zenodo preprint v2, 4 Jul 2026): every simple graph of minimum degree at least 3 on at most 31 vertices contains a cycle of length 4, 8 or 16, via SAT Modulo Symmetries + Glasgow subgraph propagator. Consequently any general (and hence any cubic) counterexample has at least 32 vertices.",
+      "source_citation": "Arjun Balaji, Verifying the Erdős–Gyárfás Conjecture up to 31 Vertices with SAT Modulo Symmetries, Zenodo, 10.5281/zenodo.21190438 (v2, 2026-07-04).",
+      "url": "https://doi.org/10.5281/zenodo.21190438",
+      "peer_reviewed": false,
+      "venue_note": "Preprint; Zenodo notes 'under review at Learning on Graphs Conference 2026'. Author describes corroboration (nauty at n=10, reproduction of n≤16 baseline, agreement with a CEGAR solver for n≤19) and a released pipeline, but this is not a journal theorem and was not independently reproduced in this SCOUT pass.",
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "An earlier public draft (and the arjunbalaji.in PDF snapshot found by search) stated verification only up to n=30 (bound ≥31). Lock nothing between 16 and 31 as a peer-reviewed fact. Ducoffe–Dumitru cite this work as [2] and themselves re-search n=18..30 with an unconstrained encoding E0."
+    },
+    {
+      "graph_class": "general δ(G)≥3; also all bipartite; also all cubic",
+      "max_verified_n_by_class": {
+        "general δ≥3": 40,
+        "bipartite δ≥3": 66,
+        "cubic": 48
+      },
+      "implied_ce_order_lower_bound_by_class": {
+        "general δ≥3": 41,
+        "bipartite δ≥3": 67,
+        "cubic": 50
+      },
+      "what_was_verified": "Preprint Theorem 5.1: if G has δ(G)≥3 and (i) n≤40, or (ii) G is bipartite and n≤66, or (iii) G is cubic and n≤48, then G has a 2^k-cycle. Method: SAT modulo symmetries (Kirchweger–Szeider) + Glasgow subgraph propagator + CaDiCaL, with structural encodings (E0–E5) derived from their lemmas. For general graphs they use Royle for n≤15 and Balaji for n=16,17, run unconstrained E0 for 18≤n≤30, and structurally constrained E1/E2 for 31≤n≤40. Bipartite search uses E3 for 41≤n≤66 (and they also report zero on bipartite 30–40). Cubic search uses E4 for even n=42..48 (and they also report zero on cubic even orders 26–40).",
+      "source_citation": "Guillaume Ducoffe and Bogdan Dumitru, Towards a more structured search for Erdős-Gyárfás counter-examples, arXiv:2609.28594.",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "peer_reviewed": false,
+      "venue_note": "arXiv preprint, not a published journal article as of 2026-11-28. The fetched HTML includes runtime tables (e.g. general n=40 with E1 took 221415.7 single-core seconds). Implementation checks are described (formula accepts/rejects known small graphs; pipeline recovers known C4-free counts at small n). No DRAT/proof certificates are described in the fetched text: each order is a single exhausting solver run reporting a zero count.",
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "This is currently the strongest public computational frontier found in this pass, but it must not be treated as a locked peer-reviewed bound. Independent reproduction and/or certificates are a high-value Track A target. Cubic even order implies the next possible cubic counterexample is at least 50 vertices, not 49."
+    },
+    {
+      "graph_class": "cubic bipartite graphs",
+      "max_verified_n": 58,
+      "implied_ce_order_lower_bound": 60,
+      "what_was_verified": "Preprint Theorem 1: every simple cubic bipartite graph on at most 58 vertices contains a C4, C8 or C16. Hence any cubic bipartite counterexample has at least 60 vertices (next even order). The argument uses a Moore-bound reduction (valid below 62 vertices) to Berge triangles in symmetric v3-configurations, plus a restricted-growth search, with a claimed static witness certificate and two independently implemented searches.",
+      "source_citation": "Julius Tranquilli, A 60-Vertex Lower Bound for Cubic Bipartite Counterexamples to the Erdős-Gyárfás Conjecture, arXiv:2608.02675 (2 Aug 2026). Also Zenodo 10.5281/zenodo.21695513.",
+      "url": "https://arxiv.org/abs/2608.02675",
+      "peer_reviewed": false,
+      "venue_note": "arXiv/Zenodo preprint. Author claims source, certificates and reproduction instructions are archived. Not independently replayed in this SCOUT pass.",
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "Improves the published cubic-bipartite / bipartite-cubic experimental bound of 30 (or 32, see discrepancy above). Does not by itself improve the bound for non-cubic bipartite graphs."
+    },
+    {
+      "graph_class": "cubic bipartite graphs (forum computation)",
+      "max_verified_n": 62,
+      "implied_ce_order_lower_bound": 64,
+      "what_was_verified": "Forum comment only: sallerk (31 Aug 2026) claims an exhaustive BFS-canonical generation of connected cubic bipartite graphs for every even n from 4 to 62, pruning partial graphs that already contain C4, C8 or C16, with no survivor; total 1.85×10^10 search-tree nodes. Code/certificates claimed at https://github.com/sallerk/erdos-notes/tree/main/p64. The author explicitly flags that for n=30..62 exhaustiveness rests on the original generator being correct, with no independent regeneration, and asks that this be treated as the weakest point. Searches/computations disclosed as AI-assisted.",
+      "source_citation": "sallerk, comment on Erdős Problems forum thread #64, 31 Aug 2026.",
+      "url": "https://www.erdosproblems.com/forum/thread/64",
+      "peer_reviewed": false,
+      "venue_note": "Public forum claim, not a paper. Author states it does not improve the general bipartite bound of Nowbandegani–Esfandiari, and that their own general cubic search reached only n≤34.",
+      "claim_status": "FORUM_CLAIM",
+      "notes": "Do not lock ≥64. High-value target: independently certify n=60 and n=62, which sit just outside Tranquilli's Moore-bound range (stated as valid below 62)."
+    },
+    {
+      "graph_class": "general δ(G)≥3, stronger cycle restriction (C4 or C8 only)",
+      "max_verified_n": 23,
+      "implied_ce_order_lower_bound": 24,
+      "what_was_verified": "Preprint: every graph with δ≥3 on at most 23 vertices contains a C4 or a C8 (stronger than merely some 2^k-cycle). Hence any counterexample has at least 24 vertices, and the smallest δ≥3 graph with no C4 and no C8 has exactly 24 vertices (consistent with Markström's four cubic examples). Author claims every level of the SAT search is certified by a DRAT proof checked with drat-trim; data at Zenodo 10.5281/zenodo.22180583.",
+      "source_citation": "Daniel Garcia, Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k), arXiv:2609.04686 (Sep 2026).",
+      "url": "https://arxiv.org/abs/2609.04686",
+      "peer_reviewed": false,
+      "venue_note": "arXiv preprint. Computations disclosed as carried out with AI assistance and independently re-verified as described in the paper's Section 8.",
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "As a lower bound on a general counterexample this is superseded by Balaji/Ducoffe preprint claims, but the stronger 'C4 or C8' statement through n=23, the DRAT certificates, and the Exoo-correction / f(k) bounds are independently useful. Garcia also argues that the published primary general bound is 16 (Royle through 15 vertices), not 17."
+    },
+    {
+      "graph_class": "triangle-free graphs with δ(G)≥3 (C3-free; includes but is larger than the bipartite class)",
+      "max_verified_n": null,
+      "implied_ce_order_lower_bound": null,
+      "what_was_verified": "NO dedicated exhaustive verification range for the full triangle-free class was located in this pass, beyond what is inherited from (i) the general δ≥3 searches and (ii) the bipartite subclass (every bipartite graph is triangle-free). I did not find a primary paper that states 'all triangle-free δ≥3 graphs on ≤ N vertices have been checked' for some N larger than the general bound.",
+      "inherited_from": {
+        "locked_general": "n≤15 / CE≥16 (Markström quoting Royle)",
+        "preprint_general": "n≤40 / CE≥41 (Ducoffe–Dumitru arXiv:2609.28594); n≤31 / CE≥32 (Balaji Zenodo v2)",
+        "preprint_bipartite_subclass": "n≤66 / CE≥67 (Ducoffe–Dumitru); cubic bipartite n≤58 / CE≥60 (Tranquilli)"
+      },
+      "source_citation": "Negative search result after checking Markström 2004 and his data page, the 2011 bipartite workshop abstract, Tranquilli arXiv:2608.02675, Ducoffe–Dumitru arXiv:2609.28594, Garcia arXiv:2609.04686, and the official forum/Alfaiz list.",
+      "url": "https://www.erdosproblems.com/forum/thread/64",
+      "peer_reviewed": false,
+      "claim_status": "NO_DEDICATED_BOUND_FOUND",
+      "notes": "Do not invent a triangle-free max_n. A tonight search restricted to girth ≥4 or ≥5 would be a genuine subclass experiment, not a replay of a published number."
+    },
+    {
+      "graph_class": "3-connected cubic graphs avoiding {C4,C8,C16} (high-girth-related f(4) search)",
+      "max_verified_n": 52,
+      "implied_ce_order_lower_bound": null,
+      "implied_f4_lower_bound": 54,
+      "what_was_verified": "Markström's data page states, verbatim: he looked for cubic graphs with no cycles of lengths 4, 8, 16; found none; and searched all N≤52. Exoo later found such a graph on 78 vertices. The same page states that the archived graph6 files are all 3-connected cubic graphs on N vertices avoiding the listed lengths, that the search is complete up to the largest N given for each length combination, and that absence of a file for a given N means there are no 3-connected cubic graphs of that order avoiding those cycles. This is the primary source of the f(4)≥54 bound later cited as 'unpublished Markström' (next even cubic order after 52 is 54). It is a search for graphs avoiding {4,8,16}, not a verification that every cubic graph on ≤52 vertices has some 2^k-cycle (a cubic graph on 52 vertices could still have a C32).",
+      "source_citation": "Klas Markström, Cubic graphs without given cycles (data page), http://abel.math.umu.se/~klasm/Data/cubicavoid.html",
+      "url": "http://abel.math.umu.se/~klasm/Data/cubicavoid.html",
+      "peer_reviewed": false,
+      "venue_note": "Author-maintained data page, not a journal article. No certificates. Box curl to the HTTP URL returned HTTP 500 via a proxy; the page was successfully fetched with WebFetch and quoted above. File-convention wording is '3-connected cubic'; the {4,8,16} paragraph says 'cubic graphs' and 'all N≤52'. Record both wordings; do not silently drop the 3-connected qualifier.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "This improves the high-girth / short-2-power-avoiding cubic picture well beyond the 2004 paper's n<29 verification of the full conjecture for cubic graphs. It does not by itself raise the cubic counterexample lower bound above 30 (or above later preprint cubic bounds), because a counterexample on 32–52 vertices would have to avoid C32 as well once n≥32. Also on the same page: a search for cubic graphs with no cycles of lengths 4,6,8,10,12 up to N≤66 found none."
+    },
+    {
+      "graph_class": "planar graphs with δ(G)≥3",
+      "max_verified_n": null,
+      "implied_ce_order_lower_bound": null,
+      "what_was_verified": "No dedicated exhaustive finite-n verification range for all planar δ≥3 graphs (or all cubic planar graphs of arbitrary connectivity) was located as a published computational census. What is known is mixed theorem / example / unverified 2026 claim, not a max_verified_n: (1) Heckman–Krakovski (E-JC 2013, peer-reviewed) prove every 3-connected cubic planar graph has a 2^m-cycle for some 2≤m≤7; (2) Daniel–Shauger (2001) prove the conjecture for planar claw-free graphs; (3) Markström found that the smallest cubic planar graph with no C4 and no C8 has 24 vertices (the Markström graph) and still has a C16; (4) Exoo (arXiv:1403.5636) gave a 3-connected cubic planar graph on 420 vertices with no C4, C8 or C16, showing that the Heckman–Krakovski exponent range cannot be cut down to 2≤m≤4.",
+      "source_citation": "Heckman–Krakovski, Electron. J. Combin. 20(2) (2013), #P7; Markström, Congr. Numer. 171 (2004); Exoo, arXiv:1403.5636.",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i2p7",
+      "peer_reviewed": true,
+      "claim_status": "NO_DEDICATED_COMPUTATIONAL_N_BOUND",
+      "notes": "A 2026 aiXiv posting (aixiv.261126.000002, attributed to 'Astra 6.2, Gemini 4 Neon') claims much stronger planar theorems (every cubic planar graph has a cycle in {C4,C8,C16,C32}, dropping 3-connectivity, with Lean 4 certificates). That claim is NOT verified in this pass and is recorded under ai_and_computational_attempts as UNVERIFIED. Do not lock it."
+    }
+  ],
+  "proven_special_cases": [
+    {
+      "theorem_statement": "There exists d0>0 such that every graph of sufficiently large average degree contains a cycle of length 2^k for some k≥2. More strongly, there is d0 such that if G has average degree d≥d0, then for some ℓ≥d/(10 log^12 d) the set of cycle lengths of G contains every even integer in [log^8 ℓ, ℓ]. As a corollary, any increasing even sequence σ with σ_{i+1}≤exp(σ_i^{1/10}) is unavoidable at large enough average degree; the powers of two satisfy this growth condition.",
+      "exact_conditions": "Average degree at least an (unspecified, very large) absolute constant; this does not cover all graphs of minimum degree 3.",
+      "citation": "Hong Liu and Richard Montgomery, A solution to Erdős and Hajnal's odd cycle problem, Journal of the American Mathematical Society 36 (2023), 1191–1234. First posted as arXiv:2010.15802 (29 Oct 2020).",
+      "url": "https://arxiv.org/abs/2010.15802",
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "This is the result cited on erdosproblems.com/64 as [LiMo20]. It disproves the stronger Erdős–Gyárfás belief that for every r there is a graph of minimum degree ≥ r with no 2^k-cycle. Official page also states the interval theorem with [(log ℓ)^8, ℓ]."
+    },
+    {
+      "theorem_statement": "Every 3-connected cubic planar graph contains a cycle of length 2^m for some 2≤m≤7 (i.e., length in {4,8,16,32,64,128}).",
+      "exact_conditions": "Finite, 3-connected, cubic, and planar. The exponent range cannot be reduced to 2≤m≤4: Exoo constructed a 3-connected cubic planar graph on 420 vertices with no cycle of length 4, 8 or 16 (arXiv:1403.5636; see also Garcia's later correction discussion of a different Exoo construction).",
+      "citation": "Christopher Carl Heckman and Roi Krakovski, Erdős-Gyárfás conjecture for cubic planar graphs, Electronic Journal of Combinatorics 20(2) (2013), #P7.",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i2p7",
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_FROM_PRIMARY_METADATA",
+      "notes": "The official Alfaiz comment list includes this case. The proof is a long discharging argument, parts computer-assisted. This SCOUT pass did not re-read every page of the PDF; the statement is the standard published theorem as cited by the official page, E-JC, and later primary papers fetched here."
+    },
+    {
+      "theorem_statement": "The conjecture holds for K_{1,m}-free graphs with minimum degree at least m+1, or with maximum degree at least 2m-1.",
+      "exact_conditions": "K_{1,m}-free, and either δ≥m+1 or Δ≥2m-1. In particular this includes claw-free graphs (m=3) only under the extra degree hypothesis δ≥4 or Δ≥5, not all claw-free graphs of δ≥3.",
+      "citation": "Stephen E. Shauger, Results on the Erdős–Gyárfás conjecture in K_{1,m}-free graphs, Congressus Numerantium 134 (1998), 61–65.",
+      "url": null,
+      "peer_reviewed": false,
+      "claim_status": "LOCKED_AS_OFFICIAL_PAGE_LISTING",
+      "notes": "Listed by Alfaiz on the official forum (site updated to address the comment). The 1998 proceedings paper itself was not fetched in this pass; statement taken from later primary papers (Daniel–Shauger lineage, Hegde et al., Culus, Salehi et al.) that quote it consistently.",
+      "venue_note": "Congressus Numerantium proceedings."
+    },
+    {
+      "theorem_statement": "Every planar claw-free graph with minimum degree at least 3 contains a cycle whose length is a power of two.",
+      "exact_conditions": "Planar and claw-free (no induced K_{1,3}), δ≥3.",
+      "citation": "Dale Daniel and Stephen E. Shauger, A result on the Erdős–Gyárfás conjecture in planar graphs, Congressus Numerantium 153 (2001), 129–139.",
+      "url": null,
+      "peer_reviewed": false,
+      "claim_status": "LOCKED_AS_OFFICIAL_PAGE_LISTING",
+      "notes": "Listed by Alfaiz; consistently quoted in later primary papers. The 2001 proceedings PDF was not fetched in this pass.",
+      "venue_note": "Congressus Numerantium proceedings. Page range is 129–139 in most citations; arXiv:1109.5398's bibliography has 129–140 once."
+    },
+    {
+      "theorem_statement": "Every P8-free graph with minimum degree at least 3 has a cycle of length a power of two.",
+      "exact_conditions": "No induced path on 8 vertices, δ≥3.",
+      "citation": "Y. Gao and S. Shan, Erdős–Gyárfás conjecture for P8-free graphs, Graphs and Combinatorics 38 (2022), Article 168.",
+      "url": null,
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_AS_CONSISTENTLY_CITED_JOURNAL_THEOREM",
+      "notes": "Journal article; statement confirmed in the fetched abstracts of Hu–Shen (2024) and Hegde–Sandeep–Shashank (arXiv:2410.22842), which improve it. The Gao–Shan PDF was not itself fetched."
+    },
+    {
+      "theorem_statement": "Every P10-free graph with minimum degree at least 3 has a cycle of length a power of two. Moreover (as used by later work) they obtain a C4-or-C8 statement in this class.",
+      "exact_conditions": "No induced path on 10 vertices, δ≥3.",
+      "citation": "Zhiquan Hu and Changlong Shen, The Erdős–Gyárfás conjecture holds for P10-free graphs, Discrete Mathematics 347 (2024), 114175.",
+      "url": null,
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_AS_CONSISTENTLY_CITED_JOURNAL_THEOREM",
+      "notes": "Journal article; statement confirmed in fetched Hegde et al. arXiv:2410.22842 and Tranquilli arXiv:2608.02675. The DM PDF was not itself fetched."
+    },
+    {
+      "theorem_statement": "Every P13-free graph with minimum degree at least 3 has a cycle of length a power of two. Stronger: every P12-free graph with δ≥3 has a C4 or a C8.",
+      "exact_conditions": "Computer-aided case analysis. P13-free (resp. P12-free), δ≥3.",
+      "citation": "Anand Shripad Hegde, R. B. Sandeep and P. Shashank, Erdős-Gyárfás conjecture on graphs without long induced paths, arXiv:2410.22842, v2 11 Feb 2025.",
+      "url": "https://arxiv.org/abs/2410.22842",
+      "peer_reviewed": false,
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "Abstract and theorem statements fetched from arXiv HTML. Implementation and tests are described in an appendix; not seen as a journal version in this pass."
+    },
+    {
+      "theorem_statement": "Every graph of diameter 2 and minimum degree at least 3 contains a cycle of length 4 or 8, and hence satisfies the conjecture.",
+      "exact_conditions": "diam(G)=2 and δ(G)≥3.",
+      "citation": "Avery Carr, Cycles of Length 4 or 8 in Graphs with Diameter 2 and Minimum Degree at Least 3, arXiv:2508.19302 (updated 29/30 Jan 2026).",
+      "url": "https://arxiv.org/abs/2508.19302",
+      "peer_reviewed": false,
+      "claim_status": "PREPRINT_CLAIM_AUTHOR_SAYS_TO_APPEAR",
+      "notes": "Theorem 1.1 fetched from arXiv HTML. Alfaiz lists this as [Ca26] on the official forum. Carr's later preprint arXiv:2605.22844 says the note is 'Bull. Inst. Combin. Appl. 109 (February 2027), to appear.' That acceptance was not independently confirmed against a BICA page in this pass, so it is not locked as already published."
+    },
+    {
+      "theorem_statement": "Every Cayley graph of a group of odd order (on a symmetric generating set of size at least 3) contains a 2^k-cycle. As a corollary, every Cayley graph of a finite nilpotent group satisfies the conjecture (via lifting through a normal 2-subgroup).",
+      "exact_conditions": "Cay(G,S) undirected simple, S symmetric, |S|≥3; G of odd order for the main theorem; finite nilpotent for the corollary.",
+      "citation": "Michael C. Burkhart, Odd-ordered Cayley graphs satisfy Erdős–Gyárfás, arXiv:2611.05060 (3 Nov 2026).",
+      "url": "https://arxiv.org/abs/2611.05060",
+      "peer_reviewed": false,
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "Abstract and Theorem 1.1 / Corollary 1.4 fetched from arXiv HTML. Earlier published Cayley partial results, which this paper cites and extends, include: Ghaffari–Mostaghim, Aequationes Mathematicae 92 (2018), for generalized quaternion, dihedral, semidihedral groups and groups of order p^3; Ghasemi–Varmazyar, Mat. Vesnik 73 (2021), for groups of order 2p^2 or 4p. Those two papers were not fetched; they are listed by Alfaiz on the official page."
+    },
+    {
+      "theorem_statement": "Every 3-connected cubic graph embedded in the real projective plane with face-width at least 3 and edge-width at least 48 contains a contractible cycle of length 2^m for some 2≤m≤7. (With a path-convention of Heckman–Krakovski, some accounts say edge-width 46 suffices; the fetched arXiv abstract of this paper states ew(G)≥48.)",
+      "exact_conditions": "Cubic, 3-connected, embedded in RP^2, fw(G)≥3 and ew(G)≥48.",
+      "citation": "Jean-François Culus, Power-of-two cycles in projective cubic graphs of large edge-width, arXiv:2610.26403 (19 Oct 2026).",
+      "url": "https://arxiv.org/abs/2610.26403",
+      "peer_reviewed": false,
+      "claim_status": "PREPRINT_CLAIM",
+      "notes": "Abstract and Theorem 1.1 fetched from arXiv HTML. This extends Heckman–Krakovski off the plane only under a large edge-width hypothesis; it does not settle all projective cubic graphs."
+    },
+    {
+      "theorem_statement": "Every claw-free graph with δ≥3 has a cycle whose length is 2^k or 3·2^k for some positive integer k. Separately: if G is claw-free, δ≥4, and C4-free, then every non-cut vertex of G lies on a 2-power cycle.",
+      "exact_conditions": "Claw-free and δ≥3 for the 2^k-or-3·2^k theorem (Theorem 2.1). The genuine 2-power conclusion in Theorem 2.7 requires δ≥4, no C4, and a non-cut vertex. This is NOT a proof of the conjecture for all claw-free graphs of δ≥3.",
+      "citation": "Salehi Nowbandegani, Esfandiari, Shirdareh Haghighi and Bibak, On the Erdős-Gyárfás conjecture in claw-free graphs, Discuss. Math. Graph Theory 34 (2014), 635–640, Theorems 2.1 and 2.7.",
+      "url": "https://arxiv.org/abs/1109.5398",
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "notes": "Fetched arXiv HTML. Alfaiz's official-page summary of (iii) matches these statements."
+    },
+    {
+      "theorem_statement": "The conjecture holds for every graph that admits a distance-preserving elimination ordering. In particular this includes chordal graphs, distance-hereditary graphs, cop-win graphs, and weakly modular graphs: if δ≥3, deleting a vertex whose closed neighbourhood behaves as in the distance-preserving case forces a C4.",
+      "exact_conditions": "Existence of a distance-preserving elimination ordering, δ≥3. This is a short structural observation, not a standalone named theorem of the conjecture.",
+      "citation": "Recorded as a deduction in Ducoffe–Dumitru, arXiv:2609.28594, §1, citing Rose (1970) for chordal graphs, Bandelt–Mulder (1986) for distance-hereditary graphs, and Chalopin–Chepoi–Hirai–Osajda (2020) for weakly modular graphs.",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "peer_reviewed": false,
+      "claim_status": "PREPRINT_EXPOSITION_OF_FOLKLORE_ARGUMENT",
+      "notes": "The C4-forcing argument was read in the fetched Ducoffe–Dumitru HTML. It was not independently traced back to a classical source that states the Erdős–Gyárfás conclusion in these words. Safe to use as a working observation; do not cite it as a classical locked theorem without a pre-2026 primary statement."
+    },
+    {
+      "theorem_statement": "Let ex_P(n, H) denote the maximum number of edges in a planar H-free graph on n vertices, where H-free means that H does not occur as a subgraph (induced or not). Then ex_P(n, C_4) ≤ (15/7)(n − 2) for all n ≥ 4. Equivalently, every planar C_4-free graph on n ≥ 4 vertices has at most 15(n − 2)/7 edges.",
+      "exact_conditions": "Finite planar graphs; the proof is written for a connected plane graph on n ≥ 4 vertices (the disconnected case reduces immediately). The forbidden subgraph is C_4 as a (not necessarily induced) subgraph. This is an edge-number bound for C_4-free planar graphs, not a theorem that every planar graph with δ ≥ 3 has a cycle of length 2^k. Tightness is a separate statement: Theorem 3 of the same arXiv text asserts ex_P(n, C_4) = (15/7)(n − 2) for all n ≡ 30 (mod 70).",
+      "citation": "Chris Dowden, Extremal C4-free/C5-free planar graphs, Journal of Graph Theory 83(3) (2016), 213–230, doi:10.1002/jgt.21991; arXiv:1512.04385.",
+      "url": "https://arxiv.org/pdf/1512.04385",
+      "doi": "10.1002/jgt.21991",
+      "arxiv_id": "1512.04385",
+      "local_pdf": "/workspace/erdos64_workspace/papers/dowden.pdf",
+      "local_pdf_sha256": "1a2edf5e731a6ee4227811d43eaf5017da0a5220e76e6466cd71174335e9cacf",
+      "peer_reviewed": true,
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT",
+      "added_in_task": "T-026",
+      "notes": "Theorem 2 was read from the arXiv PDF saved as papers/dowden.pdf (20 pages, %PDF-1.4, 221140 bytes, sha256 1a2edf5e731a6ee4227811d43eaf5017da0a5220e76e6466cd71174335e9cacf). The statement appears on page 2 of that PDF; the Euler / face-handshaking proof continues onto page 3. Verbatim statement in the extracted text: “Theorem 2 ex_P(n, C_4) ≤ 15/7 (n − 2) for all n ≥ 4.” The published Journal of Graph Theory version-of-record PDF was not obtained (Wiley Online Library https://onlinelibrary.wiley.com/doi/10.1002/jgt.21991 and pdf/pdfdirect/epdf URLs returned HTTP 403 / Cloudflare). Bibliographic data (JGT volume 83, issue 3, pages 213–230; print date November 2016; online 21 September 2015; DOI 10.1002/jgt.21991) were taken from the Crossref work record https://api.crossref.org/works/10.1002/jgt.21991 and are consistent with the Wiley landing-page snippet returned by web search and with Unpaywall (is_oa true, oa_status green, best OA location = this same arXiv submittedVersion). The arXiv API lists only v1, published and updated 2015-12-14T16:16:24Z; the PDF title page and pdfinfo CreationDate nevertheless read August 7, 2018 — recorded as a file-metadata fact, not as a new arXiv version. This citation does not settle the Erdős–Gyárfás conjecture for planar graphs. For 3-regular graphs, 3n/2 ≤ 15(n−2)/7 holds for all n ≥ 7, so the edge bound is vacuous on cubic instances. T-021 PC1–PC4 are not locked here; REFEREE T-024 remains responsible for the citation/application verdict. This is a published theorem of Dowden, not a theorem of this project. An earlier related bound sometimes attributed to Wang–Lih (2007) was not fetched and is not locked."
+    }
+  ],
+  "known_obstructions_and_methods": [
+    {
+      "method_or_lemma": "Minimal-counterexample degree structure (Markström): in an edge-and-vertex-minimal counterexample, no two vertices of degree ≥4 can be adjacent, so V_≥4 is independent and V3 (degree-exactly-3 vertices) is nonempty. Hence every regular minimal counterexample is cubic.",
+      "citation": "Markström, Congr. Numer. 171 (2004), §4, as quoted in the publicly posted PDF.",
+      "url": "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf",
+      "relevance_to_tracks": "TRACK_A_CEGAR / TRACK_C_THEORY: this is the classical pruning constraint for generation. LOCKED from primary text.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT"
+    },
+    {
+      "method_or_lemma": "Carr (2026 preprint): in a minimal counterexample (min order, then min size), (i) every proper subgraph has minimum degree ≤2; (ii) every vertex is adjacent to a degree-3 vertex (so V3 is a dominating set); (iii) V_≥4 is independent (recovering Markström); (iv) |V3| ≥ (4/7)|V(G)|, by double counting edges between V3 and V_≥4.",
+      "citation": "Avery Carr, Every Minimal Counterexample to the Erdős–Gyárfás Conjecture is Predominantly Cubic, arXiv:2605.22844 (13 May 2026).",
+      "url": "https://arxiv.org/abs/2605.22844",
+      "relevance_to_tracks": "TRACK_C_THEORY should line-check this short note (the 4/7 counting argument was read in full from arXiv HTML and is elementary). TRACK_A can encode (ii)–(iv) as SMS/SAT constraints. PREPRINT.",
+      "claim_status": "PREPRINT_CLAIM_PROOF_TEXT_READ"
+    },
+    {
+      "method_or_lemma": "Ducoffe–Dumitru (2026 preprint): the fraction of degree-3 vertices in a minimal counterexample is strictly greater than 2/3, improving Carr's 4/7. Furthermore a minimal counterexample is either biconnected or a 1-clique-sum of two biconnected graphs. Additional contraction/deletion constraints (C1)–(C3), (R1)–(R2) are used to prune SMS search.",
+      "citation": "Ducoffe and Dumitru, arXiv:2609.28594. An informal version of the >2/3 counting argument was also posted by jul059 on the official forum on 26 Jul 2026, labelled 'Found by ChatGPT 5.6 Sol High, not verified.'",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "relevance_to_tracks": "TRACK_C_THEORY: verify the >2/3 and 1-clique-sum statements independently (the forum sketch is readable; the paper is the version to audit). TRACK_A: these are the encodings that made n=31..40 searches feasible. PREPRINT.",
+      "claim_status": "PREPRINT_CLAIM"
+    },
+    {
+      "method_or_lemma": "SAT / SAT-modulo-symmetries + forbidden-cycle subgraph propagator (CaDiCaL + Glasgow solver) is the 2026 method of record for pushing finite-n bounds (Balaji, Ducoffe–Dumitru). Certified DRAT search appears in Garcia (n≤23, C4-or-C8) and claimed static certificates in Tranquilli (cubic bipartite ≤58).",
+      "citation": "Balaji Zenodo 10.5281/zenodo.21190438; Ducoffe–Dumitru arXiv:2609.28594; Garcia arXiv:2609.04686; Tranquilli arXiv:2608.02675; Kirchweger–Szeider, SAT modulo symmetries for graph generation, CP 2021.",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "relevance_to_tracks": "TRACK_A_CEGAR: this is the stack to reproduce or improve. Balaji notes a conventional CEGAR baseline stalling near order 20, while SMS decided n≤31 in about two hours/core. Ducoffe's general n=40 E1 run took ~2.56 days on one core — any tonight-scale experiment should start below that frontier or reuse their encodings.",
+      "claim_status": "METHOD_SURVEY"
+    },
+    {
+      "method_or_lemma": "f(k) := smallest order of a cubic graph with no cycle of length 2^m for any m≤k. Known anchors: f(2)=10 (Petersen); f(3)=24 (Markström's four graphs). Exoo (arXiv:1403.5636) gave constructions including a 3-connected cubic planar graph on 420 vertices with no C4, C8 or C16, and a claimed f(5)≤450 construction. Garcia (arXiv:2609.04686) argues that a lemma under Exoo's 450-vertex construction is false (Tutte–Coxeter contains 8-cycles of a forbidden type), repairs the construction, and says f(5)≤450 still stands; also claims the first bound f(6)≤32640, and a general inequality f(k)≤15 n3(2^{k-2}+1) for k≥4.",
+      "citation": "Geoffrey Exoo, Three Graphs and the Erdős–Gyárfás Conjecture, arXiv:1403.5636; Daniel Garcia, arXiv:2609.04686.",
+      "url": "https://arxiv.org/abs/1403.5636",
+      "relevance_to_tracks": "TRACK_B_HEURISTIC: these are structured near-misses (they still have a longer 2-power cycle) and are the right seed family for local/evolutionary search. The 2026 Exoo-repair is a preprint and should be checked before any experiment treats the 450-vertex graph as a clean f(5) witness.",
+      "claim_status": "MIXED_PUBLISHED_AND_PREPRINT"
+    }
+  ],
+  "withdrawn_claims": [
+    {
+      "claim": "A complete proof of the conjecture by structural exhaustion.",
+      "author": "Guillem Duran Ballester",
+      "date": "Zenodo deposit 19 Aug 2026 (v1 published 20 Aug 2026)",
+      "status": "WITHDRAWN / retitled as a reduction. The 1 Oct 2026 pinned manuscript is titled as a reduction to six residual outcomes whose exclusion remains open. A 21 Aug 2026 forum comment (credited to GPT-5.6-Sol) exhibited a defect in an arithmetic lemma; the author acknowledged a real defect on 24 Aug 2026.",
+      "url": "https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0064/claims/2026_08_19_duran_ballester",
+      "notes": "This is a secondary wiki record of the withdrawal, not a reread of the 250-page manuscript in this pass. Do not use the original full-proof claim. The reduction is stated to settle no instance of the conjecture."
+    },
+    {
+      "claim": "A resolution of Problem #64 via Hashimoto trace identities and Lean 4 arithmetic checks.",
+      "author": "repository doublegate/Erdos_64",
+      "date": "Withdrawal notice dated 2026-11-03 on the GitHub README",
+      "status": "WITHDRAWN. The README lists concrete failures: the reduction from δ≥3 to cubic graphs is not proved; triangle contraction does not lift 2^j-cycles correctly; the spectral/trace step assumes Tr(B^{2^k})=0, which the absence of a simple 2^k-cycle does not imply; Lean files check integer arithmetic and two explicit 8-cycles rather than the conjecture.",
+      "url": "https://github.com/doublegate/Erdos_64",
+      "notes": "Trace polynomials and some concrete cage cycle counts are said to stand. All closure/resolution language in that repo is withdrawn."
+    }
+  ],
+  "open_high_value_gaps": [
+    {
+      "gap_description": "The official conjecture remains open for general finite graphs of minimum degree 3, and in particular for cubic graphs that are not 3-connected planar, for bipartite graphs, and for planar graphs that are not 3-connected cubic. Liu–Montgomery only kicks in at huge average degree.",
+      "feasibility_tonight": "Not a tonight-scale proof target. This is the standing open problem.",
+      "recommended_track": "TRACK_C_THEORY + TRACK_A_CEGAR"
+    },
+    {
+      "gap_description": "Independent reproduction and/or certificates for the 2026 computational frontiers: Balaji general n≤31 (SMS, under review); Ducoffe–Dumitru general n≤40 / bipartite n≤66 / cubic n≤48 (SMS, no DRAT described); Tranquilli cubic bipartite n≤58 (certificates claimed). Until reproduced, treat these as PREPRINT_CLAIM, not locked bounds.",
+      "feasibility_tonight": "Partial. Replaying small-n SMS or Garcia's already-certified n≤23 DRAT pipeline is plausible if the toolchain can be installed. A full replay of Ducoffe n=40 (≈2.5 days/core in their table) will not finish tonight; mid-range n or their cubic 42–48 / bipartite mid-range runs are the realistic slice. First milestone: reproduce a published zero-count at a modest n and check encoding soundness.",
+      "recommended_track": "TRACK_A_CEGAR"
+    },
+    {
+      "gap_description": "Cubic bipartite n=60 and n=62 sit in a sweet spot: Tranquilli's Moore-bound observation is stated as valid below 62, sallerk's forum search claims n≤62 but flags the generator as the weak point. An independent certified search at 60 and 62 would either lock ≥64 for this subclass or refute the forum claim.",
+      "feasibility_tonight": "High value and possibly feasible if Tranquilli's archived certificates/code or sallerk's GitHub generator can be rerun or replaced by an SMS encoding restricted to cubic bipartite graphs.",
+      "recommended_track": "TRACK_A_CEGAR"
+    },
+    {
+      "gap_description": "Line-check the short structural lemmas that the 2026 searches depend on: Carr's 4/7 + dominating V3 (proof text already read and looks elementary) and Ducoffe's >2/3 + 1-clique-sum / contraction encodings (needed for soundness of E1–E3 at n=31–66).",
+      "feasibility_tonight": "Yes. These are short notes. A clean independent writeup would immediately justify using the encodings in Track A.",
+      "recommended_track": "TRACK_C_THEORY"
+    },
+    {
+      "gap_description": "Near-miss / high-girth search: start from Markström's four n=24 graphs, Exoo's 78- and 420-vertex witnesses, and Garcia's repaired f(5)≤450 / claimed f(6)≤32640 constructions. The goal is not to treat them as counterexamples (they have a longer 2-power cycle) but to mine unavoidable structural bottlenecks and to hunt larger graphs avoiding C4,C8,C16,C32.",
+      "feasibility_tonight": "Yes for inventorying and re-checking the published small witnesses; a large evolutionary search can be started and left running.",
+      "recommended_track": "TRACK_B_HEURISTIC"
+    },
+    {
+      "gap_description": "Do not spend budget re-proving or patching the two withdrawn 2026 full-proof claims (Duran Ballester; doublegate/Erdos_64). If Track C wants a reduction-style approach, start from Carr/Ducoffe lemmas, not from those manuscripts.",
+      "feasibility_tonight": "Avoid.",
+      "recommended_track": "ALL_TRACKS"
+    }
+  ],
+  "literature_entries": [
+    {
+      "id": "erdosproblems-64",
+      "year": null,
+      "citation_short": "Bloom (ed.), Erdős Problems no. 64",
+      "url": "https://www.erdosproblems.com/64",
+      "role": "official_problem_page",
+      "peer_reviewed": false
+    },
+    {
+      "id": "erdosproblems-64-forum",
+      "year": 2025,
+      "citation_short": "Official forum thread #64 (Alfaiz 2025-12-06; jul059 2026-07-26; sallerk 2026-08-31)",
+      "url": "https://www.erdosproblems.com/forum/thread/64",
+      "role": "official_commentary",
+      "peer_reviewed": false
+    },
+    {
+      "id": "markstrom-2004",
+      "year": 2004,
+      "citation_short": "Markström, Congr. Numer. 171 (2004), 179–192",
+      "url": "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf",
+      "role": "classical_computation",
+      "peer_reviewed": false
+    },
+    {
+      "id": "liu-montgomery-2023",
+      "year": 2023,
+      "citation_short": "Liu–Montgomery, J. Amer. Math. Soc. 36 (2023), 1191–1234; arXiv:2010.15802",
+      "url": "https://arxiv.org/abs/2010.15802",
+      "role": "published_theorem_large_average_degree",
+      "peer_reviewed": true
+    },
+    {
+      "id": "heckman-krakovski-2013",
+      "year": 2013,
+      "citation_short": "Heckman–Krakovski, Electron. J. Combin. 20(2) (2013), #P7",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i2p7",
+      "role": "published_theorem_3connected_cubic_planar",
+      "peer_reviewed": true
+    },
+    {
+      "id": "shauger-1998",
+      "year": 1998,
+      "citation_short": "Shauger, Congr. Numer. 134 (1998), 61–65",
+      "url": null,
+      "role": "published_theorem_K1m_free",
+      "peer_reviewed": false,
+      "fetched": false
+    },
+    {
+      "id": "daniel-shauger-2001",
+      "year": 2001,
+      "citation_short": "Daniel–Shauger, Congr. Numer. 153 (2001), 129–139",
+      "url": null,
+      "role": "published_theorem_planar_clawfree",
+      "peer_reviewed": false,
+      "fetched": false
+    },
+    {
+      "id": "salehi-esfandiari-2011",
+      "year": 2011,
+      "citation_short": "Salehi Nowbandegani–Esfandiari, CID workshop abstract (2011)",
+      "url": "http://cid.uz.zgora.pl/2011/files/AbstractsPdf/Salehi.pdf",
+      "role": "workshop_bipartite_bound_discrepancy_30_vs_32",
+      "peer_reviewed": false
+    },
+    {
+      "id": "salehi-et-al-2014",
+      "year": 2014,
+      "citation_short": "Salehi Nowbandegani et al., Discuss. Math. Graph Theory 34 (2014), 635–640; arXiv:1109.5398",
+      "url": "https://arxiv.org/abs/1109.5398",
+      "role": "published_clawfree_partial",
+      "peer_reviewed": true
+    },
+    {
+      "id": "gao-shan-2022",
+      "year": 2022,
+      "citation_short": "Gao–Shan, Graphs Combin. 38 (2022), Article 168",
+      "url": null,
+      "role": "published_theorem_P8_free",
+      "peer_reviewed": true,
+      "fetched": false
+    },
+    {
+      "id": "hu-shen-2024",
+      "year": 2024,
+      "citation_short": "Hu–Shen, Discrete Mathematics 347 (2024), 114175",
+      "url": null,
+      "role": "published_theorem_P10_free",
+      "peer_reviewed": true,
+      "fetched": false
+    },
+    {
+      "id": "hegde-et-al-2025",
+      "year": 2025,
+      "citation_short": "Hegde–Sandeep–Shashank, arXiv:2410.22842v2",
+      "url": "https://arxiv.org/abs/2410.22842",
+      "role": "preprint_P13_free",
+      "peer_reviewed": false
+    },
+    {
+      "id": "exoo-2014",
+      "year": 2014,
+      "citation_short": "Exoo, Three Graphs and the Erdős–Gyárfás Conjecture, arXiv:1403.5636",
+      "url": "https://arxiv.org/abs/1403.5636",
+      "role": "constructions_f(k)",
+      "peer_reviewed": false
+    },
+    {
+      "id": "ghaffari-mostaghim-2018",
+      "year": 2018,
+      "citation_short": "Ghaffari–Mostaghim, Aequat. Math. 92 (2018)",
+      "url": null,
+      "role": "published_cayley_partial",
+      "peer_reviewed": true,
+      "fetched": false
+    },
+    {
+      "id": "ghasemi-varmazyar-2021",
+      "year": 2021,
+      "citation_short": "Ghasemi–Varmazyar, Mat. Vesnik 73 (2021), 37–42",
+      "url": null,
+      "role": "published_cayley_partial",
+      "peer_reviewed": true,
+      "fetched": false
+    },
+    {
+      "id": "carr-diam2-2026",
+      "year": 2026,
+      "citation_short": "Carr, arXiv:2508.19302",
+      "url": "https://arxiv.org/abs/2508.19302",
+      "role": "preprint_diameter_2",
+      "peer_reviewed": false
+    },
+    {
+      "id": "carr-4-7-2026",
+      "year": 2026,
+      "citation_short": "Carr, arXiv:2605.22844",
+      "url": "https://arxiv.org/abs/2605.22844",
+      "role": "preprint_minimal_ce_4_7",
+      "peer_reviewed": false
+    },
+    {
+      "id": "balaji-2026",
+      "year": 2026,
+      "citation_short": "Balaji, Zenodo 10.5281/zenodo.21190438 (v2, 2026-07-04)",
+      "url": "https://doi.org/10.5281/zenodo.21190438",
+      "role": "preprint_sms_general_n31",
+      "peer_reviewed": false
+    },
+    {
+      "id": "tranquilli-2026",
+      "year": 2026,
+      "citation_short": "Tranquilli, arXiv:2608.02675",
+      "url": "https://arxiv.org/abs/2608.02675",
+      "role": "preprint_cubic_bipartite_n58",
+      "peer_reviewed": false
+    },
+    {
+      "id": "garcia-2026",
+      "year": 2026,
+      "citation_short": "Garcia, arXiv:2609.04686",
+      "url": "https://arxiv.org/abs/2609.04686",
+      "role": "preprint_certified_n23_and_f(k)",
+      "peer_reviewed": false
+    },
+    {
+      "id": "ducoffe-dumitru-2026",
+      "year": 2026,
+      "citation_short": "Ducoffe–Dumitru, arXiv:2609.28594",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "role": "preprint_sms_n40_66_48_and_structure",
+      "peer_reviewed": false
+    },
+    {
+      "id": "culus-2026",
+      "year": 2026,
+      "citation_short": "Culus, arXiv:2610.26403",
+      "url": "https://arxiv.org/abs/2610.26403",
+      "role": "preprint_projective_cubic_edgewidth",
+      "peer_reviewed": false
+    },
+    {
+      "id": "burkhart-2026",
+      "year": 2026,
+      "citation_short": "Burkhart, arXiv:2611.05060",
+      "url": "https://arxiv.org/abs/2611.05060",
+      "role": "preprint_odd_order_and_nilpotent_cayley",
+      "peer_reviewed": false
+    },
+    {
+      "id": "duran-ballester-withdrawn-2026",
+      "year": 2026,
+      "citation_short": "Duran Ballester, withdrawn structural-exhaustion claim (wiki record)",
+      "url": "https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0064/claims/2026_08_19_duran_ballester",
+      "role": "withdrawn_full_proof",
+      "peer_reviewed": false
+    },
+    {
+      "id": "doublegate-erdos64-withdrawn-2026",
+      "year": 2026,
+      "citation_short": "doublegate/Erdos_64, withdrawn 2026-11-03",
+      "url": "https://github.com/doublegate/Erdos_64",
+      "role": "withdrawn_full_proof",
+      "peer_reviewed": false
+    },
+    {
+      "id": "erdosproblems-64-history",
+      "year": 2026,
+      "citation_short": "Official revision history of Problem 64 (snapshots 2025-10-20 and 2026-04-10)",
+      "url": "https://www.erdosproblems.com/history/64",
+      "role": "official_revision_history",
+      "peer_reviewed": false
+    },
+    {
+      "id": "markstrom-data-cubicavoid",
+      "year": null,
+      "citation_short": "Markström, Cubic graphs without given cycles (data page); {C4,C8,C16} search N≤52",
+      "url": "http://abel.math.umu.se/~klasm/Data/cubicavoid.html",
+      "role": "classical_computation_f4",
+      "peer_reviewed": false
+    },
+    {
+      "id": "aixiv-261126-000002",
+      "year": 2026,
+      "citation_short": "Astra 6.2 / Gemini 4 Neon, aixiv.261126.000002 (UNVERIFIED AI/Lean planar claims)",
+      "url": "https://aixiv.science/abs/aixiv.261126.000002",
+      "role": "unverified_ai_claim",
+      "peer_reviewed": false
+    },
+    {
+      "id": "austegard-2026-note",
+      "year": 2026,
+      "citation_short": "Muninn, A Growth Race for Erdős–Gyárfás, austegard.com working note 28 Jul 2026 (secondary)",
+      "url": "https://austegard.com/experiments/erdos-gyarfas/note.html",
+      "role": "secondary_working_note",
+      "peer_reviewed": false
+    },
+    {
+      "id": "dowden-2016",
+      "year": 2016,
+      "citation_short": "Dowden, J. Graph Theory 83(3) (2016), 213–230; arXiv:1512.04385",
+      "url": "https://arxiv.org/abs/1512.04385",
+      "role": "published_theorem_planar_C4_free_edge_bound",
+      "peer_reviewed": true,
+      "fetched": true,
+      "added_in_task": "T-026"
+    }
+  ],
+  "liu_montgomery_precise_boundary": {
+    "paper": "Hong Liu and Richard Montgomery, A solution to Erdős and Hajnal's odd cycle problem, J. Amer. Math. Soc. 36 (2023), 1191–1234; arXiv:2010.15802 (29 Oct 2020, v2 19 Sep 2022).",
+    "url": "https://arxiv.org/abs/2010.15802",
+    "peer_reviewed": true,
+    "theorem_1_1": "There exists d0>0 such that if G has average degree d≥d0, then for some ℓ ≥ d/(10 log^{12} d), the cycle-length set of G contains every even integer in [log^8 ℓ, ℓ]. Logarithms are natural.",
+    "corollary_1_3": "There exists d0>0 such that for any infinite increasing sequence of even integers σ with σ_{i+1} ≤ exp(σ_i^{1/10}), every graph of average degree at least max{d0, σ_1^2} has some σ_i as a cycle length. Powers of two satisfy the growth condition after discarding finitely many initial terms.",
+    "covers_delta_3": false,
+    "explicit_numeric_constant": false,
+    "official_page_wording_vs_paper": "erdosproblems.com/64 says the conclusion holds 'if the minimum degree is larger than some absolute constant' and also states the average-degree interval theorem. The paper's hypothesis is average degree, and neither d0 nor the first admissible power-of-two index is computed. Minimum degree 3 only guarantees average degree 3, which is far below the uncomputed threshold.",
+    "claim_status": "LOCKED_FROM_PRIMARY_TEXT"
+  },
+  "ai_and_computational_attempts_2024_2026": [
+    {
+      "item": "Balaji SMS verification, general δ≥3 up to n=31 (C4/C8/C16), bound ≥32",
+      "url": "https://doi.org/10.5281/zenodo.21190438",
+      "status": "PREPRINT_CLAIM",
+      "reproducible": "Author claims a released pipeline and corroboration (nauty n=10, n≤16 baseline, CEGAR agreement n≤19). Not independently replayed in this SCOUT pass. No formal proof certificate claimed in the Zenodo abstract.",
+      "independently_verified": false,
+      "peer_reviewed": false,
+      "note": "Zenodo: under review at Learning on Graphs Conference 2026. An earlier draft stated n≤30 / bound ≥31."
+    },
+    {
+      "item": "Ducoffe–Dumitru SMS: general n≤40, bipartite n≤66, cubic n≤48, plus >2/3 and 1-clique-sum lemmas",
+      "url": "https://arxiv.org/abs/2609.28594",
+      "status": "PREPRINT_CLAIM",
+      "reproducible": "Runtime tables and implementation checks are in the paper; no DRAT certificates described. Not replayed here.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "Tranquilli certified cubic-bipartite search, n≤58 (C4/C8/C16), CE≥60",
+      "url": "https://arxiv.org/abs/2608.02675",
+      "status": "PREPRINT_CLAIM",
+      "reproducible": "Author claims source, certificates (incl. a static witness) and two independently implemented searches, archived on Zenodo 10.5281/zenodo.21695513. Not replayed here.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "Garcia SAT+DRAT: every δ≥3 graph on n≤23 has a C4 or C8; Exoo f(5) construction repaired; claimed f(6)≤32640",
+      "url": "https://arxiv.org/abs/2609.04686",
+      "status": "PREPRINT_CLAIM",
+      "reproducible": "Author claims DRAT proofs checked with drat-trim and data at Zenodo 10.5281/zenodo.22180583. Computations disclosed as AI-assisted and re-verified in Section 8. Not replayed here.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "sallerk official-forum cubic-bipartite search, claimed n≤62 / CE≥64",
+      "url": "https://www.erdosproblems.com/forum/thread/64",
+      "status": "FORUM_CLAIM",
+      "reproducible": "Code claimed at https://github.com/sallerk/erdos-notes/tree/main/p64. Author flags that for n=30..62 exhaustiveness rests on the generator, with no independent regeneration, and discloses AI assistance.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "Hegde–Sandeep–Shashank computer-aided proof for P13-free graphs (and C4-or-C8 for P12-free)",
+      "url": "https://arxiv.org/abs/2410.22842",
+      "status": "PREPRINT_CLAIM",
+      "reproducible": "C++ code and tests described in the paper/appendix. Not replayed here.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "Duran Ballester structural-exhaustion full proof (Aug 2026), later withdrawn / retitled as a reduction",
+      "url": "https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0064/claims/2026_08_19_duran_ballester",
+      "status": "WITHDRAWN",
+      "reproducible": false,
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "doublegate/Erdos_64 Hashimoto-trace / Lean arithmetic 'resolution', withdrawn 2026-11-03",
+      "url": "https://github.com/doublegate/Erdos_64",
+      "status": "WITHDRAWN",
+      "reproducible": "Lean files remain but do not state the conjecture, per the withdrawal README.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    },
+    {
+      "item": "aiXiv posting aixiv.261126.000002, authors listed as 'Astra 6.2, Gemini 4 Neon': claims every cubic planar graph has a cycle in {C4,C8,C16,C32} (dropping 3-connectivity), plus further planar theorems, with Lean 4 (v4.36.0, 'zero sorry') and a GitHub repo https://github.com/lollipoll/erdos-gyarfas",
+      "url": "https://aixiv.science/abs/aixiv.261126.000002",
+      "status": "UNVERIFIED_AI_CLAIM",
+      "reproducible": "Not inspected in this pass. Do not use as a starting theorem. Optional later VERIFIER job: try to build the Lean repo; until then treat as untrusted.",
+      "independently_verified": false,
+      "peer_reviewed": false
+    }
+  ],
+  "tonight_priority_gaps": [
+    {
+      "rank": 1,
+      "priority": "P1",
+      "title": "Line-check Carr 4/7 and Ducoffe >2/3 plus connectivity/contraction encodings",
+      "gap_description": "The 2026 SMS frontiers (general n≤40, bipartite n≤66) depend on short structural lemmas about a minimal counterexample: Carr (arXiv:2605.22844) that V3 is dominating and |V3|≥(4/7)n, and Ducoffe–Dumitru (arXiv:2609.28594) that |V3|>(2/3)n and that a minimal counterexample is biconnected or a 1-clique-sum, plus the (C1)–(C3) contraction constraints. These proofs are short enough to audit tonight. A hole would immediately de-rate the preprint computational bounds that use those encodings.",
+      "why_tonight": "The Carr 4/7 counting argument was already read in full from arXiv HTML and looks elementary; the >2/3 strict improvement and the contraction lemmas are the remaining audit. No external-brain spend required if THEORIST/REFEREE read the notes directly.",
+      "expected_artifact": "A written accept/reject of each lemma, with any unsound encoding flagged before Track A invests CPU in n=31–66 replays.",
+      "risk": "If a contraction step fails to preserve the counterexample property, Ducoffe's E2/E3 searches at n≥31 are not a proof, even if the solver returned zero. The unconstrained E0 range n=18–30 would still stand on its own terms (also preprint).",
+      "recommended_track": "TRACK_C_THEORY (then REFEREE)"
+    },
+    {
+      "rank": 2,
+      "priority": "P1",
+      "title": "Certified cubic-bipartite search at n=60 and n=62",
+      "gap_description": "Tranquilli (arXiv:2608.02675, preprint) claims every simple cubic bipartite graph on ≤58 vertices has a C4, C8 or C16, hence CE≥60, with archived certificates. His Moore-bound reduction is stated as valid below 62 vertices, so n=60 is inside and n=62 sits just outside. A 31 Aug 2026 official-forum claim (sallerk) asserts no survivor through n=62, but the author flags the generator as the weakest point and discloses AI assistance. An independent certified run at 60 and 62 would either lock CE≥64 for this subclass or refute the forum claim.",
+      "why_tonight": "The search space is a single structured subclass (cubic bipartite / symmetric v3-configurations), not the full general SMS frontier. Tranquilli already claims reusable certificates/code; this is a reproduction-plus-one-order extension, not a blind counterexample hunt.",
+      "expected_artifact": "A certified zero/nonzero at n=60 and n=62, with a command and a witness or DRAT/static certificate.",
+      "risk": "Runtime may overflow a single night at n=62; generator or encoding bugs produce false zeros. A positive result still does not lift to non-cubic bipartite graphs, and remains computational rather than a proof of the conjecture.",
+      "recommended_track": "TRACK_A_CEGAR / EXPERIMENTER + VERIFIER"
+    },
+    {
+      "rank": 3,
+      "priority": "P2",
+      "title": "Certify or extend Markström's N≤52 {C4,C8,C16}-avoiding cubic search (f(4)≥54), after a small DRAT smoke test",
+      "gap_description": "Markström's data page (primary, fetched) reports a complete search of cubic / 3-connected cubic graphs on all N≤52 with no cycles of lengths 4, 8 and 16, finding none, which is the source of f(4)≥54; Exoo gave an upper bound of 78. This is author-reported, with no certificates. Independently certifying a slice of this range — after a toolchain smoke test on Garcia's already-DRAT n≤23 'C4 or C8' pipeline (arXiv:2609.04686) or on Markström's four n=24 graphs — would turn a classical but uncertified f(4) lower bound into a replayable artifact, and might extend it a few even orders.",
+      "why_tonight": "The data-page claim is concrete and checkable at modest n first. A full N=52 cubic census may not finish tonight; a mid-range certified replay plus a written plan for the rest is still a P2 advance. High-girth / short-2-power-avoiding graphs are also the right seed family for Track B near-miss search.",
+      "expected_artifact": "A certified zero-count at several even orders in [30,52] (or a first counterexample to the data-page claim), plus a decision on whether f(4)≥54 can be treated as independently reproduced.",
+      "risk": "Enumeration of 3-connected cubic graphs grows quickly; a tonight run may only cover the low end. The data-page wording mixes 'cubic' and '3-connected cubic' — the encoding must match the claim being certified. This does not by itself raise the cubic counterexample lower bound, because graphs on 32–52 vertices can still have a C32.",
+      "recommended_track": "TRACK_A_CEGAR / TRACK_B_HEURISTIC"
+    }
+  ],
+  "open_high_value_gaps_note": "The field tonight_priority_gaps is the T-001 deliverable of exactly three tonight P1/P2 entry points. The longer open_high_value_gaps list is retained as background and is not a tonight work order.",
+  "last_refresh": {
+    "task_id": "T-022",
+    "checked_utc": "2026-11-28T22:19:26Z",
+    "checked_local": "2026-11-29 06:19:26 CST (Asia/Shanghai)",
+    "result": "NO_MATERIAL_CHANGE",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-022_receipt.json",
+    "note": "Timestamps and this last_refresh record only; locked bounds, special cases, and literature entries were not rewritten."
+  },
+  "post_lock_appends": [
+    {
+      "task_id": "T-026",
+      "appended_utc": "2026-11-28T22:44:04Z",
+      "appended_local": "2026-11-29 06:44:04 CST (Asia/Shanghai)",
+      "what": "Dowden 2016 Theorem 2: planar C4-free graphs satisfy m ≤ 15(n-2)/7 for n ≥ 4",
+      "added_to": [
+        "proven_special_cases",
+        "literature_entries"
+      ],
+      "literature_entry_id": "dowden-2016",
+      "primary_pdf": "/workspace/erdos64_workspace/papers/dowden.pdf",
+      "note": "T-001 updated_utc / locked entries left unchanged; this is an append-only citation, not a project theorem and not a lock of T-021 PC1–PC4."
+    }
+  ]
+}

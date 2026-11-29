@@ -1,0 +1,60 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-034",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T01:56:27Z",
+  "timestamp_asia_shanghai": "2026-11-29 09:56:27 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-034",
+  "continues": "T-032",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0,
+  "timeout_min": 30,
+  "goal": "Independent hash check of the T-032 note, selftest, brain output, and unmodified T-016/T-018 originals, plus an independent rerun of the T-032 self-test. Consistency only, not a lemma PASS. Do not call the external brain. Do not touch T-020/T-011/T-012.",
+  "inputs": {
+    "patched_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_dd_residuals.md",
+    "patched_sha256": "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e",
+    "selftest": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py",
+    "selftest_sha256": "fdc1e3dd44a166c976c9547671e8a7d3fcfc4a6a81dfdf655174811b5056eed9",
+    "t032_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-032_receipt.json",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T032_gpt62sol_high_out.md",
+    "brain_sha256": "9556af1461d1c2b0b921a6f278a10d33b410ac1bb8e2b0e19e97b23d102b84dc",
+    "t016": "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "t016_sha256": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+    "t018": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "t018_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd"
+  },
+  "orch_intake": {
+    "at_cst": "2026-11-29 09:56:27",
+    "orch_selftest_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py",
+    "orch_selftest_result": "ALL_ASSERTIONS_PASSED on NetworkX 3.7",
+    "orch_selftest_exit": 0,
+    "networkx_version": "3.7",
+    "note": "ORCH run is not the independent check. Your rerun is."
+  },
+  "acceptance_criteria": [
+    "Independently recompute SHA-256 and confirm: T-032 note 90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e; selftest fdc1e3dd44a166c976c9547671e8a7d3fcfc4a6a81dfdf655174811b5056eed9; brain out 9556af1461d1c2b0b921a6f278a10d33b410ac1bb8e2b0e19e97b23d102b84dc; T-016 4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c; T-018 046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd. T-016 and T-018 must still be in place and unmodified.",
+    "Independently rerun /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py. Record the exact command, exit code, NetworkX version, and whether ALL_ASSERTIONS_PASSED. ORCH already obtained ALL_ASSERTIONS_PASSED, exit 0, NetworkX 3.7; your rerun is the independent check.",
+    "Self-tests are consistency checks only. Do not treat ALL_ASSERTIONS_PASSED as a lemma PASS, and do not write Theorem 2.3 or Theorem 2.5 into verified_results.",
+    "This task does not replace T-033. REFEREE T-033 is the mathematical line-check. Do not issue a mathematical ACCEPT or a promotion.",
+    "Confirm T-020 / T-011 / T-012 were not modified by T-032 (do not kill T-020; do not start a second n=60 or n=62). Do not call the external brain. Never read .env.secret.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_VER_T-034_t032_selftest.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-034_receipt.json."
+  ],
+  "forbidden": [
+    "No external-brain call",
+    "No lemma PASS or promotion of Theorem 2.3 / Theorem 2.5",
+    "No encoding into T-020 / n=60",
+    "No modification of T-020, T-011, T-012, the gold verifier, or the pinned encoder",
+    "Do not treat a TIMEOUT/kill of T-020 as UNSAT",
+    "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_VER_T-034_t032_selftest.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-034_receipt.json"
+  }
+}

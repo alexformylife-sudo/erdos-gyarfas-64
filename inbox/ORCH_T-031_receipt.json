@@ -1,0 +1,136 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VERIFIER-T-031-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T23:21:09Z",
+  "timestamp_asia_shanghai": "2026-11-29 07:21:09 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-031",
+  "continues": "T-020",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立确认：07:06 CST 云电脑刷新后 T-011 PID 753859/753862 已死，无 n60_result.json，无认证候选，应记为 TIMEOUT/INCONCLUSIVE，绝不是 UNSAT，也不是界。venv 重建后四份 pinned 哈希未变；黄金验证器自测独立重跑为 SELF-TEST PASSED。T-020 于 07:12:08 CST 在 T-011 结束后启动，本任务未杀、未发信号干扰 PID 11428/11450。本 PASS 不是引理通过，也不是提交下界。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R06_VER_T-031_box_refresh_t020.md",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/T011_BOX_REFRESH_TERMINATION_HB042.json",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_start.json",
+    "/workspace/erdos64_workspace/verifiers/t031_repro/gold_self_test.log",
+    "/workspace/erdos64_workspace/verifiers/t031_repro/independent_box_refresh_audit.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-031_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-031 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "target_artifact_id": "code/runs/T-008_n60_scaffold/logs/T011_BOX_REFRESH_TERMINATION_HB042.json",
+    "t011_classification": "TIMEOUT_INCONCLUSIVE",
+    "t011_classified_as_unsat": false,
+    "t011_classified_as_bound": false,
+    "authorization_n60_n62": "N60_RESUME_ALREADY_LAUNCHED_AS_T-020_N62_DENIED",
+    "n60_n62_started_by_this_task": false,
+    "resume_signaled_or_killed_by_this_task": false,
+    "t011_n60_pids_dead": [
+      753859,
+      753862
+    ],
+    "t012_pids_dead_not_restarted": [
+      769199,
+      769202
+    ],
+    "t020_left_running": true,
+    "t020_pids_at_end": [
+      11428,
+      11450
+    ],
+    "gold_verifier_modified": false,
+    "pinned_encoder_modified": false,
+    "live_t011_auth_content_hash_unchanged": true,
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "resume_auth_sha256": "6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce",
+    "gold_sha256_current": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "required_live_sha256_ok": true,
+    "n60_result_present": false,
+    "certified_candidate_present": false,
+    "t011_gold_graph_count": 8689,
+    "t020_preloaded_blocking_clauses": 8689,
+    "reconstruction_bit_identical": false,
+    "reconstruction_existence_lossless": true,
+    "box_boot_cst": "2026-11-29 07:06:12",
+    "t020_started_cst": "2026-11-29 07:12:08",
+    "venv_python": "3.13.5",
+    "pysat": "1.9.dev25",
+    "networkx": "3.7",
+    "gold_self_test": "SELF-TEST PASSED",
+    "gold_self_test_exit_code": 0,
+    "report_path": "/workspace/erdos64_workspace/reports/R06_VER_T-031_box_refresh_t020.md",
+    "report_sha256": "9a1a89a82f0f4125bb17aaf3c51b92646bcc75b1bcd99e16fdb40eec65dc9339",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "audit_json_path": "/workspace/erdos64_workspace/verifiers/t031_repro/independent_box_refresh_audit.json",
+    "audit_json_sha256": "7fe8c5cad09b312e279a418e0a9ea2a67b6a682dac2f4fc111ac67cfffdfff63",
+    "selftest_log_path": "/workspace/erdos64_workspace/verifiers/t031_repro/gold_self_test.log",
+    "selftest_log_sha256": "a38114214f51f906fe396a9e4c3f77e22969eb549f5e87d8244eae28abcf73fe",
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "measured_at_utc": "2026-11-28T23:21:09Z",
+    "measured_at_asia_shanghai": "2026-11-29 07:21:09 CST",
+    "checklist_results": {
+      "t011_pids_dead": {
+        "ok": "TRUE",
+        "evidence": "ps -p 753859,753862 empty at 2026-11-29 07:17:26 CST and again at 07:19:50 CST. Box boot 2026-11-29 07:06:12 CST (who -b; PID 1 lstart). No run_n60_scaffolded or T-011 _n60_child.py in the process table."
+      },
+      "n60_result_absent_no_certified_candidate": {
+        "ok": "TRUE",
+        "evidence": "work/n60_result.json and n60_wrapper_result.json absent. T-011 work has 8689 _gold_graph_*.json and empty child logs. No n=60 freeze/SAT_CERTIFIED file under candidates/ (only pre-existing T-012 literature graphs). Official 07:12:11 reconstruction summary: certified_candidates=[], n60_result_present=false."
+      },
+      "classification_timeout_inconclusive_never_unsat": {
+        "ok": "TRUE",
+        "evidence": "Process death in the 07:06 box refresh with no solver result is TIMEOUT/INCONCLUSIVE. Not rewritten as UNSAT and not treated as a bound. treated_timeout_as_unsat remains false in the T-020 start record and reconstruction summary."
+      },
+      "pinned_sha256_unchanged_after_venv_rebuild": {
+        "ok": "TRUE",
+        "evidence": "Independently rehashed four pinned files; all match required_live_sha256. Live T-011 AUTHORIZATION_FROM_ORCH.json content sha256 still 96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df; AUTHORIZATION_FOR_RESUME.json still 6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce. mtime/inode were reset by the refresh mtime cluster around 07:06; that is not a content overwrite. venv python 3.13.5, pysat 1.9.dev25, networkx 3.7."
+      },
+      "gold_self_test_independently_rerun": {
+        "ok": "TRUE",
+        "evidence": "Command /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test at 2026-11-29 07:19:09 CST; exit 0; SELF-TEST PASSED; 22 PASS / 0 FAIL; Petersen C8 witness [0, 1, 2, 3, 4, 9, 7, 5] from both algorithms; C5/C6 rejected for delta<3; loops and multiedges rejected. Verifier sha256 unchanged. Log sha256 a38114214f51f906fe396a9e4c3f77e22969eb549f5e87d8244eae28abcf73fe."
+      },
+      "t020_launched_only_after_t011_death_and_guards": {
+        "ok": "TRUE",
+        "evidence": "T-020 runner 11428 started 07:12:08 CST, about six minutes after the 07:06:12 boot, after T-011 death. launch_n60_resume.sh runs --dry-check-auth then --dry-guards under set -e before nohup; the runner also refuses before reconstruct/solve if ok_to_launch is false. Reconstruction of 8689 clauses and child 11450 at 07:12:10 show the launch path proceeded. Pre-launch conditions independently confirmed: T-011 dead, no n60_result, no certified candidate, no recorded UNSAT, remaining budget to 10:00 CST far above 120s (capped at 9000s), hashes matched. Official 07:12 --dry-guards stdout was not saved as a separate JSON; this task did not re-run --dry-guards against the live T-020."
+      },
+      "t020_not_killed_t011_t012_not_restarted_no_n62_g450": {
+        "ok": "TRUE",
+        "evidence": "Used only read-only ps; no signals sent to 11428/11450, which were still alive at 07:19:50 CST. Did not restart T-011 or T-012, did not start n=62 or g450 or a second n=60, did not call the external brain, did not edit the gold verifier or pinned encoder, did not use --emergency, did not read .env.secret."
+      },
+      "not_a_lemma_pass_and_not_a_bound": {
+        "ok": "TRUE",
+        "evidence": "lemma_verdict=NONE, submitted_bound=False, claim_level=EMPIRICAL_OBSERVATION. T-011 TIMEOUT/INCONCLUSIVE and the still-running T-020 resume are not a certified UNSAT and not a submitted n=60 bound."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "residual_notes": [
+      "Official 07:12 --dry-guards stdout was not saved as a durable JSON artifact; confirmation is from boot time, launch-script/runner guard logic, the 07:12 launch timeline, and the independently rechecked pre-launch conditions. This task did not re-run --dry-guards while T-020 was live.",
+      "Because n60_result.json was never written, the 8689 preloaded blocking clauses are existence-sound reconstructions from _gold_graph_*.json, not a bit-identical copy of the in-memory T-011 clause set.",
+      "The default --self-test log path verifiers/self_test_log.txt was overwritten by this independent rerun (identical to verifiers/t031_repro/gold_self_test.log). The verifier source hash is unchanged. The official T-007 self-test log verifiers/t007_self_test_after_timeout_patch.log was not touched.",
+      "File mtimes and inodes were reset by the 07:06 refresh; content hashes are the integrity signal.",
+      "T-012 g420 was interrupted with no result file and was not restarted. That is INCONCLUSIVE for g420, not an exclusion and not a counterexample."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "保持 T-011 分类为 TIMEOUT/INCONCLUSIVE，不得写成 UNSAT 或提交下界。让已启动的 T-020（PID 11428/11450）继续跑到 hard_end 或自行写出结果；不要杀它，不要重启 T-011/T-012，不要启动 n=62 或 g450。若出现 SAT_CERTIFIED_CANDIDATE 则冻结并按 P0 升级。T-020 的 TIMEOUT/杀进程同样不得写成 UNSAT。"
+}

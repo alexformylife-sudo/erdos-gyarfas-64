@@ -1,0 +1,57 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R04-THEO-T-016-RECEIPT",
+  "round": 4,
+  "timestamp_utc": "2026-11-28T16:44:49Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-016",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已从 Ducoffe–Dumitru 原文补写 Theorem 2.3 证明中偏薄的 q=3 度数清点句，作为候选稿，未锁定为定理，未写入立方/二分受限搜索，未调用外脑，未补写 Theorem 2.5。由已写出的 degree-drop 备注：若 q=3，则每个分支对 c 贡献恰好一个邻点，从而 deg(c)=3，且 c 的每条关联边都是桥，与仍为 ACCEPT_WITH_CAVEATS 的 Corollary 2.2 矛盾。若 REFEREE 接受，则 THM-2-3-Q3-THIN 可被候选地补上，但不自证 PASS。",
+  "artifact_refs": [
+    "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "papers/dd.pdf",
+    "papers/dd.html"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "note": "The missing step is a short integer count from the authors' degree-drop remark; it was written from the primary text. No external-brain call."
+  },
+  "payload": {
+    "theorem": "Ducoffe-Dumitru Theorem 2.3",
+    "source": "arXiv:2609.28594v1, papers/dd.pdf and papers/dd.html",
+    "residual_id": "THM-2-3-Q3-THIN",
+    "degree_drop_remark_pinpoint": "Proof of Theorem 2.3, immediately after introducing C_1,...,C_q: 'By minimality of G, the removal of any component C_j must result in vertex c having degree strictly less than 3. Therefore, q<=3.'",
+    "thin_sentence": "Furthermore, if q=3, then every edge incident to c is a bridge, thus contradicting Corollary 2.2.",
+    "candidate_fill_in": "Write d_j=|N(c) cap C_j| >=1. The degree-drop remark is sum_{i!=j} d_i <=2 for every j. At q=3 this forces each two-term sum to equal 2, hence d_1=d_2=d_3=1 and deg(c)=3. Each of the three incident edges is then the unique edge from c into that component, hence a bridge.",
+    "closes_THM_2_3_Q3_THIN": "CANDIDATE_ONLY — would close the thin write-up residual if REFEREE accepts; no self-PASS, no VERIFIED_LEMMA, Theorem 2.3 not locked.",
+    "residual_issues_not_closed": [
+      "The exclusion of q=3, as written, still uses Corollary 2.2 / Lemma 2.1, hence does not automatically apply to minimal CEs inside the cubic or bipartite class. Do not encode Theorem 2.3 into the running cubic-bipartite n=60 job or any other class-restricted search.",
+      "After q=2, the published 'at least two neighbours in each component' step remains slightly compressed; it is not the residual this task was asked to fill.",
+      "Theorem 2.5 remains GAP (proof omitted); not attempted here.",
+      "Corollary 2.2 remains ACCEPT_WITH_CAVEATS, not locked."
+    ],
+    "self_tests": [
+      "Three K4 blocks plus an apex, one attachment each: q=3, degree-drop holds, deg(c)=3, all three incident edges are bridges.",
+      "Four K4 blocks plus an apex: q=4, degree-drop fails (remaining deg(c)=3), matching q<=3.",
+      "Supplementary: mixed (2,1,1) at q=3 fails the degree-drop; the q=2 shape with two attachments each is 2-edge-connected, so the same remark does not by itself produce bridges when q=2."
+    ],
+    "not_done": [
+      "Did not lock Lemma 2.1 / Cor 2.2 / Thm 2.3, and wrote nothing into verified_results.",
+      "Did not encode the statement into cubic- or bipartite-restricted search, including n=60.",
+      "Did not supply Theorem 2.5, regenerate C1-C4, reopen T-014/T-015, call claude-opus-5-5, or modify T-011/T-012."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R04_THEO_T-016_dd_thm23_q3.md to REFEREE for a line-check of S1 and S3-S4 against the same PDF/HTML, as a fill-in of THM-2-3-Q3-THIN. Keep the claim at CANDIDATE_RESULT. Do not hard-wire Theorem 2.3 into a cubic or bipartite-restricted encoding while that review is pending, and do not touch T-011/T-012."
+}

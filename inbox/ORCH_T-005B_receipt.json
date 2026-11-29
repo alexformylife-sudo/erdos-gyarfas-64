@@ -1,0 +1,213 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-REF-T-005B-RECEIPT",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T16:04:41.186Z",
+  "timestamp_asia_shanghai": "2026-11-29 00:04:41 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-005B",
+  "continues": "T-005",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-005 在禁止外脑的前提下已用本地 PDF 与 T-009 对照完成。C1–C4 均为 PASS_WITH_CAVEATS，均不得写入 verified_results。Carr 4/7 标 GAP（计数偏松）。DD Thm 2.3 ACCEPT（预印本，继承 Lemma 2.1 行文 GAP；等阶与附着度数不是 T-003 的新细化）。Thm 3.7 ACCEPT（仅对一般极小反例的预印本论证）：据此 C4 等号情形为空，须退出一般图编码；严格界不得加入二分搜索。Thm 2.5 GAP（证明被省略）。n≤40/66/48 仍为 PREPRINT_CLAIM。T-009 的 ACCEPT 不是自通过。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-005B_receipt.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-005_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+    "/workspace/erdos64_workspace/papers/carr.pdf",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE — local PDF line-check only. No external-brain call on T-005B.",
+  "external_api_usage": {
+    "calls_made": 0,
+    "successful_calls": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-005B forbade all brain calls, including claude-opus-5-5 retries and a switch to gpt-6.2-sol. None was made. Earlier T-005 EMPTY_CONTENT calls remain in the ledger at $0, origin billing unknown."
+  },
+  "payload": {
+    "verdict": "PASS_WITH_CAVEATS",
+    "target_artifact_id": "R01_THEO_T-003_minimal_ce_conditions_draft",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "report_path": "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "supersedes_incomplete_placeholder": "/workspace/erdos64_workspace/reports/R01_REFEREE_T-005_C1C4_review.md",
+    "earlier_t005_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-005_receipt.json",
+    "promoted_to_verified_results": false,
+    "t009_used_as_self_pass": false,
+    "t006_used_as_lemma_acceptance": false,
+    "per_candidate": {
+      "C1": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S2 edge-deletion is sound for E-minimal CEs. Originality not awarded. Markström 2004 PDF was not re-quoted.",
+        "blocking_issues": [
+          "C1-ATTR"
+        ]
+      },
+      "C2": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S4 close the stated dichotomy, including equal order, d_B(x)=2, and no-bridge via the block-sum count. Equal order and attachment degree are already in DD Theorem 2.3, not new T-003 refinements. Remains a candidate; preprint overlap; contraction-scope caveat for cubic/bipartite-restricted minimality on the DD path.",
+        "blocking_issues": [
+          "C2-PREPRINT"
+        ]
+      },
+      "C3": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S1–S3 are sound pruning inequalities and do not detect C8.",
+        "blocking_issues": [
+          "C3-CITE"
+        ]
+      },
+      "C4": {
+        "verdict": "PASS_WITH_CAVEATS",
+        "reason": "S-steps reach only |V3|>=2n/3 under V-minimality and C1. S1 is not a general delta>=3 fact (K_{3,4} is a non-CE witness; T-006 not used to PASS). If Theorem 3.7 is accepted for general minimal CEs, the equality case is vacuous and must leave general-graph encodings. Do not impose the strict bound on a bipartite-restricted search.",
+        "blocking_issues": [
+          "C4-SCOPE",
+          "C4-EQUALITY-VACUOUS",
+          "C4-BIPARTITE-SCOPE"
+        ]
+      }
+    },
+    "primary_text_verdicts": {
+      "carr_cor_0_1_1_every_vertex_adjacent_to_deg3": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "note": "Same deletion argument as C4 S1; formal text is total domination."
+      },
+      "carr_thm_0_1_four_sevenths": {
+        "verdict": "GAP",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "note": "The inequality is valid under the slack estimate e<=3|V3|, but Cor. 0.1(1) already yields e<=2|V3| and |V3|>=2n/3. Tightness gap, not a false bound. T-009 labelled the same mathematics ACCEPT with a sharpness note; the stricter label here is GAP."
+      },
+      "ducoffe_lemma_2_1": {
+        "verdict": "GAP",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "note": "Write-up omits the same-side-neighbour lift. That case would already be a 2^k-cycle in G, so the claim is likely recoverable, but it is not a clean locked step. T-009 ACCEPT is not adopted."
+      },
+      "ducoffe_prop_3_4_two_thirds": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "note": "Deletion-only; valid for minimal CEs in a monotone class, including bipartite graphs. Same count as C4 S2."
+      },
+      "ducoffe_thm_2_3_one_clique_sum": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED",
+        "note": "Full written list accepted as a preprint argument, inheriting the Lemma 2.1 write-up GAP on the no-bridge step. Equal order and attachment degree 2 are already in the preprint, not new T-003 refinements. Unique cut-vertex, |E(A)|=|E(B)|, cubic neighbours, and 2-degenerate blocks are also written there. Does not automatically apply to cubic- or bipartite-restricted minimal CEs."
+      },
+      "ducoffe_thm_2_5_unique_bridge_in_restricted_classes": {
+        "verdict": "GAP",
+        "lock_status": "PROOF_OMITTED",
+        "quoted_omission": "The proof is very similar to that of Theorem 2.3, and therefore it is omitted.",
+        "note": "Confirmed on p. 3 of papers/dd.pdf. Do not hard-wire."
+      },
+      "ducoffe_thm_3_7_strict_greater_than_two_thirds": {
+        "verdict": "ACCEPT",
+        "lock_status": "PREPRINT_NOT_LOCKED_GENERAL_MINIMAL_CES_ONLY",
+        "note": "Written Lemma 3.5 / Theorem 3.7 arithmetic appears to close for general minimal CEs. If accepted, C4 equality is vacuous and must leave general-graph encodings. Do not impose on a bipartite-restricted search: M' need not stay bipartite, and the paper already excludes (C2) and (C3) from encoding E3. Not a C4 S-step and not locked."
+      },
+      "ducoffe_thm_5_1_computational_bounds": {
+        "verdict": "NOT_JUDGED_AS_THEOREM",
+        "lock_status": "PREPRINT_CLAIM",
+        "note": "n<=40 / bipartite n<=66 / cubic n<=48 were not reproduced and are not accepted as theorems."
+      }
+    },
+    "encoding_instructions": {
+      "may_prepare_as_preprint_candidates": [
+        "C1 / (R1), (R2), and C3 as pruning",
+        "weak |V3|>=2n/3 or (C1) on any monotone class, including bipartite graphs",
+        "(C2) and (C3) from Theorem 3.7 and Lemma 3.5, only for a general-graph (not bipartite-restricted) minimal-CE search, still not locked"
+      ],
+      "must_not_hard_wire": [
+        "T-003 C4 equality case in general-graph encodings (vacuous if Theorem 3.7 is accepted)",
+        "strict >2/3 or (C2)/(C3) in a bipartite-restricted search",
+        "Theorem 2.5 (proof omitted)",
+        "n<=40/66/48 computational claims as theorems",
+        "any 2026 preprint claim into verified_results"
+      ]
+    },
+    "do_not_encode_strict_two_thirds_in_bipartite_search": true,
+    "retire_c4_equality_from_general_graph_encodings": true,
+    "do_not_promote_to_verified_results": true,
+    "approved_statement_wording": {
+      "C1": "In every E-minimal counterexample, V_{>=4} is an independent set, V3 is nonempty, and every edge meets V3. A regular E-minimal counterexample is cubic. This does not force a non-regular counterexample to be cubic. Candidate only; not a theorem.",
+      "C2": "Every V-minimal counterexample is connected and either 2-connected, or the 1-clique-sum of two 2-connected blocks of equal order whose unique shared vertex has degree 2 in each block. In particular it has no bridge. Equal order and attachment degree are already in Ducoffe–Dumitru Theorem 2.3. Candidate only; not a theorem.",
+      "C3": "In every counterexample, the triangle-corrected radius-2 inequality and the factor-2 Moore bound for 2r<g(G) both hold. They may be used as pruning constraints. They do not encode the absence of C8 or C16. Candidate only; not a theorem.",
+      "C4": "In every E-minimal counterexample, |V3|>=2n/3. The bound uses V-minimality to obtain that V3 is a total dominating set, together with C1. It is not asserted for arbitrary graphs of minimum degree at least 3. The T-003 S-steps do not prove a strict inequality. If Ducoffe–Dumitru Theorem 3.7 is used as a preprint candidate for general minimal counterexamples, then |V3|>=2n/3+1, the equality case |V3|=2n/3 does not occur, and that case must not be encoded in a general-graph search. Neither Theorem 3.7 nor the equality analysis may be imposed on a bipartite-restricted search without a class-preserving proof. Candidate only; not a theorem."
+    }
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "C1-ATTR",
+      "severity": "MINOR",
+      "exact_location": "C1 attribution to Markström, Congr. Numer. 171 (2004), §4",
+      "counterexample_or_gap": "Primary PDF could not be re-fetched (HTTP 500 / TLS unexpected EOF).",
+      "required_fix": "If a page-level quote is required, refetch later. Do not award originality."
+    },
+    {
+      "issue_id": "C2-PREPRINT",
+      "severity": "MINOR",
+      "exact_location": "C2 formal statement vs Ducoffe–Dumitru Theorem 2.3",
+      "counterexample_or_gap": "Equal order and attachment degree 2, and further refinements, are already in the preprint. The DD path uses Corollary 2.2 / Lemma 2.1 and does not automatically apply to cubic- or bipartite-restricted minimal CEs.",
+      "required_fix": "Do not list these as new T-003 refinements. Keep C2 at candidate level. Do not automatically impose Theorem 2.3 on a cubic- or bipartite-restricted search."
+    },
+    {
+      "issue_id": "C3-CITE",
+      "severity": "MINOR",
+      "exact_location": "C3 provenance, Alon–Hoory–Linial 2002",
+      "counterexample_or_gap": "S3 is self-contained Moore counting; treating AHL 2002 as a necessary ingredient or as an 8-cycle theorem would be an over-claim.",
+      "required_fix": "Keep the pruning-only, does-not-detect-C8 wording."
+    },
+    {
+      "issue_id": "C4-SCOPE",
+      "severity": "MINOR",
+      "exact_location": "C4 S1 formal statement",
+      "counterexample_or_gap": "K_{3,4} is a non-CE in which S1 fails and |V3|<2n/3. This shows S1 is not a general delta>=3 fact; it does not refute S1 for V-minimal CEs.",
+      "required_fix": "State that S1 and the weak 2/3 bound are for V-minimal / E-minimal counterexamples only."
+    },
+    {
+      "issue_id": "C4-EQUALITY-VACUOUS",
+      "severity": "MAJOR",
+      "exact_location": "T-003 C4 equality case vs Ducoffe–Dumitru Theorem 3.7",
+      "counterexample_or_gap": "If Theorem 3.7 is accepted for general minimal CEs, then ell>=2n/3+1, so |V3|=2n/3 never occurs.",
+      "required_fix": "Retire the C4 equality case from general-graph encodings. Do not hard-wire the perfect-matching / degree-4 / unique-common-neighbour structure as a general-graph constraint."
+    },
+    {
+      "issue_id": "C4-BIPARTITE-SCOPE",
+      "severity": "MAJOR",
+      "exact_location": "Theorem 3.7 / Lemma 3.5 vs a bipartite-restricted search",
+      "counterexample_or_gap": "A delta>=3 subgraph of the auxiliary graph M need not remain bipartite, so it does not contradict minimality inside the bipartite class. The paper already excludes (C2) and (C3) from encoding E3.",
+      "required_fix": "Do not impose the strict bound, or (C3), on a bipartite-restricted search without a class-preserving proof."
+    },
+    {
+      "issue_id": "CARR-4-7-SLACK",
+      "severity": "MINOR",
+      "exact_location": "Carr, arXiv:2605.22844, Theorem 0.1",
+      "counterexample_or_gap": "The 4/7 inequality is valid but slack: Cor. 0.1(1) already upgrades the count to 2/3.",
+      "required_fix": "Record as GAP in tightness. Do not list C4 as Carr's 4/7. Do not lock the preprint."
+    },
+    {
+      "issue_id": "DUCOFFE-LEM-2-1-WRITEUP",
+      "severity": "MAJOR",
+      "exact_location": "Ducoffe–Dumitru, Lemma 2.1",
+      "counterexample_or_gap": "The write-up omits the same-side-neighbour case of the contracted vertex. That case would already be a 2^k-cycle in G. T-009 ACCEPT is not adopted.",
+      "required_fix": "If the contraction lemma is to be used, write the same-side case. Do not lock Lemma 2.1 or Corollary 2.2 until then. C2 does not depend on this path."
+    },
+    {
+      "issue_id": "DUCOFFE-THM-2-5-OMITTED",
+      "severity": "MAJOR",
+      "exact_location": "Ducoffe–Dumitru, Theorem 2.5, papers/dd.pdf p. 3",
+      "counterexample_or_gap": "The proof is omitted.",
+      "required_fix": "Do not hard-wire Theorem 2.5 until a written proof is line-checked."
+    }
+  ],
+  "recommended_next_action": "Do not promote C1–C4 or any 2026 preprint claim into verified_results. Retire the C4 equality case from general-graph encodings. Track A may prepare (C2) and (C3) only for a general-graph search, still as preprint candidates, and must not add the strict bound to a bipartite-restricted search. Do not hard-wire Theorem 2.5 or n<=40/66/48. No further brain call is requested."
+}

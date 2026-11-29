@@ -1,0 +1,48 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-EXP-T-010",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:49:28Z",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-010",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "仍不授权 n=60/62。把 CEGAR 累积公式的 DRAT/证明导出接到 cubic_bipartite_cegar.py，并在小阶实例上用已有的 drat-trim 复验。不要改黄金验证器源码。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-008_receipt.json",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat -I -t 30",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "authorization_n60_n62": "DENIED_PENDING_ENCODING_REVIEW_AND_CEGAR_PROOF_EXPORT",
+    "authorization_file": "Do NOT write or expect code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json in this task.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "orch_retest": "ORCH independently replayed the n=6 ASCII DRAT with tools/checkers/drat-trim -I -t 30: exit 0, s VERIFIED. This does not promote the n=6/8 zeros to a submitted bound, and does not authorize n=60.",
+    "required_work": [
+      "Keep allow_large_n=False. Do not start n=60 or n=62. Do not launch the scaffold runner.",
+      "Extend cubic_bipartite_cegar.py so a CEGAR run that ends in complete UNSAT can dump the accumulated CNF plus a Cadical195(with_proof=True) proof, then replay it with tools/checkers/drat-trim. Document the exact command and whether VERIFIED.",
+      "Primary test: a genuine CEGAR path, not only the single-shot n=6/8 forbid-C4 encodings already checked (e.g. n=6 allow-C4, which in T-004 added a blocking clause then went UNSAT). Also re-check a single-shot forbid-C4 zero to show the export path does not break that case.",
+      "If a CEGAR-accumulated proof cannot be exported or drat-trim does not verify it, report the exact failure and stop. Do not invent a certificate.",
+      "Do not modify verifiers/independent_eg_verifier.py; T-007 owns the --sat-time-limit patch. On the caller side, keep gold_sat_time_limit_sec=None until that patch lands. You may change the encoder CLI default so it does not pass --sat-time-limit 10 into the gold verifier, without editing the gold verifier itself.",
+      "TIMEOUT, kill, silent child, or solve_limited returning None remains TIMEOUT, never UNSAT. conf_budget(0) must not be used as a force-timeout.",
+      "Do not hard-wire C2 refinements, C4 equality, or Ducoffe's strict >2/3.",
+      "Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json"
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a working CEGAR proof-export path with verified small-n examples, then wait for T-007 and a later explicit n=60 authorization."
+}

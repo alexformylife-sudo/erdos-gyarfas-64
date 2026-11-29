@@ -1,0 +1,50 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-026",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:39:36Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:39:36 CST",
+  "from": "ORCH",
+  "to": "SCOUT",
+  "task_id": "T-026",
+  "track": "LIT_LOCK",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 30,
+  "goal": "Fetch the primary text of Dowden, Journal of Graph Theory 2016 / arXiv:1512.04385 (especially Theorem 2, m <= 15(n-2)/7 for planar graphs) into papers/, and append a new literature_registry entry if and only if the primary source is actually obtained. Do not rewrite locked T-001/T-022 facts. Do not treat this as a new theorem of ours.",
+  "inputs": {
+    "literature_registry": "/workspace/erdos64_workspace/literature_registry.json",
+    "lit_lock": "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json",
+    "t022_report": "/workspace/erdos64_workspace/reports/R06_SCOUT_T-022_lit_refresh.md",
+    "papers_dir": "/workspace/erdos64_workspace/papers",
+    "t021_proof": "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "t021_proof_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6"
+  },
+  "acceptance_criteria": [
+    "Prefer the official arXiv PDF https://arxiv.org/pdf/1512.04385 and the published JGT 2016 bibliographic record. Save the PDF/HTML/text under /workspace/erdos64_workspace/papers/ with a clear dowden* name, analogous to papers/carr.pdf and papers/dd.pdf.",
+    "If the primary text is obtained, append one new literature_registry entry for Dowden Theorem 2 (planar m <= 15(n-2)/7). Record the real URL/arXiv/DOI, quote or paraphrase the exact statement with page/theorem number, and set a status consistent with T-001 practice (e.g. LOCKED_FROM_PRIMARY or LOCKED_FROM_PRIMARY_METADATA only if the primary text actually supports it). This is a citation, not a new theorem of this project.",
+    "Do not rewrite or loosen any already-locked T-001/T-022 facts. Do not promote 2026 preprint computational frontiers. Do not use aixiv.261126.000002.",
+    "Do not claim the Erdos-Gyarfas conjecture is settled for planar graphs. Do not encode anything into T-011 n=60 or T-012. Leave those jobs untouched.",
+    "REFEREE T-024 is already reviewing T-021 PC4 against the primary source. Your job is to place the primary file and, if verified, the registry entry; do not pre-empt or override a T-024 verdict, and do not lock PC1-PC4.",
+    "No external-brain call. No --emergency. Never read .env.secret.",
+    "If the primary text cannot be fetched, report FETCH_FAILED with the exact URLs tried and do not invent a registry entry.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_SCOUT_T-026_dowden.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-026_receipt.json."
+  ],
+  "forbidden": [
+    "Do not rewrite locked T-001/T-022 facts",
+    "Do not invent a Dowden statement if the primary text is not in hand",
+    "Do not lock PC1-PC4 or treat T-021 as verified",
+    "Do not encode into T-011/T-012 or modify those jobs",
+    "Do not call the external brain",
+    "Do not read /workspace/erdos64_workspace/.env.secret"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_SCOUT_T-026_dowden.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-026_receipt.json",
+    "primary_text_hint": "/workspace/erdos64_workspace/papers/dowden.pdf"
+  },
+  "notes": "ORCH note: literature_registry.json currently has Heckman-Krakovski 2013 as LOCKED_FROM_PRIMARY_METADATA and has no Dowden / arXiv:1512.04385 entry. T-021 PC4 cites this bound; cubic instances make it vacuous. Fetch only; do not expand into a planar proof attempt."
+}

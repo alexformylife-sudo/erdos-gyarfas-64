@@ -1,0 +1,20 @@
+{
+  "graph_class": "cubic_bipartite",
+  "n": 10,
+  "forbid_c4": true,
+  "sb_pin_n0": false,
+  "seed": 0,
+  "timeout_sec": 20.0,
+  "status": "UNSAT",
+  "solver_status": "UNSAT",
+  "treated_timeout_as_unsat": false,
+  "iterations": 1,
+  "blocking_clauses_added": 0,
+  "models_seen": [],
+  "certified_candidate": null,
+  "wall_time_sec": 0.004032,
+  "base_clauses": 590,
+  "notes": [
+    "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+  ]
+}

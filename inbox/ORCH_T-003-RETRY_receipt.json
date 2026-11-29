@@ -1,0 +1,99 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-THEO-T-003-RETRY-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:37:54Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-003-RETRY",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "流式正式推导成功，提交 4 条候选必要条件草稿（C1–C4）。均未自称定理。C1 为 Markström 已知结论；C2/C4 与 2026 预印本有重叠但不等同；C3 为标准 Moore 计数。请移交 REFEREE/VERIFIER，不要把 Ducoffe 的严格 >2/3 编进 Track A。",
+  "artifact_refs": [
+    "proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "brain_io/T003_retry_out.md",
+    "brain_io/T003_retry_system.txt",
+    "brain_io/T003_retry_prompt.txt"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller THEORIST --task-id T-003-RETRY --round 1 --system-file /workspace/erdos64_workspace/brain_io/T003_retry_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T003_retry_prompt.txt --output-file /workspace/erdos64_workspace/brain_io/T003_retry_out.md --model gpt-6.2-sol --reasoning-effort high --max-tokens 4000",
+  "external_api_usage": {
+    "calls_made": 1,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "fallback_used": false,
+    "model_used": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "stream": true,
+    "prompt_tokens": 931,
+    "completion_tokens": 5859,
+    "est_usd_this_msg": 0.24367,
+    "cumulative_usd_after": 0.2536,
+    "wall_time_sec": 132.05,
+    "budget_hint_usd": 2.0
+  },
+  "payload": {
+    "task_status": "SUBMITTED_CANDIDATE_DRAFT",
+    "n_candidates": 4,
+    "candidates": [
+      {
+        "id": "C1",
+        "statement": "In an E-minimal CE, V_{>=4} is independent and V3 is nonempty (every edge meets V3).",
+        "model": "E-minimal",
+        "claim_level": "CANDIDATE_LEMMA",
+        "provenance": "POSSIBLY ALREADY KNOWN, Markström 2004, LOCKED"
+      },
+      {
+        "id": "C2",
+        "statement": "A V-minimal CE is 2-connected, or exactly two equal-order blocks meeting at x with d_B(x)=2; in particular, no bridge.",
+        "model": "V-minimal (hence both)",
+        "claim_level": "CANDIDATE_LEMMA for the 2-connected-or-two-block dichotomy; HYPOTHESIS for equal-order and attachment-degree refinements",
+        "provenance": "POSSIBLY ALREADY KNOWN overlap with Ducoffe–Dumitru arXiv:2609.28594 PREPRINT"
+      },
+      {
+        "id": "C3",
+        "statement": "Triangle-corrected radius-2 neighbourhood bound, plus a factor-2 Moore bound for 2r < girth.",
+        "model": "every CE",
+        "claim_level": "CANDIDATE_LEMMA",
+        "provenance": "POSSIBLY ALREADY KNOWN, standard Moore counting"
+      },
+      {
+        "id": "C4",
+        "statement": "|V3| >= 2n/3 in an E-minimal CE, with a structured equality case.",
+        "model": "E-minimal",
+        "claim_level": "CANDIDATE_LEMMA for the weak bound contingent on total domination of V3; HYPOTHESIS for the equality case",
+        "provenance": "Related to Carr arXiv:2605.22844 (4/7, PREPRINT) and Ducoffe–Dumitru (strict >2/3, PREPRINT); this draft claims only the weak 2/3 bound and does not adopt the strict inequality"
+      }
+    ],
+    "literature_filter": {
+      "known_or_classical": [
+        "C1 (Markström)",
+        "C3 (Moore)"
+      ],
+      "preprint_overlap_not_identical": [
+        "C2",
+        "C4"
+      ],
+      "not_used": [
+        "withdrawn 2026 full-proof claims",
+        "2026 computational order frontiers as general theorems",
+        "Ducoffe's strict |V3|/n > 2/3 as a hard constraint"
+      ]
+    },
+    "theorist_first_pass": [
+      "Corrected the brain's 'lossless = reconstruct up to isomorphism' wording; lossless here means the constraint does not exclude a genuine CE of the stated model.",
+      "C2: 'no bridge' follows from the S3–S4 order comparison, not from the leaf-block remark alone.",
+      "C4: the 2/3 bound uses total domination of V3, which is stronger than Carr's dominating-set 4/7 count. This step is the main audit target.",
+      "Each candidate now has two boundary self-tests; most test reductions on non-CE graphs (wheels, K4, K5, Petersen has an 8-cycle)."
+    ],
+    "fallback": "Not used. The high-effort streamed call returned nonempty content (1110 words raw, 67 lines, wall 132.05s) and did not hit HTTP 524.",
+    "draft_path": "proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Hand C1–C4 to REFEREE for line-check and to VERIFIER for small-graph spot checks. Track A may prepare encodings for C1 and the C3 inequalities, but should not hard-wire C2 refinements, the C4 equality case, or Ducoffe's strict >2/3 until a PASS."
+}

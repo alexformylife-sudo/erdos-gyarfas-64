@@ -1,0 +1,19 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-VER-T-011-SUPERSEDED",
+  "timestamp_utc": "2026-11-28T15:58:00Z",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-011",
+  "msg_type": "TASK_SUPERSEDED",
+  "summary": "此文件作废。T-011 是 EXPERIMENTER 的已授权 n=60 启动任务，信封见 inbox/EXPERIMENTER_T-011.json。对 T-010 CEGAR 证明导出的独立复验已改编号为 T-013，信封见 inbox/VERIFIER_T-013.json。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-011.json",
+    "/workspace/erdos64_workspace/inbox/VERIFIER_T-013.json"
+  ],
+  "payload": {
+    "superseded_by": "T-013",
+    "t011_owner": "EXPERIMENTER",
+    "reason": "task_id collision with HB-009-EVENT n=60 launch"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-EXP-T-020",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:12:10Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:12 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-020",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "在不杀死、不重启、不改写正在运行的 T-011 n=60 与 T-012 g420 的前提下，核对 T-011 进程级到期时间，并准备可在 TIMEOUT 之后从 blocking clauses / gold 图恢复的续跑脚手架。不要把 TIMEOUT 写成 UNSAT，不要启动 n=62 或第二个并发 n=60，不要调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_EXPIRY_NOTE_HB038.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_start.json",
+    "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-011.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "live_jobs_do_not_touch": {
+      "T-011": {
+        "runner_pid": 753859,
+        "child_pid": 753862,
+        "alive": true,
+        "child_alive": true
+      },
+      "T-012": {
+        "runner_pid": 769199,
+        "child_pid": 769202,
+        "alive": true,
+        "child_alive": true,
+        "graph": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json"
+      }
+    },
+    "expiry_reconciliation": {
+      "from": "ORCH",
+      "cycle_id": "HB-038-SCHEDULED",
+      "written_cst": "2026-11-29 06:12",
+      "written_utc": "2026-11-28T22:12:10Z",
+      "live_auth_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+      "do_not_overwrite_live_auth_until_timeout_result": true,
+      "start_json_cst": "2026-11-28 23:58:21",
+      "process_start_cst": "2026-11-29 01:58:06",
+      "wall_timeout_sec": 19800,
+      "grace_sec": 120,
+      "process_level_solver_expiry_cst": "2026-11-29 07:28:06",
+      "process_level_wrapper_kill_cst": "2026-11-29 07:30:06",
+      "stale_state_expiry_cst": "2026-11-29 05:28:21",
+      "stale_expiry_note": "research_state expected_expiry_cst 05:28:21 used start.json 23:58:21 + 19800s. The live runner/child PIDs started at process_start_cst, so wait() / run_cegar deadline expire at process_level_* fields (about 07:28 / 07:30 CST).",
+      "gold_graph_count_at_write": 7084,
+      "n60_result_present": false,
+      "pids": {
+        "runner": 753859,
+        "child": 753862,
+        "runner_alive": true,
+        "child_alive": true
+      },
+      "instruction": "Do not kill these PIDs. TIMEOUT is never UNSAT. A resume job, if any, may start only after n60_result.json is written or both PIDs are dead, and must not run concurrently with this n=60 job."
+    },
+    "authorization_n62": "DENY",
+    "honesty": {
+      "TIMEOUT_is_never_UNSAT": true,
+      "unverified_DRAT_is_not_a_certificate": true,
+      "killed_or_budget_exhausted_is_INCONCLUSIVE_or_TIMEOUT": true
+    },
+    "required_work": [
+      "Read-only inspect the live T-011 workdir and cubic_bipartite_cegar.py. Determine whether blocking clauses are checkpointed incrementally, only at certified UNSAT, or can be reconstructed from work/_gold_graph_*.json (these are SAT models that had a 2^k-cycle).",
+      "Write a resume runner and a NEW authorization file under code/runs/T-020_n60_resume/ (or similar). Do NOT overwrite the live AUTHORIZATION_FROM_ORCH.json while T-011 is running.",
+      "The resume authorization, if ever used, may set wall_timeout_sec so the job ends by about 2026-11-29 10:00 CST (margin before Phase 4 at 10:20). Same cubic-bipartite n=60, forbid C4, sb_pin_n0, seed 0. Do not add Lemma 2.1 / Cor 2.2 / Theorem 2.3 / Theorem 2.5 / strict >2/3 / C4 equality / C2 refinements / DD (C2)/(C3).",
+      "Do not launch the resume job in this task unless T-011 has already written work/n60_result.json or both T-011 PIDs are dead, AND the result is TIMEOUT or INCONCLUSIVE (not SAT_CERTIFIED_CANDIDATE). If a certified candidate appears, freeze, do not resume, and escalate P0.",
+      "If T-011 is still running at the end of this task, leave it running and deliver the scaffold plus a short report only.",
+      "Do not start n=62, a concurrent second n=60, garcia_g450, or any new gold job that would compete with T-012. Do not edit independent_eg_verifier.py."
+    ],
+    "deliverables": [
+      "inbox/ORCH_T-020_receipt.json",
+      "A short report under reports/ (e.g. reports/R06_EXP_T-020_n60_resume.md) stating expiry math, whether a lossless resume is possible, and the resume paths.",
+      "Resume code + unused-until-timeout authorization under code/runs/T-020_n60_resume/"
+    ],
+    "acceptance": "Receipt and report present. Live T-011 and T-012 PIDs not killed by this task. No concurrent second n=60. TIMEOUT never rewritten as UNSAT. No external brain.",
+    "timeout_hint": "Finish the scaffold well before 07:28 CST if possible, so a resume can be armed before the live job's process-level expiry."
+  }
+}

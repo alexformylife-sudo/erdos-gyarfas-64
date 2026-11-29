@@ -1,0 +1,214 @@
+{
+  "task_id": "T-008",
+  "timestamp_utc": "2026-11-28T15:45:23.946556+00:00",
+  "measured_at_asia_shanghai": "2026-11-28 23:45:23 CST",
+  "python": "/workspace/erdos64_workspace/venv/bin/python",
+  "pysat_note": "Cadical195.solve(self, assumptions=[]) only; with_proof / get_proof / solve_limited / conf_budget / dec_budget exist; interrupt and prop_budget do not.",
+  "n60_n62_started": false,
+  "external_api_usage": {
+    "calls_made": 0,
+    "est_usd_this_msg": 0.0
+  },
+  "drat_trim": {
+    "path": "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+    "present": true,
+    "source_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "compile_cmd": "gcc /tmp/t008_tools/drat-trim/drat-trim.c -std=gnu99 -O2 -o /workspace/erdos64_workspace/tools/checkers/drat-trim"
+  },
+  "api_tests": {
+    "solve_time_limit_kw": {
+      "ok": false,
+      "result": null,
+      "error": "TypeError: Cadical195.solve() got an unexpected keyword argument 'time_limit'",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 73, in caught\n    return {\"ok\": True, \"result\": fn(), \"error\": None}\n                                  ~~^^\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 188, in time_limit_kw\n    return s.solve(time_limit=1)\n           ~~~~~~~^^^^^^^^^^^^^^\nTypeError: Cadical195.solve() got an unexpected keyword argument 'time_limit'\n"
+    },
+    "interrupt": {
+      "ok": false,
+      "result": null,
+      "error": "NotImplementedError: Limited solve is currently unsupported by CaDiCaL.",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 73, in caught\n    return {\"ok\": True, \"result\": fn(), \"error\": None}\n                                  ~~^^\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 197, in interrupt_call\n    s.interrupt()\n    ~~~~~~~~~~~^^\n  File \"/workspace/erdos64_workspace/venv/lib/python3.13/site-packages/pysat/solvers.py\", line 2838, in interrupt\n    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')\nNotImplementedError: Limited solve is currently unsupported by CaDiCaL.\n"
+    },
+    "clear_interrupt": {
+      "ok": false,
+      "result": null,
+      "error": "NotImplementedError: Limited solve is currently unsupported by CaDiCaL.",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 73, in caught\n    return {\"ok\": True, \"result\": fn(), \"error\": None}\n                                  ~~^^\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 207, in clear_int\n    s.clear_interrupt()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/workspace/erdos64_workspace/venv/lib/python3.13/site-packages/pysat/solvers.py\", line 2845, in clear_interrupt\n    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')\nNotImplementedError: Limited solve is currently unsupported by CaDiCaL.\n"
+    },
+    "prop_budget": {
+      "ok": false,
+      "result": null,
+      "error": "NotImplementedError: Limit on propagations is currently unsupported by CaDiCaL.",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 73, in caught\n    return {\"ok\": True, \"result\": fn(), \"error\": None}\n                                  ~~^^\n  File \"/workspace/erdos64_workspace/code/run_t008_proof_smoke.py\", line 217, in prop\n    s.prop_budget(1)\n    ~~~~~~~~~~~~~^^^\n  File \"/workspace/erdos64_workspace/venv/lib/python3.13/site-packages/pysat/solvers.py\", line 2831, in prop_budget\n    raise NotImplementedError('Limit on propagations is currently unsupported by CaDiCaL.')\nNotImplementedError: Limit on propagations is currently unsupported by CaDiCaL.\n"
+    },
+    "php87_full_solve": {
+      "result": false,
+      "solver_status": "UNSAT",
+      "wall_time_sec": 0.035312
+    },
+    "php87_solve_limited_conf_budget_0": {
+      "ok": true,
+      "result": {
+        "raw": false,
+        "solver_status": "UNSAT",
+        "get_status": false,
+        "wall_time_sec": 0.036599,
+        "treated_timeout_as_unsat": false
+      },
+      "error": null
+    },
+    "php87_solve_limited_conf_budget_1": {
+      "ok": true,
+      "result": {
+        "raw": null,
+        "solver_status": "TIMEOUT",
+        "get_status": null,
+        "wall_time_sec": 3.1e-05,
+        "treated_timeout_as_unsat": false
+      },
+      "error": null
+    },
+    "php87_solve_limited_conf_budget_50": {
+      "ok": true,
+      "result": {
+        "raw": null,
+        "solver_status": "TIMEOUT",
+        "get_status": null,
+        "wall_time_sec": 0.000171,
+        "treated_timeout_as_unsat": false
+      },
+      "error": null
+    },
+    "php87_solve_limited_conf_budget_100000": {
+      "ok": true,
+      "result": {
+        "raw": false,
+        "solver_status": "UNSAT",
+        "get_status": false,
+        "wall_time_sec": 0.034486,
+        "treated_timeout_as_unsat": false
+      },
+      "error": null
+    },
+    "recipe": "Cadical195.interrupt() is not implemented in this pysat build. solve_limited() + conf_budget(N) with N>0 works: a None return must be classified TIMEOUT, never UNSAT. conf_budget(0) on PHP(8,7) completed as a full UNSAT in this probe and must not be used as a 'force timeout' setting (0 behaves like unlimited). Wall-clock limits for long jobs should use a process-level timeout (subprocess + kill), also mapped to TIMEOUT."
+  },
+  "proof_smokes": [
+    {
+      "n": 6,
+      "graph_class": "cubic_bipartite",
+      "forbid_c4": true,
+      "sb_pin_n0": false,
+      "n_vars": 9,
+      "n_clauses": 27,
+      "solver_status": "UNSAT",
+      "raw_solve_return": false,
+      "treated_timeout_as_unsat": false,
+      "wall_time_sec": 0.000244,
+      "cnf_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf",
+      "proof_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat",
+      "proof_n_lines": 19,
+      "proof_head": [
+        "d 1 0",
+        "d 4 0",
+        "d 7 0",
+        "d 2 0",
+        "d 5 0",
+        "d 8 0",
+        "d 3 0",
+        "d 6 0"
+      ],
+      "proof_tail": [
+        "d -2 -3 -8 -9 0",
+        "d -4 -5 -7 -8 0",
+        "d -4 -6 -7 -9 0",
+        "d -5 -6 -8 -9 0"
+      ],
+      "drat_check": {
+        "checker": "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+        "attempted": true,
+        "exit_code": 0,
+        "stdout_tail": "\nc parsing input formula with 9 variables and 27 clauses\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 1 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 4 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 7 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 2 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 5 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 8 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 3 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 6 0\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 9 0\n\nc finished parsing\n\nc UNSAT via unit propagation on the input instance\n\nc 5 of 27 clauses in core                            \n\nc 1 of 2 lemmas in core using 5 resolution steps\n\nc 0 RAT lemmas in core; 0 redundant literals in core lemmas\n\ns VERIFIED\n\nc verification time: 0.056 seconds\n",
+        "verified": true,
+        "note": "drat-trim reported VERIFIED",
+        "cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat -I -t 30"
+      },
+      "reproducibility_note": "Cadical195(with_proof=True).solve() then get_proof(); DIMACS from the same clause list."
+    },
+    {
+      "n": 8,
+      "graph_class": "cubic_bipartite",
+      "forbid_c4": true,
+      "sb_pin_n0": false,
+      "n_vars": 64,
+      "n_clauses": 140,
+      "solver_status": "UNSAT",
+      "raw_solve_return": false,
+      "treated_timeout_as_unsat": false,
+      "wall_time_sec": 0.000203,
+      "cnf_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.cnf",
+      "proof_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.drat",
+      "proof_n_lines": 29,
+      "proof_head": [
+        "54 60 0",
+        "-13 60 0",
+        "60 0",
+        "59 0",
+        "-61 0",
+        "34 0",
+        "24 0",
+        "16 6 0"
+      ],
+      "proof_tail": [
+        "-1 0",
+        "37 0",
+        "55 0",
+        "0"
+      ],
+      "drat_check": {
+        "checker": "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+        "attempted": true,
+        "exit_code": 0,
+        "stdout_tail": "\nc parsing input formula with 64 variables and 140 clauses\n\nc finished parsing\n\nc detected empty clause; start verification via backward checking\n\nc 38 of 140 clauses in core                            \n\nc 6 of 29 lemmas in core using 86 resolution steps\n\nc 0 RAT lemmas in core; 0 redundant literals in core lemmas\n\ns VERIFIED\n\nc verification time: 0.081 seconds\n",
+        "verified": true,
+        "note": "drat-trim reported VERIFIED",
+        "cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.cnf /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.drat -I -t 30"
+      },
+      "reproducibility_note": "Cadical195(with_proof=True).solve() then get_proof(); DIMACS from the same clause list."
+    }
+  ],
+  "process_timeout_demo": {
+    "php87_timeout_2s_should_finish": {
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008/_timeout_child.py 8 7",
+      "timeout_sec": 2.0,
+      "wall_time_sec": 0.104055,
+      "returncode": 0,
+      "timed_out": false,
+      "solver_status": "UNSAT",
+      "child_payload": {
+        "solver_status": "UNSAT",
+        "raw": false,
+        "wall_time_sec": 0.05558117901091464
+      },
+      "treated_timeout_as_unsat": false,
+      "stdout_head": "{\"solver_status\": \"UNSAT\", \"raw\": false, \"wall_time_sec\": 0.05558117901091464}\n",
+      "stderr_head": ""
+    },
+    "php12_11_timeout_0.05s_should_expire": {
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008/_timeout_child.py 12 11",
+      "timeout_sec": 0.05,
+      "wall_time_sec": 0.051126,
+      "returncode": null,
+      "timed_out": true,
+      "solver_status": "TIMEOUT",
+      "child_payload": null,
+      "treated_timeout_as_unsat": false,
+      "note": "subprocess.TimeoutExpired after 0.05s; classified TIMEOUT, not UNSAT. TimeoutExpired"
+    },
+    "recipe": "Wrap the solver in a child process. On subprocess.TimeoutExpired, kill the child (Python does this) and record TIMEOUT. Only a clean child exit with an explicit solver_status of SAT or UNSAT is accepted. A killed or silent child is never UNSAT."
+  },
+  "failures": [],
+  "notes": [
+    "C2 refinements, C4-equality, and Ducoffe's strict >2/3 were not added as hard constraints.",
+    "allow_large_n remains False; n=60/62 solving was not started."
+  ],
+  "all_ok": true
+}

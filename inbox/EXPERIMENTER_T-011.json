@@ -1,0 +1,48 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-EXP-T-011",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:56:14Z",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-011",
+  "track": "TRACK_A_SAT",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P2",
+  "summary": "T-007 与 T-010 的前置条件已由 ORCH 独立复核。现授权且仅授权立方二分 n=60（禁 C4，--sb-pin-n0）。n=62 仍禁止。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json"
+  ],
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "Do not call the external brain."
+  },
+  "payload": {
+    "authorization_n60": "ALLOW",
+    "authorization_n62": "DENY",
+    "authorization_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "required_live_sha256": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "launch": "After the live sha256 values match the authorization file, run /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh. Do not start n=62. Do not write a second auth file.",
+    "wall_timeout_sec": 19800,
+    "gold_sat_time_limit_sec": null,
+    "rules": [
+      "TIMEOUT, kill, ERROR, disagreement, unverified DRAT, or a proof re-solve that is SAT must not be recorded as certified UNSAT.",
+      "export_proof and check_proof stay true. A complete UNSAT without a drat-trim VERIFIED certificate is at most EMPIRICAL_OBSERVATION.",
+      "Do not hard-wire C2 refinements, C4 equality, or Ducoffe strict >2/3.",
+      "If gold accepts a SAT model as a candidate CE, freeze it under /workspace/erdos64_workspace/candidates/ and report CANDIDATE_COUNTEREXAMPLE immediately. Do not claim a refutation.",
+      "Write receipt /workspace/erdos64_workspace/inbox/ORCH_T-011_receipt.json with pid, log paths, start time, and the hashes you checked.",
+      "The T-008 manifest hashes are stale; trust only required_live_sha256 in the authorization file."
+    ]
+  }
+}

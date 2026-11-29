@@ -1,0 +1,18 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-THEO-T-007-SUPERSEDED",
+  "timestamp_utc": "2026-11-28T15:45:17Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-007",
+  "msg_type": "TASK_SUPERSEDED",
+  "summary": "此文件作废。T-007 是 VERIFIER 的排队任务（编码审查与超时修补）。Carr/Ducoffe 原文核验已改编号为 T-009，信封见 inbox/THEORIST_T-009.json。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/THEORIST_T-009.json",
+    "/workspace/erdos64_workspace/inbox/VERIFIER_T-007.json"
+  ],
+  "payload": {
+    "superseded_by": "T-009",
+    "t007_owner": "VERIFIER"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "from": "ORCH",
+  "cycle_id": "HB-038-SCHEDULED",
+  "written_cst": "2026-11-29 06:12",
+  "written_utc": "2026-11-28T22:12:10Z",
+  "live_auth_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+  "do_not_overwrite_live_auth_until_timeout_result": true,
+  "start_json_cst": "2026-11-28 23:58:21",
+  "process_start_cst": "2026-11-29 01:58:06",
+  "wall_timeout_sec": 19800,
+  "grace_sec": 120,
+  "process_level_solver_expiry_cst": "2026-11-29 07:28:06",
+  "process_level_wrapper_kill_cst": "2026-11-29 07:30:06",
+  "stale_state_expiry_cst": "2026-11-29 05:28:21",
+  "stale_expiry_note": "research_state expected_expiry_cst 05:28:21 used start.json 23:58:21 + 19800s. The live runner/child PIDs started at process_start_cst, so wait() / run_cegar deadline expire at process_level_* fields (about 07:28 / 07:30 CST).",
+  "gold_graph_count_at_write": 7084,
+  "n60_result_present": false,
+  "pids": {
+    "runner": 753859,
+    "child": 753862,
+    "runner_alive": true,
+    "child_alive": true
+  },
+  "instruction": "Do not kill these PIDs. TIMEOUT is never UNSAT. A resume job, if any, may start only after n60_result.json is written or both PIDs are dead, and must not run concurrently with this n=60 job."
+}

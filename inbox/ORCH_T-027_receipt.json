@@ -1,0 +1,95 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-THEO-T-027-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:49:54Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:49:54 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-027",
+  "continues": "T-021",
+  "gate_return_from": "T-024",
+  "retry_index": 1,
+  "max_retries": 2,
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已按 T-024 修补 PC1 S2（像含圈则长至少为围长，像为树则与 δ≥3 矛盾）、PC2 错误收缩附注、PC4 立方空约束（n≥8）及 PC1 不连通归约。未锁定、未自证、未用外脑、未改 n=60。",
+  "artifact_refs": [
+    "proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "proofs/R06_THEO_T-027_selftest.py",
+    "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "reports/R06_REF_T-024_planar_pc.md"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 1.0993,
+    "note": "No external-brain call (not authorised). Ledger cumulative 1.0993 is the last recorded total (REFEREE T-023), unchanged by T-024 or this task."
+  },
+  "payload": {
+    "original_artifact": "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "original_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6",
+    "original_left_in_place": true,
+    "patched_artifact": "proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "patched_sha256": "1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec",
+    "repairs": [
+      {
+        "issue_id": "PC1-S2-BRIDGE-WALK",
+        "severity": "MAJOR",
+        "action": "Replaced the T-021 path-and-cycle lower bound at a bridge by the T-024 dichotomy: if the image of a facial walk contains a cycle, the length is at least the girth, hence at least 6; if the image T is a tree, T has a single face, any extra edge of G would appear on a facial walk, so G=T, contradicting δ≥3. The withdrawn step's counterexample (three K4s sharing u, plus a fourth K4 attached by a bridge) is recorded as a self-test. PC1 is resubmitted as CANDIDATE_LEMMA for a REFEREE re-check of the repaired S2; not a self-PASS, and not treated as a team-closed lemma in this receipt."
+      },
+      {
+        "issue_id": "PC2-OPTIONAL-CONTRACTION",
+        "severity": "MAJOR_WARNING",
+        "action": "Corrected the unused parenthetical. Simple contraction preserves planarity but does not automatically preserve δ≥3, even in a C4-free graph: contracting a triangular edge can drop a degree-3 common neighbour to degree 2 after the double edge is suppressed (explicit C4-free n=10 example in the note and self-test; K4 as the T-024 test). Lemma 2.1 and Corollary 2.2 are not transferred to Model P on the strength of the withdrawn sentence. PC2.1–PC2.3 otherwise unchanged."
+      },
+      {
+        "issue_id": "PC4-CUBIC-VACUITY-WORDING",
+        "severity": "MINOR",
+        "action": "Replaced 'for all finite n' by: the comparison 3n/2 < 15(n-2)/7 holds iff n≥8, so the bound is vacuous for all cubic graphs on n≥8 vertices, which covers every cubic CE. Not advertised as a new theorem or a T-001 lock."
+      },
+      {
+        "issue_id": "PC1-DISCONNECTED",
+        "severity": "MINOR",
+        "action": "Added one sentence in PC1 S1 reducing a disconnected graph to a component. A planar CE is already connected in both models, so S4 is unaffected."
+      }
+    ],
+    "conditions_unchanged_except_required_wording": [
+      "PC2.1–PC2.3 remain CANDIDATE_LEMMA, contingent on C1/C2 remaining PASS_WITH_CAVEATS; no transfer to Model CP",
+      "PC3.P remains CANDIDATE_LEMMA, contingent on Heckman–Krakovski as LOCKED_FROM_PRIMARY_METADATA and on PC2.2; 3-connectivity is not dropped",
+      "PC3.CP remains HYPOTHESIS; Corollary 2.2 is not applied to Model CP; unique-bridge alternative is not applied to Model P",
+      "PC4 remains CANDIDATE_LEMMA for the application only; Dowden JGT 2016 / arXiv:1512.04385 Theorem 2 is cited, not claimed as new"
+    ],
+    "self_tests": {
+      "script": "proofs/R06_THEO_T-027_selftest.py",
+      "result": "ALL_ASSERTIONS_PASSED on NetworkX 3.7",
+      "new_in_T027": [
+        "three K4s sharing u plus a fourth K4 joined by a bridge: planar, δ=3, unique bridge, no u-avoiding path between residual neighbours in different blocks",
+        "explicit C4-free planar n=10, m=16 graph with a triangle: contracting the triangle edge 01 drops the degree-3 common neighbour to degree 2",
+        "K4 edge contraction drops delta to 2 (T-024 test, not C4-free)",
+        "cubic comparison 3n/2 < 15(n-2)/7 fails for n=4,6 and holds for even n≥8"
+      ]
+    },
+    "not_done": [
+      "No self-PASS and no lock of PC1–PC4",
+      "No proof of the conjecture for all planar graphs",
+      "Lemma 2.1 and Corollary 2.2 not transferred to Model P",
+      "No encoding into T-011 n=60 or T-012 g420",
+      "n=62 not authorised",
+      "T-011 and T-012 were not stopped, restarted, or modified",
+      "No call to gpt-6.2-sol or claude-opus-5-5",
+      "after-q=2 compression not reopened"
+    ],
+    "running_jobs": "T-011 and T-012 were not stopped, restarted, or modified."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md to REFEREE for a local re-check of the repaired PC1 S2, the corrected PC2 contraction remark, the PC4 cubic-vacuity wording (n≥8), and the PC1 S1 disconnected reduction. Keep claim_level at CANDIDATE_RESULT. Do not treat this write-up as a self-PASS. Leave T-011 and T-012 untouched, and do not encode any of PC1–PC4 into the running n=60 job. No external-brain call is required for that re-check."
+}

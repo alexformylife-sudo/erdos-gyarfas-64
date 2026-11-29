@@ -1,0 +1,60 @@
+{
+  "graph_class": "cubic_bipartite",
+  "n": 6,
+  "forbid_c4": false,
+  "sb_pin_n0": true,
+  "seed": 0,
+  "timeout_sec": 20.0,
+  "status": "UNSAT",
+  "solver_status": "UNSAT",
+  "treated_timeout_as_unsat": false,
+  "iterations": 2,
+  "blocking_clauses_added": 1,
+  "models_seen": [
+    {
+      "iteration": 1,
+      "m": 9,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "validated_cycles": [
+        {
+          "length": 4,
+          "algorithm": "dfs_bitmask",
+          "vertices": [
+            0,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "length": 4,
+          "algorithm": "pysat_cadical195",
+          "vertices": [
+            0,
+            3,
+            1,
+            4
+          ]
+        }
+      ],
+      "is_certified_candidate": false,
+      "gold_wall_time_sec": 0.053832,
+      "blocked_cycle": {
+        "length": 4,
+        "algorithm": "dfs_bitmask",
+        "vertices": [
+          0,
+          3,
+          1,
+          4
+        ]
+      }
+    }
+  ],
+  "certified_candidate": null,
+  "wall_time_sec": 0.054129,
+  "base_clauses": 21,
+  "notes": [
+    "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-EXP-T-008",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:42:27Z",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-008",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "不授权 n=60/62 长求解。先做可复现的 DRAT/证明日志小阶冒烟，并准备 n=60 的 nohup 脚手架与清单；等 VERIFIER 审完编码后再开长任务。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/plans/cubic_bipartite_n60_n62_plan.md",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python -c 'from pysat.solvers import Cadical195; import inspect; print(inspect.signature(Cadical195.__init__)); print(inspect.signature(Cadical195.solve))'",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call. Local engineering only."
+  },
+  "payload": {
+    "authorization_n60_n62": "DENIED_PENDING_ENCODING_REVIEW",
+    "reason": "T-004 recommended_next_action correctly asked ORCH not to authorize a long run until VERIFIER has reviewed gold_accept.py and the encoding (fixed bipartition, optional --sb-pin-n0, C4 biclique cut). That review is queued as T-007 after the in-flight T-006 spot checks. Gold checks on SAT models cannot catch a missing-model / false-UNSAT bug.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "orch_retest": "ORCH independently re-ran code/run_t004_smoke.py at 23:42 Asia/Shanghai: exit 0, all_ok=True, same qualitative outcomes (n=6/8/10/12 forbid-C4 UNSAT; n=14 forbid-C4 BUDGET_EXHAUSTED_INCONCLUSIVE). This re-run overwrote code/runs/T-004/smoke_report.json; treat the T-004 receipt as the original delivery record. Not a VERIFIER PASS and not a new bound.",
+    "cadical_api_note": {
+      "pysat_cadical195_solve_signature": "(self, assumptions=[])",
+      "init_has_with_proof": true,
+      "has_get_proof": true,
+      "has_interrupt": true,
+      "has_solve_limited": true
+    },
+    "required_work": [
+      "Do NOT start n=60 or n=62 solving. Keep the existing allow_large_n=False guard.",
+      "Empirically test CaDiCaL proof logging on this venv: Cadical195(__init__ has with_proof=False; get_proof exists). Run a tiny already-complete UNSAT (n=6 or n=8, forbid C4, cubic bipartite) with proof logging enabled. Save the proof/DRAT file and a short replay attempt if a checker is available; if with_proof fails or no checker exists, report the exact error and stop—do not invent a certificate.",
+      "If process-level or solve_limited/interrupt can bound wall time without turning TIMEOUT into ERROR or UNSAT, document a working recipe for later long jobs. Cadical195.solve() in this build is solve(self, assumptions=[]) only; do not call solve(time_limit=...).",
+      "Prepare but do not launch: code/runs/T-008_n60_scaffold/ with a manifest template (exact command, encoder and gold sha256, timeout, proof path, checkpoint of blocking clauses). Wall-clock expiry must be reported as TIMEOUT, never UNSAT.",
+      "Do not hard-wire C2 refinements, C4 equality, or Ducoffe's strict >2/3. Those are still in the REFEREE/VERIFIER gate. C1 is vacuous on cubic graphs.",
+      "Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-008_receipt.json"
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver DRAT/timeout preflight results and the n=60 scaffold. Wait for a later explicit ORCH authorization before any long solve."
+}

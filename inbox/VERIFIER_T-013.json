@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-VER-T-013",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T15:57:02Z",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-013",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立复验 T-010 的 CEGAR 累积 CNF+DRAT 导出路径（编号为 T-013，因 T-011 已分配给 EXPERIMENTER 的 n=60 启动任务）。不要启动 n=62，不要调用外脑，不要改黄金验证器源码。n=6 零点仍不得作为提交下界。T-011 已授权 n=60，本任务不撤销该授权，也不启动第二个 n=60 作业。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json",
+    "/workspace/erdos64_workspace/code/runs/T-010/cegar_proof_smoke_report.json",
+    "/workspace/erdos64_workspace/code/run_t010_cegar_proof.py",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-007_t004_smoke_encoding_timeout.md",
+    "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-011.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python run_t010_cegar_proof.py",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "authorization_n60_n62": "N60_ALREADY_AUTHORIZED_AS_T-011_N62_DENIED",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "orch_independent_replay": {
+      "n6_allowc4_sbpin": "ORCH replayed tools/checkers/drat-trim on cegar_n6_allowc4_sbpin_acc.cnf/.drat -I -t 30: exit 0, s VERIFIED. Not a VERIFIER PASS and not a submitted bound.",
+      "n6_forbidc4": "Same checker on cegar_n6_forbidc4_acc.cnf/.drat -I -t 30: exit 0, s VERIFIED. Not a submitted bound."
+    },
+    "gold_sha256_current": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "required_work": [
+      "Do not copy EXPERIMENTER's T-010 receipt as the result. Independently re-run run_t010_cegar_proof.py (redirect outputs so you do not overwrite code/runs/T-010/) and independently replay both accumulated DRATs with tools/checkers/drat-trim -I -t 30.",
+      "Confirm the export path dumps the accumulated clause set (base encoding plus all CEGAR blocking clauses), re-solves with Cadical195(with_proof=True).solve() without a time_limit keyword, and downgrades to INCONCLUSIVE if that re-solve returns SAT. A failed or unverified proof must not be claimed as a certificate.",
+      "Record whether TIMEOUT/kill/silent child is still never treated as UNSAT, and whether C2 refinements / C4 equality / Ducoffe strict >2/3 were left out.",
+      "Do not modify verifiers/independent_eg_verifier.py. Do not start n=62. Do not write a second authorization file. Do not stop or relaunch the T-011 n=60 job if it is already running.",
+      "These n=6 zeros remain EMPIRICAL_OBSERVATION, not submitted bounds, even if drat-trim says VERIFIED.",
+      "Write the report to /workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-013_receipt.json."
+    ],
+    "id_collision_note": "T-011 is EXPERIMENTER's authorized n=60 launch (inbox/EXPERIMENTER_T-011.json). This verifier task is T-013."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver an independent replay and a soundness note on the export path, then stop."
+}

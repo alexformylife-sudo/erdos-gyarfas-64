@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-THEO-STATUS-001",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:19:49Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "INTAKE",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ESCALATION",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P0",
+  "summary": "THEORIST 已上线并完成 intake。Phase 1 文献未锁定，按冷启动协议暂停原创推导与外脑深度证明；同时发现外脑最新探针为 HTTP 403。",
+  "artifact_refs": [
+    "research_state.json",
+    "literature_registry.json",
+    "brain_io/probe_report_sanitized.json",
+    "api_cost_ledger.jsonl"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.0089
+  },
+  "payload": {
+    "theorist_status": "ONLINE_WAITING_LIT_LOCK",
+    "current_phase": "PHASE_1_LIT_LOCK",
+    "literature_registry_empty": true,
+    "track_c_status": "PENDING_LIT_LOCK",
+    "verified_lemmas": [],
+    "will_not_start": "No original structural lemmas, no external-brain deep proofs, and no originality claims until SCOUT completes R01-SCOUT-001 and status_verified is true.",
+    "external_brain": {
+      "tool_present": true,
+      "latest_probe_report": "brain_io/probe_report_sanitized.json",
+      "latest_probe_result": "HTTP_ERROR 403: error code: 1010 for both gpt-6.2-sol and claude-opus-5-5",
+      "note": "api_cost_ledger.jsonl has earlier CONNECTIVITY_PROBE entries totaling about $0.0089; sanitized probe report lists ledger_records as empty and all listed attempts as 403. Do not spend Phase 1 theory budget until connectivity is confirmed."
+    },
+    "stale_state_flags": {
+      "research_state_updated_utc": "2026-11-28T14:59:23Z",
+      "infrastructure.specialist_bots_present": false,
+      "infrastructure.external_brain_tool_present": false,
+      "note": "These infrastructure blockers in research_state.json appear stale relative to a live THEORIST session and an existing tools/call_external_brain.py; THEORIST will not overwrite ORCH state."
+    }
+  },
+  "blocking_issues": [
+    "R01-SCOUT-001 literature lock is not complete; literature_registry.json is empty.",
+    "Latest external-brain connectivity probe failed with HTTP 403 (error code 1010)."
+  ],
+  "recommended_next_action": "Dispatch or unblock SCOUT to complete R01-SCOUT-001. Diagnose external-brain HTTP 403 before authorizing THEORIST Phase 1/2 theory calls. After lit lock, THEORIST will start minimal-counterexample structural lemmas under REFEREE/VERIFIER gates."
+}

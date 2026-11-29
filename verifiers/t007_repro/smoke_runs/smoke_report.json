@@ -1,0 +1,316 @@
+{
+  "task_id": "T-004",
+  "timestamp_utc": "2026-11-28T15:49:30.834083+00:00",
+  "gold_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+  "expected_gold_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+  "sha256_ok": true,
+  "wrapper_smokes": [
+    {
+      "graph": "gold_petersen.json",
+      "expected": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "ok": true,
+      "is_certified_candidate": false,
+      "treated_timeout_as_unsat": false,
+      "gold_exit_code": 2,
+      "wall_time_sec": 0.067954,
+      "validated_cycle_lengths": [
+        8
+      ],
+      "algo_statuses": [
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 4.304198955651373e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 0.011913487993297167
+        },
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 2.665299689397216e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 0.0035707009956240654
+        }
+      ],
+      "min_degree": 3,
+      "n": 10,
+      "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/code/fixtures/gold_petersen.json"
+    },
+    {
+      "graph": "gold_c5.json",
+      "expected": "REJECTED_DELTA_LT_3",
+      "verdict": "REJECTED_DELTA_LT_3",
+      "ok": true,
+      "is_certified_candidate": false,
+      "treated_timeout_as_unsat": false,
+      "gold_exit_code": 2,
+      "wall_time_sec": 0.061794,
+      "validated_cycle_lengths": [],
+      "algo_statuses": [
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 2.5760993594303727e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 0.011564105996512808
+        }
+      ],
+      "min_degree": 2,
+      "n": 5,
+      "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/code/fixtures/gold_c5.json"
+    },
+    {
+      "graph": "gold_k33.json",
+      "expected": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "ok": true,
+      "is_certified_candidate": false,
+      "treated_timeout_as_unsat": false,
+      "gold_exit_code": 2,
+      "wall_time_sec": 0.057085,
+      "validated_cycle_lengths": [
+        4
+      ],
+      "algo_statuses": [
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 4,
+          "status": "SAT",
+          "time_sec": 2.3720000172033906e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 4,
+          "status": "SAT",
+          "time_sec": 0.010237118985969573
+        }
+      ],
+      "min_degree": 3,
+      "n": 6,
+      "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/code/fixtures/gold_k33.json"
+    },
+    {
+      "graph": "gold_q3.json",
+      "expected": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "ok": true,
+      "is_certified_candidate": false,
+      "treated_timeout_as_unsat": false,
+      "gold_exit_code": 2,
+      "wall_time_sec": 0.064898,
+      "validated_cycle_lengths": [
+        4,
+        8
+      ],
+      "algo_statuses": [
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 4,
+          "status": "SAT",
+          "time_sec": 2.9310991521924734e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 4,
+          "status": "SAT",
+          "time_sec": 0.01274803199339658
+        },
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 2.4827008019201458e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 0.003837185009615496
+        }
+      ],
+      "min_degree": 3,
+      "n": 8,
+      "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/code/fixtures/gold_q3.json"
+    },
+    {
+      "graph": "gold_heawood.json",
+      "expected": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "ok": true,
+      "is_certified_candidate": false,
+      "treated_timeout_as_unsat": false,
+      "gold_exit_code": 2,
+      "wall_time_sec": 0.061297,
+      "validated_cycle_lengths": [
+        8
+      ],
+      "algo_statuses": [
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 4.023700603283942e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 4,
+          "status": "UNSAT",
+          "time_sec": 0.012787643994670361
+        },
+        {
+          "algorithm": "dfs_bitmask",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 3.592000575736165e-05
+        },
+        {
+          "algorithm": "pysat_cadical195",
+          "length": 8,
+          "status": "SAT",
+          "time_sec": 0.0021777310030302033
+        }
+      ],
+      "min_degree": 3,
+      "n": 14,
+      "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/code/fixtures/gold_heawood.json"
+    }
+  ],
+  "sat_smokes": [
+    {
+      "label": "n6_forbid_c4",
+      "n": 6,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 1,
+      "blocking_clauses_added": 0,
+      "wall_time_sec": 0.000321,
+      "base_clauses": 27,
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+      ],
+      "first_model_verdict": null,
+      "first_cycle_lengths": [],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n6_forbid_c4.json"
+    },
+    {
+      "label": "n8_forbid_c4",
+      "n": 8,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 1,
+      "blocking_clauses_added": 0,
+      "wall_time_sec": 0.000419,
+      "base_clauses": 140,
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+      ],
+      "first_model_verdict": null,
+      "first_cycle_lengths": [],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n8_forbid_c4.json"
+    },
+    {
+      "label": "n10_forbid_c4",
+      "n": 10,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 1,
+      "blocking_clauses_added": 0,
+      "wall_time_sec": 0.004032,
+      "base_clauses": 590,
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+      ],
+      "first_model_verdict": null,
+      "first_cycle_lengths": [],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n10_forbid_c4.json"
+    },
+    {
+      "label": "n12_forbid_c4",
+      "n": 12,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 1,
+      "blocking_clauses_added": 0,
+      "wall_time_sec": 0.001669,
+      "base_clauses": 951,
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+      ],
+      "first_model_verdict": null,
+      "first_cycle_lengths": [],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n12_forbid_c4.json"
+    },
+    {
+      "label": "n6_allow_c4_cegar",
+      "n": 6,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 2,
+      "blocking_clauses_added": 1,
+      "wall_time_sec": 0.054129,
+      "base_clauses": 21,
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far"
+      ],
+      "first_model_verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "first_cycle_lengths": [
+        4
+      ],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n6_allow_c4_cegar.json"
+    },
+    {
+      "label": "n14_forbid_c4_first_models",
+      "n": 14,
+      "status": "BUDGET_EXHAUSTED_INCONCLUSIVE",
+      "solver_status": "INCONCLUSIVE",
+      "treated_timeout_as_unsat": false,
+      "iterations": 3,
+      "blocking_clauses_added": 3,
+      "wall_time_sec": 0.1952,
+      "base_clauses": 1582,
+      "notes": [
+        "hit max_models=3 without exhaustion or a certified candidate; INCONCLUSIVE, not UNSAT"
+      ],
+      "first_model_verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "first_cycle_lengths": [
+        8
+      ],
+      "ok": true,
+      "result_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/sat_n14_forbid_c4_first_models.json"
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "cycle_detect.py was not used as an acceptance oracle",
+    "n=60 and n=62 were not started",
+    "TIMEOUT is never recorded as UNSAT"
+  ],
+  "wall_time_sec": 0.571738,
+  "all_ok": true
+}

@@ -1,0 +1,50 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-EXP-001",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:22:30.155779+00:00",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "BOOTSTRAP-CYCLE-DETECT-001",
+  "track": "INFRA",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P2",
+  "summary": "已落地并实测 2^k 环检测器（C4 公共邻域 + 偶数环 MITM）。20 项对照测试通过。非反例搜索，等待文献锁定后再启动 Track A/B。",
+  "artifact_refs": [
+    "code/cycle_detect.py",
+    "code/test_cycle_detect.py",
+    "code/sample_graphs.py",
+    "code/fixtures/petersen.json",
+    "code/fixtures/c5.json",
+    "experiment_ledger.jsonl"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "python3 /workspace/erdos64_workspace/code/test_cycle_detect.py && python3 /workspace/erdos64_workspace/code/cycle_detect.py --graph /workspace/erdos64_workspace/code/fixtures/petersen.json --max-len 16 --timeout 30 --seed 0 --all-lengths && python3 /workspace/erdos64_workspace/code/cycle_detect.py --graph /workspace/erdos64_workspace/code/fixtures/c5.json --max-len 16 --timeout 30 --seed 0 --all-lengths",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null
+  },
+  "payload": {
+    "graph_class": "named_control_graphs",
+    "n": null,
+    "solver_status": "PASS",
+    "wall_time_sec": 0.148346,
+    "blocking_clauses_added": 0,
+    "best_near_miss": null,
+    "unit_tests": "20 passed in 0.001s",
+    "controls": {
+      "Petersen": "n=10, m=15, delta=3, no C4, has C8, no C16 (n<16)",
+      "C5": "no 2^k cycle (negative control; delta=2, not a candidate)"
+    },
+    "performance_bottleneck": "C16+ MITM path enumeration will need pruning before n is large; not yet stressed.",
+    "next_optimization": "After SCOUT literature lock, encode Track A baseline SAT (delta>=3, no C4) and attach this detector as the CEGAR oracle.",
+    "infra_note": "research_state.json still lists stale blockers (bots/tool missing). External-brain probe report shows HTTP 403 error 1010; do not treat ledger probe lines as a successful reasoning call."
+  },
+  "blocking_issues": [
+    "PHASE_1_LIT_LOCK incomplete: literature_registry.json is empty; R01-SCOUT-001 not finished. No Track A/B search started."
+  ],
+  "recommended_next_action": "Dispatch SCOUT to complete literature lock. EXPERIMENTER stands ready to start Track A CEGAR baseline after lock, without claiming originality beforehand."
+}

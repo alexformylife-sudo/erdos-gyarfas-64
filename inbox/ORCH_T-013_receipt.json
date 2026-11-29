@@ -1,0 +1,108 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-VERIFIER-T-013-RECEIPT",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:04:41Z",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-013",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立重跑并回放 T-010 的两份累积 CNF+DRAT：导出路径与描述一致，drat-trim -I -t 30 四次均 VERIFIED。n=6 零点仍不得作为提交下界。未改黄金验证器，未启动 n=62 或第二个 n=60，未停 T-011 的 n=60 作业，未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md",
+    "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/cegar_proof_smoke_report.json",
+    "/workspace/erdos64_workspace/verifiers/t013_repro/independent_drat_trim.log",
+    "/workspace/erdos64_workspace/verifiers/t013_repro/cnf_audit.log",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-013_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python -c 'import run_t010_cegar_proof as s; from pathlib import Path; s.RUNS = Path(\"/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs\"); raise SystemExit(s.main())'",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-013 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "target_artifact_id": "code/run_t010_cegar_proof.py + code/cubic_bipartite_cegar.py export_unsat_proof",
+    "authorization_n60_n62": "N60_ALREADY_AUTHORIZED_AS_T-011_N62_DENIED",
+    "n60_n62_started_by_this_task": false,
+    "t011_n60_left_running": true,
+    "t011_n60_pids_at_end": [
+      753859,
+      753862
+    ],
+    "gold_verifier_modified": false,
+    "gold_sha256_current": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "report_path": "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md",
+    "report_sha256": "0ace397da1cda67fdb42268eb06a83b1335b938d51da58c0612f40accce0b20b",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/t013_repro/",
+    "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python -c 'import run_t010_cegar_proof as s; from pathlib import Path; s.RUNS = Path(\"/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs\"); raise SystemExit(s.main())'",
+    "independent_drat_trim_cmd_template": "/workspace/erdos64_workspace/tools/checkers/drat-trim <cnf> <drat> -I -t 30",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "smoke_report_path": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/cegar_proof_smoke_report.json",
+    "smoke_report_sha256": "edfdebd7dd9bfcc013e3cb32546d4e0e1312dd64e2a26565382b2f0201b97d14",
+    "drat_trim_log_path": "/workspace/erdos64_workspace/verifiers/t013_repro/independent_drat_trim.log",
+    "drat_trim_log_sha256": "bc463b53322acd92e3637aa6e870be66a9e493399996b0a6454a9acae437e416",
+    "cnf_audit_log_path": "/workspace/erdos64_workspace/verifiers/t013_repro/cnf_audit.log",
+    "cnf_audit_log_sha256": "93dfd14e6b191032fd837b88abeab47e90499a0b66ddde7d4e6c137aee8f496b",
+    "measured_at_utc": "2026-11-28T16:04:41Z",
+    "measured_at_asia_shanghai": "2026-11-29 00:04:41 CST",
+    "checklist_results": {
+      "independent_rerun_t010_script": {
+        "ok": "TRUE",
+        "evidence": "Redirected RUNS to verifiers/t013_repro/proof_runs; did not overwrite code/runs/T-010 (original mtimes remain 2026-11-28 23:52 CST). Exit 0, all_ok=True, failures=[]. n6_allowc4_sbpin: UNSAT after 1 blocking clause from validated C4 [0,3,1,4], 21+1=22 clauses, verified=True. n6_forbidc4: single-shot UNSAT, 0 blocks, 27=27 clauses, verified=True. treated_timeout_as_unsat=False on both. n=60 guard raised ValueError and did not start a solver. Independent CNF/DRAT files are byte-identical to the T-010 originals. EXPERIMENTER's receipt was used only as a later mismatch check."
+      },
+      "independent_drat_trim_replay": {
+        "ok": "TRUE",
+        "evidence": "Independently ran tools/checkers/drat-trim <cnf> <drat> -I -t 30 on both T-010 originals and both independently re-exported files (4 runs). All four: exit 0 and 's VERIFIED'. This is not a submitted bound."
+      },
+      "export_dumps_accumulated_clauses": {
+        "ok": "TRUE",
+        "evidence": "export_unsat_proof writes the live 'clauses' list (base encoding plus all CEGAR blocking clauses). Audit: allow-C4 export equals rebuilt 21-clause base plus blocking clause [-1,-4,-5,-2] reconstructed from cycle [0,3,1,4]; forbid-C4 export equals the 27-clause base and the blocking jsonl is empty."
+      },
+      "proof_resolve_no_time_limit_and_sat_downgrade": {
+        "ok": "TRUE",
+        "evidence": "Source calls Cadical195(..., with_proof=True).solve() with no time_limit keyword (signature is solve(self, assumptions=[])). If that re-solve returns SAT, status is downgraded to INCONCLUSIVE_PROOF_INCONSISTENCY and no certificate is claimed. An unverified proof is not claimed as a certificate. Independent re-solve of both accumulated CNFs returned False (UNSAT). Positive control: dropping the allow-C4 blocking clause makes the same solver return True (SAT)."
+      },
+      "timeout_kill_silent_child_never_unsat": {
+        "ok": "TRUE",
+        "evidence": "treated_timeout_as_unsat is hardcoded False in run_cegar, export_unsat_proof, and gold_accept. solve() returning None, gold INCONCLUSIVE/ERROR, missing 2^k witness, and max_models all stop as TIMEOUT/INCONCLUSIVE, never UNSAT. gold process exit codes other than {0,2} are INCONCLUSIVE_ERROR. A hung gold child is not killed by the wrapper and would stall, but would not be rewritten as UNSAT. Long-job comments rely on process-level kill reported as TIMEOUT; None/non-bool are not coerced to False."
+      },
+      "c2_c4eq_ducoffe_left_out": {
+        "ok": "TRUE",
+        "evidence": "run_t010_cegar_proof.py notes, and a source review of cubic_bipartite_cegar.py, show only cubic degree constraints, the optional C4 2x2 biclique cut, and optional --sb-pin-n0. C2 refinements, C4-equality, and Ducoffe's strict >2/3 are not hard constraints."
+      },
+      "n6_not_a_submitted_bound": {
+        "ok": "TRUE",
+        "evidence": "Both n=6 zeros remain EMPIRICAL_OBSERVATION. lemma_verdict=NONE, submitted_bound=False, even though drat-trim reported VERIFIED."
+      },
+      "no_n62_or_second_n60_and_t011_left_alone": {
+        "ok": "TRUE",
+        "evidence": "Did not set allow_large_n, did not start n=62, did not write a second authorization file, and did not stop or relaunch T-011. PIDs 753859 and 753862 were still running the scaffolded n=60 job after this work."
+      },
+      "gold_verifier_untouched": {
+        "ok": "TRUE",
+        "evidence": "verifiers/independent_eg_verifier.py was not modified. SHA256 remains 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef (mtime 2026-11-28 23:51:19 CST)."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "notes": [
+      "PASS applies only to the export path and the independent replay, not to a submitted lower bound.",
+      "External brain was not called.",
+      "n=6 forbid-C4 UNSAT is consistent with there being no C4-free cubic bipartite graph on 6 vertices; n=6 allow-C4 becomes UNSAT only after blocking the pinned K_{3,3} C4."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "按 EMPIRICAL_OBSERVATION 记录本回放；不要把 n=6 零点晋升为提交下界。T-011 的 n=60 作业不要停。n=62 仍禁止。"
+}

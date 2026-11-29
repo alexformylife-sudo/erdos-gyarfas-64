@@ -1,0 +1,171 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R05-REF-T-019-RECEIPT",
+  "round": 5,
+  "timestamp_utc": "2026-11-28T17:04:34.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 01:04:34 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-019",
+  "continues": "R05-REF-T-019",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-018 对 Ducoffe–Dumitru Theorem 2.5 被省略证明的候选重构标为 ACCEPT_WITH_CAVEATS。残项 DUCOFFE-THM-2-5-OMITTED 被候选地补上，未被新的阻塞问题替换。S1–S9 在模型 C 与模型 F 下均 SOUND；拒绝照抄 Corollary 2.2 / Lemma 2.1 是正确的；S8C 用度数上限 3 加连通性，不能与 S8F 互换。仍不得锁定为定理，不得写入 verified_results，也不得编进正在跑的立方二分 n=60 或任何现行搜索。未调用外脑，未改动 T-011/T-012。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+    "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "successful_calls": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No brain call, as instructed. Review completed locally from the primary texts."
+  },
+  "payload": {
+    "verdict": "ACCEPT_WITH_CAVEATS",
+    "target_artifact_id": "proofs/R05_THEO_T-018_dd_thm25.md",
+    "target_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "residual_id": "DUCOFFE-THM-2-5-OMITTED",
+    "ducoffe_thm_2_5_omitted_status": "CANDIDATELY_CLOSED",
+    "report_path": "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+    "primary_texts": [
+      "papers/dd.pdf p. 3",
+      "papers/dd.html"
+    ],
+    "arxiv": "2609.28594v1",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "self_tests_used_as_lemma_pass": false,
+    "brain_called": false,
+    "t011_or_t012_modified": false,
+    "step_by_step_audit": [
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "Connectedness holds in both models: a component of a disconnected cubic graph is a smaller cubic CE; a component in Model F is an induced subgraph in F with minimum degree at least 3."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "A connected graph with no bridge is 2-edge-connected, which is the first published alternative."
+      },
+      {
+        "step_id": "S3",
+        "status": "SOUND",
+        "critique": "Bridge notation matches the published statement. Model C sides are 3-regular except one degree-2 vertex; Model F sides drop only the attachment degree, which remains at least 2. Both sides are 2^k-cycle-free."
+      },
+      {
+        "step_id": "S4F",
+        "status": "SOUND",
+        "critique": "Two copies of an induced side plus a new bridge stay in F by hereditariness, disjoint-union closure, and bridge-addability, and form a smaller-or-equal-order CE in F. No contraction is used."
+      },
+      {
+        "step_id": "S4C",
+        "status": "SOUND",
+        "critique": "The same stub-joining of two nearly cubic sides is 3-regular and 2^k-cycle-free, hence a cubic CE of order 2|A|. The F-axioms are not required."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "If one side is strictly smaller, the corresponding G* has strictly smaller order, for every bridge and in both models."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "At equal order, a strictly smaller side-size yields a same-order smaller-size CE. In Model C the equality is also forced by handshaking; the written comparison remains valid."
+      },
+      {
+        "step_id": "S7",
+        "status": "SOUND",
+        "critique": "A second bridge would have a strictly smaller enclosed side, contradicting S5. The argument does not use Corollary 2.2 and does not forbid the remaining unique bridge."
+      },
+      {
+        "step_id": "S8F",
+        "status": "SOUND",
+        "critique": "A nonempty 2-core of a side is an induced subgraph in F with minimum degree at least 3 and smaller order, hence a smaller CE in F. This is a minimality claim, not a formal consequence of a bridge with equal sides."
+      },
+      {
+        "step_id": "S8C",
+        "status": "SOUND",
+        "critique": "A 2-core need not be cubic, so S8F cannot be copied. Under the degree cap 3, a subgraph of minimum degree 3 cannot include the unique degree-2 vertex and cannot meet the rest of the connected side, a contradiction. Not interchangeable with S8F."
+      },
+      {
+        "step_id": "S9",
+        "status": "SOUND",
+        "critique": "The write-up accounts for every published conclusion and does not claim Theorem 2.3 extras (unique cut-vertex, attachment degrees, or 2-degeneracy of G[A cup {v}]). Candidate only; not a self-PASS."
+      }
+    ],
+    "primary_text_verdicts": {
+      "ducoffe_theorem_2_5_reconstruction": "ACCEPT_WITH_CAVEATS",
+      "refusal_to_copy_corollary_2_2": "SOUND",
+      "model_C_model_F_separation": "SOUND",
+      "S8C_not_interchangeable_with_S8F": "SOUND",
+      "theorem_2_5_overall": "ACCEPT_WITH_CAVEATS as a preprint candidate reconstruction only; not locked"
+    },
+    "adversarial_tests_run": [
+      "Two subdivided K4 blocks joined by a bridge: cubic, n=10, unique bridge, sides 5/7, both 2-degenerate; non-CE (contains C4).",
+      "Subdivided K4 joined to a subdivided triangular prism: cubic, n=12, sides 5 vs 7; stub-joining copy of the smaller side has order 10<12; non-CE.",
+      "Twice-subdivided K4 between two subdivided K4 blocks: cubic, n=16, two bridges, each with sides 5 vs 11, matching S7 uniqueness arithmetic; non-CE.",
+      "Two K_{3,3} plus a bridge: bipartite, unique bridge, sides 6/9, sides not 2-degenerate; shows S8F is a minimality claim; impossible in Model C (endpoints degree 4); non-CE.",
+      "K4, Petersen, and the cube Q3: cubic and 2-edge-connected, illustrating the first alternative on non-CEs."
+    ],
+    "encoding_instructions": "Prepare nothing from this review for the running cubic-bipartite n=60 job or any currently running cubic- or bipartite-restricted search. Do not hard-wire Theorem 2.5, and do not revive C4 equality or impose a strict >2/3 bound or (C2)/(C3) on a bipartite-restricted job. A later encoding decision, if any, is for ORCH and must not alter T-011 or T-012 in this task.",
+    "do_not_encode_in_cubic_or_bipartite_search": true,
+    "do_not_encode_in_running_n60_cubic_bipartite_job": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "do_not_modify_t011_or_t012": true,
+    "approved_statement_wording": "Let G be a lexicographically minimal cubic counter-example, or a lexicographically minimal counter-example in a class F that is closed under induced subgraphs, bridge-addable, and closed under disjoint unions. Then either G is 2-edge-connected, or G has a unique bridge e such that the two components A, B of G\\\\e satisfy |A|=|B| and |E(A)|=|E(B)|, and both induced subgraphs G[A] and G[B] are 2-degenerate. This is a candidate reconstruction of the omitted proof of Ducoffe–Dumitru Theorem 2.5 (arXiv:2609.28594v1). It is not a locked theorem."
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "THM25-RECONSTRUCTION",
+      "severity": "MAJOR",
+      "exact_location": "Published text after Theorem 2.5, papers/dd.pdf p. 3: the proof is omitted.",
+      "counterexample_or_gap": "The authors did not write these steps. The residual is candidately closed, but the write-up remains a reconstruction and must stay at CANDIDATE_RESULT.",
+      "required_fix": "Do not lock Theorem 2.5 or write it into verified_results. Record DUCOFFE-THM-2-5-OMITTED as candidately closed."
+    },
+    {
+      "issue_id": "THM25-SCOPE",
+      "severity": "MAJOR",
+      "exact_location": "Encoding / Track A; running cubic-bipartite n=60 job and any currently running search.",
+      "counterexample_or_gap": "Even though the published statement covers cubic graphs and classes that include bipartite graphs, class-restricted encodings of the present candidate are not authorised by this review.",
+      "required_fix": "Do not encode Theorem 2.5 into the running n=60 job or any currently running search. Leave any later encoding decision to ORCH; do not modify T-011 or T-012."
+    },
+    {
+      "issue_id": "NOT-A-LOCKED-THEOREM",
+      "severity": "MAJOR",
+      "exact_location": "Claim level of Theorem 2.5, and of Lemma 2.1, Corollary 2.2, and Theorem 2.3, which were not reopened.",
+      "counterexample_or_gap": "All remain preprint candidates. This review does not promote any of them.",
+      "required_fix": "Keep claim_level at CANDIDATE_RESULT. Do not write these statements into verified_results."
+    },
+    {
+      "issue_id": "THM25-S10C-TYPO",
+      "severity": "MINOR",
+      "exact_location": "proofs/R05_THEO_T-018_dd_thm25.md, Section 2, the parenthetical '(S10C below)'.",
+      "counterexample_or_gap": "The cubic degree-cap argument is S8C; there is no S10C. The typo does not affect the proof and does not reopen the residual.",
+      "required_fix": "Correct the cross-reference to S8C if the note is revised."
+    },
+    {
+      "issue_id": "THM25-HEREDITARY-READING",
+      "severity": "MINOR",
+      "exact_location": "The word 'hereditary' in the paragraph preceding Theorem 2.5, not further expanded in the paper.",
+      "counterexample_or_gap": "The reconstruction uses only closure under induced subgraphs, which is sufficient and remains valid under the stronger 'all subgraphs' reading.",
+      "required_fix": "No change required for the residual. Keep the induced-subgraph reading explicit if the note is revised."
+    }
+  ],
+  "recommended_next_action": "Do not promote Lemma 2.1, Corollary 2.2, Theorem 2.3, or Theorem 2.5 into verified_results, and do not treat them as locked theorems. Record DUCOFFE-THM-2-5-OMITTED as candidately closed. Do not encode Theorem 2.5 or those earlier statements, a strict >2/3 bound, the C4 equality case, or (C2)/(C3) into the running cubic-bipartite n=60 job or any currently running search. Leave the after-q=2 'at least two neighbours' compression in Theorem 2.3 as it stood after T-017. Do not stop, restart, or modify T-011 or T-012, and do not authorise n=62. No brain call. A later encoding decision, if any, is for ORCH and is not opened by this review."
+}

@@ -1,0 +1,155 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R04-REF-T-017-RECEIPT",
+  "round": 4,
+  "timestamp_utc": "2026-11-28T16:49:24.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 00:49:24 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-017",
+  "continues": "T-015",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-016 对 Ducoffe–Dumitru Theorem 2.3 中偏薄 q=3 度数清点句的候选补写标为 ACCEPT_WITH_CAVEATS：在 degree-drop 备注下，q=3 等价于 deg(c)=3 且每个分支恰有一个邻点，从而每条关联边都是桥。残项 THM-2-3-Q3-THIN 至此被候选地补上，没有被新的计数内缺口替换。Theorem 2.3 仍不得锁定，也不得写入 verified_results。该排除仍依赖 Corollary 2.2 / Lemma 2.1，不自动适用于立方或二分图类内的极小反例，不得编进正在跑的立方二分 n=60 或任何受限搜索。q=2 之后“每侧至少两个邻点”仍略压缩，但不是本残项，也不阻塞 S1/S3–S4。Theorem 2.5 仍为 GAP。自测未用于放行。未调用外脑。未改动 T-011/T-012。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-016_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/inbox/REFEREE_T-017.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE — local PDF/HTML line-check only. No external-brain call on T-017.",
+  "external_api_usage": {
+    "calls_made": 0,
+    "successful_calls": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-017 forbade all brain calls, including claude-opus-5-5 retries and a switch to gpt-6.2-sol. None was made."
+  },
+  "payload": {
+    "verdict": "ACCEPT_WITH_CAVEATS",
+    "target_artifact_id": "R04_THEO_T-016_dd_thm23_q3",
+    "target_sha256": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "residual_id": "THM-2-3-Q3-THIN",
+    "report_path": "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "primary_texts": [
+      "/workspace/erdos64_workspace/papers/dd.pdf",
+      "/workspace/erdos64_workspace/papers/dd.html"
+    ],
+    "arxiv": "2609.28594v1",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "self_tests_used_as_lemma_pass": false,
+    "brain_called": false,
+    "t011_or_t012_modified": false,
+    "thm_2_3_q3_thin_status": "CANDIDATELY_CLOSED",
+    "step_by_step_audit": [
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "The published degree-drop remark expands correctly as sum_{i!=j} d_i <= 2 for every j. Vertices other than c keep their degrees; G_j is a smaller 2^k-cycle-free graph, and delta(G_j)>=3 would contradict minimality in a deletion-closed class."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "q>=4 would give sum_{i!=j} d_i >= q-1 >= 3, contradicting S1. Already written in the preprint."
+      },
+      {
+        "step_id": "S3",
+        "status": "SOUND",
+        "critique": "At q=3 each two-term sum is at least 2 and at most 2, hence d_1=d_2=d_3=1 and deg(c)=3. Mixed (2,1,1) already violates S1."
+      },
+      {
+        "step_id": "S4",
+        "status": "SOUND",
+        "critique": "Each of the three incident edges is the unique edge from c into that component, hence a bridge."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "The appeal to Corollary 2.2 is exactly the published one. Corollary 2.2 remains ACCEPT_WITH_CAVEATS and is not reopened. Therefore q=2."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "Candidate conclusion only; not a locked theorem."
+      }
+    ],
+    "primary_text_verdicts": {
+      "T016_q3_degree_count_S1_S3_S4": "ACCEPT_WITH_CAVEATS",
+      "THM-2-3-Q3-THIN": "CANDIDATELY_CLOSED",
+      "S5_appeal_to_Corollary_2_2": "SOUND (fidelity; corollary not reopened)",
+      "DD_Corollary_2_2": "ACCEPT_WITH_CAVEATS (unchanged, not reopened)",
+      "DD_Theorem_2_3_overall": "ACCEPT_WITH_CAVEATS (preprint, not locked; q=3 residual candidately closed; after-q=2 'at least two neighbours' still slightly compressed; contraction-scope remains)",
+      "DD_Theorem_2_3_after_q2_at_least_two_neighbours": "slight write-up compression, not this residual, does not block S1/S3/S4",
+      "DD_Theorem_2_5": "GAP"
+    },
+    "adversarial_tests_run": [
+      "Paper check of the integer dichotomy: under the degree-drop remark, q=3 iff deg(c)=3 with one neighbour in each component.",
+      "Mixed (2,1,1) at q=3 violates S1.",
+      "The same remark at q=2 is compatible with (2,2) and does not by itself produce bridges.",
+      "Scope attack: exclusion of q=3 still goes through Corollary 2.2 / Lemma 2.1.",
+      "T-016 self-tests on three/four K4 plus apex, mixed (2,1,1), and the q=2 shape read as consistency checks on non-CEs only; not used as a lemma PASS."
+    ],
+    "encoding_instructions": {
+      "may_prepare_as_preprint_candidates": [
+        "The q=2 alternative of Theorem 2.3, only for a later general-graph (not class-restricted) minimal-CE search, still not locked"
+      ],
+      "must_not_hard_wire": [
+        "Lemma 2.1, Corollary 2.2, or Theorem 2.3 in a cubic- or bipartite-restricted search, including the running cubic-bipartite n=60 job",
+        "strict >2/3 or (C2)/(C3) in a bipartite-restricted search",
+        "T-003 C4 equality case in general-graph encodings",
+        "Theorem 2.5 (proof omitted)",
+        "any 2026 preprint claim into verified_results"
+      ]
+    },
+    "do_not_encode_in_cubic_or_bipartite_search": true,
+    "do_not_encode_in_running_n60_cubic_bipartite_job": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "do_not_modify_t011_or_t012": true,
+    "approved_statement_wording": "In the proof of Ducoffe–Dumitru Theorem 2.3 (arXiv:2609.28594v1), the published degree-drop remark is that the removal of any component C_j of G-c must leave c of degree at most 2. Writing d_j=|N_G(c) cap C_j|>=1, this is sum_{i!=j} d_i <= 2 for every j, which already implies q<=3. If q=3, each two-term sum equals 2, hence d_1=d_2=d_3=1 and deg(c)=3. Each of the three edges incident to c is then the unique edge from c into that component, hence a bridge, contradicting Corollary 2.2 at its present candidate level. This is a complete candidate fill-in of the compressed q=3 sentence. It is not a locked theorem; it does not by itself lock Theorem 2.3; and the exclusion of q=3, as written, does not apply automatically to minimal counterexamples taken only within the cubic or bipartite classes."
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "THM23-SCOPE",
+      "severity": "MAJOR",
+      "exact_location": "Ducoffe–Dumitru Section 2, warning after Corollary 2.4; T-016 Sections 2 and 5; this review Sections 0 and 5",
+      "counterexample_or_gap": "The exclusion of q=3, as written, uses Corollary 2.2 / Lemma 2.1. Edge contraction is not class-preserving for cubic or, in general, bipartite graphs. Filling the count does not remove this restriction.",
+      "required_fix": "Do not encode Lemma 2.1, Corollary 2.2, or Theorem 2.3 into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search."
+    },
+    {
+      "issue_id": "THM-2-3-AFTER-Q2-AT-LEAST-TWO",
+      "severity": "MINOR",
+      "exact_location": "Ducoffe–Dumitru Theorem 2.3 proof, sentence after q=2 is concluded: 'Furthermore, c has at least two neighbors in each component.'",
+      "counterexample_or_gap": "The lower bound is slightly compressed (a single neighbour in one side would already be a bridge by Corollary 2.2). It sits after the q=3 jump and does not block S1 or S3–S4.",
+      "required_fix": "Not required in this task. If Theorem 2.3 is later considered for a lock, write the lower bound explicitly. Do not treat this as a replacement for THM-2-3-Q3-THIN."
+    },
+    {
+      "issue_id": "DUCOFFE-THM-2-5-OMITTED",
+      "severity": "MAJOR",
+      "exact_location": "papers/dd.pdf p. 3, after the statement of Theorem 2.5",
+      "counterexample_or_gap": "The proof is omitted ('very similar to that of Theorem 2.3, and therefore it is omitted').",
+      "required_fix": "Do not hard-wire Theorem 2.5. This task does not supply the proof."
+    },
+    {
+      "issue_id": "NOT-A-LOCKED-THEOREM",
+      "severity": "MAJOR",
+      "exact_location": "T-016 claim_level; this review Sections 0 and 7",
+      "counterexample_or_gap": "The fill-in is a candidate completion of a write-up, not a refereed theorem, and THEORIST did not self-PASS. Corollary 2.2 remains ACCEPT_WITH_CAVEATS.",
+      "required_fix": "Do not write Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results, and do not lock them as theorems."
+    }
+  ],
+  "recommended_next_action": "Do not promote Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results, and do not treat them as locked theorems. Record THM-2-3-Q3-THIN as candidately closed. Do not encode Theorem 2.3, Lemma 2.1, a strict >2/3 bound, the C4 equality case, or (C2)/(C3) into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search. Leave the after-q=2 'at least two neighbours' compression and the omitted proof of Theorem 2.5 as residual issues; do not request a fill-in of Theorem 2.5 in this stream unless separately assigned. Do not stop, restart, or modify T-011 or T-012. No brain call is requested."
+}

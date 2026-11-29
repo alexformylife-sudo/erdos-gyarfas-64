@@ -1,0 +1,137 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VERIFIER-T-029-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T23:00:41Z",
+  "timestamp_asia_shanghai": "2026-11-29 07:00:41 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-029",
+  "continues": "T-027",
+  "prior_gate": "T-024",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立重跑 T-027 自检并核对修补稿哈希：修补稿与原 T-021 文件哈希均与信封一致；官方自检退出码 0、NetworkX 3.7、ALL_ASSERTIONS_PASSED；三项新测试在独立重建下成立。本 PASS 只是一致性检查，不是 PC1–PC4 的引理 PASS，不替换 T-028，未锁定，未编进 n=60，未启动 T-020。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R06_VER_T-029_t027_selftest.md",
+    "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py",
+    "/workspace/erdos64_workspace/verifiers/t029_repro/selftest_rerun.log",
+    "/workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.py",
+    "/workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-029_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py && /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-029 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "pc1_pc4_locked": false,
+    "replaces_t028": false,
+    "target_artifact_id": "proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "authorization_n60_n62": "N60_ALREADY_AUTHORIZED_AS_T-011_N62_DENIED",
+    "n60_n62_started_by_this_task": false,
+    "resume_launched_by_this_task": false,
+    "t011_n60_left_running": true,
+    "t011_n60_pids_at_end": [
+      753859,
+      753862
+    ],
+    "t012_left_running": true,
+    "t012_pids_at_end": [
+      769199,
+      769202
+    ],
+    "gold_verifier_modified": false,
+    "pinned_encoder_modified": false,
+    "gold_sha256_current": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "patched_artifact": "proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "patched_sha256": "1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec",
+    "patched_sha256_match": true,
+    "original_artifact": "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "original_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6",
+    "original_sha256_match": true,
+    "original_left_in_place": true,
+    "selftest_path": "proofs/R06_THEO_T-027_selftest.py",
+    "selftest_sha256": "9c98042c2b6818f6f0dcbf61956e16319bb343b88c87833d73faae101faaa8f6",
+    "selftest_sha256_match": true,
+    "selftest_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py",
+    "selftest_exit_code": 0,
+    "networkx_version": "3.7",
+    "all_assertions_passed": true,
+    "selftest_log_path": "/workspace/erdos64_workspace/verifiers/t029_repro/selftest_rerun.log",
+    "selftest_log_sha256": "e764f5e465158c0935be690fb89859d888cf39e22b7d4be82a1a646509e81034",
+    "independent_audit_script": "/workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.py",
+    "independent_audit_script_sha256": "b687f2584977fe61b908a94aa79b544a4d59ae9ef40f356543739b6f348b2a32",
+    "independent_audit_json": "/workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.json",
+    "independent_audit_json_sha256": "5c86aaf2b022879b93ff812f245a01191b6fdbd35ef5d8b4909dbdfdf2847154",
+    "independent_audit_passed": true,
+    "report_path": "/workspace/erdos64_workspace/reports/R06_VER_T-029_t027_selftest.md",
+    "report_sha256": "ee16c7ff0350cbdf305097a49399687b860a0d0a553ba8fde48374f62a6f5140",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.py",
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py && /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t029_repro/independent_t027_audit.py",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "measured_at_utc": "2026-11-28T23:00:41Z",
+    "measured_at_asia_shanghai": "2026-11-29 07:00:41 CST",
+    "checklist_results": {
+      "patched_sha256_matches_envelope": {
+        "ok": "TRUE",
+        "evidence": "Independently hashed proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md: sha256 1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec, size 34373, mtime 2026-11-29 06:49:43 CST, inode 416539."
+      },
+      "original_t021_left_in_place_with_expected_hash": {
+        "ok": "TRUE",
+        "evidence": "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md still present, sha256 bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6, size 29149, mtime 2026-11-29 06:28:23 CST, inode 416600, distinct from the patched file."
+      },
+      "selftest_sha256_matches_envelope": {
+        "ok": "TRUE",
+        "evidence": "proofs/R06_THEO_T-027_selftest.py sha256 9c98042c2b6818f6f0dcbf61956e16319bb343b88c87833d73faae101faaa8f6, size 7963, mtime 2026-11-29 06:49:43 CST."
+      },
+      "official_selftest_independently_rerun": {
+        "ok": "TRUE",
+        "evidence": "Command /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py; started 2026-11-29 06:58:27 CST, finished 2026-11-29 06:58:28 CST; exit 0; NetworkX 3.7; first line ALL_ASSERTIONS_PASSED. Log sha256 e764f5e465158c0935be690fb89859d888cf39e22b7d4be82a1a646509e81034."
+      },
+      "claim_three_K4s_plus_bridge": {
+        "ok": "TRUE",
+        "evidence": "Independent rebuild (no import of proofs/ or code/): n=14, m=25, planar, delta=3, unique bridge uw, no u-avoiding path between residual neighbours in different blocks (all cross-block pairs). Official self-test recorded the same properties. Consistency check only; this graph is a counterexample to the withdrawn T-021 step, not a CE and not a lemma gate."
+      },
+      "claim_c4free_n10_triangle_contract": {
+        "ok": "TRUE",
+        "evidence": "Independent rebuild of the explicit edge set: n=10, m=16, planar, delta=3, C4-free, unique common neighbour of edge 01 is vertex 2 with degree 3; after contracting 01, deg(2)=2 and delta=2. Official self-test agreed. This falsifies a blanket 'simple contraction preserves delta>=3 in every C4-free delta>=3 graph' claim; it is not a lemma PASS for PC2."
+      },
+      "claim_cubic_dowden_comparison": {
+        "ok": "TRUE",
+        "evidence": "Algebra: 3n/2 < 15(n-2)/7 iff n>20/3. Fails for even n=4,6 and holds for every even n>=8 (independently checked through n=40). Official self-test values for n=4..20 agree. Numerical comparison only; Dowden's bound is not locked by this task."
+      },
+      "not_a_lemma_pass_and_t028_not_replaced": {
+        "ok": "TRUE",
+        "evidence": "lemma_verdict=NONE, pc1_pc4_locked=False, replaces_t028=False, submitted_bound=False, claim_level=EMPIRICAL_OBSERVATION. ALL_ASSERTIONS_PASSED was not written as a lemma PASS. PC1-PC4 were not written into verified_results."
+      },
+      "no_launch_no_n62_no_encode_t011_t012_left_alone": {
+        "ok": "TRUE",
+        "evidence": "Did not launch the T-020 resume, did not start n=62 or a second n=60, did not encode PC1-PC4 into n=60, did not stop/restart/modify T-011 or T-012, did not edit independent_eg_verifier.py or the pinned encoder, did not call the external brain, did not read .env.secret. T-011 PIDs 753859/753862 and T-012 PIDs 769199/769202 were still alive. A pre-existing watcher PID 979333 (watch_t011_expiry_then_launch.py, started 2026-11-29 06:51:01 CST) was observed read-only and was neither started nor stopped by this task; no launch_n60_resume/run_n60_resume solve process was running."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "residual_notes": [
+      "This PASS is a consistency check only. It does not replace T-028, the REFEREE line-check of the repaired PC1 S2 write-up.",
+      "ALL_ASSERTIONS_PASSED must not be promoted to a lemma PASS or a lock of PC1-PC4, and must not be encoded into the running n=60 job.",
+      "A watcher process PID 979333 (watch_t011_expiry_then_launch.py) was already running before T-029; VERIFIER did not start or stop it."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "将修补后的 PC1 S2 行文交给已派发的 T-028（REFEREE）做证明级复查；不要把本回执写成 PC1–PC4 引理已通过，不要据此锁定或编进 n=60。T-011 / T-012 继续由其原任务运行；n=62 仍禁止。"
+}

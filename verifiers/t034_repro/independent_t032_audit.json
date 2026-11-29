@@ -1,0 +1,198 @@
+{
+  "script": "/workspace/erdos64_workspace/verifiers/t034_repro/independent_t032_audit.py",
+  "imports_proofs_or_code": false,
+  "networkx_version": "3.7",
+  "started_cst": "2026-11-29 09:58:23 CST",
+  "lemma_verdict": "NONE",
+  "checks": {
+    "A_attachments_1_2_structure": {
+      "passed": true,
+      "detail": {
+        "n": 9,
+        "m": 15,
+        "delta": 3,
+        "deg_c": 3,
+        "q": 2,
+        "attachment_counts": [
+          1,
+          2
+        ],
+        "degrees": {
+          "0": 4,
+          "1": 3,
+          "2": 3,
+          "3": 3,
+          "4": 4,
+          "5": 4,
+          "6": 3,
+          "7": 3,
+          "8": 3
+        }
+      }
+    },
+    "A_attachments_1_2_unique_attachment_is_bridge": {
+      "passed": true,
+      "detail": {
+        "unique_attachment_edge": [
+          0,
+          8
+        ],
+        "bridges": [
+          [
+            0,
+            8
+          ]
+        ],
+        "unique_attachment_is_bridge": true,
+        "is_the_unique_bridge_in_G": true
+      }
+    },
+    "A_attachments_1_2_degree_drop": {
+      "passed": true,
+      "detail": {
+        "deg_c_after_deleting_each_side": [
+          2,
+          1
+        ],
+        "all_leq_2": true
+      }
+    },
+    "A_attachments_1_2_is_non_CE_has_C4": {
+      "passed": true,
+      "detail": {
+        "has_C4": true,
+        "note": "K4 blocks contain C4; consistency only, not a CE"
+      }
+    },
+    "B_attachments_2_2_structure": {
+      "passed": true,
+      "detail": {
+        "n": 9,
+        "delta": 3,
+        "deg_c": 4,
+        "q": 2,
+        "attachment_counts": [
+          2,
+          2
+        ],
+        "deg_c_after_deleting_each_side": [
+          2,
+          2
+        ]
+      }
+    },
+    "B_attachments_2_2_no_bridges_at_c_and_2_edge_connected": {
+      "passed": true,
+      "detail": {
+        "bridges": [],
+        "incident_edges_at_c": [
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "no_bridge_incident_to_c": true,
+        "is_2_edge_connected": true,
+        "each_c_edge_in_triangle_on_its_side": true,
+        "triangle_notes": [
+          {
+            "side_neighbours": [
+              0,
+              1
+            ],
+            "base_edge_present": true
+          },
+          {
+            "side_neighbours": [
+              4,
+              5
+            ],
+            "base_edge_present": true
+          }
+        ]
+      }
+    },
+    "B_attachments_2_2_is_non_CE_has_C4": {
+      "passed": true,
+      "detail": {
+        "has_C4": true,
+        "note": "K4 blocks contain C4; consistency only, not a CE"
+      }
+    },
+    "C_attachments_1_1_deg_c_equals_2_outside_delta_ge_3": {
+      "passed": true,
+      "detail": {
+        "n": 9,
+        "deg_c": 2,
+        "delta": 2,
+        "already_outside_delta_ge_3": true
+      }
+    },
+    "D_model_C_handshaking": {
+      "passed": true,
+      "detail": {
+        "equation": "2|E(A)|=3|A|-1",
+        "rhs_even_only_for_odd_|A|_checked_1_to_19": true,
+        "even_|A|_impossible_integer_size_checked_2_to_20": true,
+        "equal_order_implies_equal_size": true,
+        "sample_odd_rows": [
+          {
+            "nA": 1,
+            "rhs": 2,
+            "eA": 1,
+            "equal_order_equal_size": true
+          },
+          {
+            "nA": 3,
+            "rhs": 8,
+            "eA": 4,
+            "equal_order_equal_size": true
+          },
+          {
+            "nA": 5,
+            "rhs": 14,
+            "eA": 7,
+            "equal_order_equal_size": true
+          },
+          {
+            "nA": 7,
+            "rhs": 20,
+            "eA": 10,
+            "equal_order_equal_size": true
+          },
+          {
+            "nA": 9,
+            "rhs": 26,
+            "eA": 13,
+            "equal_order_equal_size": true
+          }
+        ]
+      }
+    },
+    "E_two_bridge_middle_block_forces_M_empty": {
+      "passed": true,
+      "detail": {
+        "system": "|L|=|M|+|R| and |R|=|L|+|M|",
+        "positive_M_solution_found": null,
+        "M_eq_0_and_L_eq_R_satisfies": true,
+        "M_eq_0_and_L_neq_R_fails": true,
+        "algebra": "adding the two equations gives 0=2|M|, so |M|=0 and then |L|=|R|"
+      }
+    }
+  },
+  "ended_cst": "2026-11-29 09:58:23 CST",
+  "all_independent_checks_passed": true,
+  "ALL_ASSERTIONS_PASSED": true
+}

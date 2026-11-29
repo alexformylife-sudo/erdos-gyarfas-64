@@ -1,0 +1,34 @@
+{
+  "measured_at_asia_shanghai": "2026-11-29 06:44:11 CST",
+  "official_snapshot_gold_graph_files_seen": 7353,
+  "official_snapshot_blocking_cycles_recovered": 7353,
+  "official_snapshot_bit_identical_to_live_clause_set": false,
+  "official_snapshot_existence_lossless": true,
+  "official_jsonl_lines": 7353,
+  "independent_verified_cycles_ok": 7353,
+  "independent_bad_cycles": [],
+  "missing_sources": [],
+  "snapshot_cycle_len_histogram": {
+    "8": 7353
+  },
+  "snapshot_methods": {
+    "fast_dfs": 7353
+  },
+  "live_gold_graph_count": 8023,
+  "newest_gold_mtime_cst": "2026-11-29 06:44:11 CST",
+  "newest_gold_path": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/_gold_graph_85771837975.json",
+  "gold_graphs_not_in_06_22_snapshot": 670,
+  "new_graphs_independent_cycle_found": 670,
+  "new_graphs_cycle_len_histogram": {
+    "8": 670
+  },
+  "new_graphs_with_no_recovered_cycle": [],
+  "new_graphs_unreadable": [],
+  "n60_result_present": false,
+  "n60_wrapper_result_present": false,
+  "bit_identical_possible": false,
+  "treated_timeout_as_unsat": false,
+  "wall_time_sec": 0.537876,
+  "t011_work_not_modified": true,
+  "official_snapshot_not_modified": true
+}

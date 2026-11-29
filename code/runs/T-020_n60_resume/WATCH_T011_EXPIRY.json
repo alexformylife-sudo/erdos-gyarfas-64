@@ -1,0 +1,21 @@
+{
+  "updated_cst": "2026-11-29 07:14:40",
+  "watch": "T-011 process-level expiry then T-020 launch",
+  "phase": "SUPERSEDED_T020_LAUNCHED",
+  "t011_pids": [
+    753859,
+    753862
+  ],
+  "t011_live": [],
+  "t012_pids_left_alone": [
+    769199,
+    769202
+  ],
+  "t020_runner_pid": 11428,
+  "t020_child_pid": 11450,
+  "t020_launched_cst": "2026-11-29 07:12:09",
+  "never_signals_t011_or_t012": true,
+  "timeout_never_unsat": true,
+  "n62_denied": true,
+  "note": "Box refresh killed the armed watch and T-011 before 07:25. T-020 was launched by ORCH HB-042 after dry-guards passed."
+}

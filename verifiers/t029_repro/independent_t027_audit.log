@@ -1,0 +1,87 @@
+INDEPENDENT_AUDIT PASSED
+{
+  "all_independent_checks_passed": true,
+  "claims": {
+    "c4free_planar_n10_m16_triangle_contract": {
+      "measured": {
+        "C4": false,
+        "after_contract_01_deg_of_former_common_nbr": 2,
+        "after_contract_01_delta": 2,
+        "common_nbrs_01": [
+          2
+        ],
+        "deg_common_nbr_before": 3,
+        "delta": 3,
+        "girth": 3,
+        "m": 16,
+        "n": 10,
+        "planar": true
+      },
+      "ok": true
+    },
+    "cubic_dowden_comparison": {
+      "algebra": "3n/2 < 15(n-2)/7 iff n > 20/3",
+      "fails_even_n": [
+        4,
+        6
+      ],
+      "holds_even_n_sample": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "ok": true,
+      "values_even_n_4_to_40": {
+        "4": false,
+        "6": false,
+        "8": true,
+        "10": true,
+        "12": true,
+        "14": true,
+        "16": true,
+        "18": true,
+        "20": true,
+        "22": true,
+        "24": true,
+        "26": true,
+        "28": true,
+        "30": true,
+        "32": true,
+        "34": true,
+        "36": true,
+        "38": true,
+        "40": true
+      }
+    },
+    "three_K4s_share_u_plus_bridge_K4": {
+      "measured": {
+        "delta": 3,
+        "girth": 3,
+        "m": 25,
+        "n": 14,
+        "n_bridges": 1,
+        "no_u_avoiding_path_between_residual_nbrs_in_different_blocks": true,
+        "planar": true,
+        "u_is_cutvertex": true,
+        "unique_bridge_is_uw": true
+      },
+      "ok": true
+    }
+  },
+  "networkx_version": "3.7",
+  "purpose": "Independent consistency check of three T-027 claimed tests. Not a lemma PASS."
+}

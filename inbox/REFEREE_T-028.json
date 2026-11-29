@@ -1,0 +1,54 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-028",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:52:32Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:52:32 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-028",
+  "continues": "T-027",
+  "prior_gate": "T-024",
+  "retry_index": 1,
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 45,
+  "goal": "Local re-check of the T-027 directed repair of the T-021 planar note after T-024 GAP_REPAIRABLE. Focus on the repaired PC1 S2 dichotomy. Keep claim_level at CANDIDATE_RESULT. Do not lock, do not encode into n=60, do not modify T-011/T-012, and do not call the external brain.",
+  "inputs": {
+    "patched_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "patched_sha256": "1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec",
+    "original_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "original_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6",
+    "t024_report": "/workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md",
+    "t024_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-024_receipt.json",
+    "t027_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-027_receipt.json",
+    "selftest": "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py",
+    "dowden_pdf": "/workspace/erdos64_workspace/papers/dowden.pdf"
+  },
+  "acceptance_criteria": [
+    "This is a local re-check only. Do not call gpt-6.2-sol or claude-opus-5-5. Do not use --emergency.",
+    "Do not rubber-stamp T-027. Adversarially re-check the repaired PC1 S2 dichotomy: (1) if the image of a facial walk contains a cycle, the length is at least the girth, hence at least 6; (2) if the image is a tree, then G itself is a tree, contradicting δ≥3. Confirm that this covers the T-024 counterexample to the withdrawn step (three K4s sharing u, plus a fourth K4 attached by a bridge).",
+    "Also confirm the three required wording fixes: PC1 S1 disconnected-to-component sentence; PC2 contraction remark corrected (simple contraction need not preserve δ≥3 on a triangular edge; do not transfer Lemma 2.1 / Corollary 2.2 to Model P); PC4 cubic vacuity wording is n≥8.",
+    "Until and unless the repaired S2 is sound, do not treat PC1 as a closed candidate lemma. Even if it is accepted, keep the whole artifact at CANDIDATE_RESULT: no promotion into verified_results, no lock as a team theorem.",
+    "PC2 / PC3.P / PC3.CP / PC4 may remain at their T-024 candidate strengths except for the wording fixes. Do not drop 3-connectivity from Heckman–Krakovski, do not use aixiv.261126.000002, and do not apply Corollary 2.2 to Model CP.",
+    "ORCH independently re-ran proofs/R06_THEO_T-027_selftest.py: ALL_ASSERTIONS_PASSED, exit 0. Self-tests are consistency checks only, not a lemma PASS.",
+    "The original T-021 file must remain in place and unmodified. Do not encode PC1–PC4 into the running cubic-bipartite n=60 job or T-012. Do not stop, restart, or modify T-011/T-012. Do not authorise n=62 or a second n=60.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_REF_T-028_planar_pc1_repair.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-028_receipt.json."
+  ],
+  "forbidden": [
+    "No external-brain call",
+    "No lock or promotion of PC1–PC4",
+    "No encoding into T-011 n=60",
+    "No modification of T-011/T-012, live authorizations, the gold verifier, or the pinned encoder",
+    "No n=62 or concurrent second n=60",
+    "Do not treat self-tests as a lemma PASS"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_REF_T-028_planar_pc1_repair.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-028_receipt.json"
+  }
+}

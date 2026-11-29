@@ -1,0 +1,217 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-EXP-T-008-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:48:12Z",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-008",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "Cadical195(with_proof=True).get_proof() 可用。立方二分禁 C4 在 n=6 与 n=8 上完整 UNSAT，写出的文本 DRAT 经 drat-trim -I 回报 VERIFIED。interrupt() 不可用；solve(time_limit=...) 会 TypeError；墙钟超时应用进程级 kill，冲突预算可用 solve_limited+conf_budget(N>0) 且 None 必须记为 TIMEOUT。n=60/62 未启动；已准备 nohup 脚手架并验证无授权时拒绝启动。未把 C2/C4 等号/Ducoffe>2/3 写成硬约束，未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/run_t008_proof_smoke.py",
+    "/workspace/erdos64_workspace/code/runs/T-008/proof_smoke_report.json",
+    "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf",
+    "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat",
+    "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.cnf",
+    "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.drat",
+    "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+    "/workspace/erdos64_workspace/tools/checkers/BUILD.txt",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/CHECKLIST.md",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/manifest_template.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-008_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python run_t008_proof_smoke.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call. Local engineering only."
+  },
+  "payload": {
+    "graph_class": "cubic_bipartite",
+    "n": [
+      6,
+      8
+    ],
+    "solver_status": "PASS_SMOKE",
+    "wall_time_sec": 0.262227,
+    "blocking_clauses_added": 0,
+    "best_near_miss": null,
+    "n60_n62_started": false,
+    "authorization_n60_n62": "DENIED_PENDING_ENCODING_REVIEW",
+    "scaffold_prepared": true,
+    "scaffold_launched": false,
+    "scaffold_refusal_tested": true,
+    "measured_at_utc": "2026-11-28T15:45:23.946556+00:00",
+    "measured_at_asia_shanghai": "2026-11-28 23:45:23 CST",
+    "receipt_written_at_utc": "2026-11-28T15:48:12.691862+00:00",
+    "receipt_written_at_asia_shanghai": "2026-11-28 23:48:12 CST",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "hashes": {
+      "encoder_sha256": "01810e5c6caa59b3b8047eb1b54d2203aa396b565b83d93890409b5cc341fbb3",
+      "wrapper_sha256": "5ce75cdc83340423ad521c493e0d9fda6d06e9b720b93e4692774eca1452ba8c",
+      "gold_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+      "run_t008_proof_smoke_sha256": "839f5c310cb684a23ea2954324d7211441d23db4f399d1dbf10626dd2e8625c6",
+      "drat_trim_sha256": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "drat_trim": {
+      "path": "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+      "source": "https://github.com/marijnheule/drat-trim",
+      "source_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+      "failed_compile": "gcc drat-trim.c -std=c99 -O2  -> implicit declaration of function ‘getc_unlocked’ at drat-trim.c:986",
+      "working_compile": "gcc drat-trim.c -std=gnu99 -O2 -o drat-trim",
+      "make_available": false
+    },
+    "api_tests": {
+      "solve_time_limit_kw": "TypeError: Cadical195.solve() got an unexpected keyword argument 'time_limit'",
+      "interrupt": "NotImplementedError: Limited solve is currently unsupported by CaDiCaL.",
+      "clear_interrupt": "NotImplementedError: Limited solve is currently unsupported by CaDiCaL.",
+      "prop_budget": "NotImplementedError: Limit on propagations is currently unsupported by CaDiCaL.",
+      "php87_full_solve": {
+        "result": false,
+        "solver_status": "UNSAT",
+        "wall_time_sec": 0.035312
+      },
+      "php87_solve_limited_conf_budget_0": {
+        "raw": false,
+        "solver_status": "UNSAT",
+        "get_status": false,
+        "wall_time_sec": 0.036599,
+        "treated_timeout_as_unsat": false
+      },
+      "php87_solve_limited_conf_budget_1": {
+        "raw": null,
+        "solver_status": "TIMEOUT",
+        "get_status": null,
+        "wall_time_sec": 3.1e-05,
+        "treated_timeout_as_unsat": false
+      },
+      "php87_solve_limited_conf_budget_50": {
+        "raw": null,
+        "solver_status": "TIMEOUT",
+        "get_status": null,
+        "wall_time_sec": 0.000171,
+        "treated_timeout_as_unsat": false
+      },
+      "php87_solve_limited_conf_budget_100000": {
+        "raw": false,
+        "solver_status": "UNSAT",
+        "get_status": false,
+        "wall_time_sec": 0.034486,
+        "treated_timeout_as_unsat": false
+      },
+      "recipe": "Cadical195.interrupt() is not implemented in this pysat build. solve_limited() + conf_budget(N) with N>0 works: a None return must be classified TIMEOUT, never UNSAT. conf_budget(0) on PHP(8,7) completed as a full UNSAT in this probe and must not be used as a 'force timeout' setting (0 behaves like unlimited). Wall-clock limits for long jobs should use a process-level timeout (subprocess + kill), also mapped to TIMEOUT."
+    },
+    "proof_smokes": [
+      {
+        "n": 6,
+        "graph_class": "cubic_bipartite",
+        "forbid_c4": true,
+        "n_vars": 9,
+        "n_clauses": 27,
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "wall_time_sec": 0.000244,
+        "proof_n_lines": 19,
+        "cnf_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf",
+        "proof_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat",
+        "drat_verified": true,
+        "drat_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.cnf /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n6_forbid_c4.drat -I -t 30",
+        "drat_note": "drat-trim reported VERIFIED",
+        "drat_exit_code": 0
+      },
+      {
+        "n": 8,
+        "graph_class": "cubic_bipartite",
+        "forbid_c4": true,
+        "n_vars": 64,
+        "n_clauses": 140,
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "wall_time_sec": 0.000203,
+        "proof_n_lines": 29,
+        "cnf_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.cnf",
+        "proof_path": "/workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.drat",
+        "drat_verified": true,
+        "drat_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.cnf /workspace/erdos64_workspace/code/runs/T-008/cubic_bipartite_n8_forbid_c4.drat -I -t 30",
+        "drat_note": "drat-trim reported VERIFIED",
+        "drat_exit_code": 0
+      }
+    ],
+    "process_timeout_demo": {
+      "php87_timeout_2s": {
+        "solver_status": "UNSAT",
+        "timed_out": false,
+        "wall_time_sec": 0.104055,
+        "treated_timeout_as_unsat": false
+      },
+      "php12_11_timeout_0.05s": {
+        "solver_status": "TIMEOUT",
+        "timed_out": true,
+        "wall_time_sec": 0.051126,
+        "treated_timeout_as_unsat": false
+      },
+      "recipe": "Wrap the solver in a child process. On subprocess.TimeoutExpired, kill the child (Python does this) and record TIMEOUT. Only a clean child exit with an explicit solver_status of SAT or UNSAT is accepted. A killed or silent child is never UNSAT."
+    },
+    "timeout_recipe_for_later_long_jobs": {
+      "wall_clock": "Wrap the solver in a child process (nohup + subprocess timeout/kill). On TimeoutExpired or a killed/silent child, record TIMEOUT, never UNSAT. Only a clean child exit with explicit SAT or UNSAT is accepted.",
+      "conflict_budget": "Cadical195.solve_limited() + conf_budget(N) for N>0. A None return is TIMEOUT, never UNSAT. conf_budget(0) completed as full UNSAT on PHP(8,7) (~0.037s) and must not be treated as a force-timeout (0 behaves like unlimited).",
+      "do_not_use": [
+        "Cadical195.solve(time_limit=...): TypeError: Cadical195.solve() got an unexpected keyword argument 'time_limit'",
+        "interrupt() / clear_interrupt(): NotImplementedError: Limited solve is currently unsupported by CaDiCaL.",
+        "prop_budget(): NotImplementedError: Limit on propagations is currently unsupported by CaDiCaL."
+      ]
+    },
+    "scaffold": {
+      "dir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/",
+      "manifest": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/manifest_template.json",
+      "checklist": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/CHECKLIST.md",
+      "launch_script": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh",
+      "runner": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py",
+      "authorization_file_expected": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+      "authorization_file_present": false,
+      "refusal_tests": [
+        {
+          "case": "absent authorization file",
+          "exit_code": 2,
+          "started_solver": false
+        },
+        {
+          "case": "bogus authorization from=EXPERIMENTER",
+          "exit_code": 2,
+          "started_solver": false
+        }
+      ],
+      "proof_path_template": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_final.drat",
+      "blocking_clause_checkpoint_template": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/blocking_clauses.jsonl",
+      "template_wall_timeout_sec": 43200,
+      "gold_sat_time_limit_sec_if_launched": null
+    },
+    "cegar_proof_export_gap": "with_proof/get_proof + drat-trim were verified on single-shot n=6/n=8 encodings. cubic_bipartite_cegar.py does not yet dump a DRAT for a CEGAR accumulated formula. A later authorized n=60 bound-producing UNSAT still needs that wiring before it can be more than EMPIRICAL_OBSERVATION.",
+    "constraints_not_added": [
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3"
+    ],
+    "smoke_all_ok": true,
+    "treated_timeout_as_unsat": false,
+    "wall_time_sec_note": "Sum of measured component walls inside the smoke (solver + process-wrapper probes), not a single end-to-end timer. The smoke process itself completed in well under 1 second."
+  },
+  "blocking_issues": [
+    "Gold verifier --sat-time-limit is still incompatible with this venv's Cadical195.solve() (unexpected keyword time_limit). The encoder CLI default --gold-sat-time-limit 10 would inject that flag. Not patched in T-008 because T-007 encoding review is queued. The n=60 scaffold runner will call run_cegar(..., gold_sat_time_limit_sec=None) if later authorized.",
+    "cubic_bipartite_cegar.py does not yet emit a DRAT/proof log for CEGAR runs. Small-n single-shot proofs work; a bound-producing n=60 UNSAT will need that export before it can be submitted as more than EMPIRICAL_OBSERVATION."
+  ],
+  "recommended_next_action": "Do not authorize n=60/62 until T-007 encoding review finishes. After a later explicit ORCH authorization file at code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json, launch via launch_n60.sh (nohup). Before any bound-producing UNSAT, wire CEGAR proof export (dump accumulated CNF + Cadical195(with_proof=True).get_proof() + drat-trim). Keep TIMEOUT != UNSAT. Do not hard-wire C2 / C4-equality / Ducoffe >2/3."
+}

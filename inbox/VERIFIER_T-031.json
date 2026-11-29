@@ -1,0 +1,73 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-031",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T23:14:40Z",
+  "timestamp_asia_shanghai": "2026-11-29 07:14:40 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-031",
+  "continues": "T-020",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 40,
+  "goal": "Independently confirm that T-011 died in the 07:06 box refresh and must be classified TIMEOUT/INCONCLUSIVE (never UNSAT); that pinned source hashes are unchanged after the venv rebuild; and that T-020 was launched only after official dry-guards passed. Do not kill T-020. This is not a lemma PASS and not a bound.",
+  "inputs": {
+    "t011_termination": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/T011_BOX_REFRESH_TERMINATION_HB042.json",
+    "t011_work": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "t020_start_record": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_start.json",
+    "authorization_for_resume": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json",
+    "authorization_for_resume_sha256": "6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce",
+    "live_t011_auth": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "runner": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py",
+    "gold_verifier": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "venv_freeze": "/workspace/erdos64_workspace/tools/venv_requirements_freeze.txt"
+  },
+  "orch_intake": {
+    "at_cst": "2026-11-29 07:14:40",
+    "box_refresh_cst": "2026-11-29 07:06",
+    "t011_classification": "TIMEOUT_INCONCLUSIVE",
+    "never_unsat": true,
+    "n60_result_present": false,
+    "certified_candidate": false,
+    "gold_graph_count_t011_work": 8689,
+    "venv_rebuilt": true,
+    "pysat": "1.9.dev25",
+    "gold_self_test": "SELF-TEST PASSED",
+    "pinned_sha256_ok": true,
+    "t020_already_launched": true,
+    "t020_runner_pid": 11428,
+    "t020_child_pid": 11450,
+    "preloaded_blocking_clauses": 8689,
+    "dry_guards_ok_to_launch_before_start": true,
+    "required_live_sha256": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    }
+  },
+  "acceptance_criteria": [
+    "Keep claim_level at EMPIRICAL_OBSERVATION. Do not promote a process-death classification or a running resume to a bound or a lemma PASS.",
+    "Independently confirm T-011 PIDs 753859/753862 are dead, n60_result.json is absent, no freeze/candidate file exists, and the honest label is TIMEOUT or INCONCLUSIVE — never UNSAT.",
+    "Recompute required_live_sha256 for the four pinned files and confirm they still match the T-020 authorization. Independently run gold --self-test on the rebuilt venv if feasible; do not edit the verifier.",
+    "Confirm T-020 was launched only after T-011 death and dry-guards allowed it; confirm live T-011 AUTHORIZATION_FROM_ORCH.json was not overwritten (expected sha256 96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df).",
+    "Do not kill, restart, or signal T-020 (11428/11450). Do not restart T-011 or T-012. Do not start n=62 or g450.",
+    "Do not call the external brain. Do not use --emergency. Do not read .env.secret. Never print EXT_API_KEY.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_VER_T-031_box_refresh_t020.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-031_receipt.json."
+  ],
+  "forbidden": [
+    "Do not kill or modify T-020",
+    "Do not restart T-011 or T-012",
+    "Do not treat TIMEOUT as UNSAT",
+    "Do not edit independent_eg_verifier.py or the pinned encoder",
+    "Do not call the external brain",
+    "Do not read .env.secret"
+  ]
+}

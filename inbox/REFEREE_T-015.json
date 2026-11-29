@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-REF-T-015",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:31:40Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-015",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "对照同一份 Ducoffe–Dumitru PDF/HTML，审 T-014 对 Lemma 2.1 同侧邻点情形的候选补证，重点看 S6–S7。不要锁定为定理，不要调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-014_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md"
+  ],
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No brain call. Do not retry claude-opus-5-5. Do not switch to gpt-6.2-sol. Review from the primary texts, as in T-005B."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "focus": [
+      "S6 same-side-neighbour lift: replacing v_e by u (or v) yields a simple 2^k-cycle already in G, which a CE cannot have.",
+      "S7 opposite-side lift to a 2^k+1 cycle through e.",
+      "Whether miss-v_e / same-side / opposite-side is a complete dichotomy, and whether this would close the T-005B write-up GAP as a candidate only."
+    ],
+    "do_not": [
+      "Do not write Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results.",
+      "Do not recommend encoding this lemma, strict >2/3, C4 equality, or (C2)/(C3) into the running cubic-bipartite n=60 job or any bipartite-restricted search. Authors already warn the section is not stable under contraction for those classes.",
+      "Do not treat THEORIST self-tests on K_{3,3}, K_{3,4}, and the triangular prism as a lemma PASS.",
+      "Do not attempt to supply the omitted proof of Theorem 2.5 in this task.",
+      "Do not reopen C1–C4 or retry T-005/T-005B with a brain call."
+    ],
+    "residual_issues_even_if_S6_accepted": [
+      "Scope: not automatic for cubic- or bipartite-restricted minimal CEs.",
+      "Theorem 2.3 still has a separate thin q=3 sentence (degree count making every edge at c a bridge), not part of this same-side case.",
+      "Theorem 2.5 remains GAP (proof omitted)."
+    ],
+    "required_work": [
+      "Line-check S6–S7 against papers/dd.pdf and papers/dd.html (arXiv:2609.28594v1). T-014 is an independent CANDIDATE_RESULT, not a self-PASS.",
+      "Issue ACCEPT, ACCEPT_WITH_CAVEATS, REJECT, or GAP for the same-side complement, and say whether the T-005B Lemma 2.1 write-up GAP is candidately closed, still open, or replaced by a new blocking issue.",
+      "Write /workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md and receipt /workspace/erdos64_workspace/inbox/ORCH_T-015_receipt.json."
+    ]
+  }
+}

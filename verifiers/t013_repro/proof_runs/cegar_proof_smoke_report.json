@@ -1,0 +1,143 @@
+{
+  "task_id": "T-010",
+  "timestamp_utc": "2026-11-28T16:02:38.848931+00:00",
+  "measured_at_asia_shanghai": "2026-11-29 00:02:38 CST",
+  "python": "/workspace/erdos64_workspace/venv/bin/python",
+  "n60_n62_started": false,
+  "scaffold_launched": false,
+  "gold_verifier_modified": false,
+  "gold_sat_time_limit_sec_used": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "est_usd_this_msg": 0.0
+  },
+  "jobs": [
+    {
+      "n": 6,
+      "forbid_c4": false,
+      "sb_pin_n0": true,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 2,
+      "blocking_clauses_added": 1,
+      "base_clauses": 21,
+      "accumulated_clauses": 22,
+      "gold_sat_time_limit_sec": null,
+      "wall_time_sec": 0.061407,
+      "models_seen": [
+        {
+          "iteration": 1,
+          "m": 9,
+          "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+          "validated_cycles": [
+            {
+              "length": 4,
+              "algorithm": "dfs_bitmask",
+              "vertices": [
+                0,
+                3,
+                1,
+                4
+              ]
+            },
+            {
+              "length": 4,
+              "algorithm": "pysat_cadical195",
+              "vertices": [
+                0,
+                3,
+                1,
+                4
+              ]
+            }
+          ],
+          "is_certified_candidate": false,
+          "gold_wall_time_sec": 0.060635,
+          "blocked_cycle": {
+            "length": 4,
+            "algorithm": "dfs_bitmask",
+            "vertices": [
+              0,
+              3,
+              1,
+              4
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far",
+        "accumulated CNF + DRAT exported and drat-trim reported VERIFIED (blocking_clauses_added=1)"
+      ],
+      "proof_export": {
+        "cnf_path": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.cnf",
+        "proof_path": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.drat",
+        "n_vars": 9,
+        "n_clauses": 22,
+        "proof_solver_status": "UNSAT",
+        "proof_n_lines": 14,
+        "proof_wall_time_sec": 0.000391,
+        "verified": true,
+        "checker_attempted": true,
+        "checker_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.cnf /workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.drat -I -t 30",
+        "checker_exit_code": 0,
+        "checker_retry_plain_cmd": null,
+        "checker_retry_plain_exit_code": null,
+        "note": "drat-trim reported VERIFIED",
+        "blocking_clause_checkpoint": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc_blocking_clauses.jsonl",
+        "blocking_clauses_in_formula": 1,
+        "treated_timeout_as_unsat": false,
+        "inconsistent_with_cegar_unsat": null
+      },
+      "name": "n6_allowc4_sbpin_cegar"
+    },
+    {
+      "n": 6,
+      "forbid_c4": true,
+      "sb_pin_n0": false,
+      "status": "UNSAT",
+      "solver_status": "UNSAT",
+      "treated_timeout_as_unsat": false,
+      "iterations": 1,
+      "blocking_clauses_added": 0,
+      "base_clauses": 27,
+      "accumulated_clauses": 27,
+      "gold_sat_time_limit_sec": null,
+      "wall_time_sec": 0.000303,
+      "models_seen": [],
+      "notes": [
+        "solver returned False (complete UNSAT) for the current clause set, including base encoding and all CEGAR blocking clauses so far",
+        "accumulated CNF + DRAT exported and drat-trim reported VERIFIED (blocking_clauses_added=0)"
+      ],
+      "proof_export": {
+        "cnf_path": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_forbidc4/cegar_n6_forbidc4_acc.cnf",
+        "proof_path": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_forbidc4/cegar_n6_forbidc4_acc.drat",
+        "n_vars": 9,
+        "n_clauses": 27,
+        "proof_solver_status": "UNSAT",
+        "proof_n_lines": 19,
+        "proof_wall_time_sec": 0.00018,
+        "verified": true,
+        "checker_attempted": true,
+        "checker_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_forbidc4/cegar_n6_forbidc4_acc.cnf /workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_forbidc4/cegar_n6_forbidc4_acc.drat -I -t 30",
+        "checker_exit_code": 0,
+        "checker_retry_plain_cmd": null,
+        "checker_retry_plain_exit_code": null,
+        "note": "drat-trim reported VERIFIED",
+        "blocking_clause_checkpoint": "/workspace/erdos64_workspace/verifiers/t013_repro/proof_runs/n6_forbidc4/cegar_n6_forbidc4_acc_blocking_clauses.jsonl",
+        "blocking_clauses_in_formula": 0,
+        "treated_timeout_as_unsat": false,
+        "inconsistent_with_cegar_unsat": null
+      },
+      "name": "n6_forbidc4_singleshot"
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "C2 refinements, C4-equality, and Ducoffe's strict >2/3 were not added as hard constraints.",
+    "allow_large_n remains False; n=60/62 solving was not started; T-008 scaffold was not launched."
+  ],
+  "n60_guard": "ValueError: refusing to start n=60 without allow_large_n; n=60/62 is not authorized in T-004",
+  "all_ok": true
+}

@@ -1,0 +1,87 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VERIFIER-T-002-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:28:54Z",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-002",
+  "track": "INFRA_GOLD_VERIFIER",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P0",
+  "summary": "黄金基准验证器已从零实现并在 venv Python 上实测通过全部规定自测：Petersen 双算法均抓出 C8 见证 [0,1,2,3,4,9,7,5] 且 C4 为 UNSAT；C5/C6 因 δ=2 拦截；自环与重边均拦截。未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/verifiers/self_test_log.txt",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-002_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.0089,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 2.0,
+    "preferred_model": "claude-opus-5-5",
+    "brain_policy": "ORCH 已告知最近探针为 HTTP 403 (error 1010)；按指令不重试外脑，改为本地独立实现并实测。本次外脑花费 $0。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "target_artifact_id": "verifiers/independent_eg_verifier.py",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+    "self_test_log_path": "/workspace/erdos64_workspace/verifiers/self_test_log.txt",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "artifact_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+    "log_sha256": "06edd9d78e125abdd7495f2b6226565c1fb6c29390d38282a425d87832760dac",
+    "measured_at_utc": "2026-11-28T15:28:54Z",
+    "measured_at_asia_shanghai": "2026-11-28 23:28:54 CST",
+    "self_test_exit_code": 0,
+    "self_test_summary": "SELF-TEST PASSED: all required assertions hold",
+    "dual_algorithms": [
+      "dfs_bitmask (independent bitmask-pruned DFS)",
+      "pysat_cadical195 (independent exact-length simple-cycle SAT encoding, Cadical195)"
+    ],
+    "checklist_results": {
+      "self_test_petersen_catches_C8": {
+        "ok": "TRUE",
+        "evidence": "Final measured run (venv Python, 2026-11-28T15:28:54Z). Petersen n=10, min_degree=3, lengths [4,8]. Checks 1,2,3,4,6,7 TRUE; check 5 FALSE because a 2^k cycle exists. DFS L=4 UNSAT in 0.000082s; SAT L=4 UNSAT in 0.013155s. DFS L=8 SAT in 0.000028s witness=[0, 1, 2, 3, 4, 9, 7, 5]; SAT L=8 SAT in 0.003680s witness=[0, 1, 2, 3, 4, 9, 7, 5]. Both witnesses validated as simple 8-cycles on the Petersen edge set (0-1-2-3-4-9-7-5-0)."
+      },
+      "self_test_C5_rejected_delta_lt_3": {
+        "ok": "TRUE",
+        "evidence": "C5 n=5, min_degree=2; check 4 FALSE with all five vertices at deg 2. is_candidate_counterexample=False. Dual algorithms still agreed L=4 UNSAT."
+      },
+      "self_test_C6_rejected_delta_lt_3": {
+        "ok": "TRUE",
+        "evidence": "C6 n=6, min_degree=2; check 4 FALSE with all six vertices at deg 2. is_candidate_counterexample=False. Dual algorithms still agreed L=4 UNSAT."
+      },
+      "self_test_loop_rejected": {
+        "ok": "TRUE",
+        "evidence": "K4 plus loop at vertex 0: check 3 FALSE loops=[0]; check 2 FALSE; cycle algorithms skipped because the input is not a simple graph. is_candidate_counterexample=False."
+      },
+      "self_test_multiedge_rejected": {
+        "ok": "TRUE",
+        "evidence": "K4 with parallel edge (0,1) listed twice: check 3 FALSE parallel_edges=[(0, 1)]; check 2 FALSE; cycle algorithms skipped. is_candidate_counterexample=False."
+      },
+      "hard_check_1_finite_positive_n": "implemented and exercised",
+      "hard_check_2_undirected_simple": "implemented and exercised",
+      "hard_check_3_no_loops_no_multiedges": "implemented and exercised",
+      "hard_check_4_min_degree_at_least_3": "implemented and exercised",
+      "hard_check_5_all_power_of_two_lengths": "implemented; scans every 4 <= 2^k <= n; Petersen covers 4 and 8",
+      "hard_check_6_adj_edge_consistent": "implemented and exercised",
+      "hard_check_7_dual_independent_algorithms": "implemented; definitive SAT/UNSAT required, TIMEOUT/ERROR is not treated as UNSAT"
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "notes": [
+      "No EXPERIMENTER code/ sources were read or imported.",
+      "External brain was not called.",
+      "The log file is the captured stdout of the final measured --self-test run after a cosmetic DFS cleanup; do not treat earlier runs as the delivery artifact."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "将 independent_eg_verifier.py 登记为黄金基准；后续候选反例与精确下界一律经此脚本双算法实测后再进入 VERIFIER 签发。"
+}

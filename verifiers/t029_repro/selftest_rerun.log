@@ -1,0 +1,16 @@
+ALL_ASSERTIONS_PASSED
+cube {'n': 8, 'm': 12, 'planar': True, 'delta': 3, 'girth': 4, 'C4': True}
+dodecahedron {'n': 20, 'm': 30, 'planar': True, 'delta': 3, 'girth': 5, 'C4': False, 'C8': True, 'C16': True, 'dowden_bound': 38.57142857142857}
+K4 {'n': 4, 'm': 6, 'planar': True, 'delta': 3, 'girth': 3, 'C4': True}
+C6 {'n': 6, 'm': 6, 'planar': True, 'delta': 2, 'girth': 6}
+two_triangles_share_edge {'C4': True, 'has_C4_through_apices': True}
+pentagonal_prism {'n': 10, 'm': 15, 'planar': True, 'delta': 3, 'girth': 4, 'C4': True}
+hexagonal_prism {'n': 12, 'm': 18, 'planar': True, 'delta': 3, 'girth': 4, 'C4': True}
+K33 {'n': 6, 'm': 9, 'planar': False, 'delta': 3, 'girth': 4, 'C4': True}
+icosahedron {'n': 12, 'm': 30, 'planar': True, 'delta': 5, 'girth': 3, 'C4': True, 'dowden_bound': 21.428571428571427}
+atlas_nle7_planar_delta3_girth_ge6 []
+two_K4_share_vertex {'n': 7, 'm': 12, 'planar': True, 'delta': 3, 'girth': 3, 'C4': True, 'n_cutvertices': 1, 'deg_cut': 6}
+three_K4_share_u_plus_bridge_K4 {'n': 14, 'm': 25, 'planar': True, 'delta': 3, 'girth': 3, 'C4': True, 'is_bridge_uw': True, 'n_bridges': 1, 'no_path_a_b_in_G_minus_u': True, 'u_is_cut': True}
+c4free_triangle_contract {'n': 10, 'm': 16, 'planar': True, 'delta': 3, 'girth': 3, 'C4': False, 'common_nbrs_01': [2], 'deg2': 3, 'after_contract_01_delta': 2, 'after_contract_01_deg2': 2}
+K4_edge_contract_delta 2
+cubic_comparison {4: False, 6: False, 8: True, 10: True, 12: True, 14: True, 16: True, 18: True, 20: True}

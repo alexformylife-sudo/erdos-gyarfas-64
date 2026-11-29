@@ -1,0 +1,48 @@
+{
+  "from": "ORCH",
+  "cycle_id": "HB-042-SCHEDULED",
+  "written_cst": "2026-11-29 07:12:00",
+  "event": "BOX_REFRESH_PROCESS_DEATH",
+  "task_id": "T-011",
+  "classification": "TIMEOUT_INCONCLUSIVE",
+  "never_unsat": true,
+  "n60_result_present": false,
+  "n60_wrapper_result_present": false,
+  "certified_candidate": false,
+  "do_not_treat_as_unsat_or_bound": true,
+  "box_boot_observed": {
+    "observed_cst": "2026-11-29 07:06",
+    "uptime_sec_at_discovery": 185,
+    "all_workspace_mtimes_clustered_around": "2026-11-29 07:06"
+  },
+  "dead_pids": {
+    "t011_runner": 753859,
+    "t011_child": 753862,
+    "t012_g420": [769199, 769202],
+    "t011_watch": 979333
+  },
+  "gold_graph_count_at_discovery": 8689,
+  "gold_graph_count_at_hb041": 8370,
+  "venv_missing_after_refresh": true,
+  "venv_rebuilt": {
+    "path": "/workspace/erdos64_workspace/venv/bin/python",
+    "python": "3.13.5",
+    "pysat": "1.9.dev25",
+    "networkx": "3.7",
+    "gold_self_test": "SELF-TEST PASSED",
+    "pinned_sha256_unchanged": true
+  },
+  "t012": {
+    "status": "INTERRUPTED_NO_RESULT",
+    "result_present": false,
+    "classification_if_still_no_result_by": "2026-11-29 10:20 CST",
+    "report_as": "INCONCLUSIVE",
+    "must_not_report_as": ["already excluded", "counterexample"],
+    "not_restarted": true,
+    "reason_not_restarted": "Standing rule do_not_kill_or_restart_t011_t012; no_parallel_gold while T-020 resumes; g450 still denied."
+  },
+  "t020": {
+    "authorized_to_launch": true,
+    "reason": "T-011 PIDs dead, no n60_result.json, no certified candidate, T-025 PASS on scaffold/guards, dry-guards ok_to_launch=true. Missing result is TIMEOUT/INCONCLUSIVE, never UNSAT. Watch 07:25 window is obsolete after early process death."
+  }
+}

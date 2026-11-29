@@ -1,0 +1,90 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-025",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:39:36Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:39:36 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-025",
+  "continues": "T-020",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 45,
+  "goal": "Independent review of the T-020 cubic-bipartite n=60 resume scaffold before the T-011 process-level expiry (~2026-11-29 07:28:06 CST). Do not launch the resume. Do not start n=62 or a second n=60. Do not modify T-011/T-012, the live authorization, the gold verifier, or the pinned encoder.",
+  "inputs": {
+    "experimenter_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-020_receipt.json",
+    "experimenter_report": "/workspace/erdos64_workspace/reports/R06_EXP_T-020_n60_resume.md",
+    "resume_dir": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+    "authorization_for_resume": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json",
+    "authorization_for_resume_sha256": "6ea9e046a9ab1bdbbcc4a7676d4a1081006df5aa8ac69f17539eb29a9bda6fce",
+    "launcher": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/launch_n60_resume.sh",
+    "runner": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py",
+    "resume_cegar": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/resume_cegar.py",
+    "reconstruct": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/reconstruct_blocking_clauses.py",
+    "pretimeout_summary": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/reconstructed_blocking_cycles_summary.json",
+    "live_t011_auth": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "t011_work": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work"
+  },
+  "orch_intake": {
+    "at_cst": "2026-11-29 06:39:36",
+    "t011_runner_pid": 753859,
+    "t011_child_pid": 753862,
+    "t011_alive": true,
+    "t011_child_alive": true,
+    "t012_runner_pid": 769199,
+    "t012_child_pid": 769202,
+    "t012_alive": true,
+    "t012_child_alive": true,
+    "gold_graph_count": 7892,
+    "newest_gold_mtime_cst": "2026-11-29 06:39:35",
+    "n60_result_present": false,
+    "process_level_solver_expiry_cst": "2026-11-29 07:28:06",
+    "process_level_wrapper_kill_cst": "2026-11-29 07:30:06",
+    "live_t011_auth_sha256": "96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df",
+    "required_live_sha256_ok": true,
+    "dry_check_auth": {
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json --dry-check-auth",
+      "exit": 0,
+      "ok": true,
+      "authorized": true,
+      "will_solve": false,
+      "ok_to_launch": false,
+      "reasons": [
+        "T-011 still running: 753859, 753862; do not start a concurrent n=60"
+      ]
+    },
+    "note": "ORCH intake only. This is not a VERIFIER PASS. The pre-timeout reconstruct snapshot (7353/7353 C8 at 06:22:15) is stale relative to the live gold_graph_count; a launch-time rescan would be required after T-011 ends."
+  },
+  "acceptance_criteria": [
+    "Keep claim_level at EMPIRICAL_OBSERVATION. Do not treat a sound scaffold as a mathematical bound, a certified UNSAT, or a VERIFIER PASS of n=60.",
+    "Do not copy the EXPERIMENTER T-020 receipt as the result. Independently read the resume scripts and re-run --dry-check-auth.",
+    "Confirm dry-guards refuse to launch while T-011 PIDs 753859/753862 are alive (ORCH already observed ok_to_launch=false; re-check independently).",
+    "Review reconstruct_blocking_clauses.py: reconstruction from _gold_graph_*.json is existence-sound only, not a bit-identical blocking-clause set, unless work/n60_result.json models_seen.blocked_cycle is written before kill. The 06:22 snapshot is not the launch-time set.",
+    "Review launch_n60_resume.sh and run_n60_resume.py guards: no concurrent second n=60; n=62 denied; launch only after T-011 TIMEOUT/INCONCLUSIVE; if a SAT_CERTIFIED_CANDIDATE appears, freeze and escalate P0, do not resume; TIMEOUT/kill/budget exhaustion is never rewritten as UNSAT; unverified DRAT is not a certificate; hard_end_cst 2026-11-29 10:00:00 (grace ~10:02, before Phase 4 10:20); refuse if remaining budget < 120s.",
+    "Confirm the live T-011 authorization file was not overwritten (sha256 96bfb192a283d47c1898de90bd83ba8515d7fd594e1f22a76a7c9c7f122e57df) and that AUTHORIZATION_FOR_RESUME.json is a separate file.",
+    "Confirm required_live_sha256 still match the live gold verifier, gold_accept.py, cubic_bipartite_cegar.py, and drat-trim (hashes in orch_intake / the resume auth file).",
+    "Do not launch the resume in this task. Do not stop, restart, or modify T-011 or T-012. Do not edit independent_eg_verifier.py or the pinned encoder. Do not call the external brain. Do not use --emergency. Do not read .env.secret.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_VER_T-025_n60_resume.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-025_receipt.json."
+  ],
+  "forbidden": [
+    "Do not launch the T-020 resume",
+    "Do not start n=62 or a concurrent second n=60",
+    "Do not treat TIMEOUT as UNSAT",
+    "Do not overwrite the live T-011 authorization",
+    "Do not modify T-011/T-012, the gold verifier, or the pinned encoder",
+    "Do not call the external brain",
+    "Do not read /workspace/erdos64_workspace/.env.secret",
+    "Do not promote a scaffold review to a submitted n=60 bound"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_VER_T-025_n60_resume.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-025_receipt.json"
+  },
+  "notes": "Time-critical: finish before T-011 process-level expiry ~2026-11-29 07:28:06 CST so a later heartbeat can launch the resume only after TIMEOUT/INCONCLUSIVE and only if this review finds the guards sound. T-024 (REFEREE on T-021 PC1-PC4) is already in flight; do not review those proofs here."
+}

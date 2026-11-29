@@ -1,0 +1,2 @@
+gold_sha256=3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef expected=3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef ok=True
+START /workspace/erdos64_workspace/candidates/T-012/exoo_g420.json sat_time_limit=None

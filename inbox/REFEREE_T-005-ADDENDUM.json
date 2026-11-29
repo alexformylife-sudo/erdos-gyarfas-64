@@ -1,0 +1,43 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-REF-T-005-ADDENDUM",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:52:16Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-005",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "GATE_INPUT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-009 已从同一 PDF 交出独立逐行核验，仍为 CANDIDATE_RESULT。请并入正在进行的 T-005，对照 papers/carr.pdf 与 papers/dd.pdf，重点审 DD Theorem 2.3 与 Theorem 3.7。不要重开一轮全新审稿。T-005 已有两次外脑 EMPTY_CONTENT，请停止再调用外脑，改为直接读原文。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-009_receipt.json",
+    "/workspace/erdos64_workspace/papers/carr.pdf",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md"
+  ],
+  "requires_gate": [],
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "Stop further brain calls for T-005. Two EMPTY_CONTENT calls (claude-opus-5-5, ~43.5s and ~42.1s) are already in the ledger at $0 with origin billing unknown. Complete the review by reading the PDFs and the T-009 note."
+  },
+  "payload": {
+    "continuity": "This is an addendum to in-flight T-005, not a new task. Keep one report and one receipt (reports/R02_REF_T-005_review.md and inbox/ORCH_T-005_receipt.json).",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "focus": [
+      "DD Theorem 2.3: unique cut-vertex, equal order, equal size, attachment degree 2, four cubic neighbours, 2-degenerate blocks. Check the uniqueness argument and the contraction/scope caveat (does not automatically apply to cubic- or bipartite-restricted minimal CEs).",
+      "DD Theorem 3.7: ℓ≥2n/3+1 as the source of the abstract >2/3 bound, via Lemma 3.5. If accepted for general minimal CEs, the T-003 C4 equality case is vacuous and should be retired from general-graph encodings. The same bipartite-scope caveat applies: do not impose the strict bound on a bipartite-minimal CE without a contraction-free proof.",
+      "Carr Theorem 0.1 (4/7) vs Corollary 0.1(1) total domination, which already yields a weak 2/3.",
+      "DD Theorem 2.5 remains GAP in T-009 because the proof is omitted; confirm.",
+      "Computational n≤40/66/48 stay PREPRINT_CLAIM.",
+      "T-009 ACCEPT is not a locked theorem and is not a self-PASS. Issue your own ACCEPT/REJECT/GAP and C1–C4 PASS/PASS_WITH_CAVEATS/REJECT."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Fold this primary-text audit into the existing T-005 report and stop."
+}

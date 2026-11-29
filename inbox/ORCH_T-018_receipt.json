@@ -1,0 +1,71 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R05-THEO-T-018-RECEIPT",
+  "round": 5,
+  "timestamp_utc": "2026-11-28T16:58:15Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-018",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已对照 Ducoffe–Dumitru 原文，把被省略的 Theorem 2.5 证明写成候选补证。未锁定、未自证 PASS、未写入 verified_results、未调用外脑，也未改动 T-011/T-012 或授权 n=62。证明分成立方模型与遗传+可加桥+不交并封闭类 F（含二分图）两支，没有照抄 Theorem 2.3 对 Corollary 2.2 / Lemma 2.1 的无桥推理。F 用遗传性与可加桥复制；立方用两端度 2 的双侧粘合。两侧 2-退化在 F 中由更小反例给出，在立方中由度数上限 3 加连通性给出，两条论证不可互换。",
+  "artifact_refs": [
+    "proofs/R05_THEO_T-018_dd_thm25.md",
+    "papers/dd.pdf",
+    "papers/dd.html"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "note": "Reconstructed from the primary text and the shape of the Theorem 2.3 copying and degeneracy steps, with the required replacements. No external-brain call."
+  },
+  "payload": {
+    "theorem": "Ducoffe-Dumitru Theorem 2.5",
+    "source": "arXiv:2609.28594v1, papers/dd.pdf p.3 and papers/dd.html",
+    "residual_id": "DUCOFFE-THM-2-5-OMITTED",
+    "quoted_omission": "The proof is very similar to that of Theorem 2.3, and therefore it is omitted.",
+    "models": {
+      "C": "Minimal cubic CE (lex-minimal among cubic CEs).",
+      "F": "Minimal CE in a hereditary, bridge-addable, disjoint-union-closed class (includes bipartite graphs)."
+    },
+    "replacement_hypotheses": {
+      "not_used": "Lemma 2.1 / Corollary 2.2 (contraction; would also forbid all bridges, contradicting the unique-bridge alternative).",
+      "model_F": "Hereditariness for induced sides and the 2-core; disjoint unions + bridge-addability for the two-copy-plus-bridge graph G*.",
+      "model_C": "Stub-joining of two copies of a side (each is 3-regular except one degree-2 vertex) yields a smaller cubic CE. 2-degeneracy uses the degree cap 3 plus connectedness of the side, not a smaller cubic CE."
+    },
+    "published_conclusions_accounted_for": [
+      "2-edge-connected, or else a unique bridge",
+      "equal order and equal size of the two components of G\\\\e",
+      "2-degeneracy of both G[A] and G[B]"
+    ],
+    "closes_DUCOFFE_THM_2_5_OMITTED": "CANDIDATE_ONLY — would close the omitted-proof residual if REFEREE accepts the reconstruction; no self-PASS, no VERIFIED_LEMMA, Theorem 2.5 not locked.",
+    "residual_issues_not_closed": [
+      "This is a reconstruction: the authors did not write these steps.",
+      "Do not encode Theorem 2.5 into the running cubic-bipartite n=60 job or any currently running search, even though the statement covers cubic graphs and classes that include bipartite graphs. Encoding waits on REFEREE.",
+      "No extra Theorem 2.3-style conclusions (unique cut-vertex, attachment degrees, degeneracy of G[A cup {v}]) were claimed.",
+      "Lemma 2.1, Corollary 2.2, and Theorem 2.3 remain preprint candidates and were not reopened. T-011 and T-012 were not touched; n=62 was not authorised."
+    ],
+    "self_tests": [
+      "Two subdivided K4 blocks joined by a bridge: cubic, unique bridge, equal order/size 5/7, both sides 2-degenerate.",
+      "Subdivided K4 plus subdivided prism: unequal sides 5 vs 7; the small-side copy would have order 10<12.",
+      "Cubic path of a twice-subdivided K4 between two subdivided K4s: two bridges, each with sides 5 vs 11, matching the uniqueness arithmetic.",
+      "Two K_{3,3} plus a bridge (bipartite, not cubic): sides are not 2-degenerate; shows that Model F degeneracy is a minimality claim, not a formal consequence of a bridge with equal sides."
+    ],
+    "not_done": [
+      "Did not lock Theorem 2.5 or write it into verified_results.",
+      "Did not encode the statement into n=60 or any running search.",
+      "Did not stop, restart, or modify T-011 or T-012, and did not authorise n=62.",
+      "Did not call claude-opus-5-5 or the external brain."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R05_THEO_T-018_dd_thm25.md to REFEREE for a line-check of Section 4 against the same PDF/HTML, focusing on the Model C / Model F split, the refusal to use Corollary 2.2, and S8C. Keep the claim at CANDIDATE_RESULT. Leave T-011 and T-012 untouched, and do not open an encoding discussion before that review."
+}

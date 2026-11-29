@@ -1,0 +1,36 @@
+{
+  "id": "ckpt_R6_HB057",
+  "written_cst": "2026-11-29 10:51:53 CST",
+  "phase": "PHASE_4_WINDDOWN",
+  "round": 6,
+  "spent_usd": 5.1165,
+  "p0_candidate_counterexample": false,
+  "new_verified_results": [],
+  "new_dead_ends": [],
+  "final_report": {
+    "path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "status": "PHASE_4_SUBMITTED_CANDIDATE_RESULT",
+    "sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "submitted_cst": "2026-11-29 10:51:53 CST"
+  },
+  "locked_facts": [
+    "Problem #64 remains open; no proof; no certified counterexample.",
+    "verified_results.theorems_and_lemmas is empty.",
+    "T-011 and T-020 are TIMEOUT/INCONCLUSIVE, never UNSAT, not a bound.",
+    "T-012 g420 is INCONCLUSIVE.",
+    "T-035 OVERCLAIM_ONLY, not promoted; B-01..B-04 applied in the report.",
+    "T-036 NO_MATERIAL_CHANGE; literature lock retained.",
+    "Classical literature locks remain author-reported n<=15 (general) and n<=28 (cubic); do not lock 17."
+  ],
+  "banned": [
+    "No new hypotheses.",
+    "No second n=60 or any n=62.",
+    "No opus retry without in-person user authorization.",
+    "Do not encode unlocked lemmas or PC1-PC4 into a solver.",
+    "Never print EXT_API_KEY or read .env.secret."
+  ],
+  "next_queue": [
+    "Subsequent heartbeats watch only until 11:45 CST, then end the routine.",
+    "GitHub upload waits on a user empty-repo URL."
+  ]
+}

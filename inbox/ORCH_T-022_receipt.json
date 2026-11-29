@@ -1,0 +1,182 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-022-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:19:26Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:19:26 CST (Asia/Shanghai)",
+  "from": "SCOUT",
+  "to": "ORCH",
+  "task_id": "T-022",
+  "track": "LIT_LOCK",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "自 2026-11-28 23:26:46 CST 文献锁定以来，未发现对 Problem #64 有实质影响的新事实。官方页仍开放，修订历史仍只有 2025-10-20 与 2026-04-10 两个快照，论坛最新评论仍是 sallerk 2026-08-31。已登记 arXiv 预印本均无新版本；窗口内无新的 #64 相关 arXiv 投稿。registry 未重写锁定条目，仅更新 last_checked / last_refresh。外脑未调用。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-022_receipt.json",
+    "/workspace/erdos64_workspace/reports/R06_SCOUT_T-022_lit_refresh.md",
+    "/workspace/erdos64_workspace/literature_registry.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": "NONE",
+    "est_usd_this_msg": 0.0,
+    "budget_authorized_usd": 0.0,
+    "brain_policy": "No external-brain call, as instructed."
+  },
+  "payload": {
+    "task_status": "COMPLETED",
+    "result": "NO_MATERIAL_CHANGE",
+    "window": {
+      "since_utc": "2026-11-28T15:26:46Z",
+      "since_cst": "2026-11-28 23:26:46",
+      "checked_utc": "2026-11-28T22:19:26Z",
+      "checked_local": "2026-11-29 06:19:26 CST (Asia/Shanghai)"
+    },
+    "official_page": {
+      "url": "https://www.erdosproblems.com/64",
+      "http_status": 200,
+      "is_open": true,
+      "still_not_marked_solved": true,
+      "prize_as_shown": "$1000",
+      "proof_expositions": 0,
+      "liu_montgomery_credit_unchanged": true
+    },
+    "revision_history": {
+      "url": "https://www.erdosproblems.com/history/64",
+      "snapshots_still": [
+        "2025-10-20 00:00:00",
+        "2026-04-10 07:13:03"
+      ],
+      "new_official_revision": false,
+      "last_text_edit_still": "2026-04-10 07:13:03 typographic only"
+    },
+    "forum": {
+      "url": "https://www.erdosproblems.com/forum/thread/64",
+      "latest_comment_still": "sallerk — 06:10 on 31 Aug 2026 (cubic bipartite n≤62 / CE≥64, generator caveat, AI disclosure)",
+      "new_comment_after_sallerk": false,
+      "earlier_comments_unchanged": [
+        "jul059 — 16:32 on 26 Jul 2026",
+        "Alfaiz — 19:00 on 06 Dec 2025"
+      ],
+      "note": "The page still says comments are unverified and that the ability to post new comments has been suspended. This is a site-policy observation, not a mathematical change."
+    },
+    "arxiv_and_doi": {
+      "registered_preprints_checked": [
+        {
+          "id": "2010.15802",
+          "latest": "v2 2022-09-19",
+          "new_version": false
+        },
+        {
+          "id": "2410.22842",
+          "latest": "v2 2025-02-11",
+          "new_version": false
+        },
+        {
+          "id": "2508.19302",
+          "latest": "v4 2026-01-30",
+          "new_version": false
+        },
+        {
+          "id": "2605.22844",
+          "latest": "v1 2026-05-13",
+          "new_version": false
+        },
+        {
+          "id": "2608.02675",
+          "latest": "v1 2026-08-02",
+          "new_version": false
+        },
+        {
+          "id": "2609.04686",
+          "latest": "v1 2026-09-04",
+          "new_version": false
+        },
+        {
+          "id": "2609.28594",
+          "latest": "v1 2026-09-23",
+          "new_version": false
+        },
+        {
+          "id": "2610.26403",
+          "latest": "v1 2026-10-19",
+          "new_version": false
+        },
+        {
+          "id": "2611.05060",
+          "latest": "v1 2026-11-03",
+          "new_version": false
+        },
+        {
+          "id": "1403.5636",
+          "latest": "v1 2014-03-22",
+          "new_version": false
+        }
+      ],
+      "new_problem64_arxiv_in_window": false,
+      "unrelated_hit_before_window": {
+        "id": "2611.30718",
+        "title": "A variant of the Erdős--Gyárfás problem for K9 and K12",
+        "authors": [
+          "Luyi Li",
+          "Guiying Yan",
+          "Zicheng Ye"
+        ],
+        "submitted": "2026-11-23T13:57:26Z",
+        "url": "https://arxiv.org/abs/2611.30718",
+        "why_not_appended": "This is a different Erdős–Gyárfás problem (odd-color appearance in copies of H inside an edge-coloring of K_n / graph codes). It does not concern δ≥3 power-of-two cycles. Submitted before the T-001 lock. Recorded here only so it is not mistaken for a #64 paper."
+      },
+      "zenodo_records": [
+        {
+          "id": 21190438,
+          "title": "Balaji SMS n≤31",
+          "updated": "2026-08-10T10:06:18Z",
+          "new_in_window": false
+        },
+        {
+          "id": 21695513,
+          "resolves_to": 21762106,
+          "title": "Tranquilli cubic bipartite",
+          "updated": "2026-08-02T17:35:16Z",
+          "new_in_window": false
+        },
+        {
+          "id": 22180583,
+          "title": "Garcia f(k) data v1.0.0",
+          "updated": "2026-08-30T19:51:53Z",
+          "new_in_window": false
+        }
+      ]
+    },
+    "other_sources_checked": {
+      "aixiv.261126.000002": {
+        "url": "https://aixiv.science/abs/aixiv.261126.000002",
+        "version_still": "1.0",
+        "created_at_shown": "2026-11-26T13:23:23",
+        "updated_at_shown": "2026-11-29T06:17:42 (timezone unlabeled; coincides with this fetch at 06:17 CST / 22:17 UTC 28 Nov, consistent with a view/counter touch rather than a new manuscript)",
+        "status_shown": "official review completed",
+        "material_change": false,
+        "verdict": "Still UNVERIFIED_AI_CLAIM. Do not lock. No new aixiv ID for this topic appeared on the 2026-11 list."
+      },
+      "github_lollipoll_erdos-gyarfas": {
+        "url": "https://github.com/lollipoll/erdos-gyarfas",
+        "commits_since_cutoff": [],
+        "pre_lock_observation_not_a_window_event": "A Paper 2 release (paper2-v1.0, claw-free, 2026-11-27T21:15:26Z) exists before the T-001 cutoff. It was not separately registered in T-001. Still unverified AI/Lean; not treated as a post-lock fact and not appended as a locked theorem."
+      },
+      "github_sallerk_erdos-notes": {
+        "latest_commit_seen": "2026-09-22T21:42:21Z",
+        "commits_since_cutoff": []
+      },
+      "github_doublegate_Erdos_64": {
+        "latest_commit_seen": "2026-11-03T16:34:37Z (withdrawal docs)",
+        "commits_since_cutoff": []
+      }
+    },
+    "registry_action": "No locked facts rewritten. Only problem_status.last_checked_* and a last_refresh record were updated. Content stamp literature_registry.json updated_utc remains 2026-11-28T15:26:46Z (T-001)."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Keep the T-001 literature lock and the three tonight entry points. No frontier update is required from this refresh."
+}

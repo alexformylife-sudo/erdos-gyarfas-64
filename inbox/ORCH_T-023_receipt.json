@@ -1,0 +1,203 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-023-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:20:17.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:20:17 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-023",
+  "continues": "R06-REF-T-023",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-023 已完成一次授权的 claude-opus-5-5 high 流式调用（成功，未重试）。对 T-018 的 Theorem 2.5 候选重构独立审稿结论为 ACCEPT_WITH_CAVEATS；残项 DUCOFFE-THM-2-5-OMITTED 仍被候选地补上，未被新的阻塞问题替换。未锁定为定理，未写入 verified_results，未编进 n=60，未改动 T-011/T-012。本次估计花费 $0.8324，累计 $1.0993。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R06_REF_T-023_thm25_opus.md",
+    "/workspace/erdos64_workspace/brain_io/T023_opus_high_out.md",
+    "/workspace/erdos64_workspace/brain_io/T023_opus_high_call.log",
+    "/workspace/erdos64_workspace/brain_io/T023_system.txt",
+    "/workspace/erdos64_workspace/brain_io/T023_prompt.md",
+    "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-023 --round 6 --system-file /workspace/erdos64_workspace/brain_io/T023_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T023_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T023_opus_high_out.md --model claude-opus-5-5 --reasoning-effort high",
+  "external_api_usage": {
+    "calls_made": 1,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "model_used": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "stream": true,
+    "no_stream_flag": false,
+    "emergency_flag": false,
+    "status": "OK",
+    "http_code": null,
+    "prompt_tokens": 26288,
+    "completion_tokens": 14238,
+    "wall_time_sec": 121.05,
+    "est_usd_this_msg": 0.8324,
+    "cumulative_usd_after": 1.0993,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 8.0,
+    "ledger_timestamp_utc": "2026-11-28T22:19:35.490421+00:00",
+    "output_file": "/workspace/erdos64_workspace/brain_io/T023_opus_high_out.md",
+    "brain_policy": "Exactly one authorised override of the overnight no-opus-retry rule. Call succeeded; no second attempt and no model switch. The standing no-opus-retry rule is again in force."
+  },
+  "payload": {
+    "verdict": "ACCEPT_WITH_CAVEATS",
+    "target_artifact_id": "proofs/R05_THEO_T-018_dd_thm25.md",
+    "target_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "input_claim_level": "CANDIDATE_RESULT / ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+    "theorist_did_not_self_pass": true,
+    "t019_treated_as_authoritative": false,
+    "residual_id": "DUCOFFE-THM-2-5-OMITTED",
+    "ducoffe_thm_2_5_omitted_status": "CANDIDATELY_CLOSED",
+    "report_path": "/workspace/erdos64_workspace/reports/R06_REF_T-023_thm25_opus.md",
+    "opus_output_path": "/workspace/erdos64_workspace/brain_io/T023_opus_high_out.md",
+    "primary_texts": [
+      "papers/dd.pdf p. 2-3",
+      "papers/dd.html"
+    ],
+    "arxiv": "2609.28594v1",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "self_tests_used_as_lemma_pass": false,
+    "brain_called": true,
+    "brain_retry_after_success": false,
+    "t011_or_t012_modified": false,
+    "second_n60_started": false,
+    "step_by_step_audit": [
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "Connectedness holds in both models."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "A connected graph with no bridge is 2-edge-connected."
+      },
+      {
+        "step_id": "S3",
+        "status": "SOUND",
+        "critique": "Bridge notation and side degrees match the published statement; both sides are 2^k-cycle-free."
+      },
+      {
+        "step_id": "S4F",
+        "status": "SOUND",
+        "critique": "Copy-plus-bridge stays in F. MINOR unstated convention: F is closed under isomorphism."
+      },
+      {
+        "step_id": "S4C",
+        "status": "SOUND",
+        "critique": "Stub-joining is cubic and 2^k-cycle-free. Unused parenthetical is poorly phrased (MINOR)."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "A strictly smaller side yields a same-model CE of strictly smaller order, for every bridge."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "SOUND in Model F; vacuous in Model C by handshaking. The written comparison remains valid (MINOR omission to note vacuity)."
+      },
+      {
+        "step_id": "S7",
+        "status": "SOUND",
+        "critique": "Uniqueness arithmetic is correct and does not use Corollary 2.2. MINOR definition-order defect: define C as the component of G\\\\f not containing u, then deduce C is contained in A minus {u}."
+      },
+      {
+        "step_id": "S8F",
+        "status": "SOUND",
+        "critique": "Main line is a minimality argument via the 2-core. The unused 'pitfall' parenthetical is misleading (MINOR)."
+      },
+      {
+        "step_id": "S8C",
+        "status": "SOUND",
+        "critique": "Degree cap 3 plus connectedness is complete and not interchangeable with S8F. The argument is formal for any cubic graph with a bridge."
+      },
+      {
+        "step_id": "S9",
+        "status": "SOUND",
+        "critique": "Accounts for every published conclusion and no Theorem 2.3 extras. Candidate only."
+      }
+    ],
+    "primary_text_verdicts": {
+      "ducoffe_theorem_2_5_reconstruction": "ACCEPT_WITH_CAVEATS",
+      "refusal_to_copy_corollary_2_2": "SOUND",
+      "corollary_2_2_used_in_S1_S9": false,
+      "model_C_model_F_separation": "SOUND",
+      "S8C_not_interchangeable_with_S8F": "SOUND",
+      "theorem_2_5_overall": "ACCEPT_WITH_CAVEATS as a preprint candidate reconstruction only; not locked"
+    },
+    "encoding_instructions": "Prepare nothing from this review for the running cubic-bipartite n=60 job or any currently running search. Do not start a second n=60. Do not hard-wire Theorem 2.5. In Model C, conclusion (3) is formal for any cubic graph with a bridge. A later encoding decision, if any, is for ORCH and must not alter T-011 or T-012 in this task.",
+    "do_not_encode_in_cubic_or_bipartite_search": true,
+    "do_not_encode_in_running_n60_cubic_bipartite_job": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "do_not_modify_t011_or_t012": true,
+    "approved_statement_wording": "Let G be a lexicographically minimal cubic counter-example, or a lexicographically minimal counter-example in a class F that is closed under isomorphism, under induced subgraphs, under disjoint unions, and under adding an edge between two distinct components. Then either G is 2-edge-connected, or G has a unique bridge e such that the two components A, B of G\\\\e satisfy |A|=|B| and |E(A)|=|E(B)|, and both induced subgraphs G[A] and G[B] are 2-degenerate. This is a candidate reconstruction of the omitted proof of Ducoffe–Dumitru Theorem 2.5 (arXiv:2609.28594v1). The argument uses a copying construction, not Lemma 2.1 or Corollary 2.2. It is not a locked theorem, and it is not authorised for encoding in any currently running search."
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "THM25-RECONSTRUCTION",
+      "severity": "MAJOR",
+      "exact_location": "Published text after Theorem 2.5, papers/dd.pdf p. 3: the proof is omitted.",
+      "counterexample_or_gap": "The authors did not write these steps. The residual is candidately closed, but the write-up remains a reconstruction and must stay at CANDIDATE_RESULT.",
+      "required_fix": "Do not lock Theorem 2.5 or write it into verified_results. Record DUCOFFE-THM-2-5-OMITTED as candidately closed."
+    },
+    {
+      "issue_id": "THM25-SCOPE",
+      "severity": "MAJOR",
+      "exact_location": "Encoding / Track A; running cubic-bipartite n=60 job and any currently running search.",
+      "counterexample_or_gap": "Nothing in the primary text authorises encoding Theorem 2.5 into a live restricted search. In Model C, conclusion (3) is formal for any cubic graph with a bridge.",
+      "required_fix": "Do not encode Theorem 2.5 into the running n=60 job or any currently running search, and do not start a second n=60. Leave any later encoding decision to ORCH; do not modify T-011 or T-012."
+    },
+    {
+      "issue_id": "NOT-A-LOCKED-THEOREM",
+      "severity": "MAJOR",
+      "exact_location": "Claim level of Theorem 2.5, and of Lemma 2.1, Corollary 2.2, and Theorem 2.3, which were not reopened.",
+      "counterexample_or_gap": "All remain preprint candidates. This review does not promote any of them.",
+      "required_fix": "Keep claim_level at CANDIDATE_RESULT. Do not write these statements into verified_results."
+    },
+    {
+      "issue_id": "THM25-S7-DEFINITION-ORDER",
+      "severity": "MINOR",
+      "exact_location": "proofs/R05_THEO_T-018_dd_thm25.md, S7, the sentence defining C as the component of G\\\\f contained in A.",
+      "counterexample_or_gap": "The object is named before it is shown that one component of G\\\\f is contained in A. The intended arithmetic is sound.",
+      "required_fix": "Define C as the component of G\\\\f not containing u, then deduce C is contained in A minus {u}. Does not reopen the residual."
+    },
+    {
+      "issue_id": "THM25-S8F-PARENTHETICAL",
+      "severity": "MINOR",
+      "exact_location": "S8F parenthetical about a 'pitfall' when adding edges.",
+      "counterexample_or_gap": "Adding edges cannot create a 2^k-cycle in a subgraph of a 2^k-cycle-free graph. The remark is unused and misleading; the main line of S8F is SOUND.",
+      "required_fix": "Delete or replace the parenthetical if the note is revised."
+    },
+    {
+      "issue_id": "THM25-S4C-PARENTHETICAL",
+      "severity": "MINOR",
+      "exact_location": "S4C parenthetical about a merely bridge-addable non-cubic class.",
+      "counterexample_or_gap": "Unused and poorly phrased. The stub-joining argument does not depend on it.",
+      "required_fix": "Delete it if the note is revised."
+    },
+    {
+      "issue_id": "THM25-S10C-TYPO",
+      "severity": "MINOR",
+      "exact_location": "Section 2, the parenthetical '(S10C below)'.",
+      "counterexample_or_gap": "The cubic degree-cap argument is S8C; there is no S10C.",
+      "required_fix": "Correct the cross-reference to S8C if the note is revised."
+    },
+    {
+      "issue_id": "THM25-UNSTATED-CONVENTIONS",
+      "severity": "MINOR",
+      "exact_location": "Model F axioms and the reading of G\\\\e; S6 in Model C.",
+      "counterexample_or_gap": "Isomorphism-closure of F is unstated; 'hereditary' is used as induced-subgraph closure; S6 is vacuous in Model C and the file does not say so.",
+      "required_fix": "State the conventions, and note the vacuity of S6 in Model C, if the note is revised."
+    }
+  ],
+  "recommended_next_action": "Do not promote Lemma 2.1, Corollary 2.2, Theorem 2.3, or Theorem 2.5 into verified_results, and do not treat them as locked theorems. Record DUCOFFE-THM-2-5-OMITTED as candidately closed, now also after an independent opus high-reasoning review. Do not encode Theorem 2.5 or those earlier statements into the running cubic-bipartite n=60 job or any currently running search, and do not start a second n=60. Do not stop, restart, or modify T-011 or T-012, and do not authorise n=62. The standing no-opus-retry rule is again in force. A later encoding decision, if any, is for ORCH and is not opened by this review. Optional, not required: ask THEORIST to correct the MINOR S7 definition order, the two unused parentheticals, the S10C typo, and the unstated conventions, without reopening the residual."
+}

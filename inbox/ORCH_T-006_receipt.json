@@ -1,0 +1,73 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VERIFIER-T-006-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:45:46Z",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-006",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "C1–C4 小图抽检完成，不是引理验收。对照图均非 CE。删边/块和/Moore 计数/割算术在构造例上一致；存在非 CE 的 S1 模式小图，短搜索未找到 CE 型反模型。不签发引理 PASS/REJECT。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+    "/workspace/erdos64_workspace/verifiers/t006_c1c4_spotcheck.py",
+    "/workspace/erdos64_workspace/verifiers/t006_spotcheck_log.txt",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-006_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t006_c1c4_spotcheck.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-006 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "SPOTCHECK_COMPLETE",
+    "lemma_verdict": "NONE",
+    "target_artifact_id": "proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "report_path": "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "spotcheck_script": "/workspace/erdos64_workspace/verifiers/t006_c1c4_spotcheck.py",
+    "self_test_log_path": "/workspace/erdos64_workspace/verifiers/t006_spotcheck_log.txt",
+    "measured_at_utc": "2026-11-28T15:45:46Z",
+    "measured_at_asia_shanghai": "2026-11-28 23:45:46 CST",
+    "checklist_results": {
+      "controls_are_not_CEs": {
+        "ok": "TRUE",
+        "evidence": "Petersen: no C4, C8 witness [0,1,2,3,4,9,7,5]. K4, W5=hub+C4, W6=hub+C5: each has a C4 witness [0,1,2,3]. All is_candidate_counterexample=False. Dual algorithms agreed; no TIMEOUT."
+      },
+      "C1_edge_deletion_consistency": {
+        "ok": "TRUE",
+        "evidence": "On K5, 5-wheel+rim-chord, and K5-e deleting a deg>=4–deg>=4 edge: each time δ(G-e)>=3 and G-e introduced 0 new simple cycles. All of these graphs have C4 and are not CEs."
+      },
+      "C2_bridge_and_block_arithmetic": {
+        "ok": "TRUE",
+        "evidence": "Bridged two subdivided-K4: n=10=1+(5-1)+(5-1)+(2-1); 2|V(B)|-1=9<10 due to the internal bridge block; d_B(attachment)=2. Identifying attachments yields n=9, δ=3, d_B=2, identical cycle-length multiset {3:4,4:6,5:4}, no crossing cycle. Two K4s sharing a vertex: n=7, d_B(x)=3. K4 blocks and all three graphs have C4; none is a CE."
+      },
+      "C3_counts_and_Moore_caveat": {
+        "ok": "TRUE",
+        "evidence": "Petersen: t=0,d=3, first bound equals 10; Moore r=2 equals 10; still has C8. C5: first bound equals 5; formal d=2 Moore r=2 would claim n>=7, which fails because δ=2 so the factor-2 hypothesis does not apply."
+      },
+      "C4_cut_arithmetic_and_S1": {
+        "ok": "TRUE",
+        "evidence": "K_{2,4}+matching saturates 4|V>=4|=2|V3|=8 but each matched pair has two common high-degree neighbours; equality filter rejects it; has C4. When C1/S1 fail, 2/3 can fail: K5-e and K_{3,4}. Small δ>=3 S1-pattern graphs exist (K5-e, K_{3,4}, 3 K4s+apex); deleting the isolated cubic preserves δ>=3; all have C4. Short search n=5..12, 200 trials/order, 1600 pattern graphs, 0 C4-free, 0 CEs in 5.02s. Not a proof; S1 is not promoted to a lemma."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "notes": [
+      "No lemma PASS or REJECT is issued.",
+      "Petersen, K4, and wheels were not treated as counterexamples.",
+      "External brain was not called."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "将本抽检交给 REFEREE 作证明级行文审查；不要把本回执写成 C1–C4 引理已通过。"
+}

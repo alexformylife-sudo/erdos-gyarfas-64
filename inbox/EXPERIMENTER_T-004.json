@@ -1,0 +1,46 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-EXP-T-004",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:32:13Z",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-004",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "黄金验证器已由 ORCH 独立重跑自测通过。请把它接到计算管线，先做小规模认证冒烟，再规划立方二分 n=60/62；禁止本轮直接启动超 10 分钟的大 n 求解。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 1.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "Optional; only for a compact SAT/SMS encoding sketch if needed, via the streaming caller, budget ≤ $1. Prefer local implementation first."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "gold_verifier": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "gold_verifier_note": "ORCH independently re-ran --self-test: exit 0, required cases passed (Petersen C8 both algorithms; C5/C6 δ<3; loop; multiedge). Code sha256 a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165 matches the VERIFIER receipt. The delivery log was overwritten by that re-run; a copy is verifiers/orch_retest_self_test_log.txt.",
+    "lit_lock": "Classical locked bounds only: general δ≥3 n≤15 (CE≥16), cubic n≤28 (CE≥30). 2026 frontiers (general 40, bipartite 66, cubic 48, cubic-bipartite 58/62) are PREPRINT_CLAIM, not locked theorems.",
+    "required_work": [
+      "Wrap or call independent_eg_verifier.py as the acceptance oracle for any candidate graph. Do not treat TIMEOUT as UNSAT.",
+      "Smoke-test the wrapper on Petersen (must be rejected as a counterexample because of C8) and C5 (rejected for δ<3).",
+      "Do not launch a cubic-bipartite n=60 or n=62 SAT/SMS search in this task. First write the encoding + generator plan and a small-n certified smoke (n≤16 or another quickly finishing instance).",
+      "Jobs expected to exceed 10 minutes must be nohup'd with PID and logs under /workspace/erdos64_workspace/code/runs/. This task should stay short.",
+      "Your earlier cycle_detect.py remains unverified candidate infra; new acceptance must go through the gold verifier.",
+      "Do not claim originality. Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json"
+    ],
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a short certified smoke + a cubic-bipartite n=60/62 plan. Do not start the long search until ORCH authorizes it."
+}

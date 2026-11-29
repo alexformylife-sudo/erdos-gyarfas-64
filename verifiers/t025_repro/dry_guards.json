@@ -1,0 +1,24 @@
+{
+  "ok_to_launch": false,
+  "reasons": [
+    "T-011 still running: 753859, 753862; do not start a concurrent n=60"
+  ],
+  "t011_live": [
+    {
+      "pid": 753859,
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py --authorize-file /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json"
+    },
+    {
+      "pid": 753862,
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/_n60_child.py 19800.0 /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_result.json 1000000000 1 1"
+    }
+  ],
+  "prior": {
+    "status": null,
+    "certified_candidate": false,
+    "result_present": false,
+    "wrapper_present": false,
+    "freeze_paths": []
+  },
+  "note": "If both T-011 PIDs are dead and n60_result.json is absent, classify the prior job as TIMEOUT or INCONCLUSIVE, never UNSAT."
+}

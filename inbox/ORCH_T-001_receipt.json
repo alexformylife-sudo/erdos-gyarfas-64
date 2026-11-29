@@ -1,0 +1,171 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-SCOUT-T-001-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:26:46Z",
+  "from": "SCOUT",
+  "to": "ORCH",
+  "task_id": "T-001",
+  "track": "LIT_LOCK",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "VERIFIED_BOUND",
+  "priority": "P0",
+  "summary": "T-001 文献锁定完成。官方页与修订历史（最后编辑 2026-04-10 07:13:03，仅排版）确认问题仍开放。Liu–Montgomery 是平均度足够大（常数未给出），不覆盖 δ=3。可锁定经典计算边界：一般 n≤15（反例≥16，勿锁17）、立方 n≤28（反例≥30）；Markström 数据页另给出 3-连通立方图在 N≤52 上无 {C4,C8,C16}，故 f(4)≥54。无三角形、一般平面图没有独立的已发表 max_n。2026 预印本前沿（40/66/48 与立方二分 58）未锁为同行评审定理。外脑未调用。今晚三条切入点已写入 receipt 与 registry。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-001_receipt.json",
+    "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": "NONE",
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.0089,
+    "budget_authorized_usd": 3.0,
+    "budget_unused_usd": 3.0,
+    "reason_brain_not_used": "Liu–Montgomery, Carr, Markström and the official history/data pages were read from primary fetched text; no unresolved equivalence between theorems required an external-brain comparison."
+  },
+  "payload": {
+    "task_status": "COMPLETED",
+    "registry_path": "/workspace/erdos64_workspace/literature_registry.json",
+    "problem_status": {
+      "is_open": true,
+      "last_checked_url": "https://www.erdosproblems.com/64",
+      "history_url": "https://www.erdosproblems.com/history/64",
+      "official_page_last_updated": "2026-04-10 07:13:03",
+      "operator_intel": "CONFIRMED: last official-text edit is 2026-04-10. That edit is typographic, not a status change. The δ≥3 problem is not marked Solved.",
+      "prize_as_shown": "$1000",
+      "proof_expositions": 0
+    },
+    "liu_montgomery_precise_boundary": {
+      "paper": "Hong Liu and Richard Montgomery, A solution to Erdős and Hajnal's odd cycle problem, J. Amer. Math. Soc. 36 (2023), 1191–1234; arXiv:2010.15802 (29 Oct 2020, v2 19 Sep 2022).",
+      "url": "https://arxiv.org/abs/2010.15802",
+      "peer_reviewed": true,
+      "theorem_1_1": "There exists d0>0 such that if G has average degree d≥d0, then for some ℓ ≥ d/(10 log^{12} d), the cycle-length set of G contains every even integer in [log^8 ℓ, ℓ]. Logarithms are natural.",
+      "corollary_1_3": "There exists d0>0 such that for any infinite increasing sequence of even integers σ with σ_{i+1} ≤ exp(σ_i^{1/10}), every graph of average degree at least max{d0, σ_1^2} has some σ_i as a cycle length. Powers of two satisfy the growth condition after discarding finitely many initial terms.",
+      "covers_delta_3": false,
+      "explicit_numeric_constant": false,
+      "official_page_wording_vs_paper": "erdosproblems.com/64 says the conclusion holds 'if the minimum degree is larger than some absolute constant' and also states the average-degree interval theorem. The paper's hypothesis is average degree, and neither d0 nor the first admissible power-of-two index is computed. Minimum degree 3 only guarantees average degree 3, which is far below the uncomputed threshold.",
+      "claim_status": "LOCKED_FROM_PRIMARY_TEXT"
+    },
+    "class_by_class_computational_bounds": {
+      "general_delta_ge_3": {
+        "locked": {
+          "max_verified_n": 15,
+          "ce_lower_bound": 16,
+          "source": "Markström 2004 quoting Royle; do NOT lock the secondary figure 17"
+        },
+        "preprint_not_locked": [
+          {
+            "max_verified_n": 31,
+            "ce_lower_bound": 32,
+            "source": "Balaji Zenodo 10.5281/zenodo.21190438 v2"
+          },
+          {
+            "max_verified_n": 40,
+            "ce_lower_bound": 41,
+            "source": "Ducoffe–Dumitru arXiv:2609.28594"
+          }
+        ]
+      },
+      "cubic": {
+        "locked": {
+          "max_verified_n": 28,
+          "ce_lower_bound": 30,
+          "source": "Markström 2004, minibaum, all cubic graphs on <29 vertices"
+        },
+        "preprint_not_locked": {
+          "max_verified_n": 48,
+          "ce_lower_bound": 50,
+          "source": "Ducoffe–Dumitru arXiv:2609.28594"
+        }
+      },
+      "triangle_free": {
+        "locked_dedicated_max_n": null,
+        "note": "NO dedicated published census for all triangle-free δ≥3 graphs was found. Inherited only from the general bound and from the bipartite subclass."
+      },
+      "high_girth_or_C4_C8_C16_avoiding_cubic": {
+        "locked_from_data_page": {
+          "no_3connected_cubic_avoiding_C4_C8_C16_for_N": "≤52",
+          "implied_f4_lower_bound": 54,
+          "f4_upper_bound_Exoo": 78,
+          "url": "http://abel.math.umu.se/~klasm/Data/cubicavoid.html",
+          "caveat": "File convention is 3-connected cubic; the {4,8,16} paragraph says 'cubic graphs' and N≤52. This does not by itself raise the cubic counterexample lower bound, because n≥32 graphs may still have a C32."
+        }
+      },
+      "bipartite": {
+        "classical": "UNVERIFIED_DISCREPANCY: 2011 workshop abstract says bipartite CE≥30; later citations by the same authors and Alfaiz say 32. Full 2011 write-up not retrieved.",
+        "preprint_not_locked": {
+          "all_bipartite_max_n": 66,
+          "ce_lower_bound": 67,
+          "source": "Ducoffe–Dumitru arXiv:2609.28594"
+        }
+      },
+      "cubic_bipartite": {
+        "preprint_not_locked": {
+          "max_verified_n": 58,
+          "ce_lower_bound": 60,
+          "source": "Tranquilli arXiv:2608.02675, certificates claimed"
+        },
+        "forum_not_locked": {
+          "max_verified_n": 62,
+          "ce_lower_bound": 64,
+          "source": "sallerk forum 2026-08-31"
+        }
+      },
+      "planar": {
+        "locked_theorem_not_a_census": "Heckman–Krakovski 2013: every 3-connected cubic planar graph has a 2^m-cycle for some 2≤m≤7. Daniel–Shauger 2001: planar claw-free. Markström: smallest cubic planar with no C4/C8 has 24 vertices (still has C16). Exoo: 420-vertex 3-connected cubic planar with no C4/C8/C16.",
+        "dedicated_computational_max_n": null,
+        "unverified_ai_claim": "aixiv.261126.000002 (Astra 6.2 / Gemini 4 Neon) claims every cubic planar graph has a cycle in {C4,C8,C16,C32}. NOT verified; do not lock."
+      }
+    },
+    "tonight_priority_gaps": [
+      {
+        "rank": 1,
+        "priority": "P1",
+        "title": "Line-check Carr 4/7 and Ducoffe >2/3 plus connectivity/contraction encodings",
+        "gap_description": "The 2026 SMS frontiers (general n≤40, bipartite n≤66) depend on short structural lemmas about a minimal counterexample: Carr (arXiv:2605.22844) that V3 is dominating and |V3|≥(4/7)n, and Ducoffe–Dumitru (arXiv:2609.28594) that |V3|>(2/3)n and that a minimal counterexample is biconnected or a 1-clique-sum, plus the (C1)–(C3) contraction constraints. These proofs are short enough to audit tonight. A hole would immediately de-rate the preprint computational bounds that use those encodings.",
+        "why_tonight": "The Carr 4/7 counting argument was already read in full from arXiv HTML and looks elementary; the >2/3 strict improvement and the contraction lemmas are the remaining audit. No external-brain spend required if THEORIST/REFEREE read the notes directly.",
+        "expected_artifact": "A written accept/reject of each lemma, with any unsound encoding flagged before Track A invests CPU in n=31–66 replays.",
+        "risk": "If a contraction step fails to preserve the counterexample property, Ducoffe's E2/E3 searches at n≥31 are not a proof, even if the solver returned zero. The unconstrained E0 range n=18–30 would still stand on its own terms (also preprint).",
+        "recommended_track": "TRACK_C_THEORY (then REFEREE)"
+      },
+      {
+        "rank": 2,
+        "priority": "P1",
+        "title": "Certified cubic-bipartite search at n=60 and n=62",
+        "gap_description": "Tranquilli (arXiv:2608.02675, preprint) claims every simple cubic bipartite graph on ≤58 vertices has a C4, C8 or C16, hence CE≥60, with archived certificates. His Moore-bound reduction is stated as valid below 62 vertices, so n=60 is inside and n=62 sits just outside. A 31 Aug 2026 official-forum claim (sallerk) asserts no survivor through n=62, but the author flags the generator as the weakest point and discloses AI assistance. An independent certified run at 60 and 62 would either lock CE≥64 for this subclass or refute the forum claim.",
+        "why_tonight": "The search space is a single structured subclass (cubic bipartite / symmetric v3-configurations), not the full general SMS frontier. Tranquilli already claims reusable certificates/code; this is a reproduction-plus-one-order extension, not a blind counterexample hunt.",
+        "expected_artifact": "A certified zero/nonzero at n=60 and n=62, with a command and a witness or DRAT/static certificate.",
+        "risk": "Runtime may overflow a single night at n=62; generator or encoding bugs produce false zeros. A positive result still does not lift to non-cubic bipartite graphs, and remains computational rather than a proof of the conjecture.",
+        "recommended_track": "TRACK_A_CEGAR / EXPERIMENTER + VERIFIER"
+      },
+      {
+        "rank": 3,
+        "priority": "P2",
+        "title": "Certify or extend Markström's N≤52 {C4,C8,C16}-avoiding cubic search (f(4)≥54), after a small DRAT smoke test",
+        "gap_description": "Markström's data page (primary, fetched) reports a complete search of cubic / 3-connected cubic graphs on all N≤52 with no cycles of lengths 4, 8 and 16, finding none, which is the source of f(4)≥54; Exoo gave an upper bound of 78. This is author-reported, with no certificates. Independently certifying a slice of this range — after a toolchain smoke test on Garcia's already-DRAT n≤23 'C4 or C8' pipeline (arXiv:2609.04686) or on Markström's four n=24 graphs — would turn a classical but uncertified f(4) lower bound into a replayable artifact, and might extend it a few even orders.",
+        "why_tonight": "The data-page claim is concrete and checkable at modest n first. A full N=52 cubic census may not finish tonight; a mid-range certified replay plus a written plan for the rest is still a P2 advance. High-girth / short-2-power-avoiding graphs are also the right seed family for Track B near-miss search.",
+        "expected_artifact": "A certified zero-count at several even orders in [30,52] (or a first counterexample to the data-page claim), plus a decision on whether f(4)≥54 can be treated as independently reproduced.",
+        "risk": "Enumeration of 3-connected cubic graphs grows quickly; a tonight run may only cover the low end. The data-page wording mixes 'cubic' and '3-connected cubic' — the encoding must match the claim being certified. This does not by itself raise the cubic counterexample lower bound, because graphs on 32–52 vertices can still have a C32.",
+        "recommended_track": "TRACK_A_CEGAR / TRACK_B_HEURISTIC"
+      }
+    ],
+    "suggested_known_frontier_for_ORCH_merge": {
+      "status_verified": true,
+      "is_open": true,
+      "last_checked_url": "https://www.erdosproblems.com/64",
+      "official_page_last_updated": "2026-04-10 07:13:03",
+      "literature_lock_msg_id": "R01-SCOUT-T-001-RECEIPT"
+    }
+  },
+  "blocking_issues": [
+    "Royle's original UWA page (Wayback 2003-07-13, cited by Ducoffe) could not be fetched; locked general bound remains Markström's printed quotation (n<16 / ≥16), not the secondary ≥17 figure.",
+    "Salehi–Esfandiari 2011 bipartite bound is 30 in the workshop abstract and 32 in later citations; not locked.",
+    "Shauger 1998, Daniel–Shauger 2001, Gao–Shan 2022, Hu–Shen 2024, and the two published Cayley papers were not PDF-fetched; statements are locked only as consistently cited / official-page listings.",
+    "Markström data page mixes 'cubic' and '3-connected cubic' wording for the N≤52 {C4,C8,C16} search; keep the qualifier."
+  ],
+  "recommended_next_action": "Accept the literature lock. Dispatch THEORIST/REFEREE to audit Carr 4/7 and Ducoffe >2/3+encodings (tonight gap 1). Dispatch EXPERIMENTER/VERIFIER to a certified cubic-bipartite run at n=60, then 62 (gap 2). Optionally start a certified replay of Markström's N≤52 {C4,C8,C16} search after a small DRAT smoke test (gap 3). Do not spend budget on withdrawn 2026 full proofs, and do not treat aixiv.261126.000002 as a theorem."
+}

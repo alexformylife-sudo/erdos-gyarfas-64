@@ -1,0 +1,109 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-THEO-T-021-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:28:31Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:28:31 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-021",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已写出平面最小反例候选条件 PC1–PC4，未锁定、未自证、未调用外脑、未编进 n=60。围长只能是 3 或 5；C1/C2 只迁到 Model P；立方在 HK 下有 2-点割（CP 或仍有唯一桥）；边数用 Dowden 界，非新定理。",
+  "artifact_refs": [
+    "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "proofs/R06_THEO_T-021_selftest.py",
+    "literature_registry.json",
+    "reports/R01-SCOUT-001_lit_lock.json"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-021_selftest.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 1.0993,
+    "note": "No external-brain call. After the literature pass the four conditions were Euler / Dowden, planarity-preserving transfers of C1–C2, and the Heckman–Krakovski dichotomy; spending the gpt-6.2-sol budget would have been a re-proof of C1–C4 or an attempt to discharge the remaining planar case, both out of scope. Ledger cumulative 1.0993 is the last recorded total (REFEREE T-023), unchanged by this task."
+  },
+  "payload": {
+    "conditions": [
+      {
+        "id": "PC1",
+        "statement": "A planar CE has girth 3 or 5, and is not bipartite; equivalently, no simple plane graph with δ≥3 has girth ≥6.",
+        "claim_level": "CANDIDATE_LEMMA",
+        "models": "every planar CE (P and CP)",
+        "encodable": "Yes, for a planar-restricted search only. Do not encode into running n=60."
+      },
+      {
+        "id": "PC2",
+        "statement": "C1 (V≥4 independent) and C2 (2-connected or two equal-order blocks) transfer to Model P because edge deletion and 1-clique-sum preserve planarity; they do not transfer to Model CP, because those reductions leave the cubic class.",
+        "claim_level": "CANDIDATE_LEMMA, contingent on C1/C2 remaining PASS_WITH_CAVEATS",
+        "models": "PC2.1–PC2.2: Model P only; PC2.3: refusal for Model CP",
+        "encodable": "Yes, for a future Model P planar search. Not for Model CP, and not for running n=60."
+      },
+      {
+        "id": "PC3.P",
+        "statement": "A cubic Model P CE is 2-connected but not 3-connected, hence has a 2-vertex-cut. The two-block alternative of C2 forces a degree-4 cut-vertex, impossible when cubic.",
+        "claim_level": "CANDIDATE_LEMMA, contingent on Heckman–Krakovski (LOCKED_FROM_PRIMARY_METADATA, not re-proved) and on PC2.2",
+        "models": "cubic graphs in Model P",
+        "encodable": "Yes, for a future cubic planar Model P search. Do not encode into running n=60."
+      },
+      {
+        "id": "PC3.CP",
+        "statement": "A Model CP CE is either 2-edge-connected with a 2-vertex-cut, or has a unique bridge with equal-order, equal-size, 2-degenerate sides (candidate transfer of Theorem 2.5 Model C, because stub-joining preserves planarity and 3-regularity).",
+        "claim_level": "HYPOTHESIS (Theorem 2.5 transfer); Theorem 2.5 itself remains ACCEPT_WITH_CAVEATS",
+        "models": "Model CP only",
+        "encodable": "Yes, for a future Model CP search only. Unique-bridge alternative must not be applied to Model P. Do not encode into running n=60."
+      },
+      {
+        "id": "PC4",
+        "statement": "Every planar CE on n≥4 vertices has m ≤ 15(n-2)/7, or equivalently ∑(deg-3) ≤ (9n-60)/7. Vacuous for cubic instances.",
+        "claim_level": "CANDIDATE_LEMMA for the application to planar CEs; the bound itself is Dowden JGT 2016 Theorem 2, not a new theorem",
+        "models": "every planar CE, n≥4",
+        "encodable": "Yes, for a planar search; vacuous if cubic. Do not encode into running n=60."
+      }
+    ],
+    "models": {
+      "P": "lex-minimal among planar δ≥3 CEs; non-cubic competitors allowed",
+      "CP": "lex-minimal among cubic planar CEs only"
+    },
+    "literature_overlap_declared": [
+      "Heckman–Krakovski 2013 used as LOCKED_FROM_PRIMARY_METADATA; 3-connected cubic planar case not redone",
+      "Daniel–Shauger 2001 inherited as official-page listing only, not rewritten as a new condition (PDF not fetched)",
+      "C1–C4 not re-proved; transferred only where reductions preserve planarity",
+      "Lemma 2.1 / Corollary 2.2 / Theorem 2.3 / Theorem 2.5 remain ACCEPT_WITH_CAVEATS, not locked; Corollary 2.2 is not applied to Model CP",
+      "Dowden 2016 15(n-2)/7 cited from arXiv:1512.04385 Theorem 2, not claimed as new",
+      "aixiv.261126.000002 UNVERIFIED_AI_CLAIM, not used",
+      "No dedicated planar computational n-bound in the registry; preprint n-bounds not used as planar locks"
+    ],
+    "self_tests": {
+      "script": "proofs/R06_THEO_T-021_selftest.py",
+      "result": "ALL_ASSERTIONS_PASSED on NetworkX 3.7",
+      "highlights": [
+        "C6 has girth 6 but δ=2",
+        "cube planar cubic girth 4",
+        "dodecahedron planar cubic girth 5, C4-free, has C8 and C16, m=30 ≤ 15*18/7",
+        "icosahedron has C4 and exceeds the Dowden bound",
+        "K4 has C4; two triangles sharing an edge produce a C4",
+        "no planar δ≥3 girth≥6 graph in the n≤7 atlas",
+        "two K4s sharing a vertex: planar, δ=3, cut-vertex degree 6, has C4"
+      ]
+    },
+    "not_done": [
+      "No proof of the conjecture for all planar graphs",
+      "No discharging extension of Heckman–Krakovski",
+      "No encoding into T-011 n=60 or T-012 g420",
+      "n=62 not authorised",
+      "after-q=2 compression not reopened",
+      "No call to gpt-6.2-sol or claude-opus-5-5"
+    ],
+    "running_jobs": "T-011 and T-012 were not stopped, restarted, or modified."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md to REFEREE for a line-check of PC1 (facial walks at a bridge), PC2 (Model P vs Model CP), PC3 (do not drop 3-connectivity from Heckman–Krakovski; do not apply Corollary 2.2 to Model CP), and PC4 (Dowden is cited, not claimed as new). Keep claim_level at CANDIDATE_RESULT. Leave T-011 and T-012 untouched, and do not encode any of PC1–PC4 into the running n=60 job."
+}

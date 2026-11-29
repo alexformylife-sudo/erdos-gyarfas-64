@@ -1,0 +1,169 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-REF-T-015-RECEIPT",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:36:05.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 00:36:05 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-015",
+  "continues": "T-005B",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-014 对 Ducoffe–Dumitru Lemma 2.1 同侧邻点情形的候选补证标为 ACCEPT_WITH_CAVEATS：miss-v_e / 同侧 / 对侧构成完整分款，T-005B 的写作用 GAP 至此被候选地补上。Lemma 2.1 与 Corollary 2.2 仍不得锁定，也不得写入 verified_results。本节不自动适用于立方或二分图类内的极小反例，不得编进正在跑的立方二分 n=60 或任何受限搜索。Theorem 2.3 的 q=3 压缩句仍偏薄；Theorem 2.5 仍为 GAP（证明被省略）。K_{3,3}、K_{3,4} 与三棱柱自测不能代替逐行审稿，也未用于放行。未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-015_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/inbox/REFEREE_T-015.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE — local PDF/HTML line-check only. No external-brain call on T-015.",
+  "external_api_usage": {
+    "calls_made": 0,
+    "successful_calls": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-015 forbade all brain calls, including claude-opus-5-5 retries and a switch to gpt-6.2-sol. None was made."
+  },
+  "payload": {
+    "verdict": "ACCEPT_WITH_CAVEATS",
+    "target_artifact_id": "R03_THEO_T-014_dd_lemma21_sameside",
+    "target_sha256": "2720d20c5584e8178296beab6efaba9fe3ab4d07451ebae58097c62e94ac6765",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "report_path": "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "primary_texts": [
+      "/workspace/erdos64_workspace/papers/dd.pdf",
+      "/workspace/erdos64_workspace/papers/dd.html"
+    ],
+    "arxiv": "2609.28594v1",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "self_tests_used_as_lemma_pass": false,
+    "brain_called": false,
+    "t005b_lemma21_writeup_gap": "CANDIDATELY_CLOSED",
+    "dichotomy_complete": true,
+    "dichotomy": [
+      "miss_v_e",
+      "same_side_N_u",
+      "same_side_N_v",
+      "opposite_side"
+    ],
+    "step_by_step_audit": [
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "Triangle gate already in the preprint; necessary to keep delta(G/e)>=3."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "No loops or multiple edges after the triangle gate; deg(v_e)>=4; delta(G')>=3."
+      },
+      {
+        "step_id": "S3",
+        "status": "SOUND",
+        "critique": "Minimality supplies a 2^k-cycle in G' only in a class closed under this contraction."
+      },
+      {
+        "step_id": "S4",
+        "status": "SOUND",
+        "critique": "If C' misses v_e it is already a 2^k-cycle in G."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "The two cycle-neighbours are distinct and each lies in exactly one of N^circ(u), N^circ(v)."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "Same-side replacement of v_e by u (or v) yields a simple 2^k-cycle already in G, forbidden in a CE. Vertex-distinctness and length are written."
+      },
+      {
+        "step_id": "S7",
+        "status": "SOUND",
+        "critique": "The remaining opposite-side case lifts to a simple cycle of length 2^k+1 through e."
+      },
+      {
+        "step_id": "S8",
+        "status": "SOUND",
+        "critique": "Candidate conclusion only; not a locked theorem."
+      }
+    ],
+    "primary_text_verdicts": {
+      "T014_same_side_complement_S6_S7": "ACCEPT_WITH_CAVEATS",
+      "DD_Lemma_2_1": "ACCEPT_WITH_CAVEATS",
+      "DD_Corollary_2_2": "ACCEPT_WITH_CAVEATS",
+      "T005B_Lemma_2_1_writeup_GAP": "CANDIDATELY_CLOSED",
+      "DD_Theorem_2_3_inherited_lemma21_dependence": "CANDIDATELY_REPAIRED",
+      "DD_Theorem_2_3_thin_q3_sentence": "GAP",
+      "DD_Theorem_2_3_overall": "ACCEPT_WITH_CAVEATS (preprint, not locked; thin q=3 sentence remains)",
+      "DD_Theorem_2_5": "GAP"
+    },
+    "adversarial_tests_run": [
+      "Paper check of dichotomy completeness: miss v_e / same-side in N(u) / same-side in N(v) / opposite-side.",
+      "Length arithmetic and vertex-distinctness of both lifts, including the k=2 cases C4 and C5.",
+      "Triangle-gate necessity for delta(G')>=3.",
+      "Scope attack: G/e leaves the cubic class and need not stay bipartite.",
+      "T-014 self-tests on K_{3,3}, K_{3,4}, and the triangular prism read as consistency checks on non-CEs only; not used as a lemma PASS."
+    ],
+    "encoding_instructions": {
+      "may_prepare_as_preprint_candidates": [
+        "Lemma 2.1 and Corollary 2.2, only for a later general-graph (not class-restricted) minimal-CE search, still not locked"
+      ],
+      "must_not_hard_wire": [
+        "Lemma 2.1, Corollary 2.2, or the contraction alternative of Theorem 2.3 in a cubic- or bipartite-restricted search, including the running cubic-bipartite n=60 job",
+        "strict >2/3 or (C2)/(C3) in a bipartite-restricted search",
+        "T-003 C4 equality case in general-graph encodings",
+        "Theorem 2.5 (proof omitted)",
+        "any 2026 preprint claim into verified_results"
+      ]
+    },
+    "do_not_encode_in_cubic_or_bipartite_search": true,
+    "do_not_encode_in_running_n60_cubic_bipartite_job": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "approved_statement_wording": "In a minimal counterexample G of the class of all finite simple graphs, or of a class stable under the edge contraction used below, the same-side-neighbour configuration omitted from the published proof of Ducoffe–Dumitru Lemma 2.1 (arXiv:2609.28594v1) cannot occur: if both cycle-neighbours of the contracted vertex v_e on a simple 2^k-cycle of G/e lie in N_G(u) (respectively N_G(v)), where e=uv, then replacing v_e by u (respectively v) yields a simple 2^k-cycle already in G. The remaining opposite-side case lifts to a simple cycle of length 2^k+1 through e. Together with the triangle gate and the fact that a 2^k-cycle of G/e cannot miss v_e, this is a complete candidate completion of the published write-up. It is not a locked theorem, and it does not apply automatically to minimal counterexamples taken only within the cubic or bipartite classes."
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "LEMMA21-SCOPE",
+      "severity": "MAJOR",
+      "exact_location": "Ducoffe–Dumitru Section 2, warning after Corollary 2.4; T-014 Sections 2 and 5; this review Sections 0 and 6",
+      "counterexample_or_gap": "Edge contraction is not class-preserving for cubic graphs (deg(v_e)>=4) or, in general, for bipartite graphs (v_e meets both colour classes). The complement does not remove this restriction.",
+      "required_fix": "Do not encode Lemma 2.1, Corollary 2.2, or the contraction alternative of Theorem 2.3 into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search."
+    },
+    {
+      "issue_id": "THM-2-3-Q3-THIN",
+      "severity": "MINOR",
+      "exact_location": "Ducoffe–Dumitru Theorem 2.3 proof, sentence 'if q=3, then every edge incident to c is a bridge'",
+      "counterexample_or_gap": "The jump uses that then deg(c)=3 and c has exactly one neighbour in each component, which can be filled from the earlier degree-drop remark, but is not written. This is not part of the Lemma 2.1 same-side case.",
+      "required_fix": "If Theorem 2.3 is later considered for a lock, write the q=3 degree count explicitly. Not required in this task."
+    },
+    {
+      "issue_id": "DUCOFFE-THM-2-5-OMITTED",
+      "severity": "MAJOR",
+      "exact_location": "papers/dd.pdf p. 3, after the statement of Theorem 2.5",
+      "counterexample_or_gap": "The proof is omitted ('very similar to that of Theorem 2.3, and therefore it is omitted').",
+      "required_fix": "Do not hard-wire Theorem 2.5. This task does not supply the proof."
+    },
+    {
+      "issue_id": "NOT-A-LOCKED-THEOREM",
+      "severity": "MAJOR",
+      "exact_location": "T-014 claim_level; this review Sections 0 and 8",
+      "counterexample_or_gap": "The complement is a candidate completion of a write-up, not a refereed theorem, and THEORIST did not self-PASS.",
+      "required_fix": "Do not write Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results."
+    }
+  ],
+  "recommended_next_action": "Do not promote Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results, and do not treat them as locked theorems. Record the T-005B Lemma 2.1 write-up GAP as candidately closed. Do not encode this lemma, a strict >2/3 bound, the C4 equality case, or (C2)/(C3) into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search. Leave the thin q=3 sentence and the omitted proof of Theorem 2.5 as residual issues; do not request a brain call."
+}

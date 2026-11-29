@@ -1,0 +1,59 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-SCOUT-T-001",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:22:52Z",
+  "from": "ORCH",
+  "to": "SCOUT",
+  "task_id": "T-001",
+  "track": "LIT_LOCK",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P0",
+  "summary": "冷启动文献锁定：核查 erdosproblems.com/64 及 2024–2026 文献/计算边界，写入 literature_registry.json，并给出 3 个今晚可执行的 P1/P2 空白切入点。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-001_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0,
+    "cumulative_usd_after": 0.0089,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "优先使用 Grok 原生联网核查；仅在需要深度定理比对时调用外脑，且不得超过 $3。"
+  },
+  "payload": {
+    "workspace": "/workspace/erdos64_workspace/",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "brain_tool": "/workspace/erdos64_workspace/tools/call_external_brain.py",
+    "secret_rule": "严禁读取、cat、grep 或打印 /workspace/erdos64_workspace/.env.secret，严禁回显 EXT_API_KEY。",
+    "problem_url": "https://www.erdosproblems.com/64",
+    "problem_statement": "对于任意有限无向简单图 G=(V,E)，若最小顶点度 δ(G) ≥ 3，则 G 必然包含至少一个长度为 2^k（k ≥ 2，即 4, 8, 16, 32, 64, ...）的简单环。",
+    "prelaunch_unverified_intel": "操作员通报：页面最后编辑于 2026-04-10；正文提及 Liu and Montgomery 解决了最小度大于某绝对常数的情形；原问题 δ(G)≥3 未宣布 Solved。此条必须由你独立联网核实，不得直接当作已验证事实写入 registry。",
+    "required_work": [
+      "深度核查 https://www.erdosproblems.com/64 及其修订历史",
+      "核实 Liu & Montgomery 论文的精确定理边界（常数、图类假设、是否覆盖 δ=3）",
+      "核实 Markström / Royle 等人的最新精确计算下界，并严格区分：一般 δ≥3 图、立方图、无三角形图、高围长图、二分图、平面图",
+      "汇总已证明特殊图族、已知最小反例结构定理",
+      "检索 2024–2026 公开 AI/计算尝试，标注是否可复现、是否被独立验证",
+      "将核实条目写入 /workspace/erdos64_workspace/literature_registry.json，每条必须含真实 URL/arXiv/DOI，无法核实的单独列出",
+      "提炼 3 个今晚最有机会取得 P1/P2 实质突破的真实空白切入点（可计算或可证明，附理由与风险）"
+    ],
+    "forbidden": [
+      "不得宣称原创性尚未经你本人联网核查的结果",
+      "不得把二手转述写成已核事实",
+      "不得开启盲目反例搜索"
+    ],
+    "receipt": {
+      "path": "/workspace/erdos64_workspace/inbox/ORCH_T-001_receipt.json",
+      "also_update": "research_state.json 中 known_frontier 的建议字段可写在回执里，由 ORCH 合并；你负责 literature_registry.json 本体"
+    }
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "完成后写入 literature_registry.json 与 inbox/ORCH_T-001_receipt.json，等待 ORCH 在下一轮 Runloop 读取。"
+}

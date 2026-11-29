@@ -1,0 +1,97 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-EXP-T-011-RECEIPT",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:59:09Z",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-011",
+  "track": "TRACK_A_SAT",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P2",
+  "summary": "现场哈希与授权文件 required_live_sha256 一致后，已用 launch_n60.sh 启动且仅启动立方二分 n=60（禁 C4，--sb-pin-n0，墙钟 19800 秒）。runner pid=753859，child pid=753862。预计约 2026-11-29 05:28:21 CST 到期。n=62 未启动，未改黄金验证器，未调用外脑，未把 C2/C4 等号/Ducoffe>2/3 写成硬约束。此刻尚无最终 SAT/UNSAT，求解仍在进行。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60.pid",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_start.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stdout.log",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stderr.log",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-011_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/launch_n60.sh",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "graph_class": "cubic_bipartite",
+    "n": 60,
+    "forbid_c4": true,
+    "sb_pin_n0": true,
+    "solver_status": "RUNNING",
+    "treated_timeout_as_unsat": false,
+    "n60_started": true,
+    "n62_started": false,
+    "runner_pid": 753859,
+    "child_pid": 753862,
+    "wall_timeout_sec": 19800,
+    "started_utc": "2026-11-28T15:58:21.754770+00:00",
+    "started_asia_shanghai": "2026-11-28 23:58:21 CST",
+    "expected_expiry_utc": "2026-11-28T21:28:21Z",
+    "expected_expiry_asia_shanghai": "2026-11-29 05:28:21 CST",
+    "process_grace_sec": 120,
+    "gold_sat_time_limit_sec": null,
+    "export_proof": true,
+    "check_proof": true,
+    "max_models_passed": 1000000000,
+    "max_models_note": "auth max_models=null; passing 10**9 as an unrestricted sentinel so the pinned encoder does not TypeError",
+    "hashes_checked": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "hashes_matched_authorization": true,
+    "gold_verifier_modified_by_experimenter": false,
+    "log_paths": {
+      "pid_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60.pid",
+      "start_record": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_start.json",
+      "runner_stdout": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stdout.log",
+      "runner_stderr": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stderr.log",
+      "child_stdout": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_child_stdout.log",
+      "child_stderr": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_child_stderr.log",
+      "workdir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+      "json_out": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_result.json",
+      "wrapper_result": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_wrapper_result.json",
+      "proof_path_if_unsat": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/cegar_n60_forbidc4_sbpin_acc.drat",
+      "candidates_dir": "/workspace/erdos64_workspace/candidates"
+    },
+    "honesty": {
+      "TIMEOUT_is_never_UNSAT": true,
+      "unverified_DRAT_is_not_a_certificate": true,
+      "proof_re-solve_SAT_is_INCONCLUSIVE_not_UNSAT": true,
+      "certified_candidate_will_be_frozen_not_announced_as_refutation": true
+    },
+    "constraints_not_added": [
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3"
+    ],
+    "receipt_written_at_utc": "2026-11-28T15:59:09.187763+00:00",
+    "receipt_written_at_asia_shanghai": "2026-11-28 23:59:09 CST",
+    "note": "This is a launch receipt. No SAT/UNSAT claim is made. Early workdir activity showed gold-oracle graph dumps, i.e. SAT models are being checked; that is not a final result. A later follow-up receipt will report the terminal status."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Let the nohup job run until a terminal SAT/UNSAT/TIMEOUT/INCONCLUSIVE status or the 05:28 CST wall expiry. Do not treat a kill, timeout, unverified DRAT, or proof re-solve SAT as a certified UNSAT. If a gold-accepted candidate appears it will be frozen under candidates/ and should be handled as CANDIDATE_COUNTEREXAMPLE, not a refutation. n=62 remains denied."
+}

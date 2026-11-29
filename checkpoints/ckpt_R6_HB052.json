@@ -1,0 +1,60 @@
+{
+  "id": "ckpt_R6_HB052",
+  "written_cst": "2026-11-29 09:34:26",
+  "written_utc": "2026-11-29T01:34:26Z",
+  "phase": "PHASE_2_EXPLORE",
+  "round": 6,
+  "spent_usd": 1.0993,
+  "kind": "scheduled_heartbeat_status",
+  "p0_candidate_counterexample": false,
+  "dead_ends": [],
+  "locked_facts": [
+    "Problem #64 remains open; no P0 candidate.",
+    "T-011 n=60 cubic-bipartite forbid-C4 job died in the 07:06 box refresh; classified TIMEOUT/INCONCLUSIVE, never UNSAT; 8689 gold graphs preserved.",
+    "T-020 resume launched 07:12:09 CST, pids 11428/11450, 8689 blocking clauses, wall 9000s, hard_end 10:00; still running at 2026-11-29 09:34:26 CST with tmp gold 2630; no n60_resume_result.json.",
+    "T-012 g420 interrupted, not restarted; INCONCLUSIVE at 10:20 if no result file.",
+    "PC1-PC4 and Theorem 2.5 reconstructions are ACCEPT_WITH_CAVEATS / CANDIDATE_RESULT, not locked, not encoded into n=60.",
+    "Dowden 2016 Theorem 2 locked from primary text as literature, not a team theorem.",
+    "T-022 literature refresh: NO_MATERIAL_CHANGE. Official page still open.",
+    "T-023 was the single authorized claude-opus-5-5 high review; no-opus-retry is again in force.",
+    "Spend $1.0993; Phase 4 at 10:20 CST or $85. FINAL_REPORT.md due 11:30, skeleton only. Heartbeat deadline 11:45."
+  ],
+  "current_best_boundary": {
+    "t020_running": true,
+    "t020_pids": [
+      11428,
+      11450
+    ],
+    "gold_seed_clauses": 8689,
+    "t020_tmp_gold_graphs": 2630,
+    "t012_g420": "INTERRUPTED_NO_RESULT",
+    "ext_api_spent_usd": 1.0993
+  },
+  "forbidden": [
+    "Do not treat T-011 or a later T-020 TIMEOUT as UNSAT",
+    "Do not restart T-011 or T-012",
+    "Do not start n=62, a second n=60, or g450 while T-020 runs",
+    "Do not encode unpromoted lemmas into the live search",
+    "Do not retry claude-opus-5-5 after T-023",
+    "Do not enter Phase 4 before 10:20 CST or $85 spend",
+    "Do not print EXT_API_KEY"
+  ],
+  "next_queue": [
+    "Leave T-020 running until hard_end 10:00 / expiry 09:42",
+    "If no n60_resume_result.json or status is TIMEOUT/INCONCLUSIVE/kill: record INCONCLUSIVE, never UNSAT",
+    "PHASE_4_at_10:20_or_$85",
+    "FINAL_REPORT.md due 11:30"
+  ],
+  "event_bits": [
+    "T020_STILL_RUNNING",
+    "NO_NEW_RECEIPTS",
+    "NO_P0",
+    "NO_NEW_DEAD_ENDS",
+    "NO_NEW_DISPATCH",
+    "STATUS_CHECK_ONLY",
+    "GOLD_COUNT_ADVANCED",
+    "T020_EXPIRY_IMMINENT"
+  ],
+  "deadline_passed": false,
+  "winddown_due": false
+}

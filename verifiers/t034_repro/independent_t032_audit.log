@@ -1,0 +1,13 @@
+[PASS] A_attachments_1_2_structure: {'n': 9, 'm': 15, 'delta': 3, 'deg_c': 3, 'q': 2, 'attachment_counts': [1, 2], 'degrees': {'0': 4, '1': 3, '2': 3, '3': 3, '4': 4, '5': 4, '6': 3, '7': 3, '8': 3}}
+[PASS] A_attachments_1_2_unique_attachment_is_bridge: {'unique_attachment_edge': [0, 8], 'bridges': [[0, 8]], 'unique_attachment_is_bridge': True, 'is_the_unique_bridge_in_G': True}
+[PASS] A_attachments_1_2_degree_drop: {'deg_c_after_deleting_each_side': [2, 1], 'all_leq_2': True}
+[PASS] A_attachments_1_2_is_non_CE_has_C4: {'has_C4': True, 'note': 'K4 blocks contain C4; consistency only, not a CE'}
+[PASS] B_attachments_2_2_structure: {'n': 9, 'delta': 3, 'deg_c': 4, 'q': 2, 'attachment_counts': [2, 2], 'deg_c_after_deleting_each_side': [2, 2]}
+[PASS] B_attachments_2_2_no_bridges_at_c_and_2_edge_connected: {'bridges': [], 'incident_edges_at_c': [[0, 8], [1, 8], [4, 8], [5, 8]], 'no_bridge_incident_to_c': True, 'is_2_edge_connected': True, 'each_c_edge_in_triangle_on_its_side': True, 'triangle_notes': [{'side_neighbours': [0, 1], 'base_edge_present': True}, {'side_neighbours': [4, 5], 'base_edge_present': True}]}
+[PASS] B_attachments_2_2_is_non_CE_has_C4: {'has_C4': True, 'note': 'K4 blocks contain C4; consistency only, not a CE'}
+[PASS] C_attachments_1_1_deg_c_equals_2_outside_delta_ge_3: {'n': 9, 'deg_c': 2, 'delta': 2, 'already_outside_delta_ge_3': True}
+[PASS] D_model_C_handshaking: {'equation': '2|E(A)|=3|A|-1', 'rhs_even_only_for_odd_|A|_checked_1_to_19': True, 'even_|A|_impossible_integer_size_checked_2_to_20': True, 'equal_order_implies_equal_size': True, 'sample_odd_rows': [{'nA': 1, 'rhs': 2, 'eA': 1, 'equal_order_equal_size': True}, {'nA': 3, 'rhs': 8, 'eA': 4, 'equal_order_equal_size': True}, {'nA': 5, 'rhs': 14, 'eA': 7, 'equal_order_equal_size': True}, {'nA': 7, 'rhs': 20, 'eA': 10, 'equal_order_equal_size': True}, {'nA': 9, 'rhs': 26, 'eA': 13, 'equal_order_equal_size': True}]}
+[PASS] E_two_bridge_middle_block_forces_M_empty: {'system': '|L|=|M|+|R| and |R|=|L|+|M|', 'positive_M_solution_found': None, 'M_eq_0_and_L_eq_R_satisfies': True, 'M_eq_0_and_L_neq_R_fails': True, 'algebra': 'adding the two equations gives 0=2|M|, so |M|=0 and then |L|=|R|'}
+ALL_INDEPENDENT_CHECKS_PASSED
+networkx 3.7
+wrote /workspace/erdos64_workspace/verifiers/t034_repro/independent_t032_audit.json

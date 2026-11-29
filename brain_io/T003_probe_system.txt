@@ -1,0 +1,1 @@
+You are a connectivity test. Reply with only the digits of the answer.

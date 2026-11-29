@@ -1,0 +1,75 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-033",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T01:56:27Z",
+  "timestamp_asia_shanghai": "2026-11-29 09:56:27 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-033",
+  "continues": "T-032",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 8,
+  "brain_model": "claude-opus-5-5",
+  "reasoning_effort": "high",
+  "timeout_min": 50,
+  "goal": "User-authorized independent claude-opus-5-5 high review of the T-032 candidate fill-in of the Theorem 2.3 after-q=2 residual and the Theorem 2.5 MINOR write-up repairs. Keep claim_level at CANDIDATE_RESULT. Do not lock, do not encode into n=60, do not touch T-020/T-011/T-012.",
+  "authorization": {
+    "source": "user t41u in person, user_sprint_20261129_0941",
+    "opus_reauthorized_for": "REFEREE review of T-032 patch (this task only, plus the already-noted Phase 4 final audit at 10:20)",
+    "no_opus_retry_otherwise": true
+  },
+  "inputs": {
+    "patched_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_dd_residuals.md",
+    "patched_sha256": "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e",
+    "selftest": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py",
+    "selftest_sha256": "fdc1e3dd44a166c976c9547671e8a7d3fcfc4a6a81dfdf655174811b5056eed9",
+    "t032_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-032_receipt.json",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T032_gpt62sol_high_out.md",
+    "brain_sha256": "9556af1461d1c2b0b921a6f278a10d33b410ac1bb8e2b0e19e97b23d102b84dc",
+    "t016": "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "t016_sha256": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+    "t018": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "t018_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "t017_report": "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "t023_report": "/workspace/erdos64_workspace/reports/R06_REF_T-023_thm25_opus.md",
+    "primary_pdf": "/workspace/erdos64_workspace/papers/dd.pdf",
+    "primary_html": "/workspace/erdos64_workspace/papers/dd.html"
+  },
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 8,
+    "preferred_model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "stream": true,
+    "brain_policy": "Exactly one user-authorized claude-opus-5-5 call for the T-032 patch review. Call with --reasoning-effort high and default SSE streaming; do not pass --no-stream; do not pass --emergency. If the call returns EMPTY_CONTENT or HTTP 524 / Cloudflare timeout, record the observed result (the tool should append a ledger row) and stop: no second attempt, no medium/low fallback, no model switch, no non-stream retry. Stay inside the hint. Never read or print .env.secret or EXT_API_KEY."
+  },
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-033 --round 6 --system-file /workspace/erdos64_workspace/brain_io/T033_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T033_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T033_opus_high_out.md --model claude-opus-5-5 --reasoning-effort high",
+  "acceptance_criteria": [
+    "You MUST make exactly one claude-opus-5-5 high streamed call as specified. A local-only rubber-stamp is a failed delivery. If EMPTY_CONTENT or HTTP 524, record and stop; do not retry.",
+    "Do not rubber-stamp T-032. Adversarially line-check Part A (THM-2-3-AFTER-Q2-AT-LEAST-TWO): the lower bound d_j>=2 via bridge + Corollary 2.2 (especially mixed pairs (1,2) and (2,1)); the claim that (1,1) is already excluded by delta>=3; the upper bound d_j<=2 via published G[C_j union {c}] minimality; and the conclusion (d_1,d_2)=(2,2). Confirm honest dependence on Corollary 2.2 at ACCEPT_WITH_CAVEATS with contraction-scope, and that the fill-in is not transferred to cubic- or bipartite-restricted minimal CEs.",
+    "Line-check Part B (THM25-T023-MINOR-WRITEUP) only for the claimed MINOR repairs: S7 definition order; unused S4C and S8F parentheticals deleted; typo S10C->S8C; stated conventions; S6 vacuous in Model C. Confirm that MAJOR caveats THM25-RECONSTRUCTION, THM25-SCOPE, and NOT-A-LOCKED-THEOREM were left standing. Cleaning minors does not make the reconstruction a locked theorem.",
+    "Keep claim_level at CANDIDATE_RESULT. No promotion into verified_results, no VERIFIED_LEMMA, no lock of Theorem 2.3 or Theorem 2.5.",
+    "T-016 and T-018 originals must remain in place with the SHA-256 values above. Do not encode any of these statements into T-020 or any cubic/bipartite-restricted search. Do not stop, restart, or modify T-020, T-011, or T-012. Do not authorise n=62 or a second n=60.",
+    "ORCH independently re-ran proofs/R06_THEO_T-032_selftest.py: ALL_ASSERTIONS_PASSED, exit 0, NetworkX 3.7. Self-tests are consistency checks only, not a lemma PASS. VERIFIER T-034 is the independent rerun; your job is the mathematical line-check.",
+    "Honesty: if a residual is not actually closed, say so. Do not lower the standard to force a PASS. Reconstruction/preprint/scope caveats are not erased by wording polish.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_REF_T-033_dd_residuals.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-033_receipt.json. Record brain usage in the receipt (calls, model, estimated USD) without printing secrets."
+  ],
+  "forbidden": [
+    "No self-PASS or promotion to VERIFIED_LEMMA or verified_results",
+    "No second opus attempt, no fallback model, no --emergency, no --no-stream",
+    "No encoding into T-020 / n=60",
+    "No modification of T-020, T-011, T-012, the gold verifier, or pinned encoder",
+    "Do not claim Theorem 2.3 or the Theorem 2.5 reconstruction is now a locked theorem",
+    "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_REF_T-033_dd_residuals.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-033_receipt.json",
+    "brain_out": "/workspace/erdos64_workspace/brain_io/T033_opus_high_out.md"
+  }
+}

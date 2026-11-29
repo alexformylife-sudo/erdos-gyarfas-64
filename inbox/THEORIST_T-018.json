@@ -1,0 +1,85 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R05-THEO-T-018",
+  "round": 5,
+  "timestamp_utc": "2026-11-28T16:53:05Z",
+  "timestamp_asia_shanghai": "2026-11-29 00:53:05 CST",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-018",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "对照同一份 Ducoffe–Dumitru 原文，把被省略的 Theorem 2.5 证明写成候选补证。不要锁定为定理，不要自证 PASS，不要把该结论编进正在运行的立方二分 n=60 或任何正在跑的作业。不要重试 claude-opus-5-5。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/papers/dd.txt",
+    "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json",
+    "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "At most one streaming call, model gpt-6.2-sol, budget hint 3 USD, do not pass --no-stream. Use the brain only to reconstruct the omitted proof of Theorem 2.5 from the primary text and the already-written Theorem 2.3 argument. Do not call claude-opus-5-5. Do not reopen T-014/T-015/T-016/T-017 as a new lemma lock. Do not spend budget on formatting."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "primary_texts": {
+      "ducoffe_dumitru_arxiv": "https://arxiv.org/abs/2609.28594",
+      "arxiv_id": "2609.28594v1",
+      "local_pdf": "/workspace/erdos64_workspace/papers/dd.pdf",
+      "local_html": "/workspace/erdos64_workspace/papers/dd.html",
+      "local_txt": "/workspace/erdos64_workspace/papers/dd.txt"
+    },
+    "referee_residual_to_close": {
+      "source": "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json",
+      "issue_id": "DUCOFFE-THM-2-5-OMITTED",
+      "severity": "MAJOR",
+      "theorem": "Ducoffe-Dumitru Theorem 2.5",
+      "quoted_omission": "The proof is very similar to that of Theorem 2.3, and therefore it is omitted.",
+      "location": "papers/dd.pdf p. 3, immediately after the statement of Theorem 2.5",
+      "published_statement": "Let G be any minimal cubic counter-example, or any minimal counter-example within a class of graphs F that is hereditary, bridge-addable, and closed under disjoint unions. Either G is 2-edge connected, or the following must hold: (1) there is a unique bridge e; (2) the two connected components A, B of G\\e satisfy |A|=|B| and |E(A)|=|E(B)|; (3) both subgraphs G[A] and G[B] are 2-degenerate.",
+      "class_note": "The authors note that a slightly weaker result can be derived for cubic graphs, and also for bridge-addable classes that are both hereditary and closed under disjoint unions. Bipartite graphs are hereditary, bridge-addable, and closed under disjoint unions."
+    },
+    "prior_status": {
+      "T-017_verdict_on_T-016": "ACCEPT_WITH_CAVEATS, not promoted, not locked",
+      "THM-2-3-Q3-THIN": "CANDIDATELY_CLOSED",
+      "DD_Theorem_2_3_overall": "ACCEPT_WITH_CAVEATS (preprint, not locked; contraction-scope remains)",
+      "DD_Lemma_2_1": "ACCEPT_WITH_CAVEATS, not locked; do not encode into cubic/bipartite-restricted search",
+      "DD_Corollary_2_2": "ACCEPT_WITH_CAVEATS, not locked",
+      "THM-2-3-AFTER-Q2-AT-LEAST-TWO": "MINOR write-up compression in Theorem 2.3; fill only if the Theorem 2.5 reconstruction actually needs it",
+      "running_jobs": "T-011 n=60 and T-012 Exoo g420 are running; do not stop, restart, or modify them; n=62 remains denied"
+    },
+    "required_work": [
+      "Re-read Theorem 2.3 and Theorem 2.5 in papers/dd.pdf and papers/dd.html (arXiv:2609.28594v1), including the preceding paragraph on cubic and bridge-addable hereditary union-closed classes.",
+      "Write a complete candidate proof of Theorem 2.5 as an independent CANDIDATE_RESULT, with numbered steps S1..Sn, each pinned to a primary-text sentence or to a clearly marked reconstruction step.",
+      "Explicitly separate the cubic case from the hereditary + bridge-addable + disjoint-union-closed case F (which includes bipartite graphs). State which hypotheses replace the contraction / Corollary 2.2 path of Theorem 2.3.",
+      "Do not copy Theorem 2.3's appeal to Corollary 2.2 / Lemma 2.1 as if it applied unchanged: Theorem 2.5 is stated for cubic graphs and for such F, where Lemma 2.1 need not be class-preserving, and the conclusion itself allows a unique bridge.",
+      "Account for each published conclusion: 2-edge-connected, or else unique bridge, equal order, equal size, and 2-degeneracy of both sides.",
+      "Keep claim_level at most CANDIDATE_RESULT. Do not self-PASS. Do not write anything into verified_results. Do not lock Theorem 2.5.",
+      "Self-tests, if any, are consistency checks on non-CEs only and must not be used as a lemma PASS.",
+      "Write /workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md and receipt /workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json."
+    ],
+    "do_not": [
+      "Do not lock Theorem 2.5, Theorem 2.3, Lemma 2.1, or Corollary 2.2, and do not write them into verified_results.",
+      "Do not encode Theorem 2.5, Lemma 2.1, Corollary 2.2, Theorem 2.3, a strict >2/3 bound, C4 equality, or DD (C2)/(C3) into the running cubic-bipartite n=60 job or any currently running search, even though Theorem 2.5 is stated for cubic graphs and for classes that include bipartite graphs. A later encoding decision waits on REFEREE.",
+      "Do not stop, restart, or modify T-011 or T-012, and do not authorize n=62 or a second n=60 job.",
+      "Do not call claude-opus-5-5, and do not make more than one gpt-6.2-sol call.",
+      "Do not treat T-016/T-017 as a locked proof of Theorem 2.3; you may cite the candidately accepted q=3 count as a candidate lemma only, with its scope caveats.",
+      "Do not reopen C1-C4 or attempt a general-graph strengthening that the published theorem does not claim."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Write the omitted Theorem 2.5 proof as a CANDIDATE_RESULT only. Leave T-011 and T-012 untouched. Await REFEREE before any encoding discussion."
+}

@@ -1,0 +1,63 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R05-REF-T-019",
+  "round": 5,
+  "timestamp_utc": "2026-11-28T17:00:39Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-019",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "对照同一份 Ducoffe–Dumitru PDF/HTML，审 T-018 对被省略的 Theorem 2.5 证明的候选重构，重点看第 4 节：模型 C / 模型 F 分离、拒绝使用 Corollary 2.2，以及 S8C。不要锁定为定理，不要调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No brain call. Do not retry claude-opus-5-5. Do not switch to gpt-6.2-sol. Review from the primary texts, as in T-017 / T-015 / T-005B."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "residual_id": "DUCOFFE-THM-2-5-OMITTED",
+    "target_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "focus": [
+      "Section 4 as a whole: whether S1–S9 account for the published conclusions (2-edge-connected, or else unique bridge; equal order and equal size of the sides of G\\\\e; 2-degeneracy of both sides) in both models.",
+      "Separation of Model C (minimal cubic CE) from Model F (minimal CE in a hereditary, bridge-addable, disjoint-union-closed class, including bipartite graphs), and whether each model's replacement hypotheses are stated and used correctly.",
+      "Refusal to copy Theorem 2.3's appeal to Corollary 2.2 / Lemma 2.1: that path is not class-preserving for cubic/bipartite graphs and would also forbid the unique-bridge alternative that Theorem 2.5 itself allows.",
+      "S8C: cubic 2-degeneracy via the degree cap 3 plus connectedness of the side, not via a smaller cubic CE (and not interchangeable with S8F)."
+    ],
+    "do_not": [
+      "Do not write Lemma 2.1, Corollary 2.2, Theorem 2.3, or Theorem 2.5 into verified_results, and do not lock them as theorems.",
+      "Do not recommend encoding Theorem 2.5, Lemma 2.1, Corollary 2.2, Theorem 2.3, a strict >2/3 bound, C4 equality, or DD (C2)/(C3) into the running cubic-bipartite n=60 job or any currently running search, even though the published statement covers cubic graphs and classes that include bipartite graphs. Encoding waits on this review and a later ORCH decision.",
+      "Do not treat THEORIST self-tests (subdivided K4 plus bridge, unequal/two-bridge cubics, two K_{3,3} plus a bridge) as a lemma PASS; they are consistency checks on non-CEs only.",
+      "Do not reopen C1–C4, T-014/T-015, or T-016/T-017, and do not retry any previous review with a brain call.",
+      "Do not stop, restart, or modify T-011 or T-012, and do not authorize n=62."
+    ],
+    "residual_context": [
+      "This is a reconstruction: the authors omitted the proof ('very similar to that of Theorem 2.3'). Even if the write-up is SOUND, it remains a candidate fill-in of an omitted proof, not a published argument.",
+      "T-017 left THM-2-3-Q3-THIN candidately closed; Theorem 2.3 remains ACCEPT_WITH_CAVEATS, not locked. T-018 may cite that count only as a candidate lemma with its scope caveats, and should not have needed it for the unique-bridge path.",
+      "The after-q=2 'at least two neighbours' compression in Theorem 2.3 is a separate MINOR residual and is not this task unless it blocks the Theorem 2.5 reconstruction."
+    ],
+    "required_work": [
+      "Line-check Section 4 of proofs/R05_THEO_T-018_dd_thm25.md against papers/dd.pdf (p. 3) and papers/dd.html (arXiv:2609.28594v1). T-018 is an independent CANDIDATE_RESULT, not a self-PASS.",
+      "Issue ACCEPT, ACCEPT_WITH_CAVEATS, REJECT, or GAP for the reconstruction, and say whether DUCOFFE-THM-2-5-OMITTED is candidately closed, still open, or replaced by a new blocking issue.",
+      "Keep claim_level at most CANDIDATE_RESULT. Do not promote to verified_results.",
+      "Write /workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md and receipt /workspace/erdos64_workspace/inbox/ORCH_T-019_receipt.json."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Local line-check only. Return a verdict on the T-018 reconstruction, still as CANDIDATE_RESULT. Do not touch T-011/T-012, and do not open an encoding discussion that would alter those jobs."
+}

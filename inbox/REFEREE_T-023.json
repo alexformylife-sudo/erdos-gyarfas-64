@@ -1,0 +1,79 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-023",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:15:14Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:15 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-023",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "用户授权覆盖今晚「不要重试 claude-opus-5-5」的限制，但仅限这一次调用。请用 claude-opus-5-5、reasoning_effort=high、默认流式（不要加 --no-stream）对 T-018 的 Ducoffe–Dumitru Theorem 2.5 候选重构做独立对抗性审稿。不要把结论提升为锁定定理，不要编进正在运行的 n=60，不要启动第二个 n=60，不要打印 EXT_API_KEY。若 EMPTY_CONTENT 或 Cloudflare 524，记录实测后停止，不要死循环重试，也不要改用其他模型或再打一枪。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-019_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/tools/call_external_brain.py"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-023 --round 6 --system-file /workspace/erdos64_workspace/brain_io/T023_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T023_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T023_opus_high_out.md --model claude-opus-5-5 --reasoning-effort high",
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 8.0,
+    "preferred_model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "stream": true,
+    "brain_policy": "Exactly one authorized override of the overnight no-opus-retry rule. Call claude-opus-5-5 with --reasoning-effort high and default SSE streaming; do not pass --no-stream; do not pass --emergency. If the call returns EMPTY_CONTENT or HTTP 524 / Cloudflare timeout, record the observed result (the tool should append a ledger row) and stop: no second attempt, no medium/low fallback, no model switch, no non-stream retry. Keep the soft cap. Never read or print .env.secret or EXT_API_KEY."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "authorization_scope": "This single T-023 call only. The standing no-opus-retry rule remains in force afterward.",
+    "input_claim_level": "CANDIDATE_RESULT / ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+    "theorist_did_not_self_pass": true,
+    "prior_local_review": "T-019 was a local PDF line-check by REFEREE (ACCEPT_WITH_CAVEATS, not locked) after earlier T-005 opus high/medium calls ended EMPTY_CONTENT. T-023 is an independent model review, not a rubber-stamp of T-019.",
+    "target_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "target_file": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "primary_texts": [
+      "/workspace/erdos64_workspace/papers/dd.pdf",
+      "/workspace/erdos64_workspace/papers/dd.html"
+    ],
+    "context_only": [
+      "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md"
+    ],
+    "focus": [
+      "Is the T-018 reconstruction faithful to the published statement of Theorem 2.5 (unique-bridge allowed; Model C lex-minimal cubic CEs vs Model F hereditary / bridge-addable / disjoint-union-closed classes, including bipartite graphs)?",
+      "Are steps S1–S9 sound in both Model C and Model F? Is the refusal of Corollary 2.2 / Lemma 2.1 sound?",
+      "Identify any unsound step, missing case, or overclaim. Keep THM25-RECONSTRUCTION and THM25-SCOPE as at least MAJOR caveats unless you find a reason to strengthen or weaken them with evidence from the primary text.",
+      "Do not treat T-019 as authoritative; use it only as context. The MINOR S10C typo and hereditary-reading notes may be confirmed or corrected, but they are not the main target."
+    ],
+    "do_not": [
+      "Do not promote the reconstruction to a locked theorem or write it into verified_results.",
+      "Do not encode Theorem 2.5 / Lemma 2.1 / Corollary 2.2 / Theorem 2.3 into the running T-011 n=60 job or any other live search.",
+      "Do not start n=62 or a second n=60.",
+      "Do not kill or modify T-011 or T-012.",
+      "Do not retry the brain call after EMPTY_CONTENT or 524.",
+      "Do not print EXT_API_KEY."
+    ],
+    "required_work": [
+      "Write system and prompt files under brain_io/ (T023_system.txt and T023_prompt.md). The prompt must include the T-018 write-up and the relevant Theorem 2.5 / surrounding text from the DD primary source, plus explicit instructions to return a structured verdict.",
+      "Issue exactly one call with the reproducibility_cmd flags (default streaming, no --no-stream, no --emergency).",
+      "If the call succeeds, write an independent referee report. Verdict may be ACCEPT, ACCEPT_WITH_CAVEATS, REJECT, or REVIEW_INCOMPLETE. Keep claim_level at most CANDIDATE_RESULT. You still cannot self-promote to verified_results.",
+      "If the call fails with EMPTY_CONTENT or 524, do not invent a review from memory: deliver a REVIEW_INCOMPLETE receipt with the observed status, wall time, output path, and ledger row evidence, then stop.",
+      "Deliver inbox/ORCH_T-023_receipt.json and reports/R06_REF_T-023_thm25_opus.md."
+    ],
+    "deliverables": [
+      "inbox/ORCH_T-023_receipt.json",
+      "reports/R06_REF_T-023_thm25_opus.md",
+      "/workspace/erdos64_workspace/brain_io/T023_opus_high_out.md"
+    ],
+    "acceptance": "One opus high streaming call attempted and recorded in api_cost_ledger.jsonl. On success: independent report with a clear verdict, still not locked, T-011/T-012 untouched. On EMPTY_CONTENT or 524: REVIEW_INCOMPLETE with evidence and no retry. Soft cap respected. No secrets printed."
+  }
+}

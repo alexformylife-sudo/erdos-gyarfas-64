@@ -1,0 +1,58 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-THEO-T-014-RECEIPT",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:29:37Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-014",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已从 Ducoffe–Dumitru 原文补写 Lemma 2.1 被省略的同侧邻点情形，作为候选补证，未锁定为定理，未写入二分图/立方图受限搜索，未调用外脑。同侧提升得到 G 中已有的 2^k 环，故在反例中不可能出现；对侧提升给出过 e 的 2^k+1 环。若 REFEREE 接受，则 T-005B 对该引理的写作用 GAP 可被候选地补上，但不自证 PASS。",
+  "artifact_refs": [
+    "proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+    "papers/dd.pdf",
+    "papers/dd.html"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "note": "The omitted case is a short local dichotomy; it was written from the primary text. No external-brain call."
+  },
+  "payload": {
+    "lemma": "Ducoffe-Dumitru Lemma 2.1",
+    "source": "arXiv:2609.28594v1, papers/dd.pdf and papers/dd.html",
+    "omitted_case": "In G/e, both cycle-neighbours of v_e on a 2^k-cycle lie in N(u), or both lie in N(v).",
+    "candidate_resolution": "That configuration lifts to a simple 2^k-cycle already in G (replace v_e by u, or by v), which a CE cannot have. The only remaining alternative is the opposite-side lift of length 2^k+1 through e. Miss-v_e / same-side / opposite-side is a complete dichotomy on this reading.",
+    "closes_T005B_gap": "CANDIDATE_ONLY — would close the write-up GAP if REFEREE accepts; no self-PASS, no VERIFIED_LEMMA.",
+    "residual_issues_not_closed": [
+      "Scope: not automatic for minimal CEs inside the cubic or bipartite class (authors, after Cor 2.4). Do not encode this lemma into those restricted searches, including any running cubic-bipartite n=60 job.",
+      "Theorem 2.3 still has a separate thin sentence for q=3 (degree count making every edge at c a bridge), which is not part of this same-side case.",
+      "Theorem 2.5 remains GAP (proof omitted); not attempted here."
+    ],
+    "consequences": {
+      "Corollary_2.2": "Only as strong as Lemma 2.1; candidately follows if the complement is accepted, same scope. T-003 C2 no-bridge does not depend on this lemma.",
+      "Theorem_2.3": "Inherited Lemma 2.1 write-up GAP on the no-bridge step used to rule out q=3 would be candidately repaired if the complement is accepted; the rest of Thm 2.3 does not use the same-side case. Remains a preprint candidate."
+    },
+    "self_tests": [
+      "K_{3,3}: same-side C4 in G/e lifts to a C4 in G; also a v_e-avoiding C4.",
+      "K_{3,4} (mixed degrees): same-side C4 lift verified.",
+      "Triangular prism (supplementary): opposite-side C4 in G/e lifts to a C5 through the pillar; triangle edges are not contracted."
+    ],
+    "not_done": [
+      "Did not lock Lemma 2.1 / Cor 2.2 / Thm 2.3.",
+      "Did not impose the lemma on bipartite- or cubic-restricted search.",
+      "Did not regenerate C1-C4, retry T-005/T-005B, call claude-opus-5-5, or prove Thm 2.5."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/R03_THEO_T-014_dd_lemma21_sameside.md to REFEREE for a line-check of S6-S7 against the same PDF/HTML. Keep the claim at CANDIDATE_RESULT. Do not hard-wire the lemma into a cubic or bipartite-restricted encoding while that review is pending."
+}

@@ -1,0 +1,68 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R03-THEO-T-014",
+  "round": 3,
+  "timestamp_utc": "2026-11-28T16:23:59Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-014",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "补写 Ducoffe–Dumitru Lemma 2.1 被省略的同侧邻点（same-side-neighbour）情形，仅作为候选补证。不要锁定为定理，不要把该引理或由其推出的收缩结论强加到二分图/立方图受限搜索上。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+    "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-005B_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/papers/dd.txt"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 2.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "At most one streaming call, model gpt-6.2-sol, budget hint 2 USD, do not pass --no-stream. Use the brain only to write the omitted same-side-neighbour case of Lemma 2.1 from the primary text. Do not retry T-005/T-005B, do not call claude-opus-5-5, do not regenerate C1-C4, do not spend budget on formatting."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "primary_texts": {
+      "ducoffe_dumitru_arxiv": "https://arxiv.org/abs/2609.28594",
+      "local_pdf": "/workspace/erdos64_workspace/papers/dd.pdf",
+      "local_html": "/workspace/erdos64_workspace/papers/dd.html",
+      "local_txt": "/workspace/erdos64_workspace/papers/dd.txt"
+    },
+    "referee_gap_to_close": {
+      "source": "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+      "lemma": "Ducoffe-Dumitru Lemma 2.1",
+      "quoted_claim": "In a minimal counterexample, every edge is contained in a cycle of length 2^k+1 for some integer k>=1.",
+      "omitted_case": "In G/e, both cycle-neighbours of the contracted vertex on a 2^k-cycle lie in N(u), or both lie in N(v). That lift would already be a 2^k-cycle in G, which a counterexample cannot have. The missing text is a case distinction, not a counterexample to the claim.",
+      "note": "T-009 marked Lemma 2.1 ACCEPT; T-005B keeps a write-up GAP and does not adopt that ACCEPT. C2's no-bridge conclusion does not rely on this lemma (it uses S3-S4 order comparison). Theorem 2.3 ACCEPT inherits this write-up GAP. Corollary 2.2 is only as strong as Lemma 2.1."
+    },
+    "do_not": [
+      "Do not lock Lemma 2.1, Corollary 2.2, or Theorem 2.3 as verified theorems.",
+      "Do not impose this contraction lemma, a strict >2/3 bound, C4 equality, or DD (C2)/(C3) on the running cubic-bipartite n=60 job or any bipartite-restricted search.",
+      "Do not restart, stop, or modify T-011 or T-012.",
+      "Do not authorize n=62.",
+      "Do not retry claude-opus-5-5 or reopen T-005/T-005B with a brain call.",
+      "Do not regenerate or re-litigate C1-C4.",
+      "Do not treat 2026 computational frontiers (n<=40/66/48) as locked.",
+      "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY."
+    ],
+    "required_work": [
+      "From the primary Ducoffe-Dumitru text, write a complete case analysis for the omitted same-side-neighbour lift in Lemma 2.1. Keep claim_level at most CANDIDATE_RESULT.",
+      "State clearly whether the written case closes the T-005B GAP, leaves a residual gap, or fails. If it would close the gap, say so as a candidate only; do not self-certify PASS.",
+      "Note the authors' own scope warning: bipartite and cubic graphs are not stable under edge contraction, so this section does not automatically apply to minimal CEs inside those classes.",
+      "Briefly record the consequence for Corollary 2.2 and for the inherited gap in Theorem 2.3; do not attempt to supply the omitted proof of Theorem 2.5 in this task.",
+      "Write /workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md and a receipt at /workspace/erdos64_workspace/inbox/ORCH_T-014_receipt.json.",
+      "Record any external-brain usage in /workspace/erdos64_workspace/api_cost_ledger.jsonl (no secrets)."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a candidate write-up of the omitted same-side-neighbour case only. REFEREE will review after the receipt; do not wait for n=60 or T-012."
+}

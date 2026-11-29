@@ -1,0 +1,158 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-034-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T01:57:10Z",
+  "timestamp_asia_shanghai": "2026-11-29 09:57:10 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-034",
+  "continues": "T-032",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "VERIFICATION_VERDICT",
+  "priority": "P1",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "verdict": "PASS",
+  "target_artifact_id": "proofs/R06_THEO_T-032_dd_residuals.md",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "replaces_t033": false,
+  "theorems_locked": false,
+  "encoded_into_t020_or_n60": false,
+  "external_brain_called": false,
+  "summary": "T-034 一致性与边界抽检完成。五份目标哈希全部 MATCH；官方自测独立重跑 exit 0、NetworkX 3.7、ALL_ASSERTIONS_PASSED；五项边界抽检在独立重建下全部成立。lemma_verdict=NONE。这不是定理 2.3 / 定理 2.5 的引理 PASS，也不替代 T-033。",
+  "artifact_refs": [
+    "reports/R06_VER_T-034_t032_selftest.md",
+    "verifiers/t034_repro/selftest_rerun.log",
+    "verifiers/t034_repro/independent_t032_audit.py",
+    "verifiers/t034_repro/independent_t032_audit.json",
+    "proofs/R06_THEO_T-032_dd_residuals.md",
+    "proofs/R06_THEO_T-032_selftest.py",
+    "brain_io/T032_gpt62sol_high_out.md",
+    "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "proofs/R05_THEO_T-018_dd_thm25.md"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py && /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t034_repro/independent_t032_audit.py",
+  "independent_verifier_path": "verifiers/t034_repro/independent_t032_audit.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "est_usd_this_msg": 0.0,
+    "note": "allow_external_brain=false; no external-brain call."
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "replaces_t033": false,
+    "theorems_2_3_and_2_5_locked": false,
+    "written_to_verified_results": false,
+    "report": "reports/R06_VER_T-034_t032_selftest.md",
+    "report_sha256": "4ba679179b472ebcd0c3b7b7ad333a32fad38f7d93a34e47148cb73a5459970f",
+    "hash_audit": {
+      "patched_artifact": "proofs/R06_THEO_T-032_dd_residuals.md",
+      "patched_sha256": "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e",
+      "patched_match": true,
+      "selftest": "proofs/R06_THEO_T-032_selftest.py",
+      "selftest_sha256": "fdc1e3dd44a166c976c9547671e8a7d3fcfc4a6a81dfdf655174811b5056eed9",
+      "selftest_match": true,
+      "brain_output": "brain_io/T032_gpt62sol_high_out.md",
+      "brain_output_sha256": "9556af1461d1c2b0b921a6f278a10d33b410ac1bb8e2b0e19e97b23d102b84dc",
+      "brain_output_match": true,
+      "t016_original": "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+      "t016_sha256": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+      "t016_match": true,
+      "t016_left_in_place": true,
+      "t018_original": "proofs/R05_THEO_T-018_dd_thm25.md",
+      "t018_sha256": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+      "t018_match": true,
+      "t018_left_in_place": true
+    },
+    "official_selftest_rerun": {
+      "command": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-032_selftest.py",
+      "python": "/workspace/erdos64_workspace/venv/bin/python",
+      "python_version": "3.13.5",
+      "networkx_version": "3.7",
+      "started_cst": "2026-11-29 09:55:40 CST",
+      "ended_cst": "2026-11-29 09:55:40 CST",
+      "exit_code": 0,
+      "stdout": "ALL_ASSERTIONS_PASSED on NetworkX 3.7",
+      "ALL_ASSERTIONS_PASSED": true,
+      "log": "verifiers/t034_repro/selftest_rerun.log",
+      "log_sha256": "e91c96f71ba057d5c3e28958dc14b5165e9c30effff36d5a756970078f74257b",
+      "treated_as_lemma_pass": false
+    },
+    "independent_boundary_checks": {
+      "script": "verifiers/t034_repro/independent_t032_audit.py",
+      "script_sha256": "6958422f0832e065e755f982e5d532faedb15e551a01255c874fd2e3799b7149",
+      "imports_proofs_or_code": false,
+      "networkx_version": "3.7",
+      "exit_code": 0,
+      "all_independent_checks_passed": true,
+      "json": "verifiers/t034_repro/independent_t032_audit.json",
+      "json_sha256": "477cb4174c40075a960ba5ab7b162527d74c5107e2837c20bab981731b5e7687",
+      "checks": {
+        "attachments_1_2_delta3_unique_attachment_is_bridge_degree_drop": true,
+        "attachments_2_2_no_bridges_at_c_and_2_edge_connected": true,
+        "attachments_1_1_deg_c_equals_2_already_outside_delta_ge_3": true,
+        "model_C_handshaking_forces_odd_order_and_equal_order_implies_equal_size": true,
+        "two_bridge_middle_block_forces_M_empty": true
+      },
+      "graphs_are_non_CEs_they_contain_C4": true,
+      "note": "Consistency only. Not a CE search and not a proof of Theorem 2.3 or Theorem 2.5."
+    },
+    "checklist_results": {
+      "hash_audit_all_five_match": {
+        "result": true,
+        "evidence": "Independent SHA-256 of file contents on the box; all five expected hashes MATCH."
+      },
+      "t016_t018_left_in_place": {
+        "result": true,
+        "evidence": "Originals remain at the listed paths; content hashes unchanged. mtimes 2026-11-29 07:06:42 CST are the prior box-refresh cluster, not a rewrite in T-034."
+      },
+      "official_selftest_rerun_passed": {
+        "result": true,
+        "evidence": "venv Python 3.13.5, NetworkX 3.7, exit 0, ALL_ASSERTIONS_PASSED on NetworkX 3.7, 2026-11-29 09:55:40 CST."
+      },
+      "boundary_checks_consistent": {
+        "result": true,
+        "evidence": "Independent rebuild, all five claimed boundary checks passed; constructions contain C4 and are non-CEs."
+      },
+      "lemma_verdict_none": {
+        "result": true,
+        "evidence": "lemma_verdict explicitly NONE; ALL_ASSERTIONS_PASSED not treated as lemma PASS; Theorem 2.3 / Theorem 2.5 not written to verified_results."
+      },
+      "does_not_replace_t033": {
+        "result": true,
+        "evidence": "replaces_t033=False; no mathematical ACCEPT or promotion issued."
+      },
+      "no_external_brain": {
+        "result": true,
+        "evidence": "calls_made=0"
+      },
+      "no_encoding_into_t020_or_n60": {
+        "result": true,
+        "evidence": "No encoding change and no second n=60 / n=62 / g450 launch."
+      },
+      "t016_t018_t020_t011_t012_unmodified_by_verifier": {
+        "result": true,
+        "evidence": "T-016/T-018 hashes unchanged; gold verifier and pinned encoder hashes unchanged; T-020 PIDs 11428/11450 left running with no signals; T-011/T-012 not restarted."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "running_jobs_observed_read_only": {
+      "t020_pids_still_alive": [
+        11428,
+        11450
+      ],
+      "signals_sent": false,
+      "t011_restarted": false,
+      "t012_restarted": false,
+      "n62_or_g450_or_second_n60_started": false
+    },
+    "gold_verifier_sha256_unchanged": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "pinned_encoder_sha256_unchanged": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Accept T-034 only as a consistency / boundary-spot-check EMPIRICAL_OBSERVATION. Keep lemma_verdict=NONE. Do not lock Theorem 2.3 or Theorem 2.5, and do not write them into verified_results. T-033 remains the REFEREE line-check and is not replaced. Leave T-020 running; do not encode these statements into the n=60 job; n=62 remains forbidden."
+}

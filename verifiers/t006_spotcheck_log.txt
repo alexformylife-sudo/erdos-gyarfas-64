@@ -1,0 +1,197 @@
+
+========================================================================
+T-006 spot check start (not a proof gate)
+========================================================================
+python: /workspace/erdos64_workspace/venv/bin/python
+time_utc_start_monotonic: 67820.361373
+
+========================================================================
+0. Gold verifier on control graphs (must not be treated as CEs)
+========================================================================
+- Petersen: n=10 degrees=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3] girth=5 cycle_len_counts={5: 12, 6: 10, 8: 15, 9: 20}
+  gold[Petersen]: n=10 min_deg=3 lengths=[4, 8] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(8, [0, 1, 2, 3, 4, 9, 7, 5])] disagreements=[]
+- K4: n=4 degrees=[3, 3, 3, 3] girth=3 cycle_len_counts={3: 4, 4: 3}
+  gold[K4]: n=4 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+- W5_hub_plus_C4: n=5 degrees=[3, 3, 3, 3, 4] girth=3 cycle_len_counts={3: 4, 4: 5, 5: 4}
+  gold[W5_hub_plus_C4]: n=5 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+- W6_hub_plus_C5_five_wheel: n=6 degrees=[3, 3, 3, 3, 3, 5] girth=3 cycle_len_counts={3: 5, 4: 5, 5: 6, 6: 5}
+  gold[W6_hub_plus_C5_five_wheel]: n=6 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+Control summary: every listed graph has is_candidate_CE=False.
+
+========================================================================
+1. C1: deleting an edge between two degree-≥4 vertices
+========================================================================
+- K5: n=5 deg={0: 4, 1: 4, 2: 4, 3: 4, 4: 4} delete (0, 1) (d(0)=4, d(1)=4)
+    δ(G-e)=3  |cyc(G)|=37 lens={3: 10, 4: 15, 5: 12}
+    |cyc(G-e)|=22 lens={3: 7, 4: 9, 5: 6}  new_cycles=0
+    cycles of G-e subset of cycles of G: True
+    degrees after deletion: {0: 3, 1: 3, 2: 4, 3: 4, 4: 4}
+  gold[K5]: n=5 min_deg=4 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+  gold[K5-e]: n=5 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+- five_wheel_plus_rim_chord_1_3: n=6 deg={0: 5, 1: 4, 2: 3, 3: 4, 4: 3, 5: 3} delete (1, 3) (d(1)=4, d(3)=4)
+    δ(G-e)=3  |cyc(G)|=35 lens={3: 7, 4: 10, 5: 11, 6: 7}
+    |cyc(G-e)|=21 lens={3: 5, 4: 5, 5: 6, 6: 5}  new_cycles=0
+    cycles of G-e subset of cycles of G: True
+    degrees after deletion: {0: 5, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3}
+  gold[five_wheel_plus_rim_chord_1_3]: n=6 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+  gold[five_wheel_plus_rim_chord_1_3-e]: n=6 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+- K5_minus_01_delete_23: n=5 deg={0: 3, 1: 3, 2: 4, 3: 4, 4: 4} delete (2, 3) (d(2)=4, d(3)=4)
+    δ(G-e)=3  |cyc(G)|=22 lens={3: 7, 4: 9, 5: 6}
+    |cyc(G-e)|=13 lens={3: 4, 4: 5, 5: 4}  new_cycles=0
+    cycles of G-e subset of cycles of G: True
+    degrees after deletion: {0: 3, 1: 3, 2: 3, 3: 3, 4: 4}
+  gold[K5_minus_01_delete_23]: n=5 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+  gold[K5_minus_01_delete_23-e]: n=5 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+C1 observation: on every trial, δ(G-e)≥3 and G-e introduced no new simple cycle.
+C1 observation: none of these graphs is a CE (they all have 2^k-cycles, typically C4).
+This checks the reduction mechanism, not E-minimality of a CE.
+
+========================================================================
+2. C2: bridged near-K4s, two K4s sharing a vertex, S2–S4 arithmetic
+========================================================================
+- bridged two subdivided-K4: n=10 deg={0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3} δ=3
+    leaf block B1=[0, 1, 2, 3, 8] order=5, attachment 8, d_B1(8)=2
+    leaf block B2=[4, 5, 6, 7, 9] order=5, attachment 9, d_B2(9)=2
+    bridge block=[8, 9] (internal, both ends are cut vertices)
+    block-sum identity 1+Σ(|V(D)|-1)=10 (equals n=10: True)
+    S3 predicted identified order 2|V(B)|-1=9; bridged n=10 > 9 (strict because of the extra bridge block)
+    S2 note: the bridge is not a leaf block, so S2 alone does not forbid it; the strict order gap is the S3–S4 comparison.
+    cycle lengths in bridged graph: {3: 4, 4: 6, 5: 4}
+    cycles that use both subdivision vertices (should be 0): 0
+  gold[bridged_subdivided_K4s]: n=10 min_deg=3 lengths=[4, 8] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+- identified attachments (S3 reduction): n=9 deg={0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 4} δ=3
+    identified vertex 8 has degree 4 (expected 4)
+    d_B1(8)=2  d_B2(8)=2 (expected 2 and 2)
+    block-sum 1+(5-1)+(5-1)=9 (equals n=9)
+    cycle lengths after identification: {3: 4, 4: 6, 5: 4}
+    cycle-length multisets equal to bridged graph: True
+    cycles that use both sides besides the identified vertex (should be 0): 0
+  gold[identified_subdivided_K4s_n9]: n=9 min_deg=3 lengths=[4, 8] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+- two K4s sharing a vertex: n=7 deg={0: 6, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3} δ=3
+    d(0)=6 (3+3=6); each block is a K4 with d_B(0)=3 ≥ 3
+    block-sum 1+(4-1)+(4-1)=7 (equals n=7)
+    S2 prediction: each block itself has δ≥3, so it would be a smaller δ≥3 graph.
+    Those blocks are K4, which the gold verifier already showed is not a CE (has C4).
+    cycle lengths: {3: 8, 4: 6}
+  gold[two_K4_share_vertex]: n=7 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+  gold[K4_block_alone]: n=4 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+C2 observation: S2–S4 degree and order arithmetic holds on both examples.
+C2 observation: identifying attachments created no new simple-cycle lengths and no crossing cycle.
+C2 observation: neither graph, nor the K4 blocks, is a CE.
+
+========================================================================
+3. C3: recompute Petersen and C5 counts; δ≥3 caveat for Moore factor 2
+========================================================================
+- Petersen: n=10 deg={0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3} girth=5
+    radius-2 count at v=0: {'v': 0, 'd': 3, 't': 0, 'stub_sum': 6, 'bound': 10, 'n': 10, 'holds': True}
+    all vertices give the same count: True
+    first inequality: n=10 >= 10 (equality=True)
+    girth g=5; admissible r with 2r < g: [1, 2]
+    Moore r=1: n >= 1+3*(2^1-1) = 4; holds=True equality=False
+    Moore r=2: n >= 1+3*(2^2-1) = 10; holds=True equality=True
+  gold[Petersen_C3_control]: n=10 min_deg=3 lengths=[4, 8] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(8, [0, 1, 2, 3, 4, 9, 7, 5])] disagreements=[]
+    Tight Moore bound at r=2 gives n>=10, which Petersen meets, but Petersen still has an 8-cycle.
+    A tight Moore bound is not evidence that a 2^k-cycle exists, nor that it does not.
+- C5: n=5 deg={0: 2, 1: 2, 2: 2, 3: 2, 4: 2} girth=5 δ=2
+    radius-2 count at 0: {'v': 0, 'd': 2, 't': 0, 'stub_sum': 2, 'bound': 5, 'n': 5, 'holds': True}
+    first inequality: n=5 >= 5 (equality=True)
+    admissible r with 2r < g: [1, 2]
+    if one plugs d=2 into the same formula, r=1: n >= 3 (actual n=5, holds=True)
+    the draft's factor-2 form 1+d(2^r-1) with the cubic lower bound d>=3 would give 4
+    if one plugs d=2 into the same formula, r=2: n >= 7 (actual n=5, holds=False)
+    the draft's factor-2 form 1+d(2^r-1) with the cubic lower bound d>=3 would give 10
+    C5 has δ=2, so after the first step a vertex on C5 has only one forward (non-backtracking) choice.
+    The factor-2 Moore bound of S3 therefore does not apply. This is the stated caveat.
+  gold[C5_control]: n=5 min_deg=2 lengths=[4] is_candidate_CE=False check5=True 2^k_cycles_dfs=[] disagreements=[]
+
+========================================================================
+4. C4: cut arithmetic, equality-case filter, and S1 pattern
+========================================================================
+- K2,4_plus_matching_on_4side: n=6 |V3|=4 |V>=4|=2 other=[]
+    degrees={0: 4, 1: 4, 2: 3, 3: 3, 4: 3, 5: 3}
+    cut |E(V>=4,V3)|=8;  4|V>=4|=8;  2|V3|=8
+    4|V>=4| <= 2|V3|: True  (|V3| >= 2n/3: True,  2n/3=4.0)
+    C1 (V>=4 independent)? True  internal high-deg edges=[]
+    S1 (every vertex has a V3-neighbour)? True  violators=[]
+    cubic vertices with no cubic neighbour: []
+    matched pair {2,3} common neighbours in V>=4: [0, 1] (count=2)
+    matched pair {4,5} common neighbours in V>=4: [0, 1] (count=2)
+    Equality filter S3 requires exactly one common high-degree neighbour; this graph has two, so it is rejected by the equality case.
+  gold[K2,4_plus_matching]: n=6 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+- Petersen: n=10 |V3|=10 |V>=4|=0 other=[]
+    degrees={0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3}
+    cut |E(V>=4,V3)|=0;  4|V>=4|=0;  2|V3|=20
+    4|V>=4| <= 2|V3|: True  (|V3| >= 2n/3: True,  2n/3=6.666666666666667)
+    C1 (V>=4 independent)? True  internal high-deg edges=[]
+    S1 (every vertex has a V3-neighbour)? True  violators=[]
+    cubic vertices with no cubic neighbour: []
+    Petersen is cubic, so the equality case is vacuous and |V3|=n>2n/3.
+- K5_minus_edge: n=5 |V3|=2 |V>=4|=3 other=[]
+    degrees={0: 3, 1: 3, 2: 4, 3: 4, 4: 4}
+    cut |E(V>=4,V3)|=6;  4|V>=4|=12;  2|V3|=4
+    4|V>=4| <= 2|V3|: False  (|V3| >= 2n/3: False,  2n/3=3.3333333333333335)
+    C1 (V>=4 independent)? False  internal high-deg edges=[(2, 3), (2, 4), (3, 4)]
+    S1 (every vertex has a V3-neighbour)? False  violators=[0, 1]
+    cubic vertices with no cubic neighbour: [0, 1]
+    delete cubic vertex 0 (no cubic neighbour): n=4 deg={1: 3, 2: 3, 3: 3, 4: 3} δ=3
+    δ is preserved (>=3): True
+  gold[K5_minus_edge_minus_v0]: n=4 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [1, 2, 3, 4])] disagreements=[]
+    delete cubic vertex 1 (no cubic neighbour): n=4 deg={0: 3, 2: 3, 3: 3, 4: 3} δ=3
+    δ is preserved (>=3): True
+  gold[K5_minus_edge_minus_v1]: n=4 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 3, 4])] disagreements=[]
+  gold[K5_minus_edge]: n=5 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 2, 1, 3])] disagreements=[]
+- K3,4: n=7 |V3|=4 |V>=4|=3 other=[]
+    degrees={0: 4, 1: 4, 2: 4, 3: 3, 4: 3, 5: 3, 6: 3}
+    cut |E(V>=4,V3)|=12;  4|V>=4|=12;  2|V3|=8
+    4|V>=4| <= 2|V3|: False  (|V3| >= 2n/3: False,  2n/3=4.666666666666667)
+    C1 (V>=4 independent)? True  internal high-deg edges=[]
+    S1 (every vertex has a V3-neighbour)? False  violators=[3, 4, 5, 6]
+    cubic vertices with no cubic neighbour: [3, 4, 5, 6]
+    delete cubic vertex 3: n=6 deg={0: 3, 1: 3, 2: 3, 4: 3, 5: 3, 6: 3} δ=3
+  gold[K3,4]: n=7 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 3, 1, 4])] disagreements=[]
+  gold[K3,4_minus_v3]: n=6 min_deg=3 lengths=[4] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 4, 1, 5])] disagreements=[]
+- three_K4_plus_apex: n=13 |V3|=10 |V>=4|=3 other=[]
+    degrees={0: 4, 1: 3, 2: 3, 3: 3, 4: 4, 5: 3, 6: 3, 7: 3, 8: 4, 9: 3, 10: 3, 11: 3, 12: 3}
+    cut |E(V>=4,V3)|=12;  4|V>=4|=12;  2|V3|=20
+    4|V>=4| <= 2|V3|: True  (|V3| >= 2n/3: True,  2n/3=8.666666666666666)
+    C1 (V>=4 independent)? True  internal high-deg edges=[]
+    S1 (every vertex has a V3-neighbour)? False  violators=[12]
+    cubic vertices with no cubic neighbour: [12]
+    delete apex 12: n=12 deg={0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3} δ=3  (three disjoint K4s)
+    G-v is disconnected (3 components), each a K4 with δ=3.
+  gold[three_K4_plus_apex]: n=13 min_deg=3 lengths=[4, 8] is_candidate_CE=False check5=False 2^k_cycles_dfs=[(4, [0, 1, 2, 3])] disagreements=[]
+S1 pattern observation:
+    There exist small δ≥3 graphs in which a cubic vertex has no cubic neighbour
+    (K5-e, K_{3,4}, three K4s plus an apex). In each case, deleting that vertex
+    preserves δ≥3, as the S1 degree argument predicts. All of these graphs
+    have 4-cycles, so they are not CEs and do not refute S1 for V-minimal CEs.
+    The reduction 'if G were a CE then G-v would be a smaller CE' is consistent
+    with these examples; they only show that S1 is not a statement about all δ≥3 graphs.
+    Counting remark: if v is cubic, t(v)=0, and all three neighbours have degree ≥4,
+    C3's first inequality gives n ≥ 1+3+(≥3)+(≥3)+(≥3) = 13. So no C4-free
+    example of this (triangle-free at v) S1-pattern exists for n≤12.
+
+========================================================================
+4b. Short random search for a δ≥3 S1-pattern CE (n=5..12)
+========================================================================
+    trials_per_n=200 seed=64 wall_sec=5.0207
+    generated S1-pattern graphs: 1600; among them C4-free: 0
+    n=5: pattern_hits=200 c4_free=0
+    n=6: pattern_hits=200 c4_free=0
+    n=7: pattern_hits=200 c4_free=0
+    n=8: pattern_hits=200 c4_free=0
+    n=9: pattern_hits=200 c4_free=0
+    n=10: pattern_hits=200 c4_free=0
+    n=11: pattern_hits=200 c4_free=0
+    n=12: pattern_hits=200 c4_free=0
+    gold-confirmed candidate CEs among them: 0
+    No S1-pattern δ≥3 CE was found in this short search.
+    This is not a proof that none exists, and it does not promote S1 to a lemma.
+
+========================================================================
+5. Closing (no lemma verdict)
+========================================================================
+All control graphs (Petersen, K4, wheels) were confirmed non-CE by the gold verifier.
+C1–C4 reduction and counting checks were consistent on the constructed examples.
+This report does not issue lemma PASS or lemma REJECT.
+log_path: /workspace/erdos64_workspace/verifiers/t006_spotcheck_log.txt

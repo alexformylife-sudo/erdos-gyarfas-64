@@ -1,0 +1,174 @@
+{
+  "graph_class": "cubic_bipartite",
+  "n": 14,
+  "forbid_c4": true,
+  "sb_pin_n0": true,
+  "seed": 0,
+  "timeout_sec": 40.0,
+  "status": "BUDGET_EXHAUSTED_INCONCLUSIVE",
+  "solver_status": "INCONCLUSIVE",
+  "treated_timeout_as_unsat": false,
+  "iterations": 3,
+  "blocking_clauses_added": 3,
+  "models_seen": [
+    {
+      "iteration": 1,
+      "m": 21,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "validated_cycles": [
+        {
+          "length": 8,
+          "algorithm": "dfs_bitmask",
+          "vertices": [
+            0,
+            7,
+            1,
+            12,
+            3,
+            10,
+            2,
+            8
+          ]
+        },
+        {
+          "length": 8,
+          "algorithm": "pysat_cadical195",
+          "vertices": [
+            1,
+            12,
+            3,
+            10,
+            6,
+            11,
+            5,
+            13
+          ]
+        }
+      ],
+      "is_certified_candidate": false,
+      "gold_wall_time_sec": 0.073068,
+      "blocked_cycle": {
+        "length": 8,
+        "algorithm": "dfs_bitmask",
+        "vertices": [
+          0,
+          7,
+          1,
+          12,
+          3,
+          10,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "iteration": 2,
+      "m": 21,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "validated_cycles": [
+        {
+          "length": 8,
+          "algorithm": "dfs_bitmask",
+          "vertices": [
+            0,
+            7,
+            1,
+            11,
+            5,
+            10,
+            3,
+            9
+          ]
+        },
+        {
+          "length": 8,
+          "algorithm": "pysat_cadical195",
+          "vertices": [
+            1,
+            7,
+            2,
+            10,
+            3,
+            9,
+            6,
+            11
+          ]
+        }
+      ],
+      "is_certified_candidate": false,
+      "gold_wall_time_sec": 0.054758,
+      "blocked_cycle": {
+        "length": 8,
+        "algorithm": "dfs_bitmask",
+        "vertices": [
+          0,
+          7,
+          1,
+          11,
+          5,
+          10,
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "iteration": 3,
+      "m": 21,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "validated_cycles": [
+        {
+          "length": 8,
+          "algorithm": "dfs_bitmask",
+          "vertices": [
+            0,
+            7,
+            1,
+            11,
+            4,
+            10,
+            3,
+            9
+          ]
+        },
+        {
+          "length": 8,
+          "algorithm": "pysat_cadical195",
+          "vertices": [
+            0,
+            7,
+            2,
+            10,
+            3,
+            12,
+            5,
+            8
+          ]
+        }
+      ],
+      "is_certified_candidate": false,
+      "gold_wall_time_sec": 0.066625,
+      "blocked_cycle": {
+        "length": 8,
+        "algorithm": "dfs_bitmask",
+        "vertices": [
+          0,
+          7,
+          1,
+          11,
+          4,
+          10,
+          3,
+          9
+        ]
+      }
+    }
+  ],
+  "certified_candidate": null,
+  "wall_time_sec": 0.200547,
+  "base_clauses": 1582,
+  "notes": [
+    "hit max_models=3 without exhaustion or a certified candidate; INCONCLUSIVE, not UNSAT"
+  ]
+}

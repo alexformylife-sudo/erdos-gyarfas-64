@@ -1,0 +1,67 @@
+{
+  "id": "ckpt_R6_HB040",
+  "written_utc": "2026-11-28T22:39:36Z",
+  "written_cst": "2026-11-29 06:39",
+  "phase": "PHASE_2_EXPLORE",
+  "round": 6,
+  "api_spent_usd": 1.0993,
+  "locked_facts": [
+    "Problem still open; classical general n<=15 / CE>=16 (Markstrom quoting Royle); cubic n<=28 / CE>=30.",
+    "2026 computational frontiers remain PREPRINT_CLAIM, not locked.",
+    "T-022 literature refresh 2026-11-29 06:19:26 CST: NO_MATERIAL_CHANGE; last_checked 2026-11-28T22:19:26Z.",
+    "Gold verifier sha256 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef; process-level timeout never UNSAT.",
+    "T-013 PASS on CEGAR export path; n=6 zeros not a submitted bound.",
+    "C1-C4 PASS_WITH_CAVEATS only; not in verified_results.",
+    "T-015: Lemma 2.1 same-side write-up ACCEPT_WITH_CAVEATS, not locked; do not encode into cubic/bipartite-restricted search.",
+    "T-017: Theorem 2.3 q=3 degree-count ACCEPT_WITH_CAVEATS; not locked; do not encode.",
+    "T-019 local and T-023 independent opus high both ACCEPT_WITH_CAVEATS on Theorem 2.5 reconstruction; not locked; do not encode.",
+    "T-021 PC1-PC4 are CANDIDATE_RESULT only; T-024 in flight; do not encode into n=60.",
+    "Do not hard-wire C4 equality or strict >2/3 / DD (C2)/(C3) / Lemma 2.1 / Theorem 2.3 / Theorem 2.5 / PC1-PC4 in the running bipartite n=60 search.",
+    "n=62 denied. Single authorized live n=60 job is T-011. T-020 may resume only after T-011 TIMEOUT/INCONCLUSIVE and T-025 review.",
+    "T-011 process-level expiry is about 07:28/07:30 CST, not the stale 05:28:21 from start.json.",
+    "T-023 was the single authorized claude-opus-5-5 high override (OK, $0.8324, cumulative $1.0993); standing no-opus-retry is again in force.",
+    "Dowden 2016 / arXiv:1512.04385 is not yet in literature_registry; T-026 is fetching the primary text.",
+    "Schedule amended 2026-11-29 06:02 CST: Phase 4 at 10:20 CST or $85, FINAL_REPORT.md due 11:30, heartbeat deadline 11:45."
+  ],
+  "current_best_frontier": {
+    "track_a": "T-011 n=60 alive=True, gold_graph_count=7892 at 2026-11-29 06:39 CST, n60_result_present=False, process-level expiry ~07:28:06 CST; T-020 scaffold ready; T-025 dispatched",
+    "track_b": "T-012 inventory; g420 alive=True result_present=False; markstrom n=24 and exoo g78 rejected (C16 / C32+C64)",
+    "track_c": "T-023 ACCEPT_WITH_CAVEATS not promoted; T-021 CANDIDATE_RESULT; T-024 in flight"
+  },
+  "forbidden": [
+    "n=62",
+    "second concurrent n=60 job",
+    "treat TIMEOUT as UNSAT",
+    "launch T-020 resume while T-011 is alive",
+    "promote n=6 zeros as a bound",
+    "promote C1-C4, Lemma 2.1, Theorem 2.3, Theorem 2.5, PC1-PC4, or 2026 preprint claims",
+    "encode Lemma 2.1 / Corollary 2.2 / Theorem 2.3 / Theorem 2.5 / PC1-PC4 / strict >2/3 / C4 equality into the running bipartite n=60 search",
+    "retry claude-opus-5-5 after the single authorized T-023 call",
+    "print EXT_API_KEY",
+    "enter Phase 4 before 10:20 CST or $85 spend"
+  ],
+  "next_queue": [
+    "T-024",
+    "T-025",
+    "T-026"
+  ],
+  "p0_candidate_counterexample": false,
+  "dead_ends": [],
+  "gold_graph_count_snapshot": 7892,
+  "kind": "scheduled_heartbeat_dispatch",
+  "event_bits": [
+    "T011_STILL_RUNNING",
+    "T012_STILL_RUNNING",
+    "GOLD_COUNT_ADVANCED",
+    "T024_IN_FLIGHT",
+    "T025_DISPATCHED",
+    "T026_DISPATCHED"
+  ],
+  "deadline_passed": false,
+  "winddown_due": false,
+  "dispatched": [
+    "T-025",
+    "T-026"
+  ],
+  "ingested": []
+}

@@ -1,0 +1,172 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-035-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:43:00.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:43:00 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-035",
+  "continues": "T-033",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-035 Phase 4 final academic-integrity audit: OVERCLAIM_ONLY at CANDIDATE_RESULT. verified_results.theorems_and_lemmas is empty; no ACCEPT_WITH_CAVEATS item may be promoted. The audited 10:26:19 CST FINAL_REPORT snapshot had a MAJOR inverted Markström sentence (B-01, already corrected in the 10:38 CST draft) and a still-open MAJOR wording conflict in Section 10 item 2 (do not recommend encoding unlocked PC1–PC4). T-012 is INCONCLUSIVE. T-020 later ended TIMEOUT with treated_timeout_as_unsat=false and must stay INCONCLUSIVE, not UNSAT, not a bound. One authorized opus high streamed call succeeded ($2.69136, cumulative $5.1165); no retry. Nothing encoded or locked; T-016/T-018/T-020/T-011/T-012 untouched by REFEREE.",
+  "artifact_refs": {
+    "report": "/workspace/erdos64_workspace/reports/R06_REF_T-035_phase4_final_audit.md",
+    "report_sha256": "51939fa4fb7affb46a8cd15d33fb35bbda66681fc35c7db1b47efc5f15018bba",
+    "audited_final_report_snapshot": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "audited_snapshot_sha256": "97a251eda3a9d67bc9a17146db1ffb10eef2564aa462dc4a707df3215eca25b1",
+    "later_final_report_sha256": "71c0bfadd6be7ba0b1799cc8bed238f4cb7247e1a8f8dff1c130057b49f15b57",
+    "opus_output": "/workspace/erdos64_workspace/brain_io/T035_opus_high_out.md",
+    "opus_output_sha256": "1ca343cb5e648976b8a775386a4dcecb6d8abe23038ede9dfa54a3785ae16f03",
+    "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-035.json"
+  },
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-035 --round 6 --system-file /workspace/erdos64_workspace/brain_io/T035_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T035_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T035_opus_high_out.md --model claude-opus-5-5 --reasoning-effort high",
+  "external_api_usage": {
+    "brain_called": true,
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "stream": true,
+    "no_stream_flag_used": false,
+    "emergency_flag_used": false,
+    "empty_content_or_524": false,
+    "retry": false,
+    "prompt_tokens": 84492,
+    "completion_tokens": 46161,
+    "estimated_usd": 2.69136,
+    "cumulative_usd": 5.1165,
+    "wall_time_sec": 438.74
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "B-01",
+      "severity": "MAJOR",
+      "status_in_1038_draft": "CLOSED",
+      "exact_location": "Section 2 Markström bullet of the 10:26:19 CST snapshot",
+      "counterexample_or_gap": "Audited sentence claimed existence of a 3-connected cubic graph on N<=52 avoiding {C4,C8,C16}; the locked registry entry records that the search found none, and f(4)>=54 follows only from that non-existence.",
+      "required_fix": "Use the registry wording (未找到). Already applied in the 10:38 CST draft."
+    },
+    {
+      "issue_id": "B-03",
+      "severity": "MAJOR",
+      "status_in_1038_draft": "STILL_OPEN",
+      "exact_location": "Section 10, item 2",
+      "counterexample_or_gap": "Recommending unlocked PC1/PC2/PC4 as candidate prunings in a planar search conflicts with the header rule that unlocked lemmas must not be encoded.",
+      "required_fix": "Do not recommend encoding PC1–PC4 into any solver, including a future planar search, unless a later lock review authorises it."
+    },
+    {
+      "issue_id": "B-02",
+      "severity": "MINOR",
+      "status_in_1038_draft": "STILL_OPEN",
+      "exact_location": "Section 2 heading and n<=15 / n<=28 bullets",
+      "counterexample_or_gap": "'已核实到' is stronger than an author-reported uncertified search locked from the primary text.",
+      "required_fix": "Attribute Markström/Royle; keep 不要锁定 17. Not raised to MAJOR because the parent heading already says these are registered literature facts, not team theorems."
+    },
+    {
+      "issue_id": "B-04",
+      "severity": "MINOR",
+      "status_in_1038_draft": "STILL_OPEN",
+      "exact_location": "Section 3 heading",
+      "counterexample_or_gap": "The heading '已取得的已验证数学结论' contradicts the empty verified_results list and the table body.",
+      "required_fix": "Rename the heading to state that verified_results is empty and that the team has no locked theorem."
+    }
+  ],
+  "recommended_next_action": "Accept this Phase 4 integrity audit as OVERCLAIM_ONLY at claim level CANDIDATE_RESULT. Apply R3 (Section 10 item 2), R2, and R4 on the current working draft; treat R1 (Markström inversion) as already done in the 10:38 CST file. Update the cost line to cumulative $5.1165 after this receipt. Keep T-020 as TIMEOUT/INCONCLUSIVE: do not write it as UNSAT, as a bound, or as 'n=60 has no counterexample.' Do not promote or lock any ACCEPT_WITH_CAVEATS item, do not write verified_results.theorems_and_lemmas, do not encode Corollary 2.2, Theorem 2.5, or PC1–PC4 into any solver, do not start a second n=60, and do not modify T-016, T-018, T-020, T-011, or T-012. The standing no-opus-retry rule is again in force.",
+  "payload": {
+    "verdict": "OVERCLAIM_ONLY",
+    "target_artifact_id": "reports/FINAL_REPORT.md",
+    "audited_snapshot_cst": "2026-11-29 10:26:19",
+    "audited_snapshot_sha256": "97a251eda3a9d67bc9a17146db1ffb10eef2564aa462dc4a707df3215eca25b1",
+    "later_draft_cst": "2026-11-29 10:37:35",
+    "later_draft_sha256": "71c0bfadd6be7ba0b1799cc8bed238f4cb7247e1a8f8dff1c130057b49f15b57",
+    "later_draft_was_opus_prompt": false,
+    "input_claim_level": "CANDIDATE_RESULT",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "new_hypotheses_opened": false,
+    "verified_results_theorems_and_lemmas_empty": true,
+    "p0_candidate_counterexample": false,
+    "timeout_treated_as_unsat": false,
+    "t012_classification": "INCONCLUSIVE",
+    "t011_classification": "TIMEOUT/INCONCLUSIVE",
+    "t020_at_audited_snapshot": "STILL_RUNNING_NO_RESULT; no-result ending would be INCONCLUSIVE",
+    "t020_postscript_status": "TIMEOUT",
+    "t020_postscript_solver_status": "TIMEOUT",
+    "t020_treated_timeout_as_unsat": false,
+    "t020_certified_candidate": null,
+    "t020_classification": "TIMEOUT/INCONCLUSIVE",
+    "t020_result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+    "t020_result_mtime_cst": "2026-11-29 10:33:08",
+    "t020_wall_time_sec": 9001.105246,
+    "t020_models_seen_rejected": 4195,
+    "t020_killed_or_rewritten_by_referee": false,
+    "checklist": {
+      "A_verified_results_empty_no_promotion": "SOUND",
+      "B_after_q2_candidately_closed_conditional": "SOUND",
+      "C_three_major_thm25_caveats_left_standing": "SOUND",
+      "D_pc1_classical_euler_not_team_theorem_no_cor22_in_model_cp": "SOUND",
+      "E_final_report_honesty": "GAP",
+      "F_no_new_hypotheses_no_encoding": "SOUND_WITH_WORDING_CONFLICT_IN_SECTION_10_ITEM_2"
+    },
+    "part_A_after_q2_status": "CANDIDATELY_CLOSED",
+    "part_A_conditions": [
+      "Corollary 2.2 / Lemma 2.1 at ACCEPT_WITH_CAVEATS with contraction-scope",
+      "imported candidate conclusion q=2 from T-016/T-017",
+      "not transferable to cubic- or bipartite-restricted minimal CEs"
+    ],
+    "major_caveats": {
+      "THM25-RECONSTRUCTION": {
+        "status": "LEFT_STANDING",
+        "closable_by_wording_polish": false
+      },
+      "THM25-SCOPE": {
+        "status": "LEFT_STANDING",
+        "closable_by_wording_polish": false
+      },
+      "NOT-A-LOCKED-THEOREM": {
+        "status": "LEFT_STANDING",
+        "closable_by_wording_polish": false
+      }
+    },
+    "pc1_is_new_team_theorem": false,
+    "pc2_pc3_pc4_promoted": false,
+    "corollary_2_2_applied_in_model_cp": false,
+    "opus_items_not_adopted": [
+      {
+        "issue_id": "B-11",
+        "reason": "Carr arXiv:2605.22844v1 is the correct carr-4-7-2026 registry entry; arXiv:2508.19302 is the separate diameter-2 paper"
+      },
+      {
+        "issue_id": "B-02-as-MAJOR",
+        "reason": "Downgraded to MINOR because the parent heading already states these are registered primary-literature facts, not team theorems"
+      }
+    ],
+    "report_path": "/workspace/erdos64_workspace/reports/R06_REF_T-035_phase4_final_audit.md",
+    "report_sha256": "51939fa4fb7affb46a8cd15d33fb35bbda66681fc35c7db1b47efc5f15018bba",
+    "opus_output_path": "/workspace/erdos64_workspace/brain_io/T035_opus_high_out.md",
+    "opus_output_sha256": "1ca343cb5e648976b8a775386a4dcecb6d8abe23038ede9dfa54a3785ae16f03",
+    "opus_audit_rubber_stamped": false,
+    "brain_called": true,
+    "brain_retry_after_success": false,
+    "empty_content_or_524": false,
+    "self_tests_used_as_lemma_pass": false,
+    "t016_modified": false,
+    "t018_modified": false,
+    "t020_modified": false,
+    "t011_or_t012_modified": false,
+    "second_n60_started": false,
+    "n62_authorised": false,
+    "t016_sha256_unchanged": "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c",
+    "t018_sha256_unchanged": "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd",
+    "do_not_encode_in_t020_or_n60": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "do_not_modify_t016_or_t018": true,
+    "do_not_modify_t020_or_t011_or_t012": true,
+    "cumulative_usd": 5.1165,
+    "approved_statement_wording": "As of the Phase 4 integrity audit T-035, the team has no locked theorem and no certified counterexample. verified_results.theorems_and_lemmas remains empty. All ACCEPT_WITH_CAVEATS items, including the candidately closed Theorem 2.3 after-q=2 residual (conditional on Corollary 2.2 / Lemma 2.1 at contraction-scope and on imported q=2, and not transferable to cubic- or bipartite-restricted minimal CEs) and the Theorem 2.5 reconstruction, stay unpromoted; the three MAJOR caveats THM25-RECONSTRUCTION, THM25-SCOPE, and NOT-A-LOCKED-THEOREM remain LEFT_STANDING. PC1 is a candidate classical Euler fact, not a new team theorem; PC2, PC3 and PC4 remain unpromoted; Corollary 2.2 must not be applied in Model CP. T-012 is INCONCLUSIVE. T-020 ended with status TIMEOUT, treated_timeout_as_unsat false, and is INCONCLUSIVE: not UNSAT and not a lower bound. This wording is not for verified_results."
+  }
+}

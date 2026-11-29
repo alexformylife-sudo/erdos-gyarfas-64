@@ -1,0 +1,32 @@
+{
+  "id": "ckpt_R6_T035_merge",
+  "written_cst": "2026-11-29 10:45:51 CST",
+  "phase": "PHASE_4_WINDDOWN",
+  "locked_facts": [
+    "No proof, no certified CE, p0=false",
+    "verified_results.theorems_and_lemmas empty",
+    "T-011 and T-020 TIMEOUT/INCONCLUSIVE never UNSAT never a bound",
+    "T-012 INCONCLUSIVE",
+    "T-035 OVERCLAIM_ONLY CANDIDATE_RESULT; B-01 closed; B-02/B-03/B-04 applied in FINAL_REPORT sha256 97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "Spend $5.1165",
+    "T-036 NO_MATERIAL_CHANGE still open prize $1000"
+  ],
+  "forbidden": [
+    "n=62",
+    "second n=60",
+    "g450",
+    "encode PC1-PC4/Cor2.2/Thm2.5",
+    "opus retry",
+    "upload .env.secret",
+    "promote ACCEPT_WITH_CAVEATS"
+  ],
+  "next": [
+    "Wait user GitHub empty repo URL then package and upload",
+    "Heartbeat until 11:45 then stop"
+  ],
+  "hashes": {
+    "FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "ORCH_T-035_receipt.json": "34035eb4f6046ddc4c1c91fe6dfe510d9d86a860fc668571c595406b0dc6adeb",
+    "R06_REF_T-035_phase4_final_audit.md": "51939fa4fb7affb46a8cd15d33fb35bbda66681fc35c7db1b47efc5f15018bba"
+  }
+}

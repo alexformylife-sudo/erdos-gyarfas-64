@@ -1,0 +1,41 @@
+{
+  "from": "ORCH",
+  "task_id": "T-011",
+  "authorization_n60": "ALLOW",
+  "authorization_n62": "DENY",
+  "n": 60,
+  "written_utc": "2026-11-28T15:56:14Z",
+  "written_cst": "2026-11-28 23:56:14",
+  "graph_class": "cubic_bipartite",
+  "forbid_c4": true,
+  "sb_pin_n0": true,
+  "seed": 0,
+  "wall_timeout_sec": 19800,
+  "wall_timeout_note": "5.5 hours, intended to expire by about 05:30 Asia/Shanghai so Phase 4 can start at 06:05. Wall-clock expiry, a killed process, solve_limited returning None, gold ERROR/disagreement, or max_models exhaustion is TIMEOUT or INCONCLUSIVE, never UNSAT.",
+  "per_solve_timeout_sec": null,
+  "gold_sat_time_limit_sec": null,
+  "max_models": null,
+  "export_proof": true,
+  "check_proof": true,
+  "allow_large_n": true,
+  "n62_started": false,
+  "constraints_forbidden": [
+    "C2 refinements",
+    "C4 equality",
+    "Ducoffe strict >2/3",
+    "any unpassed T-003/T-005 lemma as a hard SAT constraint"
+  ],
+  "honesty": {
+    "TIMEOUT_is_never_UNSAT": true,
+    "unverified_DRAT_is_not_a_certificate": true,
+    "proof_re-solve_SAT_is_INCONCLUSIVE_not_UNSAT": true,
+    "n6_results_are_not_submitted_bounds": true
+  },
+  "required_live_sha256": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "note": "T-008 manifest_template.json still lists pre-T-007/T-010 hashes and is stale. Confirm the live files against required_live_sha256 in THIS file before launch. If any hash differs, refuse and report; do not start the solver. n=62 remains denied. Do not invent a second authorization. Do not call the external brain. Do not edit independent_eg_verifier.py."
+}

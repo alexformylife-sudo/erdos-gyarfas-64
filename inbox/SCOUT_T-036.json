@@ -1,0 +1,45 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-036",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:26:19Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:26:19 CST",
+  "from": "ORCH",
+  "to": "SCOUT",
+  "task_id": "T-036",
+  "continues": "T-022",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "LITERATURE_AND_ORIGINALITY_AUDIT",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0,
+  "timeout_min": 30,
+  "goal": "Phase 4 originality and literature close-out for FINAL_REPORT.md section 7 (and a refresh of section 2). Confirm the problem is still open, that no material new #64 fact appeared after T-022, and that the night's candidate results are not overclaimed as new locked theorems. Do not call the external brain. Do not touch T-020/T-011/T-012.",
+  "inputs": {
+    "final_report_draft": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "lit_lock": "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json",
+    "lit_lock_sha256": "73a211120f33bf85c4b15823879ec3c165c29e4face591b45824669256c6f331",
+    "t022_refresh": "/workspace/erdos64_workspace/reports/R06_SCOUT_T-022_lit_refresh.md",
+    "literature_registry": "/workspace/erdos64_workspace/literature_registry.json",
+    "official_url": "https://www.erdosproblems.com/64",
+    "candidate_artifacts": [
+      "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_dd_residuals.md",
+      "/workspace/erdos64_workspace/reports/R06_REF_T-033_t032_residuals.md",
+      "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+      "/workspace/erdos64_workspace/reports/R06_REF_T-028_planar_pc1_repair.md"
+    ]
+  },
+  "acceptance_criteria": [
+    "Re-check https://www.erdosproblems.com/64 (and obvious arXiv / forum deltas since T-022, 2026-11-29 06:19 CST). Record whether the problem is still open, the displayed prize, proof-commentary count, and any material new claim. If nothing material changed, say NO_MATERIAL_CHANGE explicitly.",
+    "Originality wording audit: C1-C4, the Theorem 2.3 after-q=2 residual, the Theorem 2.5 reconstruction, and PC1-PC4 must not be described as new locked team theorems. PC1 is a classical Euler fact; Dowden Theorem 2 is published literature, not a team theorem; Heckman-Krakovski stays 3-connected cubic planar.",
+    "Do not lock preprint bounds (Carr, Ducoffe-Dumitru, forum n<=62, aixiv.261126.000002, etc.). Do not invent citations.",
+    "Do not call the external brain. Do not touch T-020/T-011/T-012. Never read .env.secret.",
+    "Write /workspace/erdos64_workspace/reports/R06_SCOUT_T-036_originality.md and the official receipt /workspace/erdos64_workspace/inbox/ORCH_T-036_receipt.json."
+  ],
+  "standing": {
+    "do_not_kill_or_restart_t011_t012": true,
+    "do_not_kill_t020": true,
+    "allow_external_brain": false
+  }
+}

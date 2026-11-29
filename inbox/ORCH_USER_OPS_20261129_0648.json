@@ -1,0 +1,45 @@
+{
+  "id": "USER_OPS_20261129_0648",
+  "landed_cst": "2026-11-29 06:51:01",
+  "source": "User confirmation relayed via dr eggbot at 06:47 CST; implemented by ORCH as already-authorized overnight process rules (no kill, no second n=60/n=62, no unlocked lemmas in the solver, no opus retry unless the user authorizes again in person).",
+  "ledger_cumulative_usd_verified": 1.0993,
+  "ledger_source": "api_cost_ledger.jsonl last cumulative_usd (T-023), not the stale $0.2536 figure",
+  "items": {
+    "1_t011_short_watch": {
+      "armed": true,
+      "script": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/watch_t011_expiry_then_launch.py",
+      "log": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/watch_t011_expiry.log",
+      "status_file": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/WATCH_T011_EXPIRY.json",
+      "inbox_status": "/workspace/erdos64_workspace/inbox/ORCH_T011_WATCH_STATUS.json",
+      "window_cst": "2026-11-29 07:25–07:32, clock-drift margin to 07:45",
+      "action": "After both T-011 PIDs 753859/753862 (and matching T-011 cmds) are dead, if not a certified candidate and not a recorded UNSAT, run launch_n60_resume.sh (hard_end 10:00). Missing n60_result.json is TIMEOUT/INCONCLUSIVE, never UNSAT. Do not launch while T-011 is alive. Never signal T-011/T-012. T-025 already PASSed, so the resume window is not held for verification."
+    },
+    "2_final_report_skeleton": {
+      "path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "status": "10-section skeleton drafted; experiment slots left for after 10:00/10:20; TIMEOUT≠UNSAT stated; locked literature vs ACCEPT_WITH_CAVEATS vs empirical vs in-flight distinguished"
+    },
+    "3_state_hygiene": {
+      "spend_from_ledger": 1.0993,
+      "t024_already_ingested": "GAP_REPAIRABLE_NOT_PROMOTED, still CANDIDATE_RESULT, not encoded into n=60",
+      "t021_next": "T-027 directed PC1 S2 short repair, no external brain"
+    },
+    "4_t012_g420_endgame": {
+      "if_no_result_file_by": "2026-11-29 10:20 CST",
+      "report_as": "INCONCLUSIVE",
+      "must_not_report_as": [
+        "already excluded",
+        "counterexample"
+      ],
+      "do_not_kill_t012_now": true,
+      "no_parallel_gold": true,
+      "do_not_start_g450_while_t011_alive_or_t020_resuming": true
+    }
+  },
+  "standing": {
+    "do_not_kill_or_restart_t011_t012": true,
+    "no_second_n60_or_n62": true,
+    "no_unlocked_lemmas_in_solver": true,
+    "no_opus_retry_unless_user_reauthorizes_in_person": true
+  },
+  "watch_pid": 979333
+}

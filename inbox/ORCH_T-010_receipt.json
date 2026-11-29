@@ -1,0 +1,137 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-EXP-T-010-RECEIPT",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:52:56Z",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-010",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "cubic_bipartite_cegar.py 已接上 CEGAR 累积公式的 CNF+DRAT 导出与 drat-trim 复验。n=6 允许 C4（--sb-pin-n0）走出真正的阻断路径：先出现 C4 模型 [0,3,1,4]，加入 1 条阻断子句后完整 UNSAT（21→22 子句），DRAT 14 行且 drat-trim VERIFIED。n=6 禁 C4 单次零点同样导出并 VERIFIED（27 子句 / 19 行）。n=60/62 未启动，脚手架未启动，未改黄金验证器源码，未调用外脑。n=6 零点仍不作为提交下界。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/code/run_t010_cegar_proof.py",
+    "/workspace/erdos64_workspace/code/runs/T-010/cegar_proof_smoke_report.json",
+    "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.cnf",
+    "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.drat",
+    "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc_blocking_clauses.jsonl",
+    "/workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.cnf",
+    "/workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.drat",
+    "/workspace/erdos64_workspace/code/runs/T-010/gold_self_test_after_t007_pin.log",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python run_t010_cegar_proof.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "graph_class": "cubic_bipartite",
+    "n": [
+      6
+    ],
+    "solver_status": "PASS_SMOKE",
+    "wall_time_sec": 0.07996,
+    "blocking_clauses_added": 1,
+    "best_near_miss": null,
+    "n60_n62_started": false,
+    "scaffold_launched": false,
+    "authorization_file_written": false,
+    "gold_verifier_modified_by_experimenter": false,
+    "treated_timeout_as_unsat": false,
+    "measured_at_utc": "2026-11-28T15:52:16.553505+00:00",
+    "measured_at_asia_shanghai": "2026-11-28 23:52:16 CST",
+    "receipt_written_at_utc": "2026-11-28T15:52:56.680756+00:00",
+    "receipt_written_at_asia_shanghai": "2026-11-28 23:52:56 CST",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "hashes": {
+      "encoder_sha256": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "wrapper_sha256": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "run_t010_sha256": "16ddd809d5afa71f420705775ac45a658d72622c99a3f3e99e909752399b42b6",
+      "gold_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef"
+    },
+    "proof_export_mechanism": {
+      "description": "On complete CEGAR UNSAT, dump the accumulated clause set (base encoding plus blocking clauses), re-solve it with Cadical195(with_proof=True).solve() (no time_limit keyword), write text DRAT, and replay with tools/checkers/drat-trim -I -t 30. A failed or unverified proof is not claimed as a certificate. If the proof re-solve returns SAT, the run is downgraded to INCONCLUSIVE and not reported as UNSAT.",
+      "cli": "--export-proof / --no-export-proof (default on); --check-proof / --no-check-proof (default on)",
+      "gold_sat_time_limit_default": "CLI default is now 0, mapped to gold_sat_time_limit_sec=None, so --sat-time-limit is not passed into the gold verifier."
+    },
+    "gold_sha256_pin_update": {
+      "previous_expected": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+      "current_expected": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "gold_source_mtime_asia_shanghai": "2026-11-28 23:51:19 CST",
+      "note": "The first CEGAR attempt failed because gold_accept.py still pinned the T-004 hash. The gold file had already been rewritten (T-007 timeout patch: process-level --sat-time-limit, no Cadical195.solve(time_limit=...)). EXPERIMENTER did not edit independent_eg_verifier.py. The wrapper pin was retargeted after an independent --self-test with --log under code/runs/T-010/ passed (exit 0, SELF-TEST PASSED). Default verifiers/self_test_log.txt was not overwritten.",
+      "self_test_log": "/workspace/erdos64_workspace/code/runs/T-010/gold_self_test_after_t007_pin.log"
+    },
+    "jobs": [
+      {
+        "job": "n=6 allow-C4 --sb-pin-n0 (genuine CEGAR path)",
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "iterations": 2,
+        "blocking_clauses_added": 1,
+        "base_clauses": 21,
+        "accumulated_clauses": 22,
+        "wall_time_sec": 0.079732,
+        "gold_sat_time_limit_sec": null,
+        "first_model": "REJECTED_HAS_POWER_OF_TWO_CYCLE; both gold algorithms SAT on C4 witness [0, 3, 1, 4]; that cycle was blocked",
+        "proof": {
+          "cnf_path": "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.cnf",
+          "proof_path": "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.drat",
+          "n_vars": 9,
+          "n_clauses": 22,
+          "proof_n_lines": 14,
+          "proof_wall_time_sec": 0.000265,
+          "verified": true,
+          "checker_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.cnf /workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc.drat -I -t 30",
+          "checker_exit_code": 0,
+          "blocking_clause_checkpoint": "/workspace/erdos64_workspace/code/runs/T-010/n6_allowc4_sbpin/cegar_n6_allowc4_sbpin_acc_blocking_clauses.jsonl"
+        },
+        "note": "Matches the T-004 n=6 allow-C4 CEGAR shape (one C4 block then UNSAT). EMPIRICAL_OBSERVATION only; not a submitted bound."
+      },
+      {
+        "job": "n=6 forbid-C4 single-shot (no blocking clauses)",
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "iterations": 1,
+        "blocking_clauses_added": 0,
+        "base_clauses": 27,
+        "accumulated_clauses": 27,
+        "wall_time_sec": 0.000228,
+        "gold_sat_time_limit_sec": null,
+        "proof": {
+          "cnf_path": "/workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.cnf",
+          "proof_path": "/workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.drat",
+          "n_vars": 9,
+          "n_clauses": 27,
+          "proof_n_lines": 19,
+          "proof_wall_time_sec": 0.00012,
+          "verified": true,
+          "checker_cmd": "/workspace/erdos64_workspace/tools/checkers/drat-trim /workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.cnf /workspace/erdos64_workspace/code/runs/T-010/n6_forbidc4/cegar_n6_forbidc4_acc.drat -I -t 30",
+          "checker_exit_code": 0
+        },
+        "note": "Export path does not break the already-checked single-shot zero (19-line proof, same shape as T-008). Still not a submitted bound."
+      }
+    ],
+    "n60_guard": "ValueError: refusing to start n=60 without allow_large_n; n=60/62 is not authorized in T-004",
+    "constraints_not_added": [
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3"
+    ],
+    "smoke_all_ok": true
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "CEGAR accumulated-proof export works on the n=6 allow-C4 blocking path and on a single-shot forbid-C4 zero. Do not authorize n=60/62 until the T-007 encoding review is complete and ORCH writes an explicit AUTHORIZATION_FROM_ORCH.json. Keep TIMEOUT != UNSAT. Do not hard-wire C2 / C4-equality / Ducoffe >2/3. These n=6 zeros remain EMPIRICAL_OBSERVATION, not submitted bounds."
+}

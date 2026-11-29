@@ -1,0 +1,126 @@
+{
+  "snapshot_cst": "2026-11-29 10:29:26 CST",
+  "snapshot_utc": "2026-11-29T02:29:26Z",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "signals_sent": false,
+  "external_brain_called": false,
+  "tool_hashes": {
+    "verifiers/independent_eg_verifier.py": {
+      "expected_orch_and_final_report": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "got": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "match": true,
+      "size": 42278,
+      "mtime_cst": "2026-11-29 07:06:37 CST",
+      "inode": 5507346
+    },
+    "code/gold_accept.py": {
+      "expected_orch_and_final_report": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "got": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "match": true,
+      "size": 9705,
+      "mtime_cst": "2026-11-29 07:06:48 CST",
+      "inode": 5513102
+    },
+    "code/cubic_bipartite_cegar.py": {
+      "expected_orch_and_final_report": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "got": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "match": true,
+      "size": 21959,
+      "mtime_cst": "2026-11-29 07:06:44 CST",
+      "inode": 5511585
+    },
+    "tools/checkers/drat-trim": {
+      "expected_orch_and_final_report": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+      "got": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+      "match": true,
+      "size": 51512,
+      "mtime_cst": "2026-11-29 07:06:43 CST",
+      "inode": 5511263
+    }
+  },
+  "all_four_tool_hashes_match_orch_and_final_report": true,
+  "t020": {
+    "runner_pid_11428_alive": true,
+    "child_pid_11450_alive": true,
+    "archive_pid_94717_alive": true,
+    "pids": {
+      "t020_runner": {
+        "pid": 11428,
+        "alive": true,
+        "cmdline": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json"
+      },
+      "t020_child": {
+        "pid": 11450,
+        "alive": true,
+        "cmdline": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/_n60_resume_child.py 9000.0 /workspace/erdos64_workspace/code/runs/T-020_n60_resume/work /workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json 1000000000 1 1 /workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/resume_initial_cycles.json"
+      },
+      "t020_archive_watcher": {
+        "pid": 94717,
+        "alive": true,
+        "cmdline": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-020_n60_resume/archive_on_natural_end.py"
+      }
+    },
+    "gold_graph_count": 4088,
+    "oldest_gold_mtime_cst": "2026-11-29 07:12:13 CST",
+    "newest_gold_mtime_cst": "2026-11-29 10:29:24 CST",
+    "n60_resume_result_present": false,
+    "n60_wrapper_result_present": false,
+    "n60_result_present": false,
+    "official_start_cst": "2026-11-29 07:12:09 CST",
+    "hard_end_cst": "2026-11-29 10:00:00",
+    "wall_timeout_sec": 9000,
+    "official_process_level_expiry_cst": "2026-11-29 09:42:09",
+    "past_hard_end": true,
+    "past_wall_timeout": true,
+    "still_running_after_deadlines": true,
+    "allowed_terminal_classification_if_no_result": "INCONCLUSIVE_OR_TIMEOUT",
+    "classified_as_unsat": false,
+    "classified_as_bound": false,
+    "gold_graphs_are_rejected_sat_models_not_counterexamples": true,
+    "orch_snapshot_cst": "2026-11-29 10:26:19",
+    "orch_gold_count": 3996,
+    "orch_result_present": false,
+    "count_difference_vs_orch_explained_by_live_job": true,
+    "treated_timeout_as_unsat_in_start_record": false,
+    "n62_started_in_start_record": false
+  },
+  "t011": {
+    "classification": "TIMEOUT_INCONCLUSIVE",
+    "historic_pids_dead": {
+      "753859": true,
+      "753862": true
+    },
+    "n60_result_present": false,
+    "n60_wrapper_result_present": false,
+    "gold_graph_count": 8689,
+    "certified_candidate": false,
+    "never_unsat": true,
+    "not_a_bound": true,
+    "not_restarted_by_verifier": true
+  },
+  "t012": {
+    "classification": "INCONCLUSIVE",
+    "rule": "No g420 result file by 10:20 CST => INCONCLUSIVE, never already excluded and never a counterexample.",
+    "historic_pids_dead": {
+      "769199": true,
+      "769202": true
+    },
+    "g420_result_file_present": false,
+    "g420_related_files": [
+      "code/runs/T-012/gold_exoo_g420.stderr.log",
+      "code/runs/T-012/gold_exoo_g420.stdout.log",
+      "code/runs/T-012/gold_exoo_g420.pid",
+      "candidates/T-012/exoo_g420.json"
+    ],
+    "stdout_only_has_hash_ok_and_start": true,
+    "not_restarted_by_verifier": true,
+    "markstrom_n24_is_not_a_counterexample": true,
+    "exoo_g78_correct_is_not_a_counterexample": true,
+    "markstrom_verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+    "markstrom_cycles": "C16 from both dfs_bitmask and pysat_cadical195",
+    "g78_verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+    "g78_cycles": "C32 and C64 from both algorithms",
+    "g450_not_started_by_verifier": true
+  }
+}

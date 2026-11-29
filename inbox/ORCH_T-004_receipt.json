@@ -1,0 +1,132 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-EXP-T-004-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:39:49.424404+00:00",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-004",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "黄金验证器已接入 gold_accept.py 作为唯一验收预言机。Petersen 因双算法 C8 被拒，C5 因 δ=2 被拒。立方二分 SAT+CEGAR 在 n=6/8/10/12 禁 C4 上完整 UNSAT；n=14 禁 C4 的模型均因 C8 被拒，max_models 耗尽记为 INCONCLUSIVE 而非 UNSAT。未启动 n=60/62，未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/run_t004_smoke.py",
+    "/workspace/erdos64_workspace/code/plans/cubic_bipartite_n60_n62_plan.md",
+    "/workspace/erdos64_workspace/code/runs/T-004/smoke_report.json",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python run_t004_smoke.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 1.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "Preferred local implementation first. No external-brain call was made."
+  },
+  "payload": {
+    "graph_class": "named_controls + cubic_bipartite",
+    "n": null,
+    "solver_status": "PASS_SMOKE",
+    "wall_time_sec": 0.615123,
+    "blocking_clauses_added": 4,
+    "best_near_miss": {
+      "n": 14,
+      "graph_class": "cubic_bipartite C4-free (Heawood-type models)",
+      "gold_verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "validated_cycle_length": 8,
+      "note": "Three labeled models, each certified C8 by both gold algorithms. Search stopped at max_models=3 as INCONCLUSIVE, not UNSAT."
+    },
+    "gold_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "gold_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+    "gold_sha256_matches_orch_and_verifier": true,
+    "wrapper_path": "/workspace/erdos64_workspace/code/gold_accept.py",
+    "acceptance_rule": "CERTIFIED_CANDIDATE only if gold is_candidate_counterexample=True. TIMEOUT/ERROR/disagreement/max_models/solve() is None are INCONCLUSIVE, never UNSAT. A validated 2^k simple-cycle witness rejects a candidate.",
+    "cycle_detect_py_status": "Still unverified candidate infra; not used as an acceptance oracle in T-004.",
+    "n60_n62_started": false,
+    "n60_guard_tested": "run_cegar(n=60, allow_large_n=False) raises ValueError and does not start a solver",
+    "plan_path": "/workspace/erdos64_workspace/code/plans/cubic_bipartite_n60_n62_plan.md",
+    "measured_at_utc": "2026-11-28T15:39:49.424404+00:00",
+    "measured_at_asia_shanghai": "2026-11-28 23:39:49 CST",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "wrapper_smokes": [
+      {
+        "graph": "Petersen n=10 δ=3",
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "evidence": "Gold dual algorithms agree: L=4 UNSAT (DFS 0.000043s, SAT 0.010969s); L=8 SAT (DFS 0.000027s, SAT 0.003229s). Validated cycle length: 8. is_candidate_counterexample=False."
+      },
+      {
+        "graph": "C5 n=5 δ=2",
+        "verdict": "REJECTED_DELTA_LT_3",
+        "evidence": "min_degree=2, all five vertices degree 2. Without --sat-time-limit, both algorithms report L=4 UNSAT. Rejected for degree, not for a 2^k cycle."
+      },
+      {
+        "graph": "K_{3,3} n=6 cubic bipartite",
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "evidence": "Both algorithms SAT on C4. Extra control in the target subclass."
+      },
+      {
+        "graph": "Q3 n=8 cubic bipartite",
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "evidence": "Validated C4 and C8; both algorithms SAT on each."
+      },
+      {
+        "graph": "Heawood n=14 cubic bipartite girth 6",
+        "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+        "evidence": "L=4 UNSAT on both algorithms (C4-free); L=8 SAT on both. First good positive control in the C4-free cubic-bipartite class."
+      }
+    ],
+    "sat_smokes": [
+      {
+        "job": "n6/8/10/12 forbid-c4 cubic bipartite",
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "wall_time_sec": {
+          "n6": 0.000334,
+          "n8": 0.000398,
+          "n10": 0.001538,
+          "n12": 0.0051
+        },
+        "note": "Cadical195 returned False (complete UNSAT) with zero models. Consistent with the (3,6)-cage being Heawood (n=14). EMPIRICAL_OBSERVATION only; not submitted as an original bound; no DRAT logged on these tiny instances."
+      },
+      {
+        "job": "n6 allow-c4 CEGAR with --sb-pin-n0",
+        "solver_status": "UNSAT",
+        "treated_timeout_as_unsat": false,
+        "blocking_clauses_added": 1,
+        "first_model": "REJECTED_HAS_POWER_OF_TWO_CYCLE, validated C4 witness [0,3,1,4] from both gold algorithms, then UNSAT after one blocking clause",
+        "wall_time_sec": 0.069272
+      },
+      {
+        "job": "n14 forbid-c4 CEGAR --sb-pin-n0 --max-models 3",
+        "solver_status": "INCONCLUSIVE",
+        "status": "BUDGET_EXHAUSTED_INCONCLUSIVE",
+        "treated_timeout_as_unsat": false,
+        "blocking_clauses_added": 3,
+        "evidence": "Three models, each rejected for C8 with dual-algorithm witnesses. Stopped at max_models; correctly not reported as UNSAT.",
+        "wall_time_sec": 0.236257
+      }
+    ],
+    "engineering_notes": [
+      "This venv Cadical195 does not support incr=True or solve_limited/use_timer. CEGAR rebuilds a fresh Cadical from the accumulated clause set after each block. Long jobs should use process-level nohup+kill and report TIMEOUT, never UNSAT.",
+      "The gold verifier CLI --sat-time-limit calls Cadical195.solve(time_limit=...), which this pysat build rejects (TypeError). EXPERIMENTER did not modify the VERIFIER-owned file. Wrapper smokes were run without --sat-time-limit. Recommend VERIFIER patch the SAT timeout to interrupt()/process limit so TIMEOUT remains distinct from ERROR."
+    ],
+    "performance_bottleneck": "C8/C16/C32 cannot be enumerated at n=60/62; CEGAR + gold oracle is the planned cut. Cardinality+C4 clauses are cheap (about 2.16e5 C4 clauses at n=62). Stronger symmetry breaking and DRAT must be in place before any bound-producing UNSAT.",
+    "next_optimization": "After ORCH authorization: nohup n=60 first (inside Tranquilli Moore-bound range) with --sb-pin-n0 --forbid-c4, blocking-clause checkpoints, and CaDiCaL proof logging; n=62 second. See the plan file.",
+    "originality_claim": "NONE"
+  },
+  "blocking_issues": [
+    "Gold verifier --sat-time-limit is incompatible with this venv's Cadical195.solve() signature (unexpected keyword time_limit). Timed gold SAT currently becomes ERROR rather than TIMEOUT. Not patched by EXPERIMENTER."
+  ],
+  "recommended_next_action": "Review the n=60/62 plan. Do not authorize a long run until VERIFIER has looked at gold_accept.py and the encoding comments (lossless fixed bipartition, optional pin N(0), C4 biclique cut). If authorized, start n=60 under nohup in code/runs/ with proof logging."
+}

@@ -1,0 +1,50 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-REF-T-005B",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:54:04Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-005B",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "明确再授权：完成 T-005 的对抗性审稿，但禁止再调用外脑。直接对照 PDF 与 T-009 核验写出 C1–C4 与 Carr/Ducoffe 逐条裁决。不授权重试 claude-opus-5-5。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+    "/workspace/erdos64_workspace/papers/carr.pdf",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-005_receipt.json",
+    "/workspace/erdos64_workspace/inbox/REFEREE_T-005-ADDENDUM.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "preferred_model": null,
+    "brain_policy": "NO brain call. Do not retry claude-opus-5-5 (high or medium, stream or not). Do not switch to gpt-6.2-sol in this task. A later opus/gpt retry is not authorized until ORCH says so, with an explicit model and reasoning_effort."
+  },
+  "payload": {
+    "prior_t005_verdict": "REVIEW_INCOMPLETE",
+    "diagnosis": "Both T-005 streamed calls (claude-opus-5-5 high 43.5s, then medium 42.12s) ended EMPTY_CONTENT: no HTTP status, 0 tokens, no output file, booked $0 with origin billing unknown. Wall times are almost identical, which is consistent with the stream closing during hidden reasoning before any assistant content tokens. The caller only collects delta.content / message.content. A short earlier official opus probe worked, and gpt-6.2-sol high streaming succeeded on T-003-RETRY (132s). ORCH is not authorizing another opus attempt tonight.",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "required_work": [
+      "Complete the T-005 review locally. T-009 already read the same PDFs without a brain call; do the same, adversarially.",
+      "Issue PASS, PASS_WITH_CAVEATS, or REJECT for each of C1–C4, with blocking_issues when not PASS.",
+      "Independently ACCEPT / REJECT / GAP Carr 4/7, DD Prop 3.4, DD Theorem 2.3, DD Theorem 3.7, and DD Theorem 2.5, quoting the PDFs. Focus on Theorem 2.3 and Theorem 3.7, including the cubic/bipartite scope caveat.",
+      "If you accept Theorem 3.7 for general minimal CEs, say explicitly whether the T-003 C4 equality case is vacuous for general-graph encodings, and whether the strict bound may be used in a bipartite-restricted search.",
+      "T-006 is only EMPIRICAL_OBSERVATION (non-CE S1-pattern graphs such as K_{3,4}; no CE-type S1 counter-model in a short search). Do not treat it as a lemma PASS.",
+      "T-009 ACCEPT is not a locked theorem and is not a self-PASS for you.",
+      "Do not promote 2026 preprints or n≤40/66/48 to locked theorems. Do not recommend hard-wiring C2 refinements, C4 equality, or strict >2/3 until you have written verdicts that justify it.",
+      "Write the completed report to /workspace/erdos64_workspace/reports/R02_REF_T-005_review.md (the earlier R01_REFEREE_T-005_C1C4_review.md is an incomplete placeholder). Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-005B_receipt.json."
+    ]
+  },
+  "blocking_issues": [
+    "T005-BRAIN-EMPTY-CONTENT"
+  ],
+  "recommended_next_action": "Deliver claim-by-claim verdicts from the PDFs, then stop."
+}

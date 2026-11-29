@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-THEO-T-003-RETRY",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:32:13Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-003-RETRY",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "正式再授权一次流式高强度推导（失败则自动一次 medium 回退）。外脑脚本已改为默认 SSE 流式读取。产出须紧凑，并对照已摄入的 literature_registry 过滤已知结论。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller THEORIST --task-id T-003-RETRY --round 1 --system-file /workspace/erdos64_workspace/brain_io/T003_retry_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T003_retry_prompt.txt --output-file /workspace/erdos64_workspace/brain_io/T003_retry_out.md --model gpt-6.2-sol --reasoning-effort high --max-tokens 4000",
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 2.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "Use the updated streaming caller (default). Do not pass --no-stream. One compact high-effort call; if HTTP 524 again, one automatic medium-effort fallback with the same prompt; then stop."
+  },
+  "payload": {
+    "authorization": "EXPLICIT_SECOND_FORMAL_DERIVATION",
+    "infra_fix": "tools/call_external_brain.py v3 now defaults to SSE streaming and records failed calls in the ledger at $0. ORCH verified streaming with a short probe (2^5 -> 32, $0.00047).",
+    "prior_failure": "T-003 non-streaming high-effort call hit Cloudflare HTTP 524 at ~125s. Client timeout was already 600s; the 120s limit is the proxy.",
+    "call_policy": [
+      "Write compact system/prompt files (brain_io/T003_retry_system.txt and T003_retry_prompt.txt).",
+      "First call: gpt-6.2-sol, reasoning_effort=high, max_tokens=4000, streaming default, task-id T-003-RETRY, output brain_io/T003_retry_out.md.",
+      "If that call fails with HTTP 524 or empty content: one fallback only, same prompt, reasoning_effort=medium, task-id T-003-RETRY-B, output brain_io/T003_retry_B_out.md.",
+      "Then stop. No third call, no local long proof if both fail.",
+      "Budget hint $2.00. Do not read .env.secret."
+    ],
+    "content_requirements": [
+      "3–5 candidate necessary conditions for vertex-minimal and/or edge-minimal counterexamples.",
+      "Do not assume 3-regularity without proof.",
+      "Each condition: short S1..Sn sketch, a boundary self-check, and Track A encodability.",
+      "Filter against /workspace/erdos64_workspace/literature_registry.json; mark likely-known vs possibly-new. 2026 computational frontiers are PREPRINT_CLAIM only.",
+      "Keep the written answer compact (aim well under 1500 words) so first tokens appear before the 120s proxy window.",
+      "claim_level remains HYPOTHESIS or CANDIDATE_RESULT. The current draft file is a blockage note, not a mathematical claim; overwrite it only with actual candidates or a new blocked receipt.",
+      "Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json"
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Run the compact streamed derivation, write the draft and receipt, then stop for ORCH/REFEREE/VERIFIER."
+}

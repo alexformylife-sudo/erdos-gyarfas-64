@@ -1,0 +1,102 @@
+independent_eg_verifier self-test
+python: /workspace/erdos64_workspace/venv/bin/python
+solver: Cadical195
+started_monotonic_s: 68240.236256
+
+--- test: Petersen must report a C8 (positive control) ---
+=== Petersen ===
+n=10  min_degree=3  2^k lengths=[4, 8]
+structural_ok=True  is_candidate_counterexample=False
+  (1) finite_positive_n: TRUE   n=10
+  (2) undirected_simple: TRUE   undirected simple graph; edge set is symmetric
+  (3) no_loops_no_multiedges: TRUE   no loops and no parallel edges
+  (4) min_degree_at_least_3: TRUE   min_degree=3
+  (5) no_power_of_two_simple_cycles: FALSE  found power-of-two simple cycles: C8 via dfs_bitmask: [0, 1, 2, 3, 4, 9, 7, 5]
+  (6) adj_edge_consistent: TRUE   adjacency list and edge set are consistent
+  (7) dual_algorithm_agreement: TRUE   DFS bitmask and PySAT/Cadical195 agree on every 4 <= 2^k <= n
+  algo dfs_bitmask L=4: UNSAT (0.000039s) no simple cycle of this length
+  algo pysat_cadical195 L=4: UNSAT (0.008182s) CNF is unsatisfiable
+  algo dfs_bitmask L=8: SAT (0.000029s) simple cycle found witness=[0, 1, 2, 3, 4, 9, 7, 5]
+  algo pysat_cadical195 L=8: SAT (0.000539s) simple cycle extracted from SAT model witness=[0, 1, 2, 3, 4, 9, 7, 5]
+
+  [PASS] Petersen n==10 (got 10)
+  [PASS] Petersen passes structural checks 1,2,3,4,6
+  [PASS] Petersen dual algorithms agree on all 2^k lengths
+  [PASS] Petersen is not a counterexample (a 2^k cycle exists)
+  [PASS] DFS finds C8 (got [AlgoOutcome(length=8, algorithm='dfs_bitmask', status='SAT', witness=[0, 1, 2, 3, 4, 9, 7, 5], time_sec=2.921799023170024e-05, detail='simple cycle found')])
+  [PASS] SAT finds C8 (got [AlgoOutcome(length=8, algorithm='pysat_cadical195', status='SAT', witness=[0, 1, 2, 3, 4, 9, 7, 5], time_sec=0.0005385459953686222, detail='simple cycle extracted from SAT model')])
+  DFS C8 witness: [0, 1, 2, 3, 4, 9, 7, 5]
+  SAT C8 witness: [0, 1, 2, 3, 4, 9, 7, 5]
+  [PASS] DFS reports no C4 in Petersen
+  [PASS] SAT reports no C4 in Petersen
+--- test: C5 must be rejected because δ<3 ---
+=== C5 ===
+n=5  min_degree=2  2^k lengths=[4]
+structural_ok=True  is_candidate_counterexample=False
+  (1) finite_positive_n: TRUE   n=5
+  (2) undirected_simple: TRUE   undirected simple graph; edge set is symmetric
+  (3) no_loops_no_multiedges: TRUE   no loops and no parallel edges
+  (4) min_degree_at_least_3: FALSE  min_degree=2; vertices with deg<3: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2}
+  (5) no_power_of_two_simple_cycles: TRUE   no simple cycle of lengths [4] (vacuous if empty)
+  (6) adj_edge_consistent: TRUE   adjacency list and edge set are consistent
+  (7) dual_algorithm_agreement: TRUE   DFS bitmask and PySAT/Cadical195 agree on every 4 <= 2^k <= n
+  algo dfs_bitmask L=4: UNSAT (0.000010s) no simple cycle of this length
+  algo pysat_cadical195 L=4: UNSAT (0.000103s) CNF is unsatisfiable
+
+  [PASS] C5 n==5 (got 5)
+  [PASS] C5 min_degree==2 (got 2)
+  [PASS] C5 fails check 4 (min degree >= 3)
+  [PASS] C5 is not a candidate counterexample
+--- test: C6 must be rejected because δ<3 ---
+=== C6 ===
+n=6  min_degree=2  2^k lengths=[4]
+structural_ok=True  is_candidate_counterexample=False
+  (1) finite_positive_n: TRUE   n=6
+  (2) undirected_simple: TRUE   undirected simple graph; edge set is symmetric
+  (3) no_loops_no_multiedges: TRUE   no loops and no parallel edges
+  (4) min_degree_at_least_3: FALSE  min_degree=2; vertices with deg<3: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2}
+  (5) no_power_of_two_simple_cycles: TRUE   no simple cycle of lengths [4] (vacuous if empty)
+  (6) adj_edge_consistent: TRUE   adjacency list and edge set are consistent
+  (7) dual_algorithm_agreement: TRUE   DFS bitmask and PySAT/Cadical195 agree on every 4 <= 2^k <= n
+  algo dfs_bitmask L=4: UNSAT (0.000012s) no simple cycle of this length
+  algo pysat_cadical195 L=4: UNSAT (0.000116s) CNF is unsatisfiable
+
+  [PASS] C6 n==6 (got 6)
+  [PASS] C6 min_degree==2 (got 2)
+  [PASS] C6 fails check 4 (min degree >= 3)
+  [PASS] C6 is not a candidate counterexample
+--- test: a loop must be rejected ---
+=== K4_plus_loop ===
+n=4  min_degree=3  2^k lengths=[4]
+structural_ok=False  is_candidate_counterexample=False
+  (1) finite_positive_n: TRUE   n=4
+  (2) undirected_simple: FALSE  loops=[0]
+  (3) no_loops_no_multiedges: FALSE  loops=[0] parallel_edges=[]
+  (4) min_degree_at_least_3: TRUE   min_degree=3
+  (5) no_power_of_two_simple_cycles: FALSE  skipped: input is not a finite undirected simple graph
+  (6) adj_edge_consistent: TRUE   adjacency list and edge set are consistent
+  (7) dual_algorithm_agreement: FALSE  skipped: input is not a finite undirected simple graph
+  note: cycle algorithms were not run because structural checks 1/2/3/6 failed
+
+  [PASS] loop graph fails check 3 (no loops / no multi-edges)
+  [PASS] loop graph fails check 2 (undirected simple)
+  [PASS] loop graph is not a candidate counterexample
+--- test: a parallel edge must be rejected ---
+=== K4_plus_multiedge ===
+n=4  min_degree=3  2^k lengths=[4]
+structural_ok=False  is_candidate_counterexample=False
+  (1) finite_positive_n: TRUE   n=4
+  (2) undirected_simple: FALSE  parallel_edges=[(0, 1)]
+  (3) no_loops_no_multiedges: FALSE  loops=[] parallel_edges=[(0, 1)]
+  (4) min_degree_at_least_3: TRUE   min_degree=3
+  (5) no_power_of_two_simple_cycles: FALSE  skipped: input is not a finite undirected simple graph
+  (6) adj_edge_consistent: TRUE   adjacency list and edge set are consistent
+  (7) dual_algorithm_agreement: FALSE  skipped: input is not a finite undirected simple graph
+  note: cycle algorithms were not run because structural checks 1/2/3/6 failed
+
+  [PASS] multi-edge graph fails check 3 (no loops / no multi-edges)
+  [PASS] multi-edge graph fails check 2 (undirected simple)
+  [PASS] multi-edge graph is not a candidate counterexample
+--- summary ---
+SELF-TEST PASSED: all required assertions hold
+log_path: /workspace/erdos64_workspace/code/runs/T-010/gold_self_test_after_t007_pin.log

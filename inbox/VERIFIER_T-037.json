@@ -1,0 +1,56 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-037",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:26:19Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:26:19 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-037",
+  "continues": "T-031",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0,
+  "timeout_min": 30,
+  "goal": "Phase 4 independent inventory for FINAL_REPORT.md sections 5-6: live snapshot of T-020 (do not kill), confirmation of T-011 and T-012 classifications, and independent hashes of the listed tools. Consistency and classification only. No lemma PASS, no bound, no UNSAT rewrite. Do not call the external brain.",
+  "inputs": {
+    "final_report_draft": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "t020_work": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work",
+    "t020_result": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json",
+    "t020_runner_pid": 11428,
+    "t020_child_pid": 11450,
+    "t020_archive_pid": 94717,
+    "orch_snapshot_cst": "2026-11-29 10:26:19",
+    "orch_gold_count": 3996,
+    "orch_result_present": false,
+    "t011_classification": "TIMEOUT_INCONCLUSIVE",
+    "t012_dir": "/workspace/erdos64_workspace/code/runs/T-012",
+    "t012_rule": "No g420 result file by 10:20 CST => INCONCLUSIVE, never already excluded and never a counterexample.",
+    "tool_hashes_orch": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    }
+  },
+  "acceptance_criteria": [
+    "Independently recompute SHA-256 of verifiers/independent_eg_verifier.py, code/gold_accept.py, code/cubic_bipartite_cegar.py, and tools/checkers/drat-trim. Compare with the hashes in the draft FINAL_REPORT and with the ORCH snapshot in this envelope. Record mismatches if any.",
+    "Snapshot T-020 only: record whether pids 11428, 11450, and archive watcher 94717 are alive; count _gold_graph_*.json; record whether n60_resume_result.json exists. Do not kill, signal, retune, or restart T-020. Do not start a second n=60 or n=62.",
+    "If T-020 has no result file, the only allowed terminal classification (now or when it later dies) is INCONCLUSIVE or TIMEOUT, never UNSAT, never a submitted bound. Gold graphs are rejected SAT models, not counterexamples.",
+    "Confirm T-011 remains TIMEOUT/INCONCLUSIVE (box refresh, no n60_result.json), never UNSAT.",
+    "Confirm T-012 has no g420 result file and is INCONCLUSIVE under the 10:20 rule; do not restart it; do not call mid-flight Markstrom n=24 or Exoo g78_correct a counterexample (they have C16 / C32+C64).",
+    "Inventory existing VERIFIER PASS items (T-007, T-013, T-025, T-029, T-031, T-034) as empirical observations only.",
+    "Do not call the external brain. Never read .env.secret.",
+    "Write /workspace/erdos64_workspace/reports/R06_VER_T-037_phase4_inventory.md and the official receipt /workspace/erdos64_workspace/inbox/ORCH_T-037_receipt.json."
+  ],
+  "standing": {
+    "do_not_kill_or_restart_t011_t012": true,
+    "do_not_kill_t020": true,
+    "no_second_n60_or_n62": true,
+    "timeout_is_never_unsat": true,
+    "allow_external_brain": false
+  }
+}

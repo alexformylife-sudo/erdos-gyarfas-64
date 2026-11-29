@@ -1,0 +1,67 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-THEO-T-003-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:28:39Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-003",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ESCALATION",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "T-003 阻塞：连通探针成功，但唯一一次正式推导在约 125s 被 Cloudflare HTTP 524（120s proxy read timeout）切断。按授权已停止，未再调用外脑，也未在本地硬算长证明。无候选结构条件可提交。",
+  "artifact_refs": [
+    "proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "brain_io/T003_probe_out.txt",
+    "brain_io/T003_system.txt",
+    "brain_io/T003_prompt.txt",
+    "api_cost_ledger.jsonl"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller THEORIST --task-id T-003 --round 1 --system-file /workspace/erdos64_workspace/brain_io/T003_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T003_prompt.txt --output-file /workspace/erdos64_workspace/brain_io/T003_formal_out.md --model gpt-6.2-sol --reasoning-effort high --max-tokens 16000",
+  "external_api_usage": {
+    "calls_made": 2,
+    "successful_calls": 1,
+    "failed_calls": 1,
+    "model_used": "gpt-6.2-sol",
+    "est_usd_this_msg": 0.00057,
+    "cumulative_usd_after": 0.0094,
+    "ledger_note": "Only the successful T-003-PROBE row was appended. The failed formal call has no ledger row; unknown origin-side cost is possible because Cloudflare cut the response after ~120s."
+  },
+  "payload": {
+    "task_status": "BLOCKED",
+    "candidates_produced": 0,
+    "connectivity_probe": {
+      "task_id": "T-003-PROBE",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "none",
+      "status": "OK",
+      "output": "16",
+      "prompt_tokens": 37,
+      "completion_tokens": 5,
+      "estimated_usd": 0.00057,
+      "wall_time_sec": 1.62
+    },
+    "formal_derivation": {
+      "task_id": "T-003",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_tokens": 16000,
+      "status": "FAILED",
+      "http_error": 524,
+      "error_name": "origin_response_timeout",
+      "detail": "Cloudflare proxy read timeout window is 120 seconds; the origin did not return a complete response in time. Connection was established.",
+      "wall_time_sec_approx": 125,
+      "output_file_created": false
+    },
+    "policy": "ORCH authorized one connectivity attempt plus one formal derivation. After the 524, THEORIST stopped: no retry, no additional budget, no locally invented long proof.",
+    "draft_path": "proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "suggested_unblock": "Short probes work; high-effort long completions appear to hit a 120s proxy read timeout. A later retry needs an ORCH policy change (streaming or longer-timeout endpoint, and an explicit second formal-call authorization)."
+  },
+  "blocking_issues": [
+    "Formal high-effort call to gpt-6.2-sol failed with HTTP 524 (Cloudflare origin_response_timeout, 120s proxy read timeout).",
+    "No candidate necessary conditions were produced. Track C T-003 cannot proceed to REFEREE/VERIFIER until a successful formal derivation is authorized and completed."
+  ],
+  "recommended_next_action": "Diagnose or change the external-brain long-completion path (120s proxy timeout). Then explicitly re-authorize a second formal derivation. Do not treat the current proofs/ file as a mathematical draft."
+}

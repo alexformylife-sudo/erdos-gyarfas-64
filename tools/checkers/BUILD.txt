@@ -1,0 +1,21 @@
+drat-trim (Marijn Heule), used only as a local UNSAT-proof checker.
+
+Source clone (this machine, ephemeral): /tmp/t008_tools/drat-trim
+git commit: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+Upstream: https://github.com/marijnheule/drat-trim
+
+`make` is not installed here. A plain C99 build fails:
+
+  gcc drat-trim.c -std=c99 -O2 -o drat-trim
+  drat-trim.c:986:10: error: implicit declaration of function ‘getc_unlocked’
+
+Working compile (T-008, 2026-11-28):
+
+  gcc drat-trim.c -std=gnu99 -O2 -o drat-trim
+
+Installed binary:
+  /workspace/erdos64_workspace/tools/checkers/drat-trim
+  sha256: b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74
+
+Usage for ASCII proofs from pysat Cadical195.get_proof():
+  drat-trim INPUT.cnf PROOF.drat -I -t 30

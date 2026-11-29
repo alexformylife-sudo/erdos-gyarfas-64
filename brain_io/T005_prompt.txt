@@ -1,0 +1,90 @@
+# Adversarial line-check (candidate necessary conditions, not theorems)
+
+## Official problem and definitions
+
+The Erdős–Gyárfás conjecture asks: does every finite graph with minimum degree at least 3 contain a cycle of length 2^k for some integer k≥2?
+
+A counterexample (CE) is a finite simple undirected graph G with δ(G)≥3 and with no simple cycle of length 2^k for any integer k≥2.
+
+- V-minimal: a CE of minimum order |V|.
+- E-minimal: a V-minimal CE of minimum size |E| (lexicographic: first minimize order, then size). This is not "minimum size among all CEs, regardless of order."
+- V_3 = {v : d(v)=3} and V_{≥4} = {v : d(v)≥4}.
+
+The four items below are candidate statements with written S-steps. They are not theorems. Audit only the written steps and their stated dependencies. For each candidate, give a verdict PASS, PASS_WITH_CAVEATS, or REJECT, with blocking issues (empty if and only if PASS).
+
+Known dependency: C4.S2 uses C1.
+
+Do not assume the graph is cubic, 2-connected, 3-connected, triangle-free, or of sufficiently large order, unless the written step proves it.
+
+## Candidate C1. High-degree vertices are independent
+
+Formal statement. For every E-minimal CE G, V_3 ≠ ∅ and every edge of G has at least one end in V_3. Equivalently, V_{≥4} is an independent set and is not the whole vertex set.
+
+Model: E-minimal (uses the size tie-break at fixed order).
+
+S-steps:
+- S1. Let e=xy be an edge with d(x),d(y)≥4. The graph G-e still has minimum degree at least 3. Deleting an edge creates no new cycle, so G-e has no 2^k-cycle either, and is a CE of the same order and smaller size.
+- S2. This contradicts E-minimality. Hence no such edge exists: V_{≥4} is independent. A graph with δ≥3 has edges, so some end is in V_3, hence V_3 ≠ ∅. In particular, a regular E-minimal CE must be cubic; this does not force a non-regular CE to be made cubic.
+
+Attribution claim to check only if you can do so from the written argument (do not invent a page quote): this is presented as already appearing in Markström, Congr. Numer. 171 (2004), §4. Do not treat that citation as a substitute for checking S1–S2.
+
+## Candidate C2. Biconnected, or exactly two equal-order blocks with attachment degree 2
+
+Formal statement. Every V-minimal CE is 2-connected, or else has exactly two blocks B_1, B_2, both 2-connected, with V(B_1)∩V(B_2)={x}, |V(B_1)|=|V(B_2)|, and d_{B_i}(x)=2 for i=1,2. In particular, it has no bridge.
+
+Model: the argument uses only V-minimality (hence also applies to E-minimal CEs).
+
+S-steps:
+- S1. If a CE is disconnected, every component has δ≥3. Since the graph has no 2^k-cycle, neither does any component, so a component is a strictly smaller CE, contradicting V-minimality. Thus a V-minimal CE is connected.
+- S2. Consider a connected graph that is not 2-connected. A leaf block cannot be a bridge: the unique non-cut end would have degree 1, contradicting δ≥3. (This remark concerns leaf blocks only; absence of an internal bridge is not claimed at this step.) Each leaf block B has a unique attachment vertex x, and every v∈V(B)\{x} satisfies d_B(v)=d_G(v)≥3. The block B (if it has at least three vertices) is 2-connected, so d_B(x)≥2. If d_B(x)≥3, then B itself has δ≥3 and, being a subgraph, has no 2^k-cycle, so B is a smaller CE, contradiction. Hence d_B(x)=2.
+- S3. Let B be a smallest leaf block. Form a new graph from two copies of B by identifying the two attachment vertices. The identified vertex has degree 2+2=4, every other vertex keeps degree at least 3, and every simple cycle lies entirely in one copy (the copies meet at a single vertex). The result is a CE on 2|V(B)|-1 vertices.
+- S4. The block-sum identity is n=1+∑_D(|V(D)|-1). At least two leaf blocks exist, each of order at least |V(B)|, so n≥2|V(B)|-1. V-minimality plus S3 forces equality. Equality holds only for exactly two blocks, of equal order. An internal bridge would be an extra block and would make the inequality strict, so there is no bridge.
+
+Primary attack points for C2:
+- S3: can identification of the two attachment vertices create a new simple 2^k-cycle? Give a quantified reason why a simple cycle cannot use vertices from both copies, or give a counterexample construction.
+- S4: does "no bridge" follow only from the S3–S4 order comparison (together with S2 ruling out a leaf-bridge), or is a further case missing (internal bridges, more than two blocks, a block-cut tree that is not a path, cut vertices of degree other than 4, etc.)?
+- The equal-order and attachment-degree refinements must stand or fall on S2–S4, not on a preprint.
+
+## Candidate C3. Triangle-corrected radius-2 count, and a degree-3 Moore budget
+
+Formal statement. For every CE G (no minimality required) and every v∈V(G), writing t(v) for the number of triangles through v,
+
+  n ≥ 1 + d(v) + ∑_{u∈N(v)}(d(u)-1) - 2t(v).
+
+Moreover, for every integer r≥1 with 2r < g(G), one has n ≥ 1 + d(v)(2^r-1).
+
+S-steps:
+- S1. Two distinct length-2 paths from v to the same vertex would form a 4-cycle, which a CE cannot have.
+- S2. The edges of G[N(v)] form a matching: two edges of N(v) that share a vertex would, with v, form a 4-cycle. Thus exactly 2t(v) of the stubs ∑_{u∈N(v)}(d(u)-1) land back inside N(v). The remaining stubs go to pairwise distinct vertices outside {v}∪N(v) (a repeated target would again be a 4-cycle). This gives the first inequality.
+- S3. If 2r < g(G), non-backtracking walks from v of length at most r are simple and have distinct endpoints. Because δ≥3, after the first step there are at least two forward choices, which yields the factor-2 Moore bound.
+
+This is offered as a pruning inequality, not as a detector of 8-cycles or 16-cycles. Confirm or refute S1–S3, and state whether the bound can miss a 2^k-cycle (e.g. C8).
+
+## Candidate C4. Cubic fraction at least 2/3, with an equality case  [PRIMARY AUDIT]
+
+Formal statement. Every E-minimal CE has |V_3| ≥ 2n/3. If equality holds, then G[V_3] is a perfect matching, every vertex of V_{≥4} has degree exactly 4, and the two ends of each matching edge have exactly one common neighbour in V_{≥4}.
+
+Model: E-minimal (S1 uses V-minimality; S2 uses C1, hence the size tie-break).
+
+The weak bound |V_3|≥2n/3 is contingent on S1. The equality-case list is a further claim. Do not upgrade the statement to a strict inequality |V_3|/n > 2/3.
+
+S-steps:
+- S1. Every vertex has a neighbour in V_3. Otherwise, deleting that vertex leaves all remaining degrees at least 3 (its neighbours had degree at least 4) and creates no cycle, yielding a smaller-order CE, contrary to V-minimality. In particular V_3 is a total dominating set, so every vertex of V_3 has a neighbour in V_3.
+- S2. By C1, all edges incident to V_{≥4} go to V_3, hence the cut size is at least 4|V_{≥4}|. By S1 each vertex of V_3 sends at most two edges to V_{≥4}, so the cut is at most 2|V_3|. Therefore 4|V_{≥4}| ≤ 2|V_3|, i.e. |V_3| ≥ 2n/3. Equality saturates both estimates: every high-degree vertex has degree 4, and G[V_3] is 1-regular, hence a perfect matching on V_3.
+- S3. Deleting the two ends of a matching edge of G[V_3] preserves minimum degree at least 3 unless some degree-4 vertex is adjacent to both ends. V-minimality therefore forces at least one common high-degree neighbour. Two common high-degree neighbours would form a 4-cycle. Hence there is exactly one.
+
+Primary attack points for C4:
+- S1 is the step that upgrades a 4/7-type double count (cut ≤ 3|V_3|) to 2/3 (cut ≤ 2|V_3|). Does the deletion argument apply to a vertex already in V_3, not only to a vertex in V_{≥4}? If v∈V_3 has no neighbour in V_3, is G-v necessarily a CE? Look for a hidden hypothesis (connectivity of G-v, a degree drop elsewhere, a new 2^k-cycle, a component with δ<3, etc.).
+- S3: can G minus a matched cubic pair fail to be a CE for any reason other than a degree drop? The sketch uses that no new cycle appears because the graph is a subgraph. Is "exactly one common neighbour in V_{≥4}" fully forced? Is any equality-case condition missing or overstated?
+
+## Required output format
+
+1. For each of C1, C2, C3, C4:
+   - verdict: PASS | PASS_WITH_CAVEATS | REJECT
+   - short reason
+   - step_by_step_audit: a list of {step_id, status: SOUND | GAP | FALSE, critique}
+   - blocking_issues: a list of {issue_id, severity: FATAL | MAJOR | MINOR, exact_location, counterexample_or_gap, required_fix}; empty if and only if the verdict is PASS
+   - hidden_hypotheses_found
+2. A section "adversarial_tests_run" listing classical and pathological test graphs you actually considered (K4, K_{3,3}, Petersen, two K4's joined by a bridge, two K4's sharing a vertex, mixed high-degree and degree-3 vertices, a disconnected union, a block-cut tree that is a star of three leaf blocks, a 1-clique-sum of two copies of a 2-connected block with attachment degree 2, etc.). State whether each is a CE or not, and what it does or does not test.
+3. If a candidate is PASS, give approved_statement_wording that is precise, unexaggerated, and still labelled as a candidate (not a theorem).
+4. Explicitly say whether C4 may be encoded as |V_3|≥2n/3, and whether a strict >2/3 constraint is permitted, on the basis of these S-steps alone.

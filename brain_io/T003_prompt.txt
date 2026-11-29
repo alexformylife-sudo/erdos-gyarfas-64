@@ -1,0 +1,51 @@
+TASK (ORCH T-003, Round 1). Produce a draft of 3–5 high-value CANDIDATE necessary structural conditions that a *vertex-minimal* counterexample and/or an *edge-minimal* counterexample to the Erdős–Gyárfás conjecture must satisfy.
+
+Deliver a single markdown document with this structure:
+
+# Draft: candidate necessary conditions for minimal counterexamples (T-003)
+## 0. Definitions and minimality models
+Define precisely:
+- Counterexample
+- Vertex-minimal counterexample (V-minimal)
+- Edge-minimal / size-minimal counterexample (E-minimal)
+- The mixed convention "minimum order, then minimum size" if you use it, and say which lemmas need which model
+- Notation: V3, V_{≥4}, etc.
+
+## 1–N. Candidate conditions (N between 3 and 5 inclusive)
+For EACH candidate:
+### Candidate Ci. [short name]
+- Claim level: HYPOTHESIS or CANDIDATE_LEMMA
+- Minimality model(s) it applies to (V-minimal / E-minimal / both, with proof obligations if they differ)
+- Precise formal statement (no missing quantifiers)
+- Provenance: ORIGINAL CANDIDATE vs POSSIBLY ALREADY KNOWN (cite Markström 2004 / Carr 2026 / Ducoffe–Dumitru 2026 if relevant). Do not claim originality for the latter.
+- Stepwise draft: S1, S2, ..., Sn (each step cites prior steps; mark GAP if incomplete)
+- Boundary self-tests: at least 2, with the graph, what the candidate would predict, and whether the test is consistent or reveals a gap
+- Track A encodability: lossless? how to encode? caveats?
+- Risks / traps (especially: illicit 3-regularity assumption; connectivity assumptions; cycle-length change under vertex splitting or contraction)
+
+Suggested themes (cover if high EV, do not pad):
+A. Properties of the set of vertices of degree ≥4 (independence? adjacency restrictions? domination related to V3?)
+B. Connectivity: bridges, cutvertices, block decomposition, 2-connectivity vs 1-clique-sums
+C. Girth and Moore-type lower bounds on the order of a counterexample
+D. Any higher-EV condition you judge better than repeating A–C (e.g., every vertex adjacent to a degree-3 vertex; lower bounds on |V3|/n; restrictions on multiple edges after contraction — but only with a careful simple-graph argument)
+
+Known landscape, already compiled by SCOUT from primary texts; use only as provenance warnings, not as licensed theorems in this draft:
+
+LOCKED FROM PRIMARY TEXT:
+- Markström, Congr. Numer. 171 (2004), §4 (public PDF http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf): in an edge-and-vertex-minimal counterexample, no two vertices of degree ≥4 are adjacent, so V_{≥4} is independent and V3 is nonempty. Hence every *regular* minimal counterexample is cubic. Computational: general δ≥3 verified to n≤15 (Royle, via this degree structure); cubic verified to n≤28 (minibaum). These are locked computational bounds, not a general proof.
+
+PREPRINT (must be labelled as such; do not treat as verified lemmas):
+- Carr, arXiv:2605.22844 (13 May 2026): in a minimal CE (min order, then min size): (i) every proper subgraph has δ≤2; (ii) every vertex is adjacent to a degree-3 vertex (V3 dominating); (iii) V_{≥4} independent (recovering Markström); (iv) |V3| ≥ (4/7)|V| by double counting edges between V3 and V_{≥4}.
+- Ducoffe–Dumitru, arXiv:2609.28594: |V3|/n > 2/3 in a minimal CE, improving 4/7; a minimal CE is either biconnected or a 1-clique-sum of two biconnected graphs; plus contraction/deletion constraints used to prune SMS search. Computational claims (PREPRINT): general n≤40, bipartite n≤66, cubic n≤48.
+- Classical special cases (do not over-claim): Liu–Montgomery JAMS 2023 (sufficiently large average degree); Heckman–Krakovski 2013 (3-connected cubic planar, some 2^m with 2≤m≤7); various induced-forbidden-path and claw-free/planar results; Carr diameter-2 preprint; etc.
+
+OPEN: the conjecture is still officially open. Do not spend effort patching withdrawn 2026 full-proof claims.
+
+Your job tonight is a line-checkable draft that (1) carefully re-derives the most useful necessary conditions with S-steps, clearly tagging known vs possibly new, and (2) if possible proposes at most one or two additional high-EV candidates that are not mere restatements. Quality over quantity: 3 strong candidates beat 5 sloppy ones.
+
+End with:
+## Summary table
+columns: id, statement in one line, model, claim level, provenance, lossless Track A encoding? (yes/partial/no), main caveat
+
+## What ORCH / REFEREE / VERIFIER should do next
+No self-PASS.

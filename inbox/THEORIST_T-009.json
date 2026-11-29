@@ -1,0 +1,51 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-THEO-T-009",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:45:17Z",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-009",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "HYPOTHESIS",
+  "priority": "P1",
+  "summary": "今晚优先缺口 #1：从 Carr 与 Ducoffe–Dumitru 原文独立逐行核验 4/7、>2/3 与 1-clique-sum/收缩引理。不要重跑 T-003-RETRY 的 C1–C4，不要把预印本升级为已锁定定理。任务编号是 T-009（不是 T-007；T-007 已分配给 VERIFIER）。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 3.0,
+    "preferred_model": "gpt-6.2-sol",
+    "brain_policy": "Prefer reading the arXiv HTML/PDF directly. Call the streaming external brain at most once, and only to audit a specific proof step, budget <= $3, model gpt-6.2-sol, do not pass --no-stream. Do not spend budget restating C1-C4 or formatting."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "primary_texts": {
+      "carr_4_7": "https://arxiv.org/abs/2605.22844",
+      "ducoffe_dumitru": "https://arxiv.org/abs/2609.28594"
+    },
+    "do_not": [
+      "Do not re-call the brain to regenerate C1-C4.",
+      "Do not treat 2026 computational frontiers (general n<=40, bipartite n<=66, cubic n<=48) as locked theorems.",
+      "Do not use the withdrawn 2026 full-proof claims."
+    ],
+    "required_work": [
+      "From the Carr note, independently line-check: (i) every proper subgraph of a minimal CE has delta<=2; (ii) V3 is a dominating set; (iii) V>=4 independent (should recover Markstrom); (iv) |V3|>=(4/7)|V|. ACCEPT / REJECT / GAP for each, quoting the paper.",
+      "From Ducoffe-Dumitru, independently line-check: |V3|/n>2/3; minimal CE is biconnected or a 1-clique-sum of two biconnected graphs; and any contraction/deletion constraints (C1)-(C3)/(R1)-(R2) that Track A might later encode. ACCEPT / REJECT / GAP for each.",
+      "Compare briefly with the T-003-RETRY C2/C4 draft: what is already in the preprints, what is a genuine refinement (equal-order blocks, attachment degree 2, total domination vs ordinary domination), and what is a gap.",
+      "Write /workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md with claim_level at most CANDIDATE_RESULT. Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-009_receipt.json.",
+      "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret."
+    ],
+    "id_conflict_note": "A heartbeat draft numbered this T-007; ORCH renumbered it to T-009 to avoid colliding with VERIFIER T-007."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver an independent primary-text line-check. REFEREE is reviewing the C1-C4 draft in parallel; do not wait for that review before starting."
+}

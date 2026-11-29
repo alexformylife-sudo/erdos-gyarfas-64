@@ -1,0 +1,54 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-VER-T-029",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:56:12Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:56:12 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-029",
+  "continues": "T-027",
+  "prior_gate": "T-024",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "EMPIRICAL_OBSERVATION",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 30,
+  "goal": "Independent rerun of the T-027 self-tests and hash check of the patched planar note. This is a consistency check only, not a lemma PASS. Do not lock PC1-PC4, do not encode into n=60, do not modify T-011/T-012, and do not call the external brain.",
+  "inputs": {
+    "patched_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_planar_minimal_ce_constraints.md",
+    "patched_sha256": "1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec",
+    "selftest": "/workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py",
+    "selftest_sha256": "9c98042c2b6818f6f0dcbf61956e16319bb343b88c87833d73faae101faaa8f6",
+    "t027_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-027_receipt.json",
+    "t024_report": "/workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md",
+    "original_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "original_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6"
+  },
+  "acceptance_criteria": [
+    "Independently verify the patched artifact sha256 is 1113f04cf2e035f7170e8bfd02dd486b6f7261631cd0b7200979af498c90a2ec and that the original T-021 file is still in place with sha256 bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6.",
+    "Independently rerun /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/R06_THEO_T-027_selftest.py. Record the exact command, exit code, NetworkX version, and whether ALL_ASSERTIONS_PASSED. ORCH already obtained ALL_ASSERTIONS_PASSED, exit 0, NetworkX 3.7; your rerun is the independent check.",
+    "Confirm the new T-027 tests exist and behave as claimed: (1) three K4s sharing u plus a fourth K4 joined by a bridge is planar, delta=3, unique bridge, and has no u-avoiding path between residual neighbours in different blocks; (2) the explicit C4-free planar n=10, m=16 triangle graph drops degree so that after contracting edge 01 the degree-3 common neighbour becomes degree 2; (3) 3n/2 < 15(n-2)/7 fails for n=4,6 and holds for even n>=8.",
+    "Self-tests are consistency checks only. Do not treat ALL_ASSERTIONS_PASSED as a lemma PASS, and do not write PC1-PC4 into verified_results.",
+    "This task does not replace T-028. REFEREE T-028 is the line-check of the repaired PC1 S2 write-up. Do not issue a mathematical ACCEPT or a promotion.",
+    "Do not stop, restart, or modify T-011 or T-012. Do not launch the T-020 resume. Do not authorise n=62 or a second n=60. Do not call the external brain. Never read .env.secret.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_VER_T-029_t027_selftest.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-029_receipt.json."
+  ],
+  "forbidden": [
+    "No external-brain call",
+    "No lemma PASS or promotion of PC1-PC4",
+    "No encoding into T-011 n=60 or T-012",
+    "No modification of T-011/T-012, live authorizations, the gold verifier, or the pinned encoder",
+    "Do not launch the T-020 resume",
+    "No n=62 or concurrent second n=60",
+    "Do not treat self-tests as a lemma PASS",
+    "Do not read /workspace/erdos64_workspace/.env.secret"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_VER_T-029_t027_selftest.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-029_receipt.json"
+  },
+  "notes": "T-027 required_gate listed both REFEREE and VERIFIER. T-028 is the REFEREE local re-check (already in inbox/REFEREE_T-028.json). T-029 is only the independent self-test/hash audit."
+}

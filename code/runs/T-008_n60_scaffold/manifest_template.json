@@ -1,0 +1,62 @@
+{
+  "task_id": "T-008_n60_scaffold",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "n60_n62_started": false,
+  "authorization_required": {
+    "path": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+    "required_fields": {
+      "from": "ORCH",
+      "authorization_n60": "ALLOW",
+      "n": 60
+    },
+    "present_at_T008_delivery": false,
+    "note": "Do not create this file from EXPERIMENTER. Only an explicit later ORCH authorization starts a solve."
+  },
+  "graph_class": "cubic_bipartite",
+  "n": 60,
+  "forbid_c4": true,
+  "sb_pin_n0": true,
+  "seed": 0,
+  "wall_timeout_sec": 43200,
+  "wall_timeout_note": "Template only (12 hours). ORCH may overwrite this field at authorization. Expiry is TIMEOUT, never UNSAT.",
+  "per_solve_timeout_sec": null,
+  "gold_sat_time_limit_sec": null,
+  "gold_sat_time_limit_note": "Must stay null on this venv. Cadical195.solve() rejects time_limit=; the encoder CLI default --gold-sat-time-limit 10 would TypeError every gold SAT check. The scaffold runner calls run_cegar(..., gold_sat_time_limit_sec=None) and does not use that CLI default. Encoder/gold were not patched in T-008 because T-007 encoding review is queued.",
+  "python": "/workspace/erdos64_workspace/venv/bin/python",
+  "encoder_path": "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+  "encoder_sha256": "01810e5c6caa59b3b8047eb1b54d2203aa396b565b83d93890409b5cc341fbb3",
+  "wrapper_path": "/workspace/erdos64_workspace/code/gold_accept.py",
+  "wrapper_sha256": "5ce75cdc83340423ad521c493e0d9fda6d06e9b720b93e4692774eca1452ba8c",
+  "gold_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+  "gold_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+  "drat_trim_path": "/workspace/erdos64_workspace/tools/checkers/drat-trim",
+  "drat_trim_sha256": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+  "drat_trim_source_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "exact_command_after_authorization": "nohup /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py --authorize-file /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json > /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stdout.log 2> /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60_stderr.log & echo $! > /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60.pid",
+  "paths_if_launched": {
+    "workdir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "logs_dir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs",
+    "pid_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/logs/n60.pid",
+    "json_out": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_result.json",
+    "cnf_dump": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_final.cnf",
+    "proof_path": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_final.drat",
+    "blocking_clause_checkpoint": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/blocking_clauses.jsonl"
+  },
+  "timeout_recipe": {
+    "cadical_solve_time_limit": "FORBIDDEN: TypeError on this build",
+    "cadical_interrupt": "NotImplementedError; cannot be used",
+    "solve_limited_conf_budget": "Usable as a conflict budget only. conf_budget(N) with N>0 can return None, which MUST be classified TIMEOUT. conf_budget(0) completed as full UNSAT on PHP(8,7) and must not be used as a force-timeout. Wall-clock limits are not the same as conflict budgets.",
+    "wall_clock": "Process-level: nohup the scaffold runner; the runner itself uses subprocess with a kill on wall_timeout_sec. subprocess.TimeoutExpired or a killed child is TIMEOUT, never UNSAT. Only a clean child exit whose JSON says SAT or UNSAT is accepted."
+  },
+  "proof_logging_gap": "T-008 verified Cadical195(with_proof=True).get_proof() plus drat-trim on single-shot n=6 and n=8 forbid-C4 UNSAT. cubic_bipartite_cegar.py does not yet emit a DRAT for a CEGAR run. A later authorized n=60 bound-producing UNSAT still needs that wiring (dump accumulated CNF + with_proof on the final solver) before the result can be more than EMPIRICAL_OBSERVATION.",
+  "constraints_not_added": [
+    "C2 refinements",
+    "C4 equality",
+    "Ducoffe strict >2/3 density"
+  ],
+  "honesty": {
+    "TIMEOUT_is_never_UNSAT": true,
+    "allow_large_n_guard_remains_in_encoder": true,
+    "C1_vacuous_on_cubic": true
+  }
+}

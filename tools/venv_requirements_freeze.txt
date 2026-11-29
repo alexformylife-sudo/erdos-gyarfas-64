@@ -1,0 +1,7 @@
+networkx==3.7
+numpy==2.5.5
+packaging==26.4
+python-sat==1.9.dev25
+setuptools==84.2.1
+six==1.17.0
+wheel==0.48.0

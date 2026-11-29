@@ -1,0 +1,40 @@
+{
+  "id": "ckpt_R5_HB021",
+  "written_utc": "2026-11-28T18:10:07Z",
+  "written_cst": "2026-11-29 02:10:07",
+  "phase": "PHASE_2_EXPLORE",
+  "round": 5,
+  "api_spent_usd": 0.2536,
+  "locked_facts": [
+    "Problem still open; classical general n<=15 / CE>=16 (Markstrom quoting Royle); cubic n<=28 / CE>=30.",
+    "2026 computational frontiers remain PREPRINT_CLAIM, not locked.",
+    "Gold verifier sha256 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef; process-level timeout never UNSAT.",
+    "T-013 PASS on CEGAR export path; n=6 zeros not a submitted bound.",
+    "C1-C4 PASS_WITH_CAVEATS only; not in verified_results.",
+    "T-015: Lemma 2.1 same-side write-up ACCEPT_WITH_CAVEATS, candidately closes T-005B GAP; not locked; do not encode into cubic/bipartite-restricted search.",
+    "T-017: Theorem 2.3 q=3 degree-count ACCEPT_WITH_CAVEATS; THM-2-3-Q3-THIN candidately closed; Theorem 2.3 not locked; do not encode into cubic/bipartite-restricted search.",
+    "T-019: Theorem 2.5 omitted-proof reconstruction ACCEPT_WITH_CAVEATS; DUCOFFE-THM-2-5-OMITTED candidately closed; Theorem 2.5 not locked (reconstruction, not a published proof); do not encode into cubic/bipartite-restricted search.",
+    "Do not hard-wire C4 equality in general-graph encodings or strict >2/3 / DD (C2)/(C3) / Lemma 2.1 / Theorem 2.3 / Theorem 2.5 in the running bipartite n=60 search.",
+    "n=62 denied. Single authorized n=60 job is T-011.",
+    "Do not retry claude-opus-5-5 tonight after T-005 EMPTY_CONTENT."
+  ],
+  "current_best_frontier": {
+    "track_a": "T-011 n=60 running, gold_graph_count=3174 at 2026-11-29 02:10:07 CST, no result file",
+    "track_b": "T-012 inventory running; g420 gold in progress; markstrom n=24 and exoo g78 rejected (C16 / C32+C64)",
+    "track_c": "T-019 ACCEPT_WITH_CAVEATS not promoted; DUCOFFE-THM-2-5-OMITTED candidately closed; no new theory dispatch (after-q=2 remains minor residual)"
+  },
+  "forbidden": [
+    "n=62",
+    "second n=60 job",
+    "treat TIMEOUT as UNSAT",
+    "promote n=6 zeros as a bound",
+    "promote C1-C4, Lemma 2.1, Theorem 2.3, Theorem 2.5, or 2026 preprint claims",
+    "encode Lemma 2.1 / Corollary 2.2 / Theorem 2.3 / Theorem 2.5 / strict >2/3 / C4 equality into the running bipartite n=60 search",
+    "retry claude-opus-5-5 tonight",
+    "print EXT_API_KEY"
+  ],
+  "next_queue": [],
+  "p0_candidate_counterexample": false,
+  "dead_ends": [],
+  "gold_graph_count_snapshot": 3174
+}

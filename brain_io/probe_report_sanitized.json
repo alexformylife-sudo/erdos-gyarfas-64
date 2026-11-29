@@ -1,0 +1,89 @@
+{
+  "notes": [
+    "gpt-6.2-sol: non-400 failure exit=4",
+    "claude-opus-5-5: non-400 failure exit=4",
+    "changed max_completion_tokens -> max_tokens"
+  ],
+  "script_uses_max_tokens": true,
+  "final_by_model": {
+    "gpt-6.2-sol": {
+      "status": null,
+      "exit_code": 4,
+      "output_content": "",
+      "answers_16": false,
+      "reasoning_effort": "none",
+      "elapsed_wall_sec": 0.13,
+      "status_json": null,
+      "stderr": "HTTP_ERROR 403: error code: 1010",
+      "stdout": ""
+    },
+    "claude-opus-5-5": {
+      "status": null,
+      "exit_code": 4,
+      "output_content": "",
+      "answers_16": false,
+      "reasoning_effort": "none",
+      "elapsed_wall_sec": 0.12,
+      "status_json": null,
+      "stderr": "HTTP_ERROR 403: error code: 1010",
+      "stdout": ""
+    }
+  },
+  "ledger_records": [],
+  "all_attempts": [
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.11,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.13,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.11,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "none",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.13,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.11,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "none",
+      "exit_code": 4,
+      "elapsed_wall_sec": 0.12,
+      "status": null,
+      "output_content": "",
+      "stderr": "HTTP_ERROR 403: error code: 1010"
+    }
+  ]
+}

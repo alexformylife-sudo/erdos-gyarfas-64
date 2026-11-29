@@ -1,0 +1,54 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-024",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:30:32Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:30:32 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-024",
+  "continues": "T-021",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 3.0,
+  "timeout_min": 60,
+  "goal": "Independent adversarial review of T-021 candidate planar minimal-CE conditions PC1–PC4. Do not lock, do not encode into the running n=60 job, do not start n=62, and do not modify T-011/T-012.",
+  "inputs": {
+    "target_artifact": "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "target_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6",
+    "theorist_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-021_receipt.json",
+    "selftest": "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_selftest.py",
+    "literature_registry": "/workspace/erdos64_workspace/literature_registry.json",
+    "lit_lock": "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json"
+  },
+  "acceptance_criteria": [
+    "Keep claim_level at CANDIDATE_RESULT. THEORIST did not self-PASS. Do not write PC1–PC4, Heckman–Krakovski, Dowden, C1–C4, Lemma 2.1, Corollary 2.2, Theorem 2.3, or Theorem 2.5 into verified_results, and do not lock them as theorems.",
+    "Line-check PC1, especially the facial-walk argument at a bridge, and whether girth 3 or 5 (hence non-bipartite) follows for every planar CE with δ≥3.",
+    "Line-check PC2 model separation: C1/C2 may transfer to Model P only if the reductions preserve planarity; they must not be transferred to Model CP, because those reductions leave the cubic class.",
+    "Line-check PC3.P: Heckman–Krakovski may be used only as LOCKED_FROM_PRIMARY_METADATA (not re-proved here). Do not drop the 3-connectivity hypothesis. Do not use aixiv.261126.000002.",
+    "Line-check PC3.CP: this is a HYPOTHESIS / candidate transfer of Theorem 2.5 Model C (itself still ACCEPT_WITH_CAVEATS). Do not apply Corollary 2.2 to Model CP. Unique-bridge alternative must not be applied to Model P.",
+    "Line-check PC4: Dowden JGT 2016 / arXiv:1512.04385 Theorem 2 is a citation, not a new theorem; confirm the application to planar CEs and that the bound is vacuous for cubic instances. The bound is not already in literature_registry.json; verify against the primary source, and do not treat it as a T-001 locked fact.",
+    "Self-tests on non-CEs (ORCH independently re-ran proofs/R06_THEO_T-021_selftest.py: ALL_ASSERTIONS_PASSED, NetworkX, exit 0) are consistency checks only, not a lemma PASS.",
+    "Do not encode any of PC1–PC4 into the running cubic-bipartite n=60 job or T-012. Do not stop, restart, or modify T-011/T-012. Do not authorise n=62 or a second n=60.",
+    "Brain policy: prefer a local review. If and only if a step cannot be checked against the written sources, at most one streaming gpt-6.2-sol call, --reasoning-effort high, default stream, no --no-stream, budget hint $3, no claude-opus-5-5, no --emergency. On EMPTY_CONTENT or HTTP 524, deliver REVIEW_INCOMPLETE with evidence and stop; no second attempt, no model switch. The standing no-opus-retry rule remains in force.",
+    "Write the report to /workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-024_receipt.json."
+  ],
+  "forbidden": [
+    "Do not promote or lock PC1–PC4",
+    "Do not encode into T-011 n=60 or any live search",
+    "Do not call claude-opus-5-5",
+    "Do not use --emergency",
+    "Do not modify T-011/T-012, live authorizations, the gold verifier, or the pinned encoder",
+    "Do not start n=62 or a concurrent second n=60",
+    "Do not treat self-tests as a lemma PASS",
+    "Do not use aixiv.261126.000002 to drop 3-connectivity"
+  ],
+  "deliverables": {
+    "report": "/workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-024_receipt.json"
+  },
+  "notes": "ORCH check: literature_registry.json has Heckman–Krakovski 2013 as LOCKED_FROM_PRIMARY_METADATA and aixiv.261126.000002 as UNVERIFIED_AI_CLAIM, but has no Dowden / arXiv:1512.04385 entry. Treat PC4 as a citation to be checked against the primary paper, not as a pre-locked fact."
+}

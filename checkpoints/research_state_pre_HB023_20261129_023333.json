@@ -1,0 +1,867 @@
+{
+  "project": "Erdos-Gyarfas-Conjecture-64",
+  "schema_version": "2.0-RouteA-HybridBrain",
+  "current_phase": "PHASE_2_EXPLORE",
+  "round": 5,
+  "platform_mode": "ROUTE_A_GROK_BOTS_PLUS_EXT_API",
+  "updated_utc": "2026-11-28T18:19:18Z",
+  "updated_cst": "2026-11-29 02:19:18",
+  "time_budget": {
+    "start_utc": "2026-11-28T15:15:00Z",
+    "target_end_utc": "2026-11-28T23:15:00Z",
+    "winddown_trigger_utc": "2026-11-28T22:05:00Z",
+    "start_cst": "2026-11-28 23:15",
+    "target_end_cst": "2026-11-29 07:15",
+    "winddown_trigger_cst": "2026-11-29 06:05",
+    "elapsed_rounds": 5,
+    "local_tz": "Asia/Shanghai",
+    "window_note": "Official window 23:15–07:15 CST; Phase 4 winddown at 06:05 CST or $85 spend, whichever first"
+  },
+  "dual_budget": {
+    "ext_api_total_usd": 100.0,
+    "ext_api_soft_cap_usd": 95.0,
+    "ext_api_emergency_reserve_usd": 5.0,
+    "ext_api_spent_usd": 0.2536,
+    "ext_api_remaining_soft_usd": 94.7464,
+    "ext_api_phase_targets_usd": {
+      "PHASE_1_LIT_LOCK": 8.0,
+      "PHASE_2_EXPLORE": 32.0,
+      "PHASE_3_DEEPEN": 45.0,
+      "PHASE_4_WINDDOWN": 10.0,
+      "P0_EMERGENCY": 5.0
+    },
+    "phase_1_committed_this_round_usd": 0.0,
+    "primary_reasoner": "gpt-6.2-sol",
+    "independent_reviewer": "claude-opus-5-5",
+    "grok_bot_quota_status": "HEALTHY"
+  },
+  "infrastructure": {
+    "workspace": "/workspace/erdos64_workspace/",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "python_version": "3.13.5",
+    "cpu_cores": 8,
+    "ram_gib": 15,
+    "external_brain_tool": "/workspace/erdos64_workspace/tools/call_external_brain.py",
+    "background_runs_dir": "/workspace/erdos64_workspace/code/runs/",
+    "foreground_wait_limit_sec": 780,
+    "background_threshold_sec": 600,
+    "network": true,
+    "specialist_bots_present": true,
+    "external_brain_tool_present": true,
+    "ext_api_key_present": true,
+    "blockers": []
+  },
+  "operating_rules": {
+    "forbidden_dir_names": [
+      "dist",
+      "build",
+      "out",
+      "coverage",
+      "target"
+    ],
+    "secret_path_never_read": "/workspace/erdos64_workspace/.env.secret",
+    "dispatch_requires_inbox_plus_SendToAgent": true,
+    "heartbeat_token": "HEARTBEAT_CYCLE",
+    "final_report_path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md"
+  },
+  "known_frontier": {
+    "status_verified": true,
+    "is_open": true,
+    "last_checked_url": "https://www.erdosproblems.com/64",
+    "last_checked_utc": "2026-11-28T15:21:47Z",
+    "lock_caveats": [
+      "status_verified=true means the official page was fetched and classical primary texts were read; 2026 computational improvements remain PREPRINT_CLAIM and are stored but not treated as locked peer-reviewed bounds.",
+      "General classical lock is n≤15 / CE≥16 from Markström quoting Royle, not the secondary ≥17 figure.",
+      "Bipartite 2011 bound 30 vs 32 is unresolved."
+    ],
+    "computational_bounds": [
+      {
+        "graph_class": "general_delta_ge_3",
+        "max_verified_n": 15,
+        "ce_lower_bound": 16,
+        "status": "LOCKED_FROM_PRIMARY_TEXT",
+        "source": "Markström 2004 quoting Royle"
+      },
+      {
+        "graph_class": "cubic",
+        "max_verified_n": 28,
+        "ce_lower_bound": 30,
+        "status": "LOCKED_FROM_PRIMARY_TEXT",
+        "source": "Markström 2004"
+      },
+      {
+        "graph_class": "general_delta_ge_3",
+        "max_verified_n": 31,
+        "ce_lower_bound": 32,
+        "status": "PREPRINT_CLAIM",
+        "source": "Balaji Zenodo 10.5281/zenodo.21190438 v2"
+      },
+      {
+        "graph_class": "general_delta_ge_3",
+        "max_verified_n": 40,
+        "ce_lower_bound": 41,
+        "status": "PREPRINT_CLAIM",
+        "source": "Ducoffe–Dumitru arXiv:2609.28594"
+      },
+      {
+        "graph_class": "bipartite_delta_ge_3",
+        "max_verified_n": 66,
+        "ce_lower_bound": 67,
+        "status": "PREPRINT_CLAIM",
+        "source": "Ducoffe–Dumitru arXiv:2609.28594"
+      },
+      {
+        "graph_class": "cubic",
+        "max_verified_n": 48,
+        "ce_lower_bound": 50,
+        "status": "PREPRINT_CLAIM",
+        "source": "Ducoffe–Dumitru arXiv:2609.28594"
+      },
+      {
+        "graph_class": "cubic_bipartite",
+        "max_verified_n": 58,
+        "ce_lower_bound": 60,
+        "status": "PREPRINT_CLAIM",
+        "source": "Tranquilli arXiv:2608.02675"
+      },
+      {
+        "graph_class": "cubic_bipartite",
+        "max_verified_n": 62,
+        "ce_lower_bound": 64,
+        "status": "FORUM_CLAIM",
+        "source": "sallerk forum 2026-08-31"
+      }
+    ],
+    "proven_special_cases_refs": [
+      "Liu–Montgomery JAMS 2023 (large average degree)",
+      "Heckman–Krakovski E-JC 2013 (3-connected cubic planar, 2^m with 2≤m≤7)",
+      "Shauger 1998 (K1,m-free with degree constraints)",
+      "Daniel–Shauger 2001 (planar claw-free)",
+      "Gao–Shan 2022 (P8-free)",
+      "Hu–Shen 2024 (P10-free)",
+      "Hegde et al. arXiv:2410.22842 (P13-free, preprint)",
+      "Carr arXiv:2508.19302 (diameter 2, preprint; author says BICA 109 (Feb 2027) to appear)",
+      "Burkhart arXiv:2611.05060 (odd-order and finite nilpotent Cayley, preprint)",
+      "Culus arXiv:2610.26403 (projective cubic, large edge-width, preprint)"
+    ],
+    "literature_lock_msg_id": "R01-SCOUT-001",
+    "registry_path": "literature_registry.json",
+    "report_path": "reports/R01-SCOUT-001_lit_lock.json"
+  },
+  "active_tracks": [
+    {
+      "track_id": "TRACK_A_CEGAR",
+      "goal": "外脑设计 SAT/CEGAR + 无损剪枝编码，云电脑执行并冲击精确顶点/围长下界",
+      "priority": "P1",
+      "status": "N60_RUNNING_T011",
+      "stagnation_rounds": 0,
+      "api_budget_share_pct": 35,
+      "current_best_metric": "T-011 n=60 still running; gold_graph_count=3478 at 2026-11-29 02:19:18 CST; n60_result_present=False.",
+      "note": "T-011 cubic-bipartite n=60 CEGAR still running (pids 753859/753862, started 23:58:21 CST, expiry 05:28:21 CST, alive=True). At 2026-11-29 02:19:18 CST: gold_graph_count=3478 (was 3174 at HB-021 2026-11-29 02:10:07 CST), n60_result_present=False. TIMEOUT/kill/unverified DRAT is never certified UNSAT. n=62 remains denied. Do not add Lemma 2.1, Corollary 2.2, Theorem 2.3, Theorem 2.5, strict >2/3, C4 equality, or DD (C2)/(C3) into this bipartite-restricted job."
+    },
+    {
+      "track_id": "TRACK_B_HEURISTIC",
+      "goal": "中大规模局部/演化搜索寻找反例与高价值近反例，回传结构瓶颈",
+      "priority": "P0",
+      "status": "T012_RUNNING_GOLD_G420",
+      "stagnation_rounds": 0,
+      "api_budget_share_pct": 20,
+      "current_best_metric": "Mid-flight gold: Markstrom n=24 has C16; Exoo g78_correct has C32 and C64. Neither is a counterexample. g420 still in progress at HB-022; result_present=False.",
+      "note": "T-012 still running, no receipt. Observed only: markstrom_n24_planar_hog51419 and exoo_g78_correct both gold-REJECTED_HAS_POWER_OF_TWO_CYCLE (C16 and C32/C64 respectively, both algorithms). Exoo g420 gold still running at 2026-11-29 02:19:18 CST (pids 769199/769202, started 00:17:04 CST, alive=True). garcia_g450_fixed not started. Near-misses with a longer 2^k cycle are not counterexamples. n=62 still denied. Do not launch a second n=60 job. Do not start a parallel VERIFIER gold replay until the T-012 receipt arrives."
+    },
+    {
+      "track_id": "TRACK_C_THEORY",
+      "goal": "外脑深度推导最小反例结构引理及特殊图族证明，为 Track A 提供无损剪枝",
+      "priority": "P1",
+      "status": "T019_INGESTED_THM25_CANDIDATE",
+      "stagnation_rounds": 0,
+      "api_budget_share_pct": 45,
+      "current_best_metric": "T-019 ACCEPT_WITH_CAVEATS on T-018 Theorem 2.5 reconstruction; DUCOFFE-THM-2-5-OMITTED candidately closed; Theorem 2.5 not locked. No new theory dispatch at HB-022.",
+      "note": "HB-017 ingested T-019: Theorem 2.5 omitted-proof reconstruction ACCEPT_WITH_CAVEATS, not promoted, must not be encoded into cubic/bipartite-restricted search, including the running n=60 job. The after-q=2 'at least two neighbours' compression remains a minor residual of Theorem 2.3 and is not a separate dispatch. MINOR typo S10C->S8C recorded, no typo-fix dispatch. HB-022: no new receipt, Track C still has no open write-up task. Leave T-011 and T-012 running."
+    }
+  ],
+  "active_hypotheses": [],
+  "pending_gates": [
+    {
+      "task_id": "T-003-RETRY",
+      "artifact": "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "THEORIST",
+      "gate": [
+        "REFEREE",
+        "VERIFIER"
+      ],
+      "status": "REFEREE_T005B_PASS_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "T-005B formalized C1-C4 as PASS_WITH_CAVEATS; remain CANDIDATE_RESULT; do_not_promote_to_verified_results=true. Do not hard-wire C2 refinements as new, C4 equality in general-graph encodings, or Ducoffe strict >2/3 in bipartite search. C1/C3 pruning and weak C4 |V3|>=2n/3 may be prepared later for general-graph encodings. Running cubic n=60 already makes C1 and weak C4 vacuous; do not restart it.",
+      "retire_c4_equality_from_general_graph_encodings": true,
+      "do_not_encode_strict_two_thirds_in_bipartite_search": true
+    },
+    {
+      "task_id": "T-009",
+      "artifact": "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "THEORIST",
+      "gate": [
+        "REFEREE"
+      ],
+      "status": "REFEREE_T005B_REVIEWED_NOT_LOCKED",
+      "note": "T-005B: Carr 4/7 GAP (slack; Cor. 0.1(1) already 2/3). DD Prop 3.4 ACCEPT preprint. Thm 2.3 ACCEPT preprint, not locked: T-015 candidately closed the Lemma 2.1 write-up GAP; T-017 candidately closed THM-2-3-Q3-THIN. After-q=2 'at least two neighbours' still slightly compressed. Lemma 2.1 / Cor 2.2 remain ACCEPT_WITH_CAVEATS, not locked; contraction-scope remains — do not encode into cubic/bipartite search. T-009 ACCEPT of Lemma 2.1 not adopted as a lock. Thm 3.7 ACCEPT preprint for general minimal CEs only — do not encode in bipartite search. Thm 2.5 ACCEPT_WITH_CAVEATS as a candidate reconstruction only (T-019; omitted proof candidately closed, not locked). Computational n<=40/66/48 remain PREPRINT_CLAIM."
+    },
+    {
+      "task_id": "T-010",
+      "artifact": "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md",
+      "claim_level": "EMPIRICAL_OBSERVATION",
+      "from": "EXPERIMENTER",
+      "gate": [
+        "VERIFIER"
+      ],
+      "status": "VERIFIER_T013_PASS_EMPIRICAL_NOT_A_BOUND",
+      "note": "T-013 independently re-ran the T-010 export and replayed drat-trim -I -t 30 four times, all VERIFIED. Export path consistent (accumulated clauses, no time_limit on proof re-solve, SAT downgrades, timeout/kill never rewritten as UNSAT). n=6 zeros are EMPIRICAL_OBSERVATION only, not a submitted bound. Receipt: inbox/ORCH_T-013_receipt.json; report: reports/R03_VERIFIER_T-013_cegar_proof_export.md."
+    },
+    {
+      "task_id": "T-014",
+      "artifact": "/workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "THEORIST",
+      "gate": [
+        "REFEREE"
+      ],
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "Write-up GAP candidately closed. Not locked. Do not encode into restricted searches. Residual: contraction scope; T-017 candidately closed the q=3 thin sentence; T-019 candidately closed Theorem 2.5 (still not locked)."
+    },
+    {
+      "task_id": "T-016",
+      "artifact": "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "THEORIST",
+      "gate": [
+        "REFEREE"
+      ],
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "T-017 ACCEPT_WITH_CAVEATS. THM-2-3-Q3-THIN candidately closed. Not locked. Do not encode into restricted searches. Residual: contraction scope; after-q=2 compression (MINOR). T-019 candidately closed Theorem 2.5 (still not locked)."
+    },
+    {
+      "task_id": "T-017",
+      "artifact": "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "REFEREE",
+      "gate": [
+        "ORCH_INTAKE"
+      ],
+      "status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "Local line-check of T-016 S1 and S3-S4. No brain. No promotion. THM-2-3-Q3-THIN candidately closed. Do not encode Theorem 2.3 / Lemma 2.1 / Corollary 2.2 into the running n=60 job."
+    },
+    {
+      "task_id": "T-018",
+      "artifact": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "THEORIST",
+      "gate": [
+        "REFEREE"
+      ],
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "T-019 ACCEPT_WITH_CAVEATS. DUCOFFE-THM-2-5-OMITTED candidately closed. Not locked (reconstruction of an omitted proof). Do not encode into n=60 or any currently running search. MINOR typo S10C→S8C does not reopen the residual. After-q=2 compression in Theorem 2.3 left as after T-017."
+    },
+    {
+      "task_id": "T-019",
+      "artifact": "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "from": "REFEREE",
+      "gate": [
+        "ORCH_INTAKE"
+      ],
+      "status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "note": "Local line-check of T-018 Section 4 (Models C/F, refusal of Corollary 2.2, S8C). No brain. No promotion. DUCOFFE-THM-2-5-OMITTED candidately closed. Reconstruction remains CANDIDATE_RESULT, not locked. Do not encode Theorem 2.5 / Lemma 2.1 / Corollary 2.2 / Theorem 2.3 into the running n=60 job."
+    }
+  ],
+  "verified_results": {
+    "counterexamples": [],
+    "theorems_and_lemmas": [],
+    "computational_bounds": [],
+    "algorithms_and_tools": [
+      {
+        "name": "independent_eg_verifier.py",
+        "path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "status": "VERIFIER_T007_TIMEOUT_PATCH_AND_SELF_TEST",
+        "code_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+        "note": "T-007 process-level --sat-time-limit patch: overrun is TIMEOUT, never ERROR or UNSAT. Required 7 self-test outcomes unchanged. T-004 smoke independently reproduced. Not a mathematical theorem. Subsequent candidate counterexamples must be run through this script.",
+        "previous_code_sha256": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+        "verifier_task": "T-007",
+        "verifier_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json"
+      }
+    ],
+    "empirical_observations": [
+      {
+        "task_id": "T-006",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "promoted_to_lemma": false,
+        "path": "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+        "summary": "C1–C4 spot checks only. S1 is not true of all δ≥3 graphs (K_{3,4}: vertex deletion keeps δ≥3; 2/3 bound fails when S1 fails). No CE-type S1 counter-model in a short n≤12 search; this is not a proof."
+      },
+      {
+        "task_id": "T-008",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "promoted_to_bound": false,
+        "path": "/workspace/erdos64_workspace/inbox/ORCH_T-008_receipt.json",
+        "summary": "Single-shot cubic-bipartite forbid-C4 UNSAT at n=6 and n=8 produced ASCII DRAT that drat-trim reported VERIFIED. Not a submitted bound. n=60 not authorized."
+      },
+      {
+        "task_id": "T-007",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "promoted_to_lemma": false,
+        "promoted_to_bound": false,
+        "path": "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-007_t004_smoke_encoding_timeout.md",
+        "summary": "Independent T-004 smoke repro all_ok. No false-UNSAT hole found in cubic-bipartite encoding or gold_accept.py. --sat-time-limit patched to process-level TIMEOUT. n=6/8/10/12 C4-free UNSAT still not a submitted bound."
+      },
+      {
+        "task_id": "T-010",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "promoted_to_bound": false,
+        "path": "/workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json",
+        "summary": "CEGAR accumulated CNF+DRAT export on n=6 allow-C4 (1 blocking clause) and n=6 forbid-C4. ORCH independently replayed both drat-trim checks: VERIFIED. Not a submitted bound. Independent VERIFIER replay is T-013.",
+        "independent_verifier_task": "T-013",
+        "independent_verifier_verdict": "PASS_EXPORT_PATH_NOT_A_BOUND"
+      },
+      {
+        "id": "T-013",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "submitted_bound": false,
+        "summary": "Independent replay of T-010 CEGAR accumulated CNF+DRAT export: four drat-trim checks VERIFIED on n=6 allow-C4 and forbid-C4. Not a submitted lower bound."
+      },
+      {
+        "task_id": "T-013",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "promoted_to_lemma": false,
+        "promoted_to_bound": false,
+        "path": "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-013_receipt.json",
+        "verdict": "PASS",
+        "summary": "Independent rerun and drat-trim replay of the T-010 CEGAR accumulated CNF+DRAT export path: four VERIFIED checks, formula audit consistent, timeout never rewritten as UNSAT. n=6 zeros are not a submitted bound."
+      }
+    ]
+  },
+  "dead_end_index": [],
+  "task_queue": [
+    {
+      "task_id": "T-001",
+      "formal_id": "R01-SCOUT-T-001",
+      "target": "SCOUT",
+      "track": "LIT_LOCK",
+      "priority": "P0",
+      "status": "INGESTED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 3.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "brain_policy": "Prefer native web search; call external brain only for deep theorem comparison, and only within $3.",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/SCOUT_T-001.json",
+      "goal": "联网核查并锁定 Erdős–Gyárfás 猜想（erdosproblems.com/64）已知研究边界，写入 literature_registry.json，完成冷启动锁定，并提炼 3 个今晚最有机会取得 P1/P2 实质突破的真实空白切入点",
+      "acceptance": "文献登记含真实 URL/arXiv/DOI；区分一般 δ≥3、立方图、无三角形、高围长、二分图、平面图给出已核计算验证范围与已证特殊情形；声明 status_verified=true 或列出无法核实的条目；给出 3 个可执行空白切入点",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/R01-SCOUT-001_from_SCOUT.json",
+      "alias_task_id": "R01-SCOUT-001",
+      "note": "Literature lock ingested for operational use. Classical bounds locked (general n≤15 / CE≥16; cubic n≤28 / CE≥30). 2026 computational frontiers remain PREPRINT_CLAIM. Formal track search waits on T-002 gold verifier."
+    },
+    {
+      "task_id": "T-002",
+      "formal_id": "R01-VERIFIER-T-002",
+      "target": "VERIFIER",
+      "track": "INFRA_GOLD_VERIFIER",
+      "priority": "P0",
+      "status": "SELF_TEST_REPRODUCED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 2.0,
+      "brain_model_hint": "claude-opus-5-5",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/VERIFIER_T-002.json",
+      "goal": "从零独立编写黄金基准验证器 independent_eg_verifier.py，完整实现反例 7 项硬验收（双算法：独立位运算剪枝 DFS + 独立 python-sat），并用 venv Python 实测跑通内置阳/阴性自测",
+      "acceptance": "Petersen 图必须抓出 C8；C5/C6 必须因 δ<3 拦截；含自环/重边图必须拦截；交付真实终端实测日志；代码路径 /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+      "note": "Receipt PASS claims confirmed by ORCH independent --self-test (exit 0). Code sha256 matches. Delivery log was overwritten by the re-run; retest log at verifiers/orch_retest_self_test_log.txt."
+    },
+    {
+      "task_id": "T-003",
+      "formal_id": "R01-THEORIST-T-003",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "SUPERSEDED_BY_T-003-RETRY",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 3.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-003.json",
+      "goal": "严禁不经证明假设图为 3-正则；系统推导顶点数极小与边数极小反例的 3–5 条高价值候选结构必要条件，每条附 S1..Sn 逐步草稿、边界自检及 Track A 可编码性分析；产出暂标待 T-001 文献比对",
+      "acceptance": "3–5 条候选必要条件，claim_level 不得高于 HYPOTHESIS/CANDIDATE_RESULT；不得把草稿写成定理；明确待 T-001 锁定后过滤已知结论，再移交 REFEREE 与 VERIFIER",
+      "brain_output": "/workspace/erdos64_workspace/brain_io/T003_formal_out.md",
+      "probe_note": "T-003-PROBE at 2026-11-28T15:26:10Z succeeded (model answered 16 to 2^4). Formal gpt-6.2-sol high call is running; do not interrupt.",
+      "note": "Formal high-effort non-streaming call cut by Cloudflare 524 ~125s. Probe had succeeded. Reauthorized as T-003-RETRY after streaming patch."
+    },
+    {
+      "task_id": "T-003-RETRY",
+      "formal_id": "R01-THEO-T-003-RETRY",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "REFEREE_T005B_PASS_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 2.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-003-RETRY.json",
+      "goal": "Streamed compact formal derivation of 3–5 candidate minimal-CE conditions, filtered against literature_registry; one medium fallback if 524 recurs",
+      "note": "Streamed high-effort call OK ($0.24367, 132.05s, no 524). Four candidates; C1/C3 known; C2/C4 preprint overlap. Awaiting REFEREE T-005. Not a verified lemma.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json"
+    },
+    {
+      "task_id": "T-004",
+      "formal_id": "R01-EXP-T-004",
+      "target": "EXPERIMENTER",
+      "track": "TRACK_A_CEGAR",
+      "priority": "P1",
+      "status": "VERIFIER_T007_REPRODUCED_NOT_A_BOUND",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 1.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-004.json",
+      "goal": "Wire gold verifier, short certified smoke, plan cubic-bipartite n=60/62 without launching a long search",
+      "note": "gold_accept.py wired; smoke all_ok per EXPERIMENTER after fixing Cadical incr=True. n=60/62 not started. Gold --sat-time-limit TypeError left to VERIFIER. Not promoted.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json"
+    },
+    {
+      "task_id": "T-005",
+      "formal_id": "R01-REF-T-005",
+      "target": "REFEREE",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "PASS_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 5.0,
+      "brain_model_hint": "claude-opus-5-5",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/REFEREE_T-005.json",
+      "goal": "C1–C4 adversarial line-check plus Carr/Ducoffe primary-text check; do not restart if already underway",
+      "note": "Completed with T-005B addendum. CANDIDATE_RESULT only."
+    },
+    {
+      "task_id": "T-006",
+      "formal_id": "R01-VER-T-006",
+      "target": "VERIFIER",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "SPOTCHECK_COMPLETE_NOT_PROMOTED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/VERIFIER_T-006.json",
+      "goal": "Small-graph spot checks of C1–C4 reductions; no lemma PASS. Heartbeat overwrite of this envelope was reverted.",
+      "note": "EMPIRICAL_OBSERVATION only. Controls are not CEs. C1/C2/C3 reductions consistent on tested non-CE graphs. C4 2/3 can fail when S1 fails (e.g. K_{3,4}). Non-CE S1-pattern graphs exist; short n≤12 search found no CE-type S1 counter-model. No lemma PASS/REJECT."
+    },
+    {
+      "task_id": "T-007",
+      "formal_id": "R01-VER-T-007",
+      "target": "VERIFIER",
+      "track": "TRACK_A_CEGAR",
+      "priority": "P1",
+      "status": "PASS_EMPIRICAL_OBSERVATION",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/VERIFIER_T-007.json",
+      "goal": "After T-006: independently re-run T-004 smoke, review encoding, patch --sat-time-limit to TIMEOUT not ERROR",
+      "note": "Independent T-004 smoke repro passed; no false-UNSAT encoding defect found; timeout patch applied; gold sha256 3a0da8d3…. Not a lemma PASS. n=60 was not started by T-007.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json"
+    },
+    {
+      "task_id": "T-008",
+      "formal_id": "R01-EXP-T-008",
+      "target": "EXPERIMENTER",
+      "track": "TRACK_A_CEGAR",
+      "priority": "P1",
+      "status": "PREFLIGHT_COMPLETE_NOT_AUTHORIZED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-008.json",
+      "goal": "DRAT/timeout preflight on tiny UNSAT plus n=60 nohup scaffold; do not start n=60/62",
+      "note": "Preflight complete. Authorization for a single n=60 job was later written by HB-009-EVENT as T-011; n=62 remains denied."
+    },
+    {
+      "task_id": "T-009",
+      "formal_id": "R02-THEO-T-009",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "REFEREE_T005B_REVIEWED_NOT_LOCKED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 3.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-009.json",
+      "goal": "Independent Carr 4/7 and Ducoffe >2/3 plus 1-clique-sum line-check from primary texts; do not rerun C1–C4",
+      "note": "T-005B: Carr 4/7 remains GAP (stricter than T-009 ACCEPT-not-sharp). Lemma 2.1 GAP not adopted as ACCEPT. Thm 3.7 ACCEPT general minimal CEs only, not for bipartite-restricted search. Thm 2.3 core ACCEPT as preprint, extra refinements written but inherit L2.1 GAP; not automatic for cubic/bipartite-restricted minimality."
+    },
+    {
+      "task_id": "T-010",
+      "formal_id": "R02-EXP-T-010",
+      "target": "EXPERIMENTER",
+      "track": "TRACK_A_CEGAR",
+      "priority": "P1",
+      "status": "VERIFIER_T013_PASS_EMPIRICAL_NOT_A_BOUND",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-010.json",
+      "goal": "Wire CEGAR accumulated DRAT export and verify on small instances; do not start n=60/62",
+      "note": "CEGAR accumulated CNF+DRAT export works. ORCH independently re-ran both n=6 drat-trim checks: VERIFIED. n=6 is not a submitted bound. n=60 was not started by T-010.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-010_receipt.json"
+    },
+    {
+      "task_id": "T-005B",
+      "formal_id": "R02-REF-T-005B",
+      "target": "REFEREE",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "PASS_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/REFEREE_T-005B.json",
+      "goal": "Complete the C1–C4 and Carr/Ducoffe line-check from primary PDFs with no brain call",
+      "note": "Local PDF line-check complete. C1-C4 PASS_WITH_CAVEATS, not promoted. No further brain call requested. Retire C4 equality from general-graph encodings; do not impose strict >2/3 on bipartite-restricted search.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-005B_receipt.json"
+    },
+    {
+      "task_id": "T-011",
+      "formal_id": "R02-EXP-T-011",
+      "target": "EXPERIMENTER",
+      "track": "TRACK_A_SAT",
+      "priority": "P2",
+      "status": "RUNNING",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "authorization_n60": "ALLOW",
+      "authorization_n62": "DENY",
+      "wall_timeout_sec": 19800,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-011.json",
+      "auth_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+      "goal": "Launch authorized cubic-bipartite n=60 CEGAR search only",
+      "note": "PIDs 753859/753862 still alive at HB-022 (2026-11-29 02:19:18 CST), gold_graph_count=3478 (mid-run CEGAR SAT models, not a terminal result), n60_result_present=False. Do not certify TIMEOUT/kill/unverified DRAT as UNSAT. n=62 denied.",
+      "runner_pid": 753859,
+      "child_pid": 753862,
+      "started_cst": "2026-11-28 23:58:21",
+      "expected_expiry_cst": "2026-11-29 05:28:21",
+      "gold_graph_count": 3174
+    },
+    {
+      "task_id": "T-012",
+      "formal_id": "R03-EXP-T-012",
+      "target": "EXPERIMENTER",
+      "track": "TRACK_B_HEURISTIC",
+      "priority": "P1",
+      "status": "RUNNING",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-012.json",
+      "goal": "After launching authorized T-011 n=60 in the background, inventory and gold-verify Markstrom n=24 / Exoo 78 and 420 / reconstructable Garcia near-misses; do not start n=62 or a second n=60 job",
+      "note": "Inventory still in progress, no receipt at HB-022 (2026-11-29 02:19:18 CST). Mid-flight gold: markstrom n=24 and exoo g78_correct REJECTED_HAS_POWER_OF_TWO_CYCLE. exoo g420 gold still running (pids 769199/769202, alive=True, result_present=False). garcia_g450_fixed not started."
+    },
+    {
+      "task_id": "T-013",
+      "formal_id": "R03-VER-T-013",
+      "target": "VERIFIER",
+      "track": "TRACK_A_CEGAR",
+      "priority": "P1",
+      "status": "PASS_EMPIRICAL_OBSERVATION",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/VERIFIER_T-013.json",
+      "goal": "Independently replay T-010 CEGAR accumulated DRAT export; do not start n=62 or a second n=60 job",
+      "note": "VERIFIER PASS on export path and independent replay only. Not a submitted bound. Did not touch gold verifier or the running T-011 n=60 job. No external brain.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-013_receipt.json"
+    },
+    {
+      "task_id": "T-014",
+      "formal_id": "R03-THEO-T-014",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_LOCKED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 2.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-014.json",
+      "goal": "Write the omitted same-side-neighbour case of Ducoffe-Dumitru Lemma 2.1 as a candidate write-up only; do not lock; do not impose on a bipartite-restricted search",
+      "acceptance": "Candidate write-up at proofs/R03_THEO_T-014_dd_lemma21_sameside.md and receipt inbox/ORCH_T-014_receipt.json; claim_level at most CANDIDATE_RESULT; no self-PASS; no encoding into the running n=60 job",
+      "note": "T-015 ACCEPT_WITH_CAVEATS. Candidate only. Scope caveat remains. T-017 candidately closed the q=3 thin sentence; T-019 candidately closed the omitted Theorem 2.5 proof. After-q=2 'at least two neighbours' still slightly compressed (MINOR)."
+    },
+    {
+      "task_id": "T-015",
+      "formal_id": "R03-REF-T-015",
+      "target": "REFEREE",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/REFEREE_T-015.json",
+      "goal": "Line-check T-014 S6–S7 against the same DD primary texts; do not lock",
+      "note": "S1–S8 SOUND; T-005B Lemma 2.1 write-up GAP candidately closed. Still CANDIDATE_RESULT, not in verified_results. Do not encode into cubic/bipartite-restricted search. Thm 2.3 q=3 still thin; Thm 2.5 still GAP."
+    },
+    {
+      "task_id": "T-016",
+      "formal_id": "R04-THEO-T-016",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 3.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-016.json",
+      "goal": "Write the missing q=3 degree-count sentence of Ducoffe-Dumitru Theorem 2.3 as a candidate write-up only; do not lock; do not impose on a cubic- or bipartite-restricted search; do not supply Theorem 2.5",
+      "acceptance": "Candidate write-up at proofs/R04_THEO_T-016_dd_thm23_q3.md and receipt inbox/ORCH_T-016_receipt.json; claim_level at most CANDIDATE_RESULT; no self-PASS; no encoding into the running n=60 job",
+      "note": "T-017 ingested in HB-016: ACCEPT_WITH_CAVEATS, not locked, not encoded.",
+      "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-016_receipt.json",
+      "artifact": "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "external_brain_calls": 0
+    },
+    {
+      "task_id": "T-017",
+      "formal_id": "R04-REF-T-017",
+      "target": "REFEREE",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/REFEREE_T-017.json",
+      "goal": "Line-check T-016 S1 and S3–S4 against the same DD primary texts; do not lock; no brain",
+      "note": "Receipt inbox/ORCH_T-017_receipt.json; report reports/R04_REF_T-017_thm23_q3.md. Not promoted.",
+      "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json",
+      "report": "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "external_brain_calls": 0
+    },
+    {
+      "task_id": "T-018",
+      "formal_id": "R05-THEO-T-018",
+      "target": "THEORIST",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_LOCKED",
+      "allow_external_brain": true,
+      "api_budget_hint_usd": 3.0,
+      "brain_model_hint": "gpt-6.2-sol",
+      "brain_policy": "At most one streaming gpt-6.2-sol call, budget hint 3 USD; no opus; no --no-stream.",
+      "inbox_file": "/workspace/erdos64_workspace/inbox/THEORIST_T-018.json",
+      "goal": "Write the omitted Ducoffe-Dumitru Theorem 2.5 proof as a CANDIDATE_RESULT only; do not lock; do not encode into the running n=60 job.",
+      "acceptance": "proofs/R05_THEO_T-018_dd_thm25.md and inbox/ORCH_T-018_receipt.json; claim_level at most CANDIDATE_RESULT; cubic and F cases separated; no self-PASS; T-011/T-012 untouched.",
+      "receipt_file": "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json",
+      "note": "T-019 ACCEPT_WITH_CAVEATS. DUCOFFE-THM-2-5-OMITTED candidately closed. Still CANDIDATE_RESULT, not locked, not in verified_results. Reconstruction only; do not encode into n=60 or any currently running search. MINOR typo in Section 2: '(S10C below)' should read S8C; does not reopen the residual. No typo-fix dispatch this cycle.",
+      "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json",
+      "artifact": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "external_brain_calls": 0
+    },
+    {
+      "task_id": "T-019",
+      "formal_id": "R05-REF-T-019",
+      "target": "REFEREE",
+      "track": "TRACK_C_THEORY",
+      "priority": "P1",
+      "status": "ACCEPT_WITH_CAVEATS_NOT_PROMOTED",
+      "allow_external_brain": false,
+      "api_budget_hint_usd": 0.0,
+      "inbox_file": "/workspace/erdos64_workspace/inbox/REFEREE_T-019.json",
+      "goal": "Line-check T-018 Section 4 against the same DD primary texts, focusing on Model C/F split, refusal of Corollary 2.2, and S8C; do not lock; no brain",
+      "note": "S1–S9 SOUND in Models C and F. Refusal of Corollary 2.2 SOUND. S8C not interchangeable with S8F. Residual candidately closed, not replaced by a new blocking issue. Still CANDIDATE_RESULT, not in verified_results. Do not encode into n=60. Self-tests not used to PASS. MINOR typo S10C→S8C recorded, not dispatched.",
+      "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-019_receipt.json",
+      "report": "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+      "claim_level": "CANDIDATE_RESULT",
+      "external_brain_calls": 0
+    }
+  ],
+  "last_checkpoint_id": "ckpt_R5_HB022",
+  "p0_candidate_counterexample": false,
+  "round_1_strategy": "Cold-start lock: literature frontier + gold verifier + provisional minimal-counterexample structure drafts in parallel. No blind SAT/heuristic search until T-001 lock. No self-certification.",
+  "inbound_since_last_dispatch": [],
+  "alerts": [
+    {
+      "id": "EXT_BRAIN_STREAMING_PATCH",
+      "severity": "INFO",
+      "detail": "T-003 formal high-effort call was cut by Cloudflare HTTP 524 (~125s). call_external_brain.py now defaults to SSE streaming. ORCH stream probe succeeded (2^5=32, $0.00047, cumulative $0.0099). High-effort calls may still 524 if no token appears within 120s; T-003-RETRY is compact with one medium fallback."
+    },
+    {
+      "id": "GOLD_SAT_TIME_LIMIT_API_MISMATCH",
+      "severity": "RESOLVED",
+      "detail": "Resolved by VERIFIER T-007: process-level --sat-time-limit yields TIMEOUT, not ERROR or UNSAT. Gold sha256 is now 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef. Seven self-test outcomes unchanged."
+    },
+    {
+      "id": "T005_EMPTY_CONTENT",
+      "severity": "WARN",
+      "detail": "T-005 REVIEW_INCOMPLETE: claude-opus-5-5 high (43.5s) and medium (42.12s) both EMPTY_CONTENT, 0 tokens, origin billing unknown. Likely stream closed during hidden reasoning before content tokens. Opus retry not authorized. T-005B is a local PDF line-check with brain disabled."
+    },
+    {
+      "id": "T011_ID_COLLISION_RESOLVED",
+      "severity": "INFO",
+      "detail": "HB-009-EVENT assigned T-011 to EXPERIMENTER n=60 launch (inbox/EXPERIMENTER_T-011.json, auth file written 23:56 CST). The scheduled heartbeat briefly wrote a verifier T-011 envelope; it was retargeted to T-013 and inbox/VERIFIER_T-011.json is now a SUPERSEDED pointer. n=62 remains denied."
+    }
+  ],
+  "pending_artifacts": [
+    {
+      "from": "EXPERIMENTER",
+      "task_id": "BOOTSTRAP-CYCLE-DETECT-001",
+      "claim_level": "EMPIRICAL_OBSERVATION",
+      "paths": [
+        "/workspace/erdos64_workspace/code/cycle_detect.py",
+        "/workspace/erdos64_workspace/code/test_cycle_detect.py"
+      ],
+      "gate_status": "NOT_SUBMITTED_TO_VERIFIER"
+    },
+    {
+      "from": "THEORIST",
+      "task_id": "T-003-RETRY",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md"
+      ],
+      "gate_status": "REFEREE_T005B_PASS_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "THEORIST",
+      "task_id": "T-009",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md"
+      ],
+      "gate_status": "REFEREE_T005B_REVIEWED_NOT_LOCKED"
+    },
+    {
+      "from": "EXPERIMENTER",
+      "task_id": "T-004",
+      "claim_level": "EMPIRICAL_OBSERVATION",
+      "paths": [
+        "/workspace/erdos64_workspace/code/runs/T-004/smoke_report.json",
+        "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/smoke_report.json"
+      ],
+      "gate_status": "VERIFIER_T007_REPRODUCED_NOT_A_BOUND"
+    },
+    {
+      "from": "EXPERIMENTER",
+      "task_id": "T-010",
+      "claim_level": "EMPIRICAL_OBSERVATION",
+      "paths": [
+        "/workspace/erdos64_workspace/code/runs/T-010/cegar_proof_smoke_report.json",
+        "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md"
+      ],
+      "gate_status": "VERIFIER_T013_PASS_EMPIRICAL_NOT_A_BOUND"
+    },
+    {
+      "from": "VERIFIER",
+      "task_id": "T-013",
+      "claim_level": "EMPIRICAL_OBSERVATION",
+      "paths": [
+        "/workspace/erdos64_workspace/reports/R03_VERIFIER_T-013_cegar_proof_export.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-013_receipt.json"
+      ],
+      "gate_status": "INGESTED_EMPIRICAL_PASS_NOT_A_BOUND"
+    },
+    {
+      "from": "REFEREE",
+      "task_id": "T-005B",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-005B_receipt.json"
+      ],
+      "gate_status": "INGESTED_PASS_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "THEORIST",
+      "task_id": "T-014",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/proofs/R03_THEO_T-014_dd_lemma21_sameside.md"
+      ],
+      "gate_status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "REFEREE",
+      "task_id": "T-015",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-015_receipt.json"
+      ],
+      "gate_status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "THEORIST",
+      "task_id": "T-016",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-016_receipt.json"
+      ],
+      "gate_status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "REFEREE",
+      "task_id": "T-017",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json"
+      ],
+      "gate_status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "THEORIST",
+      "task_id": "T-018",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-018_receipt.json"
+      ],
+      "gate_status": "REFEREE_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    },
+    {
+      "from": "REFEREE",
+      "task_id": "T-019",
+      "claim_level": "CANDIDATE_RESULT",
+      "paths": [
+        "/workspace/erdos64_workspace/reports/R05_REF_T-019_thm25.md",
+        "/workspace/erdos64_workspace/inbox/ORCH_T-019_receipt.json"
+      ],
+      "gate_status": "INGESTED_ACCEPT_WITH_CAVEATS_NOT_PROMOTED"
+    }
+  ],
+  "scout_note": "R01-SCOUT-001 literature lock completed. Tracks can be unlocked by ORCH. 2026 computational frontiers are preprint-only.",
+  "lit_lock_status": "INGESTED_OPERATIONAL",
+  "heartbeat": {
+    "routine_id": "eg64-heartbeat-cycle",
+    "routine_name": "HEARTBEAT_CYCLE 通宵心跳",
+    "schedule": "@every 15m",
+    "timing": "flexible",
+    "earlyMinutes": 0,
+    "lateMinutes": 5,
+    "deadline_cst": "2026-11-29 07:30",
+    "last_cycle_utc": "2026-11-28T18:19:18Z",
+    "last_cycle_cst": "2026-11-29 02:19:18",
+    "last_cycle_kind": "scheduled_heartbeat",
+    "last_cycle_id": "HB-022-SCHEDULED"
+  },
+  "this_cycle": {
+    "id": "HB-022-SCHEDULED",
+    "kind": "scheduled_heartbeat",
+    "new_verified_results": [],
+    "new_dead_ends": [],
+    "new_dispatch": [],
+    "ingested": [],
+    "note": "Scheduled HB-022 is a status-only refresh 2026-11-29 02:19:18 CST: no new inbox receipts since HB-019. No new verified results, no new dead ends, no new dispatch, no external-brain call. T-011 n=60 still running (pids 753859/753862, started 23:58:21 CST, expiry 05:28:21 CST, alive=True, gold_graph_count=3478, was 3174 at HB-021 2026-11-29 02:10:07 CST, n60_result_present=False). T-012 exoo g420 gold still running (pids 769199/769202, started 00:17:04 CST, alive=True, result_present=False). Track C remains free after T-019 ACCEPT_WITH_CAVEATS (not promoted); after-q=2 compression stays a minor residual and is not separately assigned. Do not encode Theorem 2.5 / Lemma 2.1 / Theorem 2.3 into n=60. No n=62, no second n=60, no opus retry."
+  },
+  "round_2_strategy": "Phase 2 open after lit lock + gold self-test. Gate T-003-RETRY and T-004; line-check Carr/Ducoffe; fix gold SAT timeout API. Do not authorize n=60/62 or hard-wire preprint inequalities until gates return.",
+  "assets": {
+    "gold_verifier": {
+      "path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+      "sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "sha256_pre_t007": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+      "note": "T-007 process-level timeout patch. ORCH re-ran --self-test: PASSED. C1–C4 not implied."
+    },
+    "gold_accept_sha256": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "encoder_sha256": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "drat_trim_sha256": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "round_3_strategy": "Keep the single authorized n=60 job (T-011) honest: TIMEOUT != UNSAT, proof required. T-012 inventory may finish gold on g420/g450 without a second n=60 or any n=62 job. T-014 is the only new theory dispatch: candidate write-up of the DD Lemma 2.1 same-side case. Do not authorize n=62. Do not retry claude-opus-5-5 tonight. Do not hard-wire preprint inequalities.",
+  "round_4_strategy": "Track C is free after T-015. Spend still $0.2536, far behind the Phase 2 cap, so authorize one focused gpt-6.2-sol call: T-016 candidate write-up of the Theorem 2.3 q=3 degree-count sentence. Do not lock; do not encode into the running cubic-bipartite n=60 job. Leave T-011 and T-012 running. Do not authorize n=62, a second n=60, a parallel VERIFIER gold replay, or a claude-opus-5-5 retry. Theorem 2.5 remains a later residual.",
+  "round_5_strategy": "Track C is free after T-017. Spend still $0.2536, far behind the Phase 2 cap, so authorize one focused gpt-6.2-sol call: T-018 candidate write-up of the omitted Ducoffe-Dumitru Theorem 2.5 proof (minimal cubic CEs, or minimal CEs in a hereditary, bridge-addable, disjoint-union-closed class, which includes bipartite graphs). Do not lock; do not encode into the running cubic-bipartite n=60 job even though the statement covers those classes. Leave T-011 and T-012 running. Do not authorize n=62, a second n=60, a parallel VERIFIER gold replay, or a claude-opus-5-5 retry. The after-q=2 compression in Theorem 2.3 remains a minor residual and is not separately assigned."
+}

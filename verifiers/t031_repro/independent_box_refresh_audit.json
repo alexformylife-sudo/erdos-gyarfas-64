@@ -1,0 +1,73 @@
+{
+  "purpose": "Independent T-031 box-refresh / T-011 classification / T-020 launch-condition audit. Not a lemma PASS and not a bound.",
+  "measured_at_asia_shanghai": "2026-11-29 07:21:09 CST",
+  "measured_at_utc": "2026-11-28T23:21:09Z",
+  "box_boot": {
+    "who_b": "2026-11-29 07:06",
+    "pid1_lstart": "Sun Nov 29 07:06:12 2026",
+    "uptime_at_07_19_09_cst": "12 min; /proc/uptime 777.63s"
+  },
+  "t011": {
+    "historic_pids": [
+      753859,
+      753862
+    ],
+    "alive_now": false,
+    "n60_result_present": false,
+    "n60_wrapper_result_present": false,
+    "gold_graph_count": 8689,
+    "certified_or_freeze_file_found": false,
+    "classification": "TIMEOUT_INCONCLUSIVE",
+    "never_unsat": true,
+    "not_a_bound": true
+  },
+  "t012": {
+    "historic_pids": [
+      769199,
+      769202
+    ],
+    "alive_now": false,
+    "g420_result_present": false,
+    "restarted_by_this_task": false
+  },
+  "t020": {
+    "signaled_or_killed_by_this_task": false,
+    "runner_pid": 11428,
+    "child_pid": 11450,
+    "started_cst": "2026-11-29 07:12:08 / 07:12:09",
+    "alive_at_end": true,
+    "preloaded_blocking_clauses": 8689,
+    "n60_resume_result_present": false,
+    "gold_graph_count_at_07_19_49": 216,
+    "n62_started": false
+  },
+  "hashes_match_authorization": true,
+  "gold_self_test": {
+    "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+    "started_cst": "2026-11-29 07:19:09 CST",
+    "finished_cst": "2026-11-29 07:19:09 CST",
+    "exit_code": 0,
+    "result": "SELF-TEST PASSED",
+    "petersen_c8_witness": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      7,
+      5
+    ],
+    "pass_count": 22,
+    "fail_count": 0,
+    "log": "/workspace/erdos64_workspace/verifiers/t031_repro/gold_self_test.log",
+    "log_sha256": "a38114214f51f906fe396a9e4c3f77e22969eb549f5e87d8244eae28abcf73fe",
+    "verifier_sha256_unchanged": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef"
+  },
+  "venv": {
+    "python": "3.13.5",
+    "pysat": "1.9.dev25",
+    "networkx": "3.7"
+  },
+  "official_dry_guards_json_from_0712_launch_saved": false
+}

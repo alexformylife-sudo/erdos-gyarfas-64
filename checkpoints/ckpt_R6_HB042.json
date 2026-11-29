@@ -1,0 +1,34 @@
+{
+  "id": "ckpt_R6_HB042",
+  "written_cst": "2026-11-29 07:14:40",
+  "written_utc": "2026-11-28T23:14:40Z",
+  "phase": "PHASE_2_EXPLORE",
+  "round": 6,
+  "spent_usd": 1.0993,
+  "locked_facts": [
+    "Problem #64 remains open; no P0 candidate.",
+    "T-011 n=60 cubic-bipartite forbid-C4 job died in 07:06 box refresh; classified TIMEOUT/INCONCLUSIVE, never UNSAT; 8689 gold graphs preserved.",
+    "T-020 resume launched 07:12:09 CST, pids 11428/11450, 8689 blocking clauses, wall 9000s, hard_end 10:00.",
+    "T-012 g420 interrupted, not restarted; INCONCLUSIVE at 10:20 if no result file.",
+    "PC1-PC4 and Theorem 2.5 reconstructions are ACCEPT_WITH_CAVEATS / CANDIDATE_RESULT, not locked, not encoded.",
+    "Dowden 2016 Theorem 2 locked from primary text as literature, not a team theorem.",
+    "Spend $1.0993; Phase 4 at 10:20 CST or $85."
+  ],
+  "current_best_boundary": {
+    "t020_running": true,
+    "gold_seed_clauses": 8689,
+    "t012_g420": "INTERRUPTED_NO_RESULT"
+  },
+  "forbidden": [
+    "Do not treat T-011 or a later T-020 TIMEOUT as UNSAT",
+    "Do not restart T-011 or T-012",
+    "Do not start n=62, a second n=60, or g450 while T-020 runs",
+    "Do not encode unpromoted lemmas into the live search",
+    "Do not print EXT_API_KEY"
+  ],
+  "next_queue": [
+    "T-030",
+    "T-031",
+    "PHASE_4_at_10:20_or_$85"
+  ]
+}

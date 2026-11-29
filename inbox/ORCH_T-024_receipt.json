@@ -1,0 +1,221 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-REF-T-024-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:40:34.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:40:34 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-024",
+  "continues": "R06-REF-T-024",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-024 已完成对 T-021 平面最小反例候选条件 PC1–PC4 的本地对抗审稿，未调用外脑。总判决为 GAP_REPAIRABLE：PC1 S2 在桥上的面部途径写法未闭合，需定向修补后再把 PC1 视为已写完的候选引理；结论本身是经典 Euler 事实，预期可被修补保住。PC2 的 Model P / Model CP 分离、PC3 保留 Heckman–Krakovski 的 3-连通假设、拒绝对 Model CP 使用 Corollary 2.2、以及 PC4 作为 Dowden 定理的引用（已对 arXiv:1512.04385v1 Theorem 2 一手核对，登记表无条目，不是新定理、不是 T-001 锁）均可作为候选保留。claim_level 仍是 CANDIDATE_RESULT。未锁定，未写入 verified_results，未编进正在跑的 n=60，未改动 T-011/T-012，未授权 n=62。累计花费仍为 $1.0993。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md",
+    "/workspace/erdos64_workspace/proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-021_receipt.json"
+  ],
+  "requires_gate": [
+    "Do not treat PC1 as a closed candidate lemma until S2 (facial walk at a bridge) is repaired.",
+    "Do not promote PC1–PC4, C1, C2, Lemma 2.1, Corollary 2.2, Theorem 2.3, Theorem 2.5, Heckman–Krakovski beyond metadata, or Dowden’s bound into verified_results, and do not describe them as locked theorems produced by this team.",
+    "Do not encode PC1–PC4 into the running cubic-bipartite n=60 job, or into any cubic or bipartite-restricted search, unless a later ORCH encoding decision says otherwise.",
+    "Do not stop, restart, or modify T-011 or T-012, and do not authorise n=62 or a second n=60.",
+    "Do not drop 3-connectivity from Heckman–Krakovski, and do not use aixiv.261126.000002.",
+    "Do not apply Corollary 2.2, C1, or C2 to Model CP, and do not apply the unique-bridge alternative of PC3.CP to Model P.",
+    "Do not use the optional PC2 contraction parenthetical to transfer Lemma 2.1 or Corollary 2.2 to Model P.",
+    "Do not treat ALL_ASSERTIONS_PASSED as a lemma PASS."
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "brain_called": false,
+    "model": null,
+    "reasoning_effort": null,
+    "estimated_usd": 0.0,
+    "cumulative_usd": 1.0993,
+    "status": "NOT_CALLED",
+    "note": "Local review only. Opus forbidden. gpt-6.2-sol not needed: every step was checked against the T-021 draft, arXiv:1512.04385v1, Crossref, and literature_registry.json."
+  },
+  "payload": {
+    "verdict": "GAP_REPAIRABLE",
+    "target_artifact_id": "R06_THEO_T-021_planar_minimal_ce_constraints",
+    "target_path": "proofs/R06_THEO_T-021_planar_minimal_ce_constraints.md",
+    "target_sha256": "bfccf5a671cdb1ff6b92892a6952733dccb3f6ce6a6eb7d77ed7ec856aee14e6",
+    "target_sha256_verified": true,
+    "input_claim_level": "CANDIDATE_RESULT",
+    "output_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "report_path": "/workspace/erdos64_workspace/reports/R06_REF_T-024_planar_pc.md",
+    "primary_texts": {
+      "dowden_arxiv": "arXiv:1512.04385v1, Theorem 2 and its proof, fetched to /tmp/dowden/1512.04385.pdf for this review, not added to papers/",
+      "dowden_journal_via_crossref": "J. Graph Theory 83 (2016), no. 3, 213-230, DOI 10.1002/jgt.21991; published-print 2016-11; journal PDF not read",
+      "literature_registry_dowden_entry": false,
+      "heckman_krakovski_status": "LOCKED_FROM_PRIMARY_METADATA",
+      "aixiv_261126_000002_used": false
+    },
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "self_tests_rerun": true,
+    "self_tests_result": "ALL_ASSERTIONS_PASSED, exit 0, NetworkX 3.7",
+    "self_tests_used_as_lemma_pass": false,
+    "brain_called": false,
+    "t011_or_t012_modified": false,
+    "second_n60_started": false,
+    "n62_authorised": false,
+    "pc1_status": "GAP_REPAIRABLE",
+    "pc1_closed_as_candidate_lemma": false,
+    "pc2_status": "ACCEPT_WITH_CAVEATS",
+    "pc3p_status": "ACCEPT_WITH_CAVEATS",
+    "pc3cp_status": "HYPOTHESIS_PACKAGING_ACCEPTED",
+    "pc4_status": "ACCEPT_WITH_CAVEATS",
+    "step_by_step_audit": [
+      {
+        "step_id": "PC1-S1",
+        "status": "SOUND",
+        "critique": "Connected Euler setting is fine; the disconnected case is omitted but reduces to a component. MINOR."
+      },
+      {
+        "step_id": "PC1-S2",
+        "status": "GAP",
+        "critique": "Cycle case and no-repeated-edge case are sound. The bridge case assumes a u-avoiding path between the two residual neighbours of the bridge end, which can fail when that end is a cut-vertex of its side (e.g. three K4s at u plus a fourth K4 joined by a bridge). The tree parenthetical does not cover a multi-block side. Repair by the image-contains-a-cycle / image-is-a-tree dichotomy."
+      },
+      {
+        "step_id": "PC1-S3",
+        "status": "SOUND",
+        "critique": "Classical Euler contradiction from 2m>=6f and 2m>=3n, once S2 is repaired."
+      },
+      {
+        "step_id": "PC1-S4",
+        "status": "SOUND",
+        "critique": "A planar CE is C4-free, so girth is 3 or 5 and the graph is not bipartite. Consequence of a repaired S2; do not treat as closed until then."
+      },
+      {
+        "step_id": "PC2-S1",
+        "status": "SOUND",
+        "critique": "Edge deletion preserves planarity; C1 transfers to Model P, contingent on C1 remaining PASS_WITH_CAVEATS."
+      },
+      {
+        "step_id": "PC2-S2",
+        "status": "SOUND",
+        "critique": "A 1-clique-sum of planar blocks is planar and cycles stay in one copy; C2 transfers to Model P, contingent, without promoting equal-order refinements."
+      },
+      {
+        "step_id": "PC2-S3",
+        "status": "SOUND",
+        "critique": "Correct refusal: C1, C2, Lemma 2.1, and Corollary 2.2 do not transfer to Model CP."
+      },
+      {
+        "step_id": "PC2-OPTIONAL-CONTRACTION",
+        "status": "FALSE",
+        "critique": "Unused below. Simple contraction of a triangular edge can drop a degree-3 opposite vertex to degree 2. Do not transfer Lemma 2.1 or Corollary 2.2 to Model P on this remark."
+      },
+      {
+        "step_id": "PC3-S1",
+        "status": "SOUND",
+        "critique": "Heckman–Krakovski kept with the 3-connectivity hypothesis, at LOCKED_FROM_PRIMARY_METADATA; aixiv.261126.000002 not used."
+      },
+      {
+        "step_id": "PC3-S2",
+        "status": "SOUND",
+        "critique": "A 1-clique-sum cannot be cubic (cut-vertex degree 4). A cubic Model P CE is therefore 2-connected and, by S1, not 3-connected, hence has a 2-vertex-cut. Do not apply PC3.P to Model CP."
+      },
+      {
+        "step_id": "PC3-S3",
+        "status": "SOUND",
+        "critique": "Stub-joining two copies of a cubic side preserves 3-regularity and planarity. Candidate transfer of Theorem 2.5 Model C, correctly labelled HYPOTHESIS. Corollary 2.2 is not applied."
+      },
+      {
+        "step_id": "PC3-S4",
+        "status": "SOUND",
+        "critique": "In Model CP the 2-edge-connected alternative still has a 2-vertex-cut, using the standard cubic fact kappa=kappa' (not re-proved). The unique-bridge alternative remains only in Model CP and must not be applied to Model P."
+      },
+      {
+        "step_id": "PC4-S1-S3",
+        "status": "SOUND",
+        "critique": "Matches arXiv:1512.04385v1 Theorem 2 and its Euler proof. Citation, not a new theorem. Registry has no Dowden entry; journal bibliographic record confirmed via Crossref; journal PDF not line-checked."
+      },
+      {
+        "step_id": "PC4-S4",
+        "status": "SOUND",
+        "critique": "The excess form is an equivalent rewrite of Dowden’s bound and is algebraically correct."
+      },
+      {
+        "step_id": "PC4-CUBIC-VACUITY",
+        "status": "SOUND",
+        "critique": "Vacuity holds for cubic graphs with n>=8, hence for every cubic CE. The phrase 'for all finite n' is a MINOR overclaim (false for n=4 and n=6)."
+      }
+    ],
+    "adversarial_tests_run": [
+      "Three K4s sharing a vertex plus a fourth K4 joined by a bridge: written PC1 S2 path need not exist",
+      "Euler counting 2m>=3n versus 2m>=6f",
+      "Two K4s sharing a vertex: 1-clique-sum stays planar and is not cubic",
+      "Two subdivided K4s joined by a bridge: stub-join stays cubic and planar",
+      "Contraction of a triangular edge in a delta=3 graph drops a degree",
+      "arXiv:1512.04385v1 Theorem 2 versus PC4 S1-S3; Crossref for JGT 83 (2016) 213-230",
+      "Cubic comparison 3n/2 vs 15(n-2)/7 at n=4,6,8",
+      "Dodecahedron, icosahedron, K4, cube, and two triangles sharing an edge, as in the draft",
+      "Self-test rerun, consistency only, including atlas n<=7"
+    ],
+    "condition_verdicts": {
+      "PC1": "GAP_REPAIRABLE",
+      "PC2": "ACCEPT_WITH_CAVEATS",
+      "PC3.P": "ACCEPT_WITH_CAVEATS",
+      "PC3.CP": "HYPOTHESIS_PACKAGING_ACCEPTED",
+      "PC4": "ACCEPT_WITH_CAVEATS"
+    },
+    "encoding_instructions": "Do not encode PC1, PC2, PC3.P, PC3.CP, or PC4 into the running cubic-bipartite n=60 job, or into any currently running cubic or bipartite-restricted search. A later planar-restricted search, if ORCH opens one, may use the approved candidate wording in the report at the stated claim levels, and may use PC1 only after the S2 repair. This review does not open that encoding decision.",
+    "do_not_encode_in_cubic_or_bipartite_search": true,
+    "do_not_encode_in_running_n60_cubic_bipartite_job": true,
+    "do_not_promote_to_verified_results": true,
+    "do_not_lock_as_theorem": true,
+    "do_not_modify_t011_or_t012": true,
+    "do_not_authorise_n62": true,
+    "approved_statement_wording": {
+      "PC1": "Not approved as a closed candidate lemma until S2 is repaired. After the repair, permissible as a CANDIDATE_LEMMA only: There is no finite simple plane graph with minimum degree at least 3 and girth at least 6. Consequently every planar counterexample to the Erdős–Gyárfás conjecture has girth 3 or 5, and in particular is not bipartite.",
+      "PC2": "CANDIDATE_LEMMA, contingent on C1/C2 remaining PASS_WITH_CAVEATS. In Model P, the C1 and C2 reductions preserve planarity, so those statements transfer to a lexicographically E-minimal or V-minimal planar CE. They do not transfer to Model CP, because edge deletion and the C2 1-clique-sum leave the cubic class.",
+      "PC3.P": "CANDIDATE_LEMMA, contingent on Heckman–Krakovski as LOCKED_FROM_PRIMARY_METADATA and on PC2.2. A cubic Model P counterexample is 2-connected and not 3-connected, and therefore has a 2-vertex-cut. The 3-connectivity hypothesis of Heckman–Krakovski is not dropped.",
+      "PC3.CP": "HYPOTHESIS. If the Model C half of the T-018 reconstruction of Theorem 2.5 transfers to cubic planar graphs — which it does if that reconstruction is accepted, because stub-joining two copies of a side of a bridge preserves 3-regularity and planarity — then a Model CP counterexample is either 2-edge-connected and not 3-connected, hence has a 2-vertex-cut, or has a unique bridge whose two sides have equal order and equal size and induce 2-degenerate graphs. Corollary 2.2 is not used. The unique-bridge alternative is not applied to Model P.",
+      "PC4": "CANDIDATE_LEMMA for the application only. By Dowden, J. Graph Theory 83 (2016), Theorem 2 of arXiv:1512.04385v1, every C4-free planar graph on n>=4 vertices has at most 15/7(n-2) edges. Every planar CE on n>=4 vertices therefore satisfies the same bound, or equivalently the total excess is at most (9n-60)/7. This is a citation, not a new theorem, and it is not a T-001 lock. The bound is vacuous for cubic graphs on n>=8 vertices."
+    }
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "PC1-S2-BRIDGE-WALK",
+      "severity": "MAJOR",
+      "exact_location": "T-021 §2 S2, third case (facial walk at a bridge), including the tree parenthetical",
+      "counterexample_or_gap": "The written lower bound assumes a u-avoiding path between the two residual neighbours of a bridge end. This fails when that end is a cut-vertex of its side; a plane delta=3 example is three K4s sharing a vertex, plus a fourth K4 joined by a bridge. The tree parenthetical does not cover a multi-block side.",
+      "required_fix": "Replace the path-and-cycle construction by: if the facial walk image contains a cycle then its length is at least the girth; if the image is a tree then G itself is a tree, contradicting delta>=3."
+    },
+    {
+      "issue_id": "PC2-OPTIONAL-CONTRACTION",
+      "severity": "MAJOR",
+      "exact_location": "PC2 provenance paragraph, optional contraction remark",
+      "counterexample_or_gap": "Contracting a triangular edge in a delta=3 C4-free graph can drop the opposite degree-3 vertex to degree 2 after multiple edges are suppressed.",
+      "required_fix": "Delete or correct the remark. Do not transfer Lemma 2.1 or Corollary 2.2 to Model P on the strength of this sentence. Unused in PC2.1–PC2.3 and PC3."
+    },
+    {
+      "issue_id": "PC4-CUBIC-VACUITY-WORDING",
+      "severity": "MINOR",
+      "exact_location": "PC4 formal statement, 'for all finite n'",
+      "counterexample_or_gap": "3n/2 < 15(n-2)/7 holds iff n>=8; it fails for n=4 and n=6.",
+      "required_fix": "Write 'for all cubic graphs on n>=8 vertices', which covers every cubic CE."
+    },
+    {
+      "issue_id": "PC1-DISCONNECTED",
+      "severity": "MINOR",
+      "exact_location": "PC1 S1",
+      "counterexample_or_gap": "The formal statement is for every finite simple plane graph; the write-up assumes connectedness.",
+      "required_fix": "Add one sentence reducing a disconnected graph to a component."
+    },
+    {
+      "issue_id": "NOT-A-LOCKED-THEOREM",
+      "severity": "MAJOR",
+      "exact_location": "the T-021 file as a whole, and any later use of PC1–PC4",
+      "counterexample_or_gap": "claim_level remains CANDIDATE_RESULT. Heckman–Krakovski is metadata-locked, not re-proved. Dowden is an external citation and is absent from literature_registry.json. Theorem 2.5 remains ACCEPT_WITH_CAVEATS. PC3.CP is a HYPOTHESIS.",
+      "required_fix": "Do not write any of these statements into verified_results, and do not describe them as locked theorems produced by this team."
+    }
+  ],
+  "recommended_next_action": "Return PC1 S2 (facial walk at a bridge) and the unused PC2 contraction parenthetical to THEORIST for a directed patch. Keep claim_level at CANDIDATE_RESULT. Do not lock, do not encode into the running n=60 job, do not modify T-011 or T-012, and do not authorise n=62. After the patch, a local re-check of the repaired S2 is enough; no external-brain call is required. PC2, PC3.P, the PC3.CP hypothesis packaging, and the Dowden citation may already be used as candidates at the wording in the report, still without promotion."
+}

@@ -1,0 +1,2 @@
+{"started": true, "start_record": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/logs/n60_resume_start.json", "runner_pid": 11428, "wall_timeout_sec": 9000.0, "preloaded_blocking_clauses": 8689}
+{"wrapper_result": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_wrapper_result.json", "solver_status": "TIMEOUT", "treated_timeout_as_unsat": false, "certified_unsat": false}

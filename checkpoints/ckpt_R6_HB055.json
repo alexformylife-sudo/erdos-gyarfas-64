@@ -1,0 +1,79 @@
+{
+  "id": "ckpt_R6_HB055",
+  "written_cst": "2026-11-29 10:26:19",
+  "written_utc": "2026-11-29T02:26:19Z",
+  "phase": "PHASE_4_WINDDOWN",
+  "round": 6,
+  "spent_usd": 2.4252,
+  "kind": "scheduled_heartbeat_phase4_winddown_dispatch",
+  "p0_candidate_counterexample": false,
+  "dead_ends": [],
+  "locked_facts": [
+    "Problem #64 remains open; no P0 candidate; no complete proof.",
+    "Phase 4 entered 10:20 CST by time trigger; spend $2.4252 < $85. No new hypotheses.",
+    "T-011 n=60 cubic-bipartite forbid-C4 job died in the 07:06 box refresh; classified TIMEOUT/INCONCLUSIVE, never UNSAT; 8689 gold graphs preserved.",
+    "T-020 resume launched 07:12:09 CST, pids 11428/11450, 8689 blocking clauses, still running past hard_end at 2026-11-29 10:26:19 CST with tmp gold 3996; no n60_resume_result.json; archive watcher 94717; do not kill; end without result is INCONCLUSIVE, never UNSAT.",
+    "T-012 g420 interrupted in the 07:06 refresh, not restarted, no result file by 10:20: INCONCLUSIVE, not excluded, not a CE.",
+    "PC1-PC4 and Theorem 2.5 reconstructions are ACCEPT_WITH_CAVEATS / CANDIDATE_RESULT, not locked, not encoded into n=60. PC1 is classical Euler, not a new team theorem.",
+    "T-032 remains CANDIDATE_RESULT after T-033 ACCEPT_WITH_CAVEATS and T-034 consistency PASS; THM-2-3-AFTER-Q2 candidately closed, not locked; three MAJOR Thm 2.5 caveats LEFT_STANDING.",
+    "Dowden 2016 Theorem 2 locked from primary text as literature, not a team theorem. T-022: NO_MATERIAL_CHANGE as of 06:19 CST.",
+    "User sprint 09:41 reauthorized claude-opus-5-5 for T-033 (already used) and the Phase 4 final audit (T-035, one call, no retry, no --emergency).",
+    "FINAL_REPORT.md is a Phase 4 working draft, due 11:30. Heartbeat deadline 11:45."
+  ],
+  "current_best_boundary": {
+    "t020_running": true,
+    "t020_pids": [
+      11428,
+      11450
+    ],
+    "t020_past_hard_end": true,
+    "gold_seed_clauses": 8689,
+    "t020_tmp_gold_graphs": 3996,
+    "t012_g420": "INCONCLUSIVE_NO_RESULT_BY_1020",
+    "ext_api_spent_usd": 2.4252,
+    "t032_status": "REFEREE_T033_AND_VERIFIER_T034_COMPLETE_NOT_PROMOTED",
+    "dispatched": [
+      "T-035",
+      "T-036",
+      "T-037"
+    ]
+  },
+  "forbidden": [
+    "Do not treat T-011 or a later T-020 TIMEOUT as UNSAT",
+    "Do not restart T-011 or T-012",
+    "Do not start n=62, a second n=60, or g450",
+    "Do not encode unpromoted lemmas into the live search",
+    "Do not promote ACCEPT_WITH_CAVEATS into verified_results or lock Theorem 2.3 / 2.5",
+    "Do not retry claude-opus-5-5 except the already-authorized single T-035 Phase 4 audit call; no --emergency",
+    "Do not open new hypotheses in Phase 4",
+    "Do not kill T-020",
+    "Do not print EXT_API_KEY"
+  ],
+  "next_queue": [
+    "Leave T-020 running until natural end; if no result or TIMEOUT/INCONCLUSIVE/kill: record INCONCLUSIVE, never UNSAT",
+    "Ingest T-035 / T-036 / T-037 receipts and merge into FINAL_REPORT.md before 11:30 CST",
+    "No new theory or search tasks",
+    "Heartbeat deadline 11:45 CST"
+  ],
+  "event_bits": [
+    "PHASE_4_WINDDOWN_ENTERED",
+    "TIME_TRIGGER_1020",
+    "SPEND_BELOW_85",
+    "NO_P0",
+    "NO_NEW_VERIFIED_RESULTS",
+    "NO_NEW_DEAD_ENDS",
+    "T020_PAST_HARD_END_STILL_RUNNING",
+    "GOLD_COUNT_ADVANCED",
+    "T012_INCONCLUSIVE_NO_RESULT_BY_1020",
+    "DISPATCH_T035_T036_T037",
+    "FINAL_REPORT_PHASE4_DRAFT_UPDATED",
+    "NO_NEW_HYPOTHESES",
+    "NO_PROMOTION"
+  ],
+  "deadline_passed": false,
+  "winddown_due": true,
+  "backups": {
+    "state": "/workspace/erdos64_workspace/checkpoints/research_state_pre_HB055_20261129_102619.json",
+    "report": "/workspace/erdos64_workspace/checkpoints/FINAL_REPORT_pre_HB055_20261129_102619.md"
+  }
+}

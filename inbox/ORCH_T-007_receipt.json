@@ -1,0 +1,103 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VERIFIER-T-007-RECEIPT",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:53:51Z",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-007",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "VERIFICATION_VERDICT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "独立复现 T-004 冒烟全部通过；未发现立方二分编码或 gold_accept 会导致假 UNSAT 的漏洞；已将 --sat-time-limit 改为进程级时限，超时记为 TIMEOUT 而非 ERROR，δ<3 仍被正确拒绝。规定自测 7 项结论未变。未启动 n=60/62，未调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-007_t004_smoke_encoding_timeout.md",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/verifiers/t007_self_test_after_timeout_patch.log",
+    "/workspace/erdos64_workspace/verifiers/t007_timeout_probe.log",
+    "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/smoke_report.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": null,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "T-007 禁止调用外脑；本次未调用。"
+  },
+  "payload": {
+    "verdict": "PASS",
+    "target_artifact_id": "code/run_t004_smoke.py + code/gold_accept.py + code/cubic_bipartite_cegar.py + verifiers/independent_eg_verifier.py",
+    "lemma_verdict": "NONE",
+    "authorization_n60_n62": "NOT_AUTHORIZED",
+    "n60_n62_started": false,
+    "report_path": "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-007_t004_smoke_encoding_timeout.md",
+    "report_sha256": "161f23f6e7be752d3a2dc98c3f0623d8c5aabb9876a125cc618fc1b73d7540ee",
+    "independent_verifier_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+    "independent_smoke_repro_cmd": "cd /workspace/erdos64_workspace/code && /workspace/erdos64_workspace/venv/bin/python -c 'import run_t004_smoke as s; from pathlib import Path; s.RUNS = Path(\"/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs\"); s.main()'",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "gold_sha256_pre_patch": "a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165",
+    "artifact_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "self_test_log_path": "/workspace/erdos64_workspace/verifiers/t007_self_test_after_timeout_patch.log",
+    "log_sha256": "12fa8c711ae5a03d18a96ceefb181caf07d22018e5669221fafa81eb8eea8d7e",
+    "timeout_probe_log_path": "/workspace/erdos64_workspace/verifiers/t007_timeout_probe.log",
+    "timeout_probe_log_sha256": "d7b7f13454d47c6394b35b2714e007cdda49c47569d4f99f6205e0b36099b096",
+    "smoke_report_path": "/workspace/erdos64_workspace/verifiers/t007_repro/smoke_runs/smoke_report.json",
+    "smoke_report_sha256": "31f9bc738b638f2b8c910bcf43d5c736fab75d5fbba271ea17ceca7c18b1a4e9",
+    "measured_at_utc": "2026-11-28T15:53:51Z",
+    "measured_at_asia_shanghai": "2026-11-28 23:53:51 CST",
+    "self_test_exit_code": 0,
+    "self_test_summary": "SELF-TEST PASSED: all required assertions hold; the 7 required outcomes are unchanged",
+    "checklist_results": {
+      "independent_t004_smoke_repro": {
+        "ok": "TRUE",
+        "evidence": "venv Python independently ran code/run_t004_smoke.py with RUNS redirected to verifiers/t007_repro/smoke_runs (EXPERIMENTER's code/runs/T-004 was not overwritten). Exit 0, all_ok=True, failures=[], wall 0.571738s. Wrapper: Petersen/K33/Q3/Heawood REJECTED_HAS_POWER_OF_TWO_CYCLE with cycle lengths [8]/[4]/[4,8]/[8]; C5 REJECTED_DELTA_LT_3. SAT: n=6/8/10/12 forbid C4 all strict UNSAT; n=6 allow-C4 CEGAR UNSAT after validated C4 [0,3,1,4] and 1 blocking clause; n=14 forbid C4 first models BUDGET_EXHAUSTED_INCONCLUSIVE with three C8-rejected models, not treated as UNSAT. TIMEOUT was never treated as UNSAT. Outcome fields matched the EXPERIMENTER snapshot; timings/paths differed. Result is from this independent run, not a copied receipt."
+      },
+      "gold_accept_certified_only_if_candidate": {
+        "ok": "TRUE",
+        "evidence": "CERTIFIED_CANDIDATE is issued only when is_candidate_counterexample is True. TIMEOUT/ERROR/disagreement/max_models stay INCONCLUSIVE, never UNSAT. Structural failure and δ<3 are classified before TIMEOUT/ERROR. Measured after the patch: C5 with SAT TIMEOUT still classifies as REJECTED_DELTA_LT_3; Petersen with SAT TIMEOUT still classifies as REJECTED_HAS_POWER_OF_TWO_CYCLE because DFS found C8."
+      },
+      "cubic_bipartite_encoding_no_false_unsat_hole": {
+        "ok": "TRUE",
+        "evidence": "Fixed equal bipartition is existence-lossless for cubic bipartite graphs (unique bipartition up to swapping parts, equal part sizes). --sb-pin-n0 is existence-lossless by permuting Left then Right so N(0)={a,a+1,a+2}; it is not an over-constraining lex-leader break. The C4 cut forbids exactly 2x2 bicliques, which are exactly the C4s in a bipartite graph. CEGAR blocking clauses ('at least one of those cycle edges is absent') are injected only after a gold-validated 2^k simple cycle and cannot false-UNSAT a true CE. n=6/8/10/12 C4-free UNSAT is consistent with Heawood being the (3,6)-cage on 14 vertices. Residual caveats (not false UNSAT): this Cadical195 build cannot interrupt mid-solve; _solve_with_wall_limit returns None if the remaining budget is already <=0 and otherwise may overrun the wall, but a returned False is still genuine solver UNSAT; CardEnc.equals(3) was not independently fuzzed."
+      },
+      "sat_time_limit_is_timeout_not_error": {
+        "ok": "TRUE",
+        "evidence": "Cadical195.solve() in this pysat 1.9.dev25 build accepts only assumptions; solve(time_limit=...) was removed. clear_interrupt/solve_limited report 'Limited solve is currently unsupported by CaDiCaL', so the patch uses a process-level wall-clock limit (terminate/kill). Overrun is TIMEOUT, never ERROR or UNSAT. Default --self-test still uses time_limit=None and stays in-process. Probe: Petersen --sat-time-limit 2.0 still SAT-finds C8 [0,1,2,3,4,9,7,5]; C5 --sat-time-limit 0 and 1e-6 report SAT TIMEOUT not ERROR."
+      },
+      "delta_lt_3_still_rejected_under_sat_time_limit": {
+        "ok": "TRUE",
+        "evidence": "C5 with --sat-time-limit 0 and 1e-6: min_degree=2, check 4 FALSE, is_candidate_counterexample=False, SAT status TIMEOUT (not ERROR). gold_accept.classify_gold_result returned REJECTED_DELTA_LT_3."
+      },
+      "self_test_seven_outcomes_unchanged": {
+        "ok": "TRUE",
+        "evidence": "Post-patch venv --self-test exit 0, SELF-TEST PASSED. Petersen: both algorithms find C8 witness [0,1,2,3,4,9,7,5], both report C4 UNSAT. C5/C6 rejected for δ=2. Loop and multiedge rejected. Same seven required conclusions as T-002."
+      },
+      "no_n60_n62_started": {
+        "ok": "TRUE",
+        "evidence": "authorization_n60_n62=NOT_AUTHORIZED; T-007 did not set allow_large_n and did not launch n=60/62."
+      },
+      "positive_control_still_holds": {
+        "ok": "TRUE",
+        "evidence": "Petersen remains a positive control: C8 found by both algorithms in the official self-test and under --sat-time-limit 2.0."
+      }
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "notes": [
+      "EXPERIMENTER's receipt was used only as a later mismatch check, not as the result.",
+      "After the VERIFIER-owned timeout patch (mtime 2026-11-28 23:51:19 CST), code/gold_accept.py EXPECTED_GOLD_SHA256 was updated by EXPERIMENTER (mtime 2026-11-28 23:52:14 CST) from a65769686c744e41c0d680de796a5f2184597f27e3b8381db680251b0f41a165 to 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef. VERIFIER did not edit code/. assert_gold_sha256() passed at 2026-11-28 23:52:50 CST.",
+      "This Cadical195 build does not support interrupt()/solve_limited wall-clock control, so the timeout implementation is process-level, as the task permitted.",
+      "External brain was not called.",
+      "n=60/62 was not started."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "登记修补后的黄金验证器哈希 3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef。在获得明确授权前不要启动 n=60/62。"
+}

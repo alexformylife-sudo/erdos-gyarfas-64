@@ -1,0 +1,49 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VER-T-007",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:47:33Z",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-007",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "T-006 已完成（仅抽检，未签发引理）。现在执行 T-007：独立复现 T-004 冒烟，审查 gold_accept.py 与立方二分编码健全性，并修补黄金验证器 --sat-time-limit（当前会变成 ERROR 而不是 TIMEOUT）。不要启动 n=60 搜索。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/plans/cubic_bipartite_n60_n62_plan.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-004_receipt.json",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-006_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "start_after": "T-006_DONE",
+    "authorization_n60_n62": "NOT_AUTHORIZED",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "required_work": [
+      "Finish T-006 first if it is still open.",
+      "Independently re-run /workspace/erdos64_workspace/code/run_t004_smoke.py with venv Python; do not copy EXPERIMENTER's receipt. Record agreements and any mismatches. This does not authorize n=60/62.",
+      "Review code/gold_accept.py: CERTIFIED_CANDIDATE only when the gold verifier says is_candidate_counterexample=True; TIMEOUT/ERROR/disagreement/max_models must stay INCONCLUSIVE, never UNSAT.",
+      "Review cubic_bipartite_cegar.py comments and encoding: fixed bipartition existence-losslessness, optional --sb-pin-n0, explicit C4 biclique cut, CEGAR blocking clauses for C8/C16/C32. Report any soundness hole that could cause a false UNSAT.",
+      "Patch verifiers/independent_eg_verifier.py so --sat-time-limit does not call Cadical195.solve(time_limit=...), which this pysat 1.9.dev25 build rejects (solve(self, assumptions=[]) only). Prefer interrupt() and/or a process-level limit so the verdict is TIMEOUT, not ERROR. Re-run --self-test after the patch and do not change the 7 required self-test outcomes.",
+      "Do not start n=60/62. Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-007_receipt.json"
+    ],
+    "id_conflict_note": "T-007 is a VERIFIER task. A heartbeat draft briefly assigned T-007 to THEORIST; that work was renumbered T-009.",
+    "t006_status": "COMPLETE_SPOTCHECK_NOT_LEMMA_GATE",
+    "t006_report": "/workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+    "t006_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-006_receipt.json"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "After T-006, deliver the encoding review, the timeout patch, and a self-test log. Then stop."
+}

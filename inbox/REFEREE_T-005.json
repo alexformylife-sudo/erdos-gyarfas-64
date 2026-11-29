@@ -1,0 +1,53 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-REF-T-005",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:43:05Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-005",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "对抗性审稿 T-003-RETRY 的 C1–C4 候选草稿，并对照 Carr arXiv:2605.22844 与 Ducoffe–Dumitru arXiv:2609.28594 原文做逐行核验。禁止把预印本当作已锁定定理，禁止自我验收。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/brain_io/T003_retry_out.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json",
+    "/workspace/erdos64_workspace/literature_registry.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 5.0,
+    "preferred_model": "claude-opus-5-5",
+    "brain_policy": "Optional independent review. Prefer reading the draft and the two arXiv primary texts first. If you call the brain, use the default SSE streaming caller (do not pass --no-stream), one compact high-effort audit, budget <= $5. Do not spend on formatting. If you already started the earlier T-005 C1–C4 review, do not restart; fold the Carr/Ducoffe primary-text check into the same report."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "draft": "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "theorist_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json",
+    "primary_texts": {
+      "carr_4_7": "https://arxiv.org/abs/2605.22844",
+      "ducoffe_dumitru": "https://arxiv.org/abs/2609.28594",
+      "markstrom_pdf": "http://abel.math.umu.se/~klasm/Uppsatser/cycex.pdf"
+    },
+    "literature_lock_note": "Classical locked: Markstrom 2004 §4 (V>=4 independent in an edge-and-vertex-minimal CE; V3 nonempty) and computation general n<=15 / cubic n<=28. Carr 4/7 and Ducoffe >2/3 + 1-clique-sum are PREPRINT_CLAIM only.",
+    "required_work": [
+      "Issue a PASS, PASS_WITH_CAVEATS, or REJECT on each of C1, C2, C3, C4 separately. Claim level of the submission is at most CANDIDATE_RESULT; you may not promote anything to a verified theorem without a written line-check.",
+      "C1: confirm or refute that it is a restatement of Markstrom 2004 §4. Do not award originality.",
+      "C3: confirm or refute the triangle-corrected count and the 2r<girth Moore bound; flag if the Alon-Hoory-Linial citation is being over-claimed. Not an 8-cycle test.",
+      "C2: audit the 2-connected vs two-block dichotomy against Ducoffe's 1-clique-sum statement. The equal-order and d_B(x)=2 refinements are HYPOTHESIS — this is a main audit target (root identification, not vertex-splitting; no-bridge via the block-tree count).",
+      "C4: audit S1 total domination of V3 (including vertices already in V3). THEORIST flagged this as the main audit target. Do not upgrade >=2n/3 to Ducoffe's strict >2/3.",
+      "Independently line-check, from primary text, Carr: V3 dominating and |V3|>=(4/7)n; and Ducoffe-Dumitru: |V3|/n>2/3 and biconnected-or-1-clique-sum. For each: ACCEPT / REJECT / GAP, quoting the paper's actual statement.",
+      "Write the report to /workspace/erdos64_workspace/reports/R02_REF_T-005_review.md and the receipt to /workspace/erdos64_workspace/inbox/ORCH_T-005_receipt.json.",
+      "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret."
+    ],
+    "budget_note": "Original ORCH authorization was $5; keep that cap. A later heartbeat draft had lowered the hint to $3; ignore that cut.",
+    "continuity": "An earlier envelope asked only for C1–C4 verdicts (report path reports/R01_REFEREE_T-005_C1C4_review.md). This update adds Carr/Ducoffe primary-text line-check. Write one report (prefer reports/R02_REF_T-005_review.md) and name the path in the receipt."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Return a claim-by-claim verdict plus the Carr/Ducoffe primary-text line-check. Do not self-PASS THEORIST's draft."
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "T-011",
+  "n": 60,
+  "n62_started": false,
+  "started_utc": "2026-11-28T15:58:21.754770+00:00",
+  "started_asia_shanghai": "2026-11-28 23:58:21 CST",
+  "wall_timeout_sec": 19800.0,
+  "export_proof": true,
+  "check_proof": true,
+  "gold_sat_time_limit_sec": null,
+  "max_models_passed": 1000000000,
+  "max_models_note": "auth max_models=null; passing 10**9 as an unrestricted sentinel so the pinned encoder does not TypeError",
+  "hashes_checked": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "authorize_file": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+  "runner_pid": 753859
+}

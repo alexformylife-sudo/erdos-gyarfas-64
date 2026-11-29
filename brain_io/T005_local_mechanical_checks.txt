@@ -1,0 +1,4 @@
+C2 glue (two copies of a subdivided K4, identify attachments): order 9, min degree 3, identified vertex degree 4, zero simple cycles using both copies. Cycle lengths present: 3 and 4. Graph is NOT a CE (has C4). This tests only that a 1-clique-sum creates no new simple cycle.
+S4 order: two such blocks joined by a bridge would have order 10 > 2*5-1=9.
+C3 Petersen: radius-2 bound and r=2 Moore bound both equal 10. Petersen has C8, is NOT a CE. Bound does not detect C8.
+K4 has C4, is NOT a CE.

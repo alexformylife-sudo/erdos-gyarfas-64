@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "authorized": true,
+  "will_solve": false,
+  "auth_task": "T-020",
+  "hashes": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "guards": {
+    "ok_to_launch": false,
+    "reasons": [
+      "T-011 still running: 753859, 753862; do not start a concurrent n=60"
+    ],
+    "t011_live": [
+      {
+        "pid": 753859,
+        "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/run_n60_scaffolded.py --authorize-file /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json"
+      },
+      {
+        "pid": 753862,
+        "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/_n60_child.py 19800.0 /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work /workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work/n60_result.json 1000000000 1 1"
+      }
+    ],
+    "prior": {
+      "status": null,
+      "certified_candidate": false,
+      "result_present": false,
+      "wrapper_present": false,
+      "freeze_paths": []
+    },
+    "note": "If both T-011 PIDs are dead and n60_result.json is absent, classify the prior job as TIMEOUT or INCONCLUSIVE, never UNSAT."
+  }
+}

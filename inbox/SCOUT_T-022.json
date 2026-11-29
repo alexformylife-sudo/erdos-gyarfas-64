@@ -1,0 +1,46 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-022",
+  "round": 6,
+  "timestamp_utc": "2026-11-28T22:12:10Z",
+  "timestamp_asia_shanghai": "2026-11-29 06:12 CST",
+  "from": "ORCH",
+  "to": "SCOUT",
+  "task_id": "T-022",
+  "track": "LIT_LOCK",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "自上次文献锁定（2026-11-28 23:26 CST）以来，联网刷新 erdosproblems.com/64、论坛与 arXiv/DOI 上的新条目。只追加确有新事实的记录，不要重写整个 registry，不要调用外脑，不要宣称原创性。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/literature_registry.json",
+    "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json",
+    "https://www.erdosproblems.com/64",
+    "https://www.erdosproblems.com/history/64",
+    "https://www.erdosproblems.com/forum/thread/64"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call. Use native web fetch/search only."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "last_lock_utc": "2026-11-28T15:26:46Z",
+    "last_lock_cst": "2026-11-28 23:26:46",
+    "required_work": [
+      "Re-fetch the official problem page, history page, and forum thread. Record whether status is still open, whether any new official revision exists, and the latest forum comment if newer than sallerk 2026-08-31.",
+      "Search arXiv and major sources for new papers or versions since the last lock that bear on Problem #64, cubic/bipartite/planar special cases, or the 2026 computational preprints already registered (Carr, Ducoffe–Dumitru, Tranquilli, Balaji, Garcia).",
+      "If nothing material is new, say so in the receipt and leave literature_registry.json unchanged except for last_checked timestamps if you already have a safe update convention; do not rewrite existing locked facts.",
+      "If something material is new, append entries with real URLs/arXiv/DOI and a conservative claim_status. Do not promote preprint claims to locked bounds.",
+      "Do not start searches, do not touch T-011 or T-012, do not call the external brain."
+    ],
+    "deliverables": [
+      "inbox/ORCH_T-022_receipt.json",
+      "Optional short delta note under reports/ (e.g. reports/R06_SCOUT_T-022_lit_refresh.md)"
+    ],
+    "acceptance": "Receipt states either 'no material change' with sources re-checked, or lists new entries with real URLs. No external brain. Registry not blindly rewritten."
+  }
+}

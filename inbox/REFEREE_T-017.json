@@ -1,0 +1,62 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R04-REF-T-017",
+  "round": 4,
+  "timestamp_utc": "2026-11-28T16:47:11Z",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-017",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "对照同一份 Ducoffe–Dumitru PDF/HTML，审 T-016 对 Theorem 2.3 中偏薄 q=3 度数清点句的候选补写，重点看 S1 与 S3–S4。不要锁定为定理，不要调用外脑。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-016_receipt.json",
+    "/workspace/erdos64_workspace/papers/dd.pdf",
+    "/workspace/erdos64_workspace/papers/dd.html",
+    "/workspace/erdos64_workspace/reports/R03_REF_T-015_lemma21_sameside.md",
+    "/workspace/erdos64_workspace/reports/R02_REF_T-005_review.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No brain call. Do not retry claude-opus-5-5. Do not switch to gpt-6.2-sol. Review from the primary texts, as in T-015 / T-005B."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "theorist_did_not_self_pass": true,
+    "residual_id": "THM-2-3-Q3-THIN",
+    "focus": [
+      "S1: the published degree-drop remark expanded as sum_{i!=j} d_i <= 2 for every j, pinned to the sentence immediately after C_1,...,C_q is introduced in the proof of Theorem 2.3.",
+      "S3: if q=3, each two-term sum equals 2, hence d_1=d_2=d_3=1 and deg(c)=3.",
+      "S4: each of the three edges incident to c is then the unique edge into that component, hence a bridge.",
+      "Whether this candidately closes THM-2-3-Q3-THIN, leaves a residual gap, or introduces a new blocking issue. S5's appeal to Corollary 2.2 may be checked for fidelity to the preprint, but Corollary 2.2 itself remains ACCEPT_WITH_CAVEATS and is not reopened."
+    ],
+    "do_not": [
+      "Do not write Lemma 2.1, Corollary 2.2, or Theorem 2.3 into verified_results, and do not lock them as theorems.",
+      "Do not recommend encoding Theorem 2.3, Lemma 2.1, a strict >2/3 bound, C4 equality, or DD (C2)/(C3) into the running cubic-bipartite n=60 job or any cubic- or bipartite-restricted search.",
+      "Do not treat THEORIST self-tests (three K4 plus apex, four K4 plus apex, mixed (2,1,1), q=2 with two attachments each) as a lemma PASS; they are consistency checks only.",
+      "Do not attempt to supply the omitted proof of Theorem 2.5 in this task.",
+      "Do not reopen C1–C4, T-014/T-015, or retry any previous review with a brain call.",
+      "Do not stop, restart, or modify T-011 or T-012, and do not authorize n=62."
+    ],
+    "residual_issues_even_if_count_accepted": [
+      "The exclusion of q=3 still uses Corollary 2.2 / Lemma 2.1, so this section does not automatically apply to minimal CEs inside the cubic or bipartite class.",
+      "After q=2, the published 'at least two neighbours in each component' step remains slightly compressed; it is not the residual this task was asked to judge unless it blocks S1/S3/S4.",
+      "Theorem 2.5 remains GAP (proof omitted)."
+    ],
+    "required_work": [
+      "Line-check S1 and S3–S4 of proofs/R04_THEO_T-016_dd_thm23_q3.md against papers/dd.pdf and papers/dd.html (arXiv:2609.28594v1). T-016 is an independent CANDIDATE_RESULT, not a self-PASS.",
+      "Issue ACCEPT, ACCEPT_WITH_CAVEATS, REJECT, or GAP for the q=3 degree-count fill-in, and say whether THM-2-3-Q3-THIN is candidately closed, still open, or replaced by a new blocking issue.",
+      "Keep claim_level at most CANDIDATE_RESULT. Do not promote to verified_results.",
+      "Write /workspace/erdos64_workspace/reports/R04_REF_T-017_thm23_q3.md and receipt /workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Local line-check only. Return a verdict on the T-016 q=3 count, still as CANDIDATE_RESULT. Do not touch T-011/T-012."
+}

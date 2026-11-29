@@ -1,0 +1,33 @@
+TASK T-003-RETRY. Conjecture: every finite simple undirected graph with δ≥3 has a simple cycle of length 2^k for some k≥2. A counterexample (CE) has δ≥3 and no such cycle.
+
+Write 3–5 candidate NECESSARY conditions on a vertex-minimal and/or edge-minimal CE.
+
+Output markdown only, this skeleton:
+
+# Draft: candidate necessary conditions for minimal CEs (T-003-RETRY)
+## 0. Definitions
+V-minimal, E-minimal (state the exact convention), V3, V_{≥4}.
+
+## Candidates
+For each Ci:
+- Formal statement with quantifiers
+- Models: V-minimal / E-minimal / both
+- Claim level
+- Provenance: ORIGINAL CANDIDATE or POSSIBLY ALREADY KNOWN (cite)
+- S1..Sn (short; mark GAP)
+- One boundary self-test (graph + prediction + consistent/GAP)
+- Track A encoding: lossless? how? caveat
+- Trap (3-regularity / connectivity / splitting)
+
+Themes if high EV: (A) structure of V_{≥4}; (B) bridges/cutvertices/blocks; (C) girth / Moore-type order lower bound; (D) at most one extra higher-EV condition (e.g. V3 dominating, |V3|/n bounds) — only if not a mere restatement.
+
+Provenance filter (tag, do not treat preprints as verified):
+- LOCKED, Markström Congr. Numer. 171 (2004) §4: in an edge-and-vertex-minimal CE, V_{≥4} is independent and V3 nonempty; hence every regular minimal CE is cubic. Locked computation: general n≤15 (Royle); cubic n≤28.
+- PREPRINT, Carr arXiv:2605.22844: min order then min size; every proper subgraph has δ≤2; V3 is dominating; V_{≥4} independent; |V3|≥(4/7)|V|.
+- PREPRINT, Ducoffe–Dumitru arXiv:2609.28594: |V3|/n>2/3; a minimal CE is biconnected or a 1-clique-sum of two biconnected graphs; plus contraction/deletion prunings. Preprint computations: general n≤40, bipartite n≤66, cubic n≤48.
+
+## Summary table
+id | one-line statement | model | claim level | provenance | Track A lossless? | main caveat
+
+## Next for ORCH/REFEREE/VERIFIER
+No self-PASS.

@@ -1,0 +1,72 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-THEO-T-032",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T01:44:32Z",
+  "timestamp_asia_shanghai": "2026-11-29 09:44:32 CST",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-032",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 10.0,
+  "brain_policy": {
+    "required": true,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 2,
+    "emergency": false,
+    "note": "User t41u in-person authorization for a $15–25 theory-closure sprint. You MUST call gpt-6.2-sol with --reasoning-effort high via python3 /workspace/erdos64_workspace/tools/call_external_brain.py. Do not patch from local paraphrase alone. Do not call claude-opus-5-5 (reserved for REFEREE after your delivery). Do not use --emergency. Never read or print .env.secret or EXT_API_KEY."
+  },
+  "timeout_min": 25,
+  "goal": "Directed high-reasoning repair of the two closest remaining written residuals, without lowering claim-level standards and without converting preprint reconstructions into locked theorems.",
+  "targets": [
+    {
+      "id": "THM-2-3-AFTER-Q2-AT-LEAST-TWO",
+      "priority": 1,
+      "source_verdict": "T-017 ACCEPT_WITH_CAVEATS; this MINOR residual was left open",
+      "task": "From the Ducoffe–Dumitru primary text (papers/dd.pdf / dd.html) and the existing T-016/T-017 write-up, write a complete, line-checkable fill-in of the after-q=2 'at least two neighbours on each side' compression in Theorem 2.3. Do not treat this as a new theorem. Do not transfer the result to cubic or bipartite-restricted minimal CEs. Do not encode anything into T-020."
+    },
+    {
+      "id": "THM25-T023-MINOR-WRITEUP",
+      "priority": 2,
+      "source_verdict": "T-023 ACCEPT_WITH_CAVEATS after opus high; MAJOR reconstruction/scope/lock caveats are NOT repairable into a VERIFIED_LEMMA",
+      "task": "Correct only the T-023 MINOR write-up defects in the Theorem 2.5 reconstruction: S7 definition order; misleading unused S8F and S4C parentheticals; the S10C typo (the argument is S8C); unstated conventions (isomorphism-closure of F; hereditary as induced-subgraph closure; S6 vacuous in Model C). Do not claim that cleaning these minors turns the reconstruction into a locked theorem or a VERIFIED_LEMMA. Leave the MAJOR issues THM25-RECONSTRUCTION, THM25-SCOPE, and NOT-A-LOCKED-THEOREM standing."
+    }
+  ],
+  "inputs": {
+    "dd_pdf": "/workspace/erdos64_workspace/papers/dd.pdf",
+    "dd_html": "/workspace/erdos64_workspace/papers/dd.html",
+    "t016": "/workspace/erdos64_workspace/proofs/R04_THEO_T-016_dd_thm23_q3.md",
+    "t017_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-017_receipt.json",
+    "t018": "/workspace/erdos64_workspace/proofs/R05_THEO_T-018_dd_thm25.md",
+    "t019_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-019_receipt.json",
+    "t023_report": "/workspace/erdos64_workspace/reports/R06_REF_T-023_thm25_opus.md",
+    "t023_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-023_receipt.json",
+    "t023_opus": "/workspace/erdos64_workspace/brain_io/T023_opus_high_out.md"
+  },
+  "acceptance_criteria": [
+    "You MUST call gpt-6.2-sol high; a local-only rewrite is a failed delivery.",
+    "Keep claim_level at CANDIDATE_RESULT. No self-PASS, no lock, nothing written into verified_results, no VERIFIED_LEMMA self-certification.",
+    "Write a complete patched note (or two clearly labeled notes) with S-steps that REFEREE can line-check. Leave T-016 and T-018 originals in place.",
+    "If a residual cannot be honestly closed, say so and do not paper over it. Do not lower the standard to force a PASS.",
+    "Do not encode into T-020 or any cubic/bipartite-restricted search. Do not stop, restart, or modify T-020, T-011, or T-012. Do not authorize n=62 or a second n=60.",
+    "Budget hint $10; stay well inside the $15–25 sprint cap. Do not call opus. Do not use --emergency.",
+    "Write the note to proofs/R06_THEO_T-032_dd_residuals.md and the receipt to inbox/ORCH_T-032_receipt.json. Record brain usage in the receipt (calls, model, estimated USD) without printing secrets."
+  ],
+  "forbidden": [
+    "No self-PASS or promotion to VERIFIED_LEMMA",
+    "No claude-opus-5-5 call",
+    "No --emergency",
+    "No encoding into T-020 / n=60",
+    "No modification of T-020, T-011, T-012, the gold verifier, or pinned encoder",
+    "Do not claim the Theorem 2.5 reconstruction is now a locked theorem"
+  ],
+  "deliverables": {
+    "note": "/workspace/erdos64_workspace/proofs/R06_THEO_T-032_dd_residuals.md",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-032_receipt.json"
+  }
+}

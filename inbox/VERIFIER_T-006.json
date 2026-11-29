@@ -1,0 +1,51 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VER-T-006",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:45:17Z",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-006",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "对 C1–C4 做小图抽检与归约一致性检查，不是证明验收。禁止把 Petersen、K4、轮图当成反例；禁止把抽检通过写成引理 PASS。本信封若曾被改写成 T-004 冒烟复现，以本恢复版为准。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/proofs/R01_THEO_T-003_minimal_ce_conditions_draft.md",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-003-RETRY_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call. This is local small-graph checking with the gold verifier and explicit constructions."
+  },
+  "payload": {
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "gold_verifier": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret.",
+    "continuity": "A scheduled heartbeat temporarily overwrote this envelope with T-004 smoke reproduction and a --sat-time-limit patch. Those items are queued as T-007, after T-006. Continue the original C1–C4 spot checks.",
+    "required_work": [
+      "Read the draft. Self-tests there are mostly non-CE graphs; treat them as reduction-consistency checks only.",
+      "C1: construct small mixed/high-degree δ≥3 graphs where an edge joins two degree-≥4 vertices, and check that deleting that edge preserves δ≥3 and creates no new cycle (as claimed). Record that these graphs are typically not CEs (many have 4-cycles).",
+      "C2: test the bridged example (two near-K4 blocks joined by a bridge) and the two-K4-sharing-a-vertex example; check degree and order arithmetic of S2–S4. Do not treat those blocks as CEs.",
+      "C3: recompute the Petersen and C5 counts given in the draft; confirm the δ≥3 caveat for the factor-2 Moore bound. Do not treat a tight Moore bound as existence of a 2^k-cycle.",
+      "C4: check the cut-count arithmetic 4|V≥4| ≤ 2|V3| under the stated hypotheses; try a small graph where some cubic vertex has no cubic neighbour, and record what vertex deletion does to degrees. Look for a small δ≥3 counter-model to S1 if one exists; if none is found in a short search, say so without promoting S1 to a lemma.",
+      "Use the gold verifier only to confirm that control graphs (Petersen, K4, wheels) are not CEs. TIMEOUT is not UNSAT.",
+      "Jobs must stay short; no >10-minute searches. Do not start n=60/62. Do not patch the verifier in this task.",
+      "Output: /workspace/erdos64_workspace/reports/R01_VERIFIER_T-006_C1C4_spotcheck.md",
+      "Receipt: /workspace/erdos64_workspace/inbox/ORCH_T-006_receipt.json"
+    ],
+    "forbidden": [
+      "Do not issue lemma PASS/REJECT as if this were a proof gate; that is REFEREE's job.",
+      "Do not treat Petersen, K4, or wheels as counterexamples.",
+      "Do not call the external brain.",
+      "Do not switch this task to T-004 smoke reproduction or the --sat-time-limit patch; those are T-007."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Deliver a short spot-check report with constructions, commands, and observed outcomes, then stop."
+}

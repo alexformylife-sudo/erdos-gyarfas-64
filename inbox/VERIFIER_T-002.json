@@ -1,0 +1,66 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R01-VERIFIER-T-002",
+  "round": 1,
+  "timestamp_utc": "2026-11-28T15:22:52Z",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-002",
+  "track": "INFRA_GOLD_VERIFIER",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P0",
+  "summary": "从零编写黄金基准验证器，实现反例 7 项硬验收与双算法 2^k 环判定，并用 venv Python 跑通内置自测，交付真实终端日志。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-002_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --self-test",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0,
+    "cumulative_usd_after": 0.0089,
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 2.0,
+    "preferred_model": "claude-opus-5-5",
+    "brain_policy": "允许用干净外脑 claude-opus-5-5 辅助设计独立算法，预算 ≤ $2；外脑草稿不是事实，必须以 venv Python 实测为准。"
+  },
+  "payload": {
+    "workspace": "/workspace/erdos64_workspace/",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "brain_tool": "/workspace/erdos64_workspace/tools/call_external_brain.py",
+    "secret_rule": "严禁读取、cat、grep 或打印 /workspace/erdos64_workspace/.env.secret，严禁回显 EXT_API_KEY。",
+    "output_path": "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+    "hard_checks": [
+      "有限图",
+      "简单无向",
+      "无自环",
+      "无重边",
+      "全部顶点度 ≥ 3",
+      "排查所有 4 ≤ 2^k ≤ n 的简单环长",
+      "完整边集与邻接表可复现；独立双算法验证程序复现"
+    ],
+    "dual_algorithms": [
+      "独立位运算剪枝 DFS 精确判定 2^k 简单环",
+      "独立 python-sat 给定图环存在性判定"
+    ],
+    "required_self_tests": [
+      "Petersen 图必须抓出 C8（阳性）",
+      "C5 必须因 δ < 3 拦截（阴性）",
+      "C6 必须因 δ < 3 拦截（阴性）",
+      "含自环的图必须拦截",
+      "含重边的图必须拦截"
+    ],
+    "run_requirements": [
+      "必须使用 /workspace/erdos64_workspace/venv/bin/python 实测跑通",
+      "将完整终端输出落到 /workspace/erdos64_workspace/verifiers/self_test_log.txt（或回执中的实际日志路径）",
+      "不得把未运行的预期输出写成实测结果",
+      "禁止创建名为 dist、build、out、coverage、target 的目录"
+    ],
+    "receipt_path": "/workspace/erdos64_workspace/inbox/ORCH_T-002_receipt.json"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "自测全部通过后写入回执；若自测失败，在回执中写明失败用例与终端日志，不要宣称 PASS。"
+}

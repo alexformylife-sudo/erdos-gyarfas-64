@@ -1,0 +1,5 @@
+START medium at 2026-11-28T23:50:39+08:00
+END medium rc=6 at 2026-11-28T23:51:21+08:00
+RC=6
+STDERR
+REQUEST_ERROR: stream or body contained no assistant content

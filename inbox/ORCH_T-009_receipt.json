@@ -1,0 +1,65 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R02-THEO-T-009-RECEIPT",
+  "round": 2,
+  "timestamp_utc": "2026-11-28T15:49:22Z",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-009",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "已从 Carr 与 Ducoffe–Dumitru 原文独立逐行核验。4/7、弱 2/3、严格 2n/3+1、以及 1-clique-sum（含等阶等细化）均为 ACCEPT，但仍是预印本候选，未升级为锁定定理。DD Theorem 2.5 因省略证明标为 GAP。未调用外脑，未重跑 C1–C4。T-003 的等号情形在接受严格界后对一般极小反例是空的。",
+  "artifact_refs": [
+    "proofs/R02_THEO_T-009_carr_ducoffe_linecheck.md",
+    "papers/carr.pdf",
+    "papers/dd.pdf"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 0.2536,
+    "note": "Preferred primary-text reading. No external-brain call was required."
+  },
+  "payload": {
+    "task_id_confirmed": "T-009",
+    "ignored_obsolete_file": "inbox/THEORIST_T-007.json",
+    "sources": {
+      "carr": "arXiv:2605.22844v1 (13 May 2026), papers/carr.pdf",
+      "ducoffe_dumitru": "arXiv:2609.28594v1 (23 Sep 2026), papers/dd.pdf and papers/dd.html (for 2^k typography)"
+    },
+    "verdicts": {
+      "Carr_Lemma_0.1_proper_subgraph_delta_le_2": "ACCEPT",
+      "Carr_Corollary_0.1_1_total_domination_by_V3": "ACCEPT",
+      "Carr_Corollary_0.1_2_Vge4_independent": "ACCEPT",
+      "Carr_Theorem_0.1_4_over_7": "ACCEPT (valid but not sharp given Carr's own Cor 0.1(1))",
+      "DD_Lemma_2.1_every_edge_in_2k_plus_1_cycle": "ACCEPT",
+      "DD_Corollary_2.2_2_edge_connected": "ACCEPT",
+      "DD_Theorem_2.3_1_clique_sum_with_refinements": "ACCEPT",
+      "DD_Corollary_2.4_even_order_biconnected": "ACCEPT",
+      "DD_Theorem_2.5_cubic_or_bridge_addable": "GAP (proof omitted)",
+      "DD_Lemma_3.2_R1_R2_deletions": "ACCEPT",
+      "DD_Proposition_3.4_ell_ge_2n_over_3": "ACCEPT (weak form)",
+      "DD_Lemma_3.5_and_C3": "ACCEPT (general / not bipartite-restricted)",
+      "DD_Theorem_3.7_ell_ge_2n_over_3_plus_1": "ACCEPT (this is the abstract >2/3 bound; same scope as 3.5)",
+      "DD_encodings_R1_R2_C1": "ACCEPT for monotone classes",
+      "DD_encodings_C2_C3": "ACCEPT for general-graph minimal CEs only",
+      "DD_Theorem_5.1_computational_bounds": "not judged; remain PREPRINT_CLAIM"
+    },
+    "t003_comparison": {
+      "C2_equal_order_and_attachment_degree": "Already in DD Theorem 2.3; not an original refinement.",
+      "C2_missed_from_preprint": "unique cut-vertex; |E(A)|=|E(B)|; four neighbours of c are cubic; both blocks 2-degenerate.",
+      "C4_total_domination_and_2_over_3": "Already in Carr Cor 0.1(1) and DD Lemma 3.2 / Prop 3.4.",
+      "C4_equality_case": "Not a theorem in either paper. If DD Theorem 3.7 is accepted, |V3|=2n/3 never occurs for a general minimal CE, so the equality case is vacuous and should not be encoded."
+    },
+    "track_a_guidance": "Prepare (R1),(R2),(C1) and the Theorem 2.3 1-clique-sum alternative as candidate constraints. Use (C2),(C3) only in a general-graph encoding, as the authors do. Do not hard-wire Theorem 2.5, the T-003 equality case, or the n<=40/66/48 computational claims."
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send the line-check to REFEREE against the same PDFs, focusing on DD Theorem 2.3 and Theorem 3.7. Keep all ACCEPT verdicts at CANDIDATE_RESULT. Ask Track A to drop the T-003 C4 equality case from general-graph encodings."
+}

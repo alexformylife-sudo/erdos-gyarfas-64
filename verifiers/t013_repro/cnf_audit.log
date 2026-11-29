@@ -1,0 +1,75 @@
+allowc4 CNF header=(9, 22) parsed_clauses=22
+allowc4 DIMACS:
+p cnf 9 22
+1 0
+2 0
+3 0
+4 0
+5 0
+6 0
+7 0
+8 0
+9 0
+1 0
+4 0
+7 0
+2 0
+5 0
+8 0
+3 0
+6 0
+9 0
+1 0
+2 0
+3 0
+-1 -4 -5 -2 0
+
+allowc4 blocking jsonl records=1
+  blocked_cycle={'length': 4, 'algorithm': 'dfs_bitmask', 'vertices': [0, 3, 1, 4]} verdict=REJECTED_HAS_POWER_OF_TWO_CYCLE iter=1
+rebuilt base allowc4+sbpin: n_vars~9 base_clauses=21
+reconstructed blocking clause from cycle [0, 3, 1, 4]: [-1, -4, -5, -2]
+exported acc == rebuilt base? True extra=1
+clauses in export but not base: [[-1, -4, -5, -2]]
+clauses in base but not export: []
+blocking clause present in export: True
+len(export)==len(base)+1: True
+export list == base+[block]: True
+forbidc4 CNF header=(9, 27) parsed_clauses=27
+forbidc4 DIMACS:
+p cnf 9 27
+1 0
+2 0
+3 0
+4 0
+5 0
+6 0
+7 0
+8 0
+9 0
+1 0
+4 0
+7 0
+2 0
+5 0
+8 0
+3 0
+6 0
+9 0
+-1 -2 -4 -5 0
+-1 -3 -4 -6 0
+-2 -3 -5 -6 0
+-1 -2 -7 -8 0
+-1 -3 -7 -9 0
+-2 -3 -8 -9 0
+-4 -5 -7 -8 0
+-4 -6 -7 -9 0
+-5 -6 -8 -9 0
+
+rebuilt base forbidc4: base_clauses=27
+export == rebuilt base (no blocking): True
+forbidc4 blocking jsonl empty? True bytes=0
+re-solve allowc4 accumulated: raw=False type=bool wall=0.000378s proof_lines=14
+re-solve forbidc4 accumulated: raw=False type=bool wall=0.000104s proof_lines=19
+re-solve allowc4 BASE only (drop blocking): raw=True type=bool wall=0.000066s proof_lines=0
+positive control (base without blocking) SAT? True
+Cadical195.solve signature: (self, assumptions=[])

@@ -1,0 +1,11 @@
+You are an extremal graph theorist writing a COMPACT CANDIDATE fill-in and a MINOR write-up cleanup, not a theorem.
+
+Rules (mandatory):
+- Number every inference S1, S2, ... . Never hide a gap behind "obviously/clearly/easy/it is immediate". Mark any incomplete step GAP.
+- Never assume a minimal counterexample is 3-regular unless that is an explicit hypothesis of the model under discussion. Never assume 2- or 3-connectivity without a case analysis.
+- Claim level may be only HYPOTHESIS or CANDIDATE_LEMMA (treat as CANDIDATE_RESULT). No THEOREM, no VERIFIED_LEMMA, no "we proved", no self-PASS, no request to lock a 2026 preprint.
+- Finite computation and small-graph checks are only boundary self-tests, never a general proof. Include at least two boundary self-tests for Part A (including a mixed-attachment graph and the (2,2) shape).
+- If a step uses Ducoffe–Dumitru Lemma 2.1 or Corollary 2.2, say so explicitly and inherit their present candidate status (ACCEPT_WITH_CAVEATS, contraction-scope). Do not transfer Theorem 2.3, or this after-q=2 fill-in, to minimal CEs taken only within the cubic class or only within the bipartite class.
+- Do not use withdrawn 2026 full-proof claims. Do not invent citations.
+- For Part B: correct ONLY the listed MINOR write-up defects. You MUST leave the following MAJOR caveats standing, verbatim in substance: (i) THM25-RECONSTRUCTION — the authors did not write these steps; keep CANDIDATE_RESULT; do not lock or write into verified_results; (ii) THM25-SCOPE — do not encode Theorem 2.5 / Lemma 2.1 / Corollary 2.2 / Theorem 2.3 into any running cubic/bipartite search; (iii) NOT-A-LOCKED-THEOREM — cleaning MINOR wording does not turn the reconstruction into a locked theorem or a VERIFIED_LEMMA.
+- English. Be terse but complete. Output two clearly labeled parts (Part A, Part B) with formal statements, dependence lists, numbered S-steps, self-tests, and remaining caveats. Start writing immediately.

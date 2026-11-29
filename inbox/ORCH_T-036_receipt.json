@@ -1,0 +1,102 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "R06-SCOUT-T-036-RECEIPT",
+  "round": 6,
+  "timestamp_utc": "2026-11-29T02:31:08Z",
+  "timestamp_asia_shanghai": "2026-11-29 10:31:08 CST (Asia/Shanghai)",
+  "from": "SCOUT",
+  "to": "ORCH",
+  "task_id": "T-036",
+  "continues": "T-022",
+  "track": "PHASE_4_WINDDOWN",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "LITERATURE_AND_ORIGINALITY_AUDIT",
+  "priority": "P1",
+  "summary": "T-036 完成。自 T-022（2026-11-29 06:19 CST）以来官方页/修订历史/论坛与已登记 arXiv 均无实质新事实，猜想仍开放（奖金 $1000，证明解说 0，最后编辑 2026-04-10）。今晚 C1–C4、定理 2.3 残项、定理 2.5 重构、PC1–PC4 在终稿中均未写成新的锁定团队定理。但 FINAL_REPORT §2 有一处必须改正：把 Markström N≤52 写成了“存在避开 {C4,C8,C16} 的 3-连通立方图”，与 T-001 锁定的“未找到”相反。请改为“未找到”。外脑未调用；未改 T-011/T-012/T-020；未改 literature_registry。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-036_receipt.json",
+    "/workspace/erdos64_workspace/reports/R06_SCOUT_T-036_originality.md",
+    "/workspace/erdos64_workspace/reports/FINAL_REPORT.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": "NONE",
+    "est_usd_this_msg": 0.0,
+    "budget_authorized_usd": 0.0,
+    "brain_policy": "No external-brain call, as instructed."
+  },
+  "payload": {
+    "task_status": "COMPLETED",
+    "problem_status": {
+      "is_open": true,
+      "last_checked_url": "https://www.erdosproblems.com/64",
+      "last_updated": "2026-04-10 07:13:03",
+      "prize_as_shown": "$1000",
+      "proof_expositions": 0,
+      "forum_comments": 3,
+      "proof_claims": 3,
+      "forum_latest_comment_still": "sallerk — 06:10 on 31 Aug 2026",
+      "history_snapshots_still": [
+        "2025-10-20 00:00:00",
+        "2026-04-10 07:13:03"
+      ],
+      "notes": "Official page, history, and forum re-fetched 2026-11-29; no Solved announcement; Liu–Montgomery credit unchanged."
+    },
+    "literature_refresh": {
+      "window_since": "2026-11-29 06:19:26 CST / 2026-11-28T22:19:26Z (T-022)",
+      "result": "NO_MATERIAL_CHANGE",
+      "registered_arxiv_new_versions": false,
+      "new_problem64_arxiv_in_window": false,
+      "unrelated_pre_window_hit": "arXiv:2611.30718 (2026-11-23), different Erdős–Gyárfás problem, already logged in T-022",
+      "github_commits_since_t022": {
+        "sallerk/erdos-notes": 0,
+        "lollipoll/erdos-gyarfas": 0,
+        "doublegate/Erdos_64": 0
+      },
+      "aixiv_261126_000002": "FETCH_FAILED_THIS_PASS (TLS EOF); remains UNVERIFIED_AI_CLAIM from T-001/T-022; not treated as a new fact"
+    },
+    "originality_audit": {
+      "final_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "candidates_overclaimed_as_locked_team_theorems": false,
+      "verified_results_still_empty_as_drafted": true,
+      "c1_c4": "PASS_WITH_CAVEATS, not promoted; wording OK",
+      "thm_2_3_after_q2": "CANDIDATE_LEMMA / CANDIDATELY_CLOSED, not locked; wording OK",
+      "thm_2_5_reconstruction": "CANDIDATE_RESULT_RECONSTRUCTION; three MAJOR caveats LEFT_STANDING; wording OK",
+      "pc1": "CANDIDATE_LEMMA; correctly called a classical Euler fact, not a team theorem",
+      "pc2_pc3_pc4": "candidate / ACCEPT_WITH_CAVEATS, not locked; PC4 correctly attributed to Dowden 2016; Heckman–Krakovski 3-connected hypothesis kept",
+      "preprint_and_forum_bounds_locked": false,
+      "required_wording_fix": {
+        "location": "FINAL_REPORT.md §2, Markström N≤52 bullet",
+        "severity": "REQUIRED",
+        "issue": "The draft says 存在 3-连通立方图在 N≤52 上避开 {C4, C8, C16}, which reverses the T-001 lock (no such 3-connected cubic graph was found on N≤52, hence f(4)≥54).",
+        "suggested_replacement": "Markström 数据页：在 N≤52 上未找到避开 {C4, C8, C16} 的 3-连通立方图，因而在该 3-连通限定下 f(4)≥54。这并不把立方反例下界从 30 提高，因为 n≥32 的图仍可能有 C32。"
+      },
+      "novelty_verdict": {
+        "status": "PARTIALLY_KNOWN",
+        "overlapping_sources": [
+          "Ducoffe–Dumitru arXiv:2609.28594 (Theorems 2.3, 2.5, Lemma 2.1, Cor. 2.2)",
+          "Dowden JGT 83(3) (2016) / arXiv:1512.04385 Theorem 2",
+          "Heckman–Krakovski E-JC 20(2) (2013) #P7",
+          "classical Euler / face-handshaking for PC1",
+          "Carr arXiv:2605.22844 and related minimal-CE degree structure (context for C1–C4)"
+        ],
+        "delta_analysis": "Tonight's write-ups are candidate fill-ins, reconstructions, and transfers of existing literature, held at CANDIDATE_RESULT / ACCEPT_WITH_CAVEATS. They must not be described as new locked team theorems. No PROVISIONAL_NOVEL lock is granted."
+      }
+    },
+    "registry": {
+      "rewritten": false,
+      "updated_utc_unchanged": "2026-11-28T15:26:46Z",
+      "last_refresh_still": "T-022"
+    },
+    "untouched": [
+      "T-011",
+      "T-012",
+      "T-020",
+      "FINAL_REPORT.md (audit only; ORCH should apply the Markström fix)"
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Merge T-036 into FINAL_REPORT §2 and §7: record NO_MATERIAL_CHANGE and still-open official status at this timestamp; apply the required Markström N≤52 wording fix (未找到, not 存在). Do not promote C1–C4, the Theorem 2.3 residual, the Theorem 2.5 reconstruction, or PC1–PC4 to locked team theorems. Do not lock preprint or forum bounds. Leave T-011/T-012/T-020 untouched."
+}
