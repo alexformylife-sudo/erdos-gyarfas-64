@@ -1,0 +1,8 @@
+T-045 code origin (Asia/Shanghai)
+
+- Brain call 1: 2026-11-29 ~15:51-15:53 CST, gpt-6.2-sol high, EMPTY_CONTENT, wall 125.76s, estimated_usd 0.0, origin_billing_unknown. No output file.
+- Brain call 2: 2026-11-29 ~15:53-15:55 CST, gpt-6.2-sol high, EMPTY_CONTENT, wall 126.14s, estimated_usd 0.0, origin_billing_unknown. No output file.
+- max_calls=2 exhausted. No third call. No --emergency.
+- lowmem_exact.py and test_lowmem_exact.py were written locally by EXPERIMENTER as a fallback implementation of the T-045 spec (C4 bitset, memory-capped MITM falling back to bitmask DFS, DFS is the completing exact algorithm). They are NOT brain-generated.
+- Not a result until unit tests actually ran under the launcher.
+- Did not run Exoo g420. Did not edit the pinned verifier.

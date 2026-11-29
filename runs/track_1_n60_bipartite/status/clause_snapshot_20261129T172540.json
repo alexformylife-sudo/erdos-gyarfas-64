@@ -1,0 +1,29 @@
+{
+  "track": "track_1_n60_bipartite",
+  "kind": "READ_ONLY_CLAUSE_SNAPSHOT",
+  "written_cst": "2026-11-29 17:25:40 CST",
+  "live_work": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work",
+  "wrote_into_w2": false,
+  "signalled_pids": false,
+  "runner_pid": 196191,
+  "child_pid": 196218,
+  "runner_alive": true,
+  "child_alive": true,
+  "runner_rss": "117312 kB",
+  "child_rss": "157692 kB",
+  "n60_resume_result_present": false,
+  "n60_resume_wrapper_result_present": false,
+  "preload_cycles_in_resume_initial_cycles_json": 12884,
+  "reconstructed_unique_edge_sets": 12884,
+  "w2_gold_graph_count": 6582,
+  "newest_gold": {
+    "path": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/_gold_graph_26606039286.json",
+    "mtime_cst": "2026-11-29 17:25:40 CST",
+    "sha256": "380d9345ad1ec01cdcdc66a28c5aeb0663d8a2a95b0fd6a63f058b0dc1ca8b4d",
+    "n": 60,
+    "n_edges": 90
+  },
+  "blocking_clause_checkpoint_besides_gold": "none observed; pinned CEGAR writes a blocking-clause checkpoint only after complete UNSAT",
+  "mid_run_gold_graphs_are_not_counterexamples": true,
+  "classification_if_result_absent_or_timeout": "RUNNING or TIMEOUT/INCONCLUSIVE, never UNSAT, never a bound"
+}

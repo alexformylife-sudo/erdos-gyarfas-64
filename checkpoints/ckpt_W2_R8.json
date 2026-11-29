@@ -1,0 +1,27 @@
+{
+  "checkpoint": "ckpt_W2_R8",
+  "written_cst": "2026-11-29 14:31:11 CST",
+  "locked_facts": [
+    "Problem still open, prize $1000 as of T-039 spotcheck; cubic CE lower bound locked 30; general CE lower bound locked 16 / n<=15 author-reported.",
+    "W1 FINAL_REPORT.md sha256 97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f must not be rewritten. W2 report reports/FINAL_REPORT_W2.md NOT_STARTED.",
+    "T-038 n=60 RUNNING 196191/196218, preload 12884 existence-sound C8, not UNSAT, no result.json. Mid-run gold are rejected models not CEs.",
+    "Spend $5.1165. No emergency. n62 DENY. No second n=60. No g450. No opus retry. No unlocked lemmas in solvers. TIMEOUT=INCONCLUSIVE.",
+    "T-012 g420 gold never finished (pid dead, START only) = INCONCLUSIVE.",
+    "User t55u 14:28 CST authorized 3-track. T-040 dispatched. Theory not dispatched this beat."
+  ],
+  "banned": [
+    "second n=60",
+    "n=62",
+    "g450",
+    "encode PC1-PC4/C2/C4eq/Ducoffe/Lemmas 2.1-2.5",
+    "lock Zenodo preprints",
+    "treat TIMEOUT as UNSAT",
+    "overwrite W1 FINAL"
+  ],
+  "queue": [
+    "Wait EXPERIMENTER T-040 PIDs",
+    "P0 if certified CE",
+    "Phase 4 2026-11-30 10:20",
+    "FINAL_REPORT_W2.md by 11:30"
+  ]
+}

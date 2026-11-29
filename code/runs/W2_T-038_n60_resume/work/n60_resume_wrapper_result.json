@@ -1,0 +1,14 @@
+{
+  "solver_status": "ERROR",
+  "timed_out": false,
+  "treated_timeout_as_unsat": false,
+  "certified_unsat": false,
+  "returncode": -15,
+  "wall_time_sec": 19001.546832911,
+  "preloaded_blocking_clauses": 12884,
+  "child_payload": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "finished_utc": "2026-11-29T11:07:44.859677+00:00",
+  "finished_asia_shanghai": "2026-11-29 19:07:44 CST"
+}

@@ -1,0 +1,97 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-REF-T-043B",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:57:31Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:57:31 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-043B",
+  "continues": "T-043",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 6.0,
+  "brain_policy": {
+    "required": true,
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "max_calls": 1,
+    "emergency": false,
+    "empty_content_policy": "User t58u unlocked opus retry. T-043's required opus call returned EMPTY_CONTENT, so the opus audit did not happen. Make exactly one more identical-quality call. If it is again EMPTY_CONTENT or HTTP error, record it, do not loop, do not switch model, do not use --emergency."
+  },
+  "timeout_min": 40,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "One claude-opus-5-5 high call to actually perform the Track 2 C4-cut + sb_pin_maxdeg_n0 losslessness audit that T-043's EMPTY_CONTENT call did not produce. Local T-043 audit is context, not authority.",
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "do_not_edit_live_script": true,
+    "do_not_signal_241098": true,
+    "prior_local_audit_not_authority": "/workspace/erdos64_workspace/reports/W2_REF_T-043_track2_sb_lossless.md",
+    "prior_prompt_may_reuse": "/workspace/erdos64_workspace/brain_io/T043_prompt.md",
+    "output_file": "/workspace/erdos64_workspace/brain_io/T043B_opus_high_out.md",
+    "write": "/workspace/erdos64_workspace/reports/W2_REF_T-043B_track2_sb_opus.md",
+    "spend_at_dispatch_sum_estimated_usd": 5.32071,
+    "hard_stop_usd": 85.0,
+    "claims_to_audit": [
+      "C4 cut iff simple C4; C4-forbid existence-lossless for a CE search; not an enumeration of all n=16 graphs.",
+      "sb_pin_maxdeg_n0 as implemented: unit edges {0,1},{0,2},{0,3}, N(0) initial segment, CardEnc deg(0)>=deg(v). Does not force edges inside N(0).",
+      "Joint existence-losslessness with delta>=3. Docstring 'every unlabeled finite graph' is too wide.",
+      "A later solver False is still not a submitted bound."
+    ]
+  },
+  "acceptance_criteria": [
+    "Exactly one opus-high call attempted. If OK, the report must say what the opus output actually argued, and whether it agrees or disagrees with the local audit, with quotes. Do not launder the local audit as an opus result.",
+    "If EMPTY again, receipt says so and stops.",
+    "Did not edit live script or signal 241098. Search still not called UNSAT or a bound.",
+    "Receipt inbox/ORCH_T-043B_receipt.json. Not promoted."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-043B_receipt.json"
+}

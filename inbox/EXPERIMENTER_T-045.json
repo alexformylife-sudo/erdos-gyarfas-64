@@ -1,0 +1,97 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-EXP-T-045",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:47:04Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:47:04 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-045",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 8.0,
+  "brain_policy": {
+    "required": true,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 2,
+    "emergency": false
+  },
+  "timeout_min": 50,
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Design and implement a low-memory exact 2^k-cycle finder for cubic n=420, using gpt-6.2-sol high. Unit-test on small graphs only. Do NOT run Exoo g420. Do NOT rerun SAT gold. Do NOT interrupt Track 1/2/3.",
+  "payload": {
+    "why": "g420 SAT CNF in independent_eg_verifier.find_cycle_sat hit std::bad_alloc/MemoryError under AS 900MB (T-040) and AS 2GB (T-041, ~296s). User forbade further SAT memory-wall retries. User asked for a low-mem exact algorithm (pruned DFS, bidirectional/meet-in-the-middle, or a dedicated cycle enumerator) for 3-regular n=420.",
+    "input_readonly": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+    "workdir": "/workspace/erdos64_workspace/runs/g420_lowmem_exact",
+    "do_not_write_track3_work": true,
+    "do_not_edit_pinned_verifier": true,
+    "algorithm_requirements": [
+      "Exact, not heuristic. For each L in {4,8,16,32,64,128,256} (and 2^k <= n), decide existence of a simple cycle of length L, or return INCONCLUSIVE with a reason. Never invent UNSAT/absence.",
+      "Memory-bounded. Target well under 900MB RSS. Must run under prlimit AS and report peak RSS.",
+      "Do not build the current find_cycle_sat CNF.",
+      "Correctness on small cubic and non-cubic δ≥3 graphs must be checked against a second method (e.g. a simple DFS enumerator on n<=24, and/or the pinned verifier on n small enough that it does not OOM under 900MB)."
+    ],
+    "this_task_does_not_run_g420": "Implement + unit tests only, taskset 6-7, prlimit AS 900000000. Launch guard: if MemAvailable < 1500 MiB, do not launch tests. Do not use cores 0-5. Do not signal any standing PID.",
+    "after_unit_tests": "Write reports/W2_EXP_T-045_g420_lowmem_design.md and status JSON. STOP. Do not run n=420. ORCH will send the code to VERIFIER, then either ask the user or, only after VERIFIER code-audit PASS and a new envelope, allow a memory-bounded trial on cores 6-7.",
+    "also_T_046": "See inbox/EXPERIMENTER_T-046.json. Do T-046 first if it is quick (read-only sample). T-045 brain call is the expensive part.",
+    "brain_cmd_shape": "python3 /workspace/erdos64_workspace/tools/call_external_brain.py --caller EXPERIMENTER --task-id T-045 --round 9 --model gpt-6.2-sol --reasoning-effort high --system-file ... --prompt-file ... --output-file /workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_out.md"
+  },
+  "acceptance_criteria": [
+    "Brain call recorded, or refuse if spend would cross $85.",
+    "Code + unit-test actual run logs on small graphs, with pass/fail. Brain-generated code is not a result until it ran.",
+    "No g420 production run. No SAT gold rerun. No signal to Track PIDs. No AS above 900MB for tests.",
+    "Any failure/timeout of a test is INCONCLUSIVE, not 'g420 has no 2^k cycle'.",
+    "Receipt inbox/ORCH_T-045_receipt.json. claim_level EMPIRICAL_OBSERVATION / CANDIDATE_RESULT."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-045_receipt.json",
+  "current_spend_usd_at_dispatch": 5.1165
+}

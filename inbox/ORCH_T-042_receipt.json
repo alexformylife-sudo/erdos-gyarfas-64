@@ -1,0 +1,138 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-THEO-T-042-RECEIPT",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:57:14Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:57:14 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-042",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "收缩范围未能闭合：二分图无奇圈，三次图收缩出4度点，改陈述才能推广。另写桥端点度数为3的候选引理L42，不依赖DD重构。未自证PASS，未锁定，未编进求解器。",
+  "artifact_refs": [
+    "proofs/W2_THEO_T-042_lemma_attempt.md",
+    "proofs/W2_THEO_T-042_selftest.py",
+    "brain_io/T042_system.txt",
+    "brain_io/T042_prompt.md",
+    "brain_io/T042_prompt_call2.md",
+    "brain_io/T042_gpt62sol_high_out.md",
+    "brain_io/T042_gpt62sol_high_out_call2.md",
+    "papers/dd.pdf",
+    "papers/dd.html",
+    "proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+    "reports/R03_REF_T-015_lemma21_sameside.md",
+    "reports/R06_REF_T-033_t032_residuals.md"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/W2_THEO_T-042_selftest.py",
+  "external_api_usage": {
+    "calls_made": 2,
+    "model_used": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "est_usd_this_msg": 0.20419,
+    "cumulative_usd_after": 5.3207,
+    "sum_estimated_usd_ledger": 5.32071,
+    "hard_stop_usd": 85.0,
+    "budget_hint_usd": 8.0,
+    "calls": [
+      {
+        "n": 1,
+        "timestamp_utc": "2026-11-29T07:52:34.060493+00:00",
+        "prompt_tokens": 2558,
+        "completion_tokens": 1751,
+        "estimated_usd": 0.09562,
+        "wall_time_sec": 37.17,
+        "output_file": "/workspace/erdos64_workspace/brain_io/T042_gpt62sol_high_out.md",
+        "output_sha256": "df00dbd34e70aaca43bb6d434a8ffc54b4258dfce9ac6f3c08ef3e61410ecd1c",
+        "purpose": "Part A: can contraction-scope of Lemma 2.1 / Cor 2.2 be closed without changing the published statement?"
+      },
+      {
+        "n": 2,
+        "timestamp_utc": "2026-11-29T07:54:34.831349+00:00",
+        "prompt_tokens": 1573,
+        "completion_tokens": 2321,
+        "estimated_usd": 0.10857,
+        "wall_time_sec": 33.67,
+        "output_file": "/workspace/erdos64_workspace/brain_io/T042_gpt62sol_high_out_call2.md",
+        "output_sha256": "e6a6d3bcaaefa7e04ca07cd8dcf667c28d83ebd84b6daa3d55243ca0436b41d4",
+        "purpose": "Part B only, after THEORIST recorded the team residual as NOT CLOSED. One new first-principles candidate lemma."
+      }
+    ],
+    "note": "Both calls streamed gpt-6.2-sol high. No claude-opus-5-5, no --emergency, no --no-stream. Secrets were not read or printed. Call 1 wrote 'CLOSED for the published scope'; THEORIST did not adopt that as closure of the assigned residual. Concurrent T-043 / T-045 ledger rows with estimated_usd 0.0 were not rewritten."
+  },
+  "payload": {
+    "primary_verdict": "NOT CLOSED. Contraction-scope of Lemma 2.1 / Corollary 2.2 cannot be closed without changing the published statement.",
+    "why_not_closed": [
+      "Published 'minimal counter-example' quantifies over the class of all finite simple graphs, which is closed under the contraction used. That is the authors' scope, already the T-014/T-015 setting, still ACCEPT_WITH_CAVEATS, not locked.",
+      "Authors' warning after Corollary 2.4: bipartite graphs and cubic graphs are not stable under edge contractions; the Section 2 results cannot be applied to minimal bipartite CEs or minimal cubic CEs.",
+      "Bipartite: every cycle is even, so no edge lies in a cycle of length 2^k+1. The published conclusion is false of every bipartite graph, independently of minimality.",
+      "Cubic: contracting a non-triangular edge yields deg(v_e)=3+3-2=4, so G/e is not a cubic competitor. Minimality within the cubic class does not force a 2^k-cycle in G/e."
+    ],
+    "call1_phrase_not_adopted": "CLOSED for the published scope, without changing either statement. Accurate only as a description of the unrestricted class already treated by T-014/T-015. It does not close the team residual.",
+    "cor22_connectedness_fill": "S10: a V-minimal CE in a class closed under taking a connected component is connected. Uses components, not contraction. Applies to all-graphs, bipartite, and cubic. Does not forbid a bridge. Does not close contraction-scope. Does not change the published statement of Corollary 2.2. Candidate only.",
+    "new_lemma": {
+      "id": "L42",
+      "claim_level": "CANDIDATE_LEMMA, filed as CANDIDATE_RESULT",
+      "statement": "Let F satisfy weak (bridge-component) closure. Let G be a V-minimal CE within F. If G has a bridge, then G is connected, and both endpoints of every bridge have degree exactly 3. Under strong (component) closure, every V-minimal CE in F is connected even without a bridge (this is S10, not L42.2).",
+      "independent_of": [
+        "Lemma 2.1",
+        "Corollary 2.2",
+        "Theorem 2.3",
+        "Theorem 2.5",
+        "T-032 after-q=2"
+      ],
+      "not_a_restatement_of_C1": "C1 is E-minimal independence of V>=4 via edge deletion (Markström 2004). L42 uses V-minimality and a smaller-order side of a bridge, and forces both ends degree exactly 3. Vacuous for cubic graphs; cubic class fails weak closure.",
+      "does_not_imply": "2-edge-connectivity, absence of a bridge, equal-order or equal-size sides, 2-degeneracy, any 2^k or 2^k+1 cycle, the conjecture, Lemma 2.1, Corollary 2.2."
+    },
+    "selftest": {
+      "script": "proofs/W2_THEO_T-042_selftest.py",
+      "sha256": "e0a3d6f22c08f819cfc331252d88c9d912790b174d4027db3174c0041900db90",
+      "result": "ALL_ASSERTIONS_PASSED on NetworkX 3.7. Boundary checks only; not a proof of L42 and not a CE search."
+    },
+    "note_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "originals_left_in_place": {
+      "t014": [
+        "proofs/R03_THEO_T-014_dd_lemma21_sameside.md",
+        "2720d20c5584e8178296beab6efaba9fe3ab4d07451ebae58097c62e94ac6765"
+      ],
+      "t016": [
+        "proofs/R04_THEO_T-016_dd_thm23_q3.md",
+        "4b8a2a9dc5111e27cb5a3beee0bd97c5cc5e4e63afc54492202ef8adef81556c"
+      ],
+      "t018": [
+        "proofs/R05_THEO_T-018_dd_thm25.md",
+        "046dd370258b51545f50ee3b3934eeeb8352cdaab72d08278035de436a5b40dd"
+      ],
+      "t032": [
+        "proofs/R06_THEO_T-032_dd_residuals.md",
+        "90f5a3b26e375f10972dfc5e2a1aba62b723698bc4e817ee4202c22796d80a4e"
+      ],
+      "w1_final": [
+        "reports/FINAL_REPORT.md",
+        "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f"
+      ]
+    },
+    "not_done": [
+      "Did not close contraction-scope and did not relabel Lemma 2.1 or Corollary 2.2 as locked or VERIFIED_LEMMA",
+      "Did not reconstruct Theorem 2.5",
+      "Did not redo T-032 after-q=2",
+      "Did not regenerate T-003 C1-C4",
+      "Did not encode anything into any solver",
+      "Did not analyse Track 3 near-misses",
+      "Did not stop, restart, or modify running jobs",
+      "Did not authorise n=62 or a second n=60",
+      "Did not call claude-opus-5-5; did not use --emergency",
+      "Did not signal Track PIDs",
+      "Did not rewrite prior proofs"
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Send proofs/W2_THEO_T-042_lemma_attempt.md to REFEREE for a line-check of Part A S1-S17 (NOT CLOSED; bipartite odd-cycle obstruction; cubic deg-4 contraction; S10 connectedness fill) and of L42 (weak vs strong closure; Call 2 repair of connectedness). Keep claim_level at CANDIDATE_RESULT. Do not treat Call 1's 'CLOSED for the published scope' as a lock. Do not encode Lemma 2.1, Corollary 2.2, Theorem 2.3, Theorem 2.5, or L42 into any solver. Leave running jobs untouched. Opus review of this draft is ORCH/T-043's decision, not a THEORIST call."
+}

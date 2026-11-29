@@ -1,0 +1,149 @@
+{
+  "cst": "2026-11-29 15:59:02 CST",
+  "live": {
+    "196191": {
+      "pid": 196191,
+      "alive": true,
+      "ppid": 53,
+      "state": "S (sleeping)",
+      "cpus_allowed": "0-1",
+      "rss_kB": 117312,
+      "cpu_pct_1s": 0.0
+    },
+    "196218": {
+      "pid": 196218,
+      "alive": true,
+      "ppid": 196191,
+      "state": "R (running)",
+      "cpus_allowed": "0-1",
+      "rss_kB": 149208,
+      "cpu_pct_1s": 99.0
+    },
+    "241073": {
+      "pid": 241073,
+      "alive": true,
+      "ppid": 53,
+      "state": "S (sleeping)",
+      "cpus_allowed": "0-1",
+      "rss_kB": 22108,
+      "cpu_pct_1s": 0.0
+    },
+    "241076": {
+      "pid": 241076,
+      "alive": true,
+      "ppid": 53,
+      "state": "S (sleeping)",
+      "cpus_allowed": "4-5",
+      "rss_kB": 12712,
+      "cpu_pct_1s": 0.0
+    },
+    "241098": {
+      "pid": 241098,
+      "alive": true,
+      "ppid": 53,
+      "state": "S (sleeping)",
+      "cpus_allowed": "2-3",
+      "rss_kB": 58080,
+      "cpu_pct_1s": 40.0
+    },
+    "241371": {
+      "pid": 241371,
+      "alive": true,
+      "ppid": 241076,
+      "state": "R (running)",
+      "cpus_allowed": "4-5",
+      "rss_kB": 22784,
+      "cpu_pct_1s": 100.0
+    }
+  },
+  "sum_est": 5.3207,
+  "mema_kB": 5483076,
+  "t038_result": false,
+  "t2_result": false,
+  "ces": [],
+  "hashes": {
+    "runs/g420_lowmem_exact/lowmem_exact.py": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+    "runs/g420_lowmem_exact/test_lowmem_exact.py": "caa61b55ba326a1a27aeaea152926d48c91bfed70fe58e4f00aef5bc24459dc6",
+    "runs/g420_lowmem_exact/run_unit_tests.py": "9f038285cbc0c208e662dfccf3b50d8020e2ad6da8ea59a3363ff91cbc25fe4f",
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "t045_calls": [
+    {
+      "timestamp_utc": "2026-11-29T07:53:10.861152+00:00",
+      "round": 9,
+      "caller": "EXPERIMENTER",
+      "task_id": "T-045",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "status": "EMPTY_CONTENT",
+      "http_code": null,
+      "error_detail": "stream or body contained no assistant content",
+      "stream": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_usd": 0.0,
+      "cumulative_usd": 5.1165,
+      "wall_time_sec": 125.76,
+      "output_file": "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_out.md",
+      "origin_billing_unknown": true,
+      "note": "Failed call recorded at $0; origin-side billing if any is unknown."
+    },
+    {
+      "timestamp_utc": "2026-11-29T07:55:43.982232+00:00",
+      "round": 9,
+      "caller": "EXPERIMENTER",
+      "task_id": "T-045",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "status": "EMPTY_CONTENT",
+      "http_code": null,
+      "error_detail": "stream or body contained no assistant content",
+      "stream": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_usd": 0.0,
+      "cumulative_usd": 5.2121,
+      "wall_time_sec": 126.14,
+      "output_file": "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_out_call2.md",
+      "origin_billing_unknown": true,
+      "note": "Failed call recorded at $0; origin-side billing if any is unknown."
+    }
+  ],
+  "ut": {
+    "task_id": "T-045",
+    "kind": "unit_tests_small_graphs_only",
+    "written_cst": "2026-11-29 15:58:17 CST",
+    "as_bytes": 900000000,
+    "taskset_cpus": "6-7",
+    "guard_mib": 1500.0,
+    "ran_exoo_g420": false,
+    "treated_timeout_as_unsat": false,
+    "mem_available_mib_before": 5328.078125,
+    "cmd": [
+      "taskset",
+      "-c",
+      "6-7",
+      "prlimit",
+      "--as=900000000",
+      "--",
+      "/workspace/erdos64_workspace/venv/bin/python",
+      "-m",
+      "unittest",
+      "test_lowmem_exact",
+      "-v"
+    ],
+    "pid": 339180,
+    "returncode": 0,
+    "wall_time_sec": 0.064,
+    "peak_rss_kb_rusage_children": 18280,
+    "mem_available_mib_after": 5316.90625,
+    "unittest_status": "PASS",
+    "classification": "EMPIRICAL_OBSERVATION_UNIT_TESTS_ONLY",
+    "note": "Small-graph unit tests passed. Not a g420 result. Not gold. Not a bound. Not a CE."
+  },
+  "errlog_tail": "test_cli_refuses_g420_name_without_flag (test_lowmem_exact.TestLowmemExact.test_cli_refuses_g420_name_without_flag) ... ok\ntest_dfs_only_agrees_with_mitm (test_lowmem_exact.TestLowmemExact.test_dfs_only_agrees_with_mitm) ... ok\ntest_k33_agrees_with_second_method (test_lowmem_exact.TestLowmemExact.test_k33_agrees_with_second_method) ... ok\ntest_k4_c4_sat_cubic (test_lowmem_exact.TestLowmemExact.test_k4_c4_sat_cubic) ... ok\ntest_k5_non_cubic_delta_ge_3 (test_lowmem_exact.TestLowmemExact.test_k5_non_cubic_delta_ge_3) ... ok\ntest_no_g420_and_no_sat_in_module_source (test_lowmem_exact.TestLowmemExact.test_no_g420_and_no_sat_in_module_source) ... ok\ntest_non_regular_delta_ge_3 (test_lowmem_exact.TestLowmemExact.test_non_regular_delta_ge_3) ... ok\ntest_petersen_no_c4_has_c8 (test_lowmem_exact.TestLowmemExact.test_petersen_no_c4_has_c8) ... ok\ntest_prism_y5 (test_lowmem_exact.TestLowmemExact.test_prism_y5) ... ok\ntest_q3_c4_c8_sat_c16_unsat (test_lowmem_exact.TestLowmemExact.test_q3_c4_c8_sat_c16_unsat) ... ok\ntest_timeout_is_inconclusive_not_unsat (test_lowmem_exact.TestLowmemExact.test_timeout_is_inconclusive_not_unsat) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.012s\n\nOK"
+}

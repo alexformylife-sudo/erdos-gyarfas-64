@@ -1,0 +1,32 @@
+{
+  "task_id": "T-045",
+  "kind": "unit_tests_small_graphs_only",
+  "written_cst": "2026-11-29 15:58:17 CST",
+  "as_bytes": 900000000,
+  "taskset_cpus": "6-7",
+  "guard_mib": 1500.0,
+  "ran_exoo_g420": false,
+  "treated_timeout_as_unsat": false,
+  "mem_available_mib_before": 5328.078125,
+  "cmd": [
+    "taskset",
+    "-c",
+    "6-7",
+    "prlimit",
+    "--as=900000000",
+    "--",
+    "/workspace/erdos64_workspace/venv/bin/python",
+    "-m",
+    "unittest",
+    "test_lowmem_exact",
+    "-v"
+  ],
+  "pid": 339180,
+  "returncode": 0,
+  "wall_time_sec": 0.064,
+  "peak_rss_kb_rusage_children": 18280,
+  "mem_available_mib_after": 5316.90625,
+  "unittest_status": "PASS",
+  "classification": "EMPIRICAL_OBSERVATION_UNIT_TESTS_ONLY",
+  "note": "Small-graph unit tests passed. Not a g420 result. Not gold. Not a bound. Not a CE. Restored by ORCH at 2026-11-29 16:03:59 CST after ORCH intake rerun (pid 346747) overwrote this file. ORCH rerun is status/orch_unit_test_rerun.json. Both 13/13 OK. Not a g420 result."
+}

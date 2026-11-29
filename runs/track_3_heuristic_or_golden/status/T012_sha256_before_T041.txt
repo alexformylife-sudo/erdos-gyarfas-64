@@ -1,0 +1,6 @@
+00e25c5b33e24c92bf39aba83d29908f15bb1d106afbea42ed7cb827870238b3  /workspace/erdos64_workspace/code/runs/T-012/gold_exoo_g420.stdout.log
+1b0e0199ef7d3c93962c67e362651ce30fc61cc70cb105bc0824ecac0500ce59  /workspace/erdos64_workspace/code/runs/T-012/gold_markstrom_n24_planar_hog51419.json
+5ebcf46571a0400993b599a27d511ece6fc0e918d55259f6dc3b4bb72d2606bc  /workspace/erdos64_workspace/code/runs/T-012/run_gold_one.py
+8bda7947bd8455f558b2a16f55e13fbd789e1d25e9f975f7a1003f422f28316b  /workspace/erdos64_workspace/code/runs/T-012/gold_exoo_g78_correct.json
+a8040e969317dbd846245b5bb714aa4a3b3b54e75de1dac76664b35ac672e821  /workspace/erdos64_workspace/code/runs/T-012/gold_exoo_g420.pid
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /workspace/erdos64_workspace/code/runs/T-012/gold_exoo_g420.stderr.log

@@ -1,0 +1,66 @@
+{
+  "id": "ckpt_R6_HB058",
+  "written_cst": "2026-11-29 11:05:28 CST",
+  "written_utc": "2026-11-29T03:05:28Z",
+  "phase": "PHASE_4_WINDDOWN",
+  "round": 6,
+  "spent_usd": 5.1165,
+  "kind": "scheduled_heartbeat_phase4_watch",
+  "p0_candidate_counterexample": false,
+  "new_verified_results": [],
+  "new_dead_ends": [],
+  "final_report": {
+    "path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "status": "PHASE_4_SUBMITTED_CANDIDATE_RESULT",
+    "sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "submitted_cst": "2026-11-29 10:51:53 CST"
+  },
+  "github": {
+    "url": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+    "branch": "main",
+    "head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+    "final_report_blob_sha1": "db469b199bf9a5878fa6a5c919b5eaf90c393288",
+    "independently_confirmed_cst": "2026-11-29 11:05:28 CST"
+  },
+  "locked_facts": [
+    "Problem #64 remains open; no proof; no certified counterexample.",
+    "verified_results.theorems_and_lemmas is empty.",
+    "T-011 and T-020 are TIMEOUT/INCONCLUSIVE, never UNSAT, not a bound.",
+    "T-012 g420 is INCONCLUSIVE.",
+    "T-035 OVERCLAIM_ONLY, not promoted; B-01..B-04 applied in the report.",
+    "T-036 NO_MATERIAL_CHANGE; literature lock retained.",
+    "Classical literature locks remain author-reported n<=15 (general) and n<=28 (cubic); do not lock 17.",
+    "FINAL_REPORT.md submitted 10:51 CST as CANDIDATE_RESULT; sha256 97c0e8cf... unchanged at HB-058.",
+    "GitHub public repo alexformylife-sudo/erdos-gyarfas-64 confirmed; no secrets or gold graphs uploaded."
+  ],
+  "banned": [
+    "No new hypotheses.",
+    "No second n=60 or any n=62.",
+    "No opus retry without in-person user authorization.",
+    "Do not encode unlocked lemmas or PC1-PC4 into a solver.",
+    "Never print EXT_API_KEY or read .env.secret.",
+    "Do not rewrite the frozen FINAL_REPORT.md draft."
+  ],
+  "next_queue": [
+    "Subsequent heartbeats watch only until 11:45 CST, then end the routine.",
+    "No further GitHub URL needed."
+  ],
+  "event_bits": [
+    "PHASE_4_WINDDOWN",
+    "WATCH_ONLY",
+    "FINAL_REPORT_ALREADY_SUBMITTED",
+    "GITHUB_UPLOAD_INDEPENDENTLY_CONFIRMED",
+    "NO_NEW_INBOUND",
+    "NO_NEW_DISPATCH",
+    "NO_NEW_VERIFIED_RESULTS",
+    "NO_NEW_DEAD_ENDS",
+    "NO_P0",
+    "NO_SECOND_N60",
+    "NO_EXTERNAL_BRAIN_CALL"
+  ],
+  "deadline_passed": false,
+  "winddown_due": true,
+  "backups": {
+    "state": "/workspace/erdos64_workspace/checkpoints/research_state_pre_HB058_20261129_110528.json"
+  }
+}

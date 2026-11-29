@@ -1,0 +1,100 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R8-EXP-T-041",
+  "round": 8,
+  "research_window": 2,
+  "timestamp_asia_shanghai": "2026-11-29 14:53:59 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-041",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 40,
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "summary": "User widget answer to t56s1, ~14:53 CST: pause Track 3 heuristic, retry Exoo g420 gold with AS raised to 2GB, resume heuristic after g420 finishes or fails. Do not touch Track 1/2. Do not open g450. Do not modify T-012. TIMEOUT/ERROR/MemoryError = INCONCLUSIVE, never UNSAT, never excluded, never a CE unless gold certifies.",
+  "user_authorization_cst": "2026-11-29 ~14:53 CST, user in ORCH chat answering widget t56s1 verbatim: 暂停 Track 3 启发式，把 g420 黄金检验的内存上限提到 2GB 再跑一次，跑完或失败后再恢复启发式。",
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "orch_observed_cst": "2026-11-29 14:53:59 CST",
+    "mem_warning": "At 14:53 CST MemAvailable was ~2844 MiB, NOT the ~6.5 GiB seen at T-040 receipt. No swap. User authorized AS 2GB AND still forbids machine OOM.",
+    "track_3_live": {
+      "supervisor_pid": 241076,
+      "heuristic_pid": 241371,
+      "heuristic_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir ... --timeout-sec 69715.242408 --seed 0 --n 24",
+      "cpus": "4-5",
+      "previous_g420": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/status/g420_result.json verdict INCONCLUSIVE_ERROR under AS 900MB. Keep that file. Write the retry beside it, do not overwrite."
+    },
+    "pause_heuristic": [
+      "Preferred: SIGSTOP only PID 241371 (and its own children if any), then SIGCONT after g420. This preserves the n=24 search. Do NOT SIGKILL/SIGTERM the heuristic.",
+      "Before SIGSTOP, confirm supervisor 241076 will not treat a stopped child as dead and will not SIGKILL/relaunch it. Read track3_supervisor.py. If wait() would fire only on exit, SIGSTOP is safe.",
+      "If SIGSTOP is unsafe because the supervisor would kill it, do not signal; instead report refuse and wait for ORCH. Do not rewrite the running supervisor in place to change T-038/T-012. A new Track-3-only helper that only SIGSTOPs/SIGCONTs 241371 is allowed.",
+      "Do not pause or signal 196191, 196218, 241073, 241098, or any Track 1 gold-verifier child (e.g. independent_eg_verifier on W2 _gold_graph_*.json).",
+      "Record pause/resume times and states in runs/track_3_heuristic_or_golden/status/T-041_heuristic_pause_resume.json."
+    ],
+    "g420_retry": {
+      "input_readonly": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+      "workdir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g",
+      "status_out": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/status/g420_result_as2g.json",
+      "taskset": "4-5",
+      "prlimit_as_bytes": 2147483648,
+      "as_note": "Exactly 2GB = 2147483648. Do not raise above 2GB. Do not remove prlimit.",
+      "sat_time_limit_sec": 600,
+      "process_wall_cap_sec": 1800,
+      "launch_guard": "Immediately before launch, re-read MemAvailable. If MemAvailable < 2400 MiB, do NOT launch; leave heuristic paused or resume it (prefer resume if you cannot launch), write refuse reason. If MemAvailable >= 2400 MiB, launch. If the process hits AS and MemoryError/bad_alloc again, that is INCONCLUSIVE_ERROR, then resume heuristic.",
+      "method": "Copy run_gold_one.py into g420_gold_as2g. Use pinned gold_accept/independent_eg_verifier without editing them. Do not write T-012. Do not open g450. Do not run a second g420 in parallel.",
+      "classification": "CERTIFIED_CANDIDATE -> P0 freeze all tracks, do not resume heuristic as if nothing happened, write P0 receipt. REJECTED_HAS_POWER_OF_TWO_CYCLE with validated cycle = toolchain check of this graph, still not a bound. INCONCLUSIVE_ERROR / TIMEOUT / kill = INCONCLUSIVE, not excluded, not a CE."
+    },
+    "resume_heuristic": "After g420 process exits for any reason other than P0, SIGCONT 241371 if it was SIGSTOPped and is still alive. Confirm it is Running again. If it died during the pause, do not silently relaunch a new n=24 as if continuous; report PIDs and whether a resume-from-near_misses restart is possible, and do not start it until the receipt is written unless the process merely needs SIGCONT.",
+    "do_not_modify": [
+      "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold",
+      "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+      "/workspace/erdos64_workspace/code/runs/T-012",
+      "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+      "/workspace/erdos64_workspace/runs/track_1_n60_bipartite",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search",
+      "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py",
+      "/workspace/erdos64_workspace/code/gold_accept.py",
+      "/workspace/erdos64_workspace/literature_registry.json"
+    ],
+    "required_live_sha256": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5"
+    },
+    "constraints_forbidden_all_tracks": [
+      "PC1-PC4",
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3",
+      "Lemma 2.1",
+      "Cor 2.2",
+      "Theorem 2.3",
+      "Theorem 2.5",
+      "any unpassed lemma as a hard SAT constraint"
+    ],
+    "authorization_n62": "DENY",
+    "no_second_n60": true,
+    "allow_external_brain": false
+  },
+  "acceptance_criteria": [
+    "Heuristic 241371 SIGSTOPped (or documented refuse), then g420 retry under prlimit AS=2147483648 taskset 4-5 in work/g420_gold_as2g, previous g420_result.json not overwritten.",
+    "T-012 mtime/hashes unchanged. g450 not opened. Track 1/2 PIDs unchanged and not signalled.",
+    "g420 classified honestly. Then heuristic SIGCONT and confirmed running, unless P0 or heuristic died (then report, do not pretend continuity).",
+    "If MemAvailable < 2400 MiB at launch, refuse launch, resume heuristic, write receipt.",
+    "W1 FINAL sha256 remains 97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f. No external brain.",
+    "Write inbox/ORCH_T-041_receipt.json and reports/W2_EXP_T-041_g420_as2g.md. Launch/result is EMPIRICAL_OBSERVATION, not VERIFIER PASS."
+  ],
+  "standing": {
+    "allow_external_brain": false,
+    "authorization_n62": "DENY",
+    "no_second_concurrent_n60": true,
+    "no_opus_retry": true,
+    "do_not_overwrite_window1_final_report": true
+  }
+}

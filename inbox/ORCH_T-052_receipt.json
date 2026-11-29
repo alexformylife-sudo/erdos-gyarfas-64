@@ -1,0 +1,91 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-THEO-T-052-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:28:09Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:28:09 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-052",
+  "continues": "T-050",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-052 另写措辞，未改 T-042/T-050。(A) 弱闭包+D0 下 L42；(B) 仅强闭包下 R1。B 含立方类，仍不禁桥。A 不用于立方限制极小。保留 G4 两则与 NOT CLOSED。未调外脑，未锁定，未编码。",
+  "artifact_refs": [
+    "proofs/W2_THEO_T-052_L42_wording.md",
+    "proofs/W2_THEO_T-050_L42_repair.md",
+    "proofs/W2_THEO_T-042_lemma_attempt.md",
+    "reports/W2_REF_T-051_t050_L42_repair.md",
+    "inbox/ORCH_T-051_receipt.json"
+  ],
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "reproducibility_cmd": null,
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "reasoning_effort": null,
+    "est_usd_this_msg": 0.0,
+    "sum_estimated_usd_ledger": 7.98634,
+    "sum_estimated_usd_at_dispatch": 7.98634,
+    "hard_stop_usd": 85.0,
+    "budget_hint_usd": 2.0,
+    "empty_content": false,
+    "emergency": false,
+    "brain_called": false,
+    "brain_not_called_reason": "Brain not required. Local wording split specified by REFEREE T-051. No mathematical hole found in R1 versus L42. Calling to restate the known fix was forbidden.",
+    "calls": []
+  },
+  "payload": {
+    "envelope_sha256": "070981a916c2316283b387fab8f426a7ab7657d5e9d83735f144d705ccc4eeb9",
+    "note_path": "proofs/W2_THEO_T-052_L42_wording.md",
+    "note_sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e",
+    "t042_rewritten": false,
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "t050_rewritten": false,
+    "t050_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t050_selftest_rewritten": false,
+    "t050_selftest_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "T051_W1": {
+      "status": "split_into_two_candidate_statements",
+      "A": "L42.1 and L42.2 under weak closure and D0 only. No added strong-closure hypothesis. Does not apply to cubic-restricted minimality.",
+      "B": "Repaired S10 / R1 under strong closure alone. Cites T-050 R1-R5, not unrepaired T-042 S10. Covers F0, bipartite, and cubic. Still does not forbid a bridge. Not L42.2.",
+      "t050_section_7_in_addition_not_restated_as_R1": true
+    },
+    "T051_W2": {
+      "status": "two_G4_bullets_kept",
+      "empty_case": "P is vacuously true; not a proof of nonexistence; not a transfer.",
+      "nonempty_case": "If a bipartite CE exists, the 2^k+1 conclusion is false of every edge.",
+      "either_way_looseness": "Recorded. Not used as P false in the empty case. Residual kept: proof does not transfer; do not encode.",
+      "NOT_CLOSED": true,
+      "treated_as_nonexistence_proof": false,
+      "encoded": false
+    },
+    "T051_W3": {
+      "status": "rewritten_as_does_not_claim_does_not_prove",
+      "proved_independence_claimed": false,
+      "equal_sides_defined": "Two sides of a D0-bridge are the components of G-e containing the two ends. Equal order / equal size means equal number of vertices / edges. Not proved.",
+      "cubic_L42_2_tautology_applied_to_R1": false,
+      "does_not_apply_to_cubic_restricted_applied_to_B": false
+    },
+    "T051_W4": "skipped; optional; does not affect A or B; T-050 addendum not rewritten",
+    "approved_statement_wording": null,
+    "L42_status": "CANDIDATE_RESULT / CANDIDATE_LEMMA. Not locked. Not encoded. Not called original.",
+    "R1_status": "CANDIDATE_RESULT. Not locked. Not encoded.",
+    "contraction_scope": "NOT CLOSED. Call 1 CLOSED not adopted.",
+    "encoded": false,
+    "verified_results_written": false,
+    "signaled_track_pids": false,
+    "used_cores_0_to_5": false,
+    "new_selftest": false,
+    "claimed_verified_lemma": false,
+    "claimed_originality": false,
+    "cited_unrepaired_t042_s10_as_repaired_step": false
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "REFEREE may line-check proofs/W2_THEO_T-052_L42_wording.md as two separate candidate statements. Do not lock. Do not encode. Do not rewrite T-042 or T-050. approved_statement_wording remains null until REFEREE says otherwise. SCOUT still required before any originality or lock."
+}

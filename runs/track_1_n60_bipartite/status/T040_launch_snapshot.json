@@ -1,0 +1,160 @@
+{
+  "written_cst": "2026-11-29 14:39:39 CST",
+  "timestamp_utc": "2026-11-29T06:39:39Z",
+  "mem_kB": {
+    "MemTotal": 16386416,
+    "MemFree": 4657016,
+    "MemAvailable": 6656644,
+    "SwapTotal": 0
+  },
+  "t1_pids": {
+    "runner": {
+      "pid": 196191,
+      "alive": true,
+      "ppid": 53,
+      "state": "S",
+      "psr": 0,
+      "threads": 1,
+      "cpus_allowed": "0-1",
+      "rss_kB": 117316,
+      "rss_MiB": 114.6,
+      "cpu_pct_1s": 0.0,
+      "cpu_time_sec_total": 5.72,
+      "as_limit_bytes": "unlimited",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/AUTHORIZATION_FROM_ORCH.json"
+    },
+    "child": {
+      "pid": 196218,
+      "alive": true,
+      "ppid": 196191,
+      "state": "R",
+      "psr": 1,
+      "threads": 1,
+      "cpus_allowed": "0-1",
+      "rss_kB": 167040,
+      "rss_MiB": 163.1,
+      "cpu_pct_1s": 63.0,
+      "cpu_time_sec_total": 2739.66,
+      "as_limit_bytes": "unlimited",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/_n60_resume_child.py 77190.078027 /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/n60_resume_result.json 1000000000 1 1 /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/resume_initial_cycles.json"
+    },
+    "watcher": {
+      "pid": 241073,
+      "alive": true,
+      "ppid": 53,
+      "state": "S",
+      "psr": 5,
+      "threads": 1,
+      "cpus_allowed": "0-1",
+      "rss_kB": 18856,
+      "rss_MiB": 18.4,
+      "cpu_pct_1s": 0.0,
+      "cpu_time_sec_total": 0.02,
+      "as_limit_bytes": "unlimited",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_1_n60_bipartite/status/watcher_clauses.py"
+    }
+  },
+  "t2_pids": {
+    "cegar": {
+      "pid": 241098,
+      "alive": true,
+      "ppid": 53,
+      "state": "R",
+      "psr": 3,
+      "threads": 1,
+      "cpus_allowed": "2-3",
+      "rss_kB": 35416,
+      "rss_MiB": 34.6,
+      "cpu_pct_1s": 38.0,
+      "cpu_time_sec_total": 42.41,
+      "as_limit_bytes": "900000000",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py --n 16 --timeout-sec 69732 --seed 0 --workdir /workspace/erdos64_workspace/runs/track_2_targeted_search/work --json-out /workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_result.json"
+    }
+  },
+  "t3_pids": {
+    "supervisor": {
+      "pid": 241076,
+      "alive": true,
+      "ppid": 53,
+      "state": "S",
+      "psr": 4,
+      "threads": 1,
+      "cpus_allowed": "4-5",
+      "rss_kB": 12716,
+      "rss_MiB": 12.4,
+      "cpu_pct_1s": 0.0,
+      "cpu_time_sec_total": 0.11,
+      "as_limit_bytes": "900000000",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/track3_supervisor.py"
+    },
+    "heuristic": {
+      "pid": 241371,
+      "alive": true,
+      "ppid": 241076,
+      "state": "R",
+      "psr": 5,
+      "threads": 1,
+      "cpus_allowed": "4-5",
+      "rss_kB": 21232,
+      "rss_MiB": 20.7,
+      "cpu_pct_1s": 100.0,
+      "cpu_time_sec_total": 106.23,
+      "as_limit_bytes": "900000000",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+    }
+  },
+  "extra_pids": [],
+  "related_ps": [
+    "196191      53 S      0    1       57:36 117316 0.1 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/run_n60_resume.py --authorize-file /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/AUTHORIZATION_FROM_ORCH.json",
+    "196218  196191 R      1    1       57:33 167040 79.2 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/_n60_resume_child.py 77190.078027 /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/n60_resume_result.json 1000000000 1 1 /workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/resume_initial_cycles.json",
+    "241073      53 S      5    1       01:52 18856  0.0 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_1_n60_bipartite/status/watcher_clauses.py",
+    "241076      53 S      4    1       01:52 12716  0.0 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/track3_supervisor.py",
+    "241098      53 R      2    1       01:51 35564 36.5 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py --n 16 --timeout-sec 69732 --seed 0 --workdir /workspace/erdos64_workspace/runs/track_2_targeted_search/work --json-out /workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_result.json",
+    "241371  241076 Rs     5    1       01:40 21232 99.9 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+  ],
+  "w2_gold": 1767,
+  "preload": 12884,
+  "w2_result": false,
+  "t2_partial": {
+    "solver_status": null,
+    "iterations": 1100,
+    "blocking_clauses_added": 1100,
+    "certified_candidate": false,
+    "blocked_cycle_len_histogram": {
+      "8": 1100
+    },
+    "wall_time_sec": 116.713
+  },
+  "t2_gold": 1110,
+  "t2_result_present": false,
+  "g420": {
+    "classification": "INCONCLUSIVE",
+    "verdict": "INCONCLUSIVE_ERROR",
+    "is_certified_candidate": false,
+    "written_cst": "2026-11-29 14:37:59 CST"
+  },
+  "g420_error": "std::bad_alloc + Python MemoryError in independent_eg_verifier.find_cycle_sat while building SAT CNF under prlimit AS=900MB. Which L is unknown (stdout empty). wall 12.44s. INCONCLUSIVE, not excluded, not a CE.",
+  "heuristic_near_misses": 3183,
+  "heuristic_best": {
+    "file": "near_miss_n24_seed0_03183.json",
+    "sa_steps": 636600,
+    "score": 8,
+    "hit_lengths": [
+      8
+    ],
+    "timed_out_lengths": [],
+    "min_degree": 3,
+    "gold_accept_verdict": null
+  },
+  "hashes": {
+    "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    "code/runs/T-020_n60_resume/work/n60_resume_result.json": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12"
+  },
+  "t012_unchanged": true,
+  "candidate_counterexamples": [],
+  "cumulative_usd": 5.1165
+}

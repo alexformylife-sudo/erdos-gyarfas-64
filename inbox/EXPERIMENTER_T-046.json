@@ -1,0 +1,89 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-EXP-T-046",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:47:04Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:47:04 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-046",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P2",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "brain_policy": {
+    "required": false,
+    "max_calls": 0,
+    "emergency": false
+  },
+  "timeout_min": 15,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Read-only sample of Track 3 n=24 cubic heuristic near-misses for a later THEORIST structure note. No brain. Do not stop the heuristic.",
+  "payload": {
+    "near_miss_dir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses",
+    "orch_count_cst": "2026-11-29 15:47:04 CST",
+    "orch_count_note": "find *.json was ~96392 at 15:45 CST and still growing. Count exactly at sample time. Do not use an unverified 64000+ figure.",
+    "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied.",
+    "select": "At most 8 representative graphs. Prefer those whose recorded hits avoid C4 and C8 and only report C16 or longer 2^k. Also note if timed_out_lengths is non-empty (then the profile is incomplete). Include 1–2 typical C8-hitting samples only as contrast, clearly labeled.",
+    "write": [
+      "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/",
+      "/workspace/erdos64_workspace/reports/W2_EXP_T-046_near_miss_sample.md"
+    ],
+    "do_not_write_into_near_misses_dir": true,
+    "do_not_signal_241371_or_241076": true,
+    "cpu": "Short Python scan only. If it needs more than a minute of CPU, taskset 6-7. Do not use 0-5."
+  },
+  "acceptance_criteria": [
+    "Exact file count at sample time. Histogram of recorded hit lengths. Packet of ≤8 graphs with paths and cycle profiles.",
+    "Every graph still labeled not-a-CE. No gold implied.",
+    "Heuristic still running same PID after the task.",
+    "Receipt inbox/ORCH_T-046_receipt.json. No brain call."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-046_receipt.json",
+  "current_spend_usd_at_dispatch": 5.1165
+}

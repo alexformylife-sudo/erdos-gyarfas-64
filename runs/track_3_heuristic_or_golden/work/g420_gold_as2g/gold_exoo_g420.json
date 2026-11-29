@@ -1,0 +1,16 @@
+{
+  "verdict": "INCONCLUSIVE_ERROR",
+  "is_certified_candidate": false,
+  "treated_timeout_as_unsat": false,
+  "gold_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+  "gold_exit_code": 1,
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/candidates/T-012/exoo_g420.json --sat-time-limit 600.0",
+  "wall_time_sec": 295.786302,
+  "stderr": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\nMemoryError\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1147, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1135, in main\n    result = verify(\n        vertices=data.get(\"vertices\"),\n    ...<2 lines>...\n        sat_time_limit_sec=args.sat_time_limit,\n    )\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 850, in verify\n    sat_out = find_cycle_sat(vlist, adj_lists, L, time_limit_sec=sat_time_limit_sec)\nMemoryError\n",
+  "stdout_head": "",
+  "gold": null,
+  "validated_cycles": [],
+  "notes": [
+    "gold verifier process failed; this is INCONCLUSIVE, not UNSAT"
+  ]
+}

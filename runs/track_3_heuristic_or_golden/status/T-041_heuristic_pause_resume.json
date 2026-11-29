@@ -1,0 +1,51 @@
+{
+  "task_id": "T-041",
+  "heuristic_pid": 241371,
+  "supervisor_pid": 241076,
+  "supervisor_wait_is_exit_only": true,
+  "supervisor_wait_note": "track3_supervisor.launch uses proc.wait(timeout=wall) then killpg only on TimeoutExpired. SIGSTOP does not make wait() return. Supervisor not rewritten.",
+  "do_not_signal": [
+    196191,
+    196218,
+    241073,
+    241098,
+    241076
+  ],
+  "pause": {
+    "signal": "SIGSTOP",
+    "attempt_cst": "2026-11-29 14:55:35 CST",
+    "before": {
+      "state": "State:\tR (running)",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24 ",
+      "children": []
+    },
+    "after_cst": "2026-11-29 14:55:35 CST",
+    "after_state": "State:\tT (stopped)",
+    "signals": "SIGSTOP only; no SIGTERM/SIGKILL"
+  },
+  "g420_as2g_pid": 261670,
+  "g420_as2g_started_cst": "2026-11-29 14:55:44 CST",
+  "resume": {
+    "resume_attempt_cst": "2026-11-29 15:00:40 CST",
+    "before": {
+      "pid": 241371,
+      "alive": true,
+      "state": "T (stopped)",
+      "ppid": 241076,
+      "vmrss": "21832 kB",
+      "cpus_allowed": "4-5",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+    },
+    "action": "SIGCONT",
+    "signals": "SIGCONT only; no SIGTERM/SIGKILL",
+    "after": {
+      "pid": 241371,
+      "alive": true,
+      "state": "R (running)",
+      "ppid": 241076,
+      "vmrss": "21832 kB",
+      "cpus_allowed": "4-5",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+    }
+  }
+}

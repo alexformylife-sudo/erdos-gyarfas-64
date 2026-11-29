@@ -1,0 +1,208 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-EXP-T-045-RECEIPT",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:01:47Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:01:47 CST",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-045",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "gpt-6.2-sol high 两次 EMPTY_CONTENT（入账 estimated_usd 0.0，origin_billing_unknown），未得到外脑代码。本地实现 lowmem_exact.py（C4 bitset + 封顶 MITM 回退 bitmask DFS）。小图单元测试在 taskset 6-7、prlimit AS=900000000、启动前 MemAvailable 5328 MiB 下实际运行：13/13 OK，子进程 peak RSS 18280 kB。第二方法为 pinned find_cycle_dfs（不跑 SAT）。未运行 g420。未重跑 SAT gold。未改 verifier。未向 standing PID 发信号。已 STOP，待 VERIFIER 代码审计。小图通过不是 g420 结论，不是界，不是反例。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/W2_EXP_T-045_g420_lowmem_design.md",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/lowmem_exact.py",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/test_lowmem_exact.py",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/run_unit_tests.py",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/status/unit_test_result.json",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/logs/unittest.stderr.log",
+    "/workspace/erdos64_workspace/runs/g420_lowmem_exact/CODE_ORIGIN.txt",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-045_receipt.json",
+    "/workspace/erdos64_workspace/brain_io/T045_system.txt",
+    "/workspace/erdos64_workspace/brain_io/T045_prompt.md",
+    "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_call.log",
+    "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_call2.log"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "taskset -c 6-7 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/g420_lowmem_exact/run_unit_tests.py  # inner: taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python -m unittest test_lowmem_exact -v",
+  "external_api_usage": {
+    "calls_made": 2,
+    "model_used": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "est_usd_this_msg": 0.0,
+    "origin_billing_unknown": true,
+    "cumulative_usd_after": 5.425,
+    "cumulative_usd_note": "Sum of estimated_usd in api_cost_ledger.jsonl at send. T-045 two EMPTY_CONTENT calls added 0.0. At receipt write 16:01:47 CST the sum was 5.3207. THEORIST T-048 estimated_usd 0.10432 landed 16:01:57 CST and is not EXPERIMENTER spend. Some ledger rows store a lagging cumulative_usd field; do not use that field alone.",
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 8.0,
+    "hard_stop_usd": 85.0,
+    "emergency": false,
+    "calls": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "status": "EMPTY_CONTENT",
+        "wall_time_sec": 125.76,
+        "estimated_usd": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "origin_billing_unknown": true,
+        "error_detail": "stream or body contained no assistant content",
+        "output_file": "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_out.md",
+        "timestamp_utc": "2026-11-29T07:53:10.861152+00:00"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "status": "EMPTY_CONTENT",
+        "wall_time_sec": 126.14,
+        "estimated_usd": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "origin_billing_unknown": true,
+        "error_detail": "stream or body contained no assistant content",
+        "output_file": "/workspace/erdos64_workspace/brain_io/T045_gpt62sol_high_out_call2.md",
+        "timestamp_utc": "2026-11-29T07:55:43.982232+00:00"
+      }
+    ],
+    "brain_produced_runnable_code": false,
+    "experimenter_spend_this_task_usd": 0.0
+  },
+  "graph_class": "small_named_graphs_unit_tests_only",
+  "n": null,
+  "solver_status": "UNIT_TESTS_PASS_NOT_A_G420_RUN",
+  "wall_time_sec": 0.064,
+  "blocking_clauses_added": null,
+  "best_near_miss": null,
+  "user_authorization_note": "ORCH envelope cites user t58u 15:42 CST. EXPERIMENTER did not independently witness that utterance.",
+  "payload": {
+    "code_origin": "local EXPERIMENTER implementation after two EMPTY_CONTENT brain calls; see CODE_ORIGIN.txt",
+    "algorithms": [
+      "c4_common_neighbors exact",
+      "mitm_capped optional, falls back to DFS if path cap hit; UNSAT from MITM only if completed without cap",
+      "dfs_bitmask exact on completion; min-vertex + orientation SB argued existence-lossless in module docstring"
+    ],
+    "never_sat_cnf": true,
+    "unit_tests": {
+      "written_cst": "2026-11-29 15:58:17 CST",
+      "cmd": [
+        "taskset",
+        "-c",
+        "6-7",
+        "prlimit",
+        "--as=900000000",
+        "--",
+        "/workspace/erdos64_workspace/venv/bin/python",
+        "-m",
+        "unittest",
+        "test_lowmem_exact",
+        "-v"
+      ],
+      "pid": 339180,
+      "returncode": 0,
+      "unittest_status": "PASS",
+      "n_tests": 13,
+      "wall_time_sec": 0.064,
+      "peak_rss_kb_rusage_children": 18280,
+      "as_bytes": 900000000,
+      "as_raised": false,
+      "prlimit_removed": false,
+      "taskset_cpus": "6-7",
+      "mem_available_mib_before": 5328.078125,
+      "guard_mib": 1500.0,
+      "second_method": "independent_eg_verifier.find_cycle_dfs + is_simple_cycle only; verify() and find_cycle_sat not called",
+      "treated_timeout_as_unsat": false,
+      "prior_run_15_57_47": "12/13, only source-string assertion failed; algorithmic tests already ok. Log preserved."
+    },
+    "ran_exoo_g420": false,
+    "reran_sat_gold": false,
+    "edited_pinned_verifier": false,
+    "signalled_pids": [],
+    "live_pids_at_snapshot_cst": "2026-11-29 15:59:02 CST",
+    "live_pids": {
+      "196191": {
+        "pid": 196191,
+        "alive": true,
+        "ppid": 53,
+        "state": "S (sleeping)",
+        "cpus_allowed": "0-1",
+        "rss_kB": 117312,
+        "cpu_pct_1s": 0.0
+      },
+      "196218": {
+        "pid": 196218,
+        "alive": true,
+        "ppid": 196191,
+        "state": "R (running)",
+        "cpus_allowed": "0-1",
+        "rss_kB": 149208,
+        "cpu_pct_1s": 99.0
+      },
+      "241073": {
+        "pid": 241073,
+        "alive": true,
+        "ppid": 53,
+        "state": "S (sleeping)",
+        "cpus_allowed": "0-1",
+        "rss_kB": 22108,
+        "cpu_pct_1s": 0.0
+      },
+      "241076": {
+        "pid": 241076,
+        "alive": true,
+        "ppid": 53,
+        "state": "S (sleeping)",
+        "cpus_allowed": "4-5",
+        "rss_kB": 12712,
+        "cpu_pct_1s": 0.0
+      },
+      "241098": {
+        "pid": 241098,
+        "alive": true,
+        "ppid": 53,
+        "state": "S (sleeping)",
+        "cpus_allowed": "2-3",
+        "rss_kB": 58080,
+        "cpu_pct_1s": 40.0
+      },
+      "241371": {
+        "pid": 241371,
+        "alive": true,
+        "ppid": 241076,
+        "state": "R (running)",
+        "cpus_allowed": "4-5",
+        "rss_kB": 22784,
+        "cpu_pct_1s": 100.0
+      }
+    },
+    "t038_result_present": false,
+    "t2_result_present": false,
+    "p0_candidate_counterexamples": [],
+    "stopped_for_verifier": true,
+    "g450_opened": false,
+    "n62": false,
+    "second_n60": false,
+    "hashes": {
+      "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+      "runs/g420_lowmem_exact/lowmem_exact.py": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+      "runs/g420_lowmem_exact/test_lowmem_exact.py": "caa61b55ba326a1a27aeaea152926d48c91bfed70fe58e4f00aef5bc24459dc6",
+      "runs/g420_lowmem_exact/run_unit_tests.py": "9f038285cbc0c208e662dfccf3b50d8020e2ad6da8ea59a3363ff91cbc25fe4f"
+    },
+    "ledger_sum_estimated_usd_at_send_cst": "2026-11-29 16:02 CST, sum 5.425"
+  },
+  "blocking_issues": [
+    "Both authorized gpt-6.2-sol high calls returned EMPTY_CONTENT. Code is local, not brain-generated. VERIFIER should audit the local implementation, including the lossless-SB comment and the MITM-cap fallback.",
+    "Unit tests do not exercise L=32..256 near n=420. A future g420 trial may return INCONCLUSIVE on long lengths due to time, which must not be reported as UNSAT."
+  ],
+  "recommended_next_action": "Send lowmem_exact.py and tests to VERIFIER for code audit. Do not run Exoo g420 until VERIFIER PASS and a new envelope. Leave Track 1/2/3 PIDs untouched."
+}

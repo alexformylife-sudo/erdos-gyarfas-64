@@ -1,0 +1,15 @@
+{
+  "task_id": "T-040",
+  "track": "track_3",
+  "phase": "g420_gold",
+  "started_cst": "2026-11-29 14:37:47 CST",
+  "sat_time_limit_sec": 600.0,
+  "g420_wall_sec": 1800.0,
+  "prlimit_as_bytes": 900000000,
+  "taskset_cpus": "4-5",
+  "max_threads": 2,
+  "hard_end_cst": "2026-11-30 10:00:00",
+  "g450_opened": false,
+  "input_readonly": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+  "out_dir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold"
+}

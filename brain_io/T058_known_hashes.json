@@ -1,0 +1,90 @@
+{
+  "files": {
+    "t042": {
+      "path": "proofs/W2_THEO_T-042_lemma_attempt.md",
+      "sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9"
+    },
+    "t042st": {
+      "path": "proofs/W2_THEO_T-042_selftest.py",
+      "sha256": "e0a3d6f22c08f819cfc331252d88c9d912790b174d4027db3174c0041900db90"
+    },
+    "t050": {
+      "path": "proofs/W2_THEO_T-050_L42_repair.md",
+      "sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc"
+    },
+    "t050st": {
+      "path": "proofs/W2_THEO_T-050_selftest.py",
+      "sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac"
+    },
+    "t052": {
+      "path": "proofs/W2_THEO_T-052_L42_wording.md",
+      "sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e"
+    },
+    "t054": {
+      "path": "proofs/W2_THEO_T-054_bridge_from_AB.md",
+      "sha256": "89b6703c9d931b4b16cef3bf6e92efb48a424b08ba669465c1462bac2a8e47f5"
+    },
+    "t055rep": {
+      "path": "reports/W2_REF_T-055_t054_bridge_obstruction.md",
+      "sha256": "f0039b7bfe257acb6fd5cb00656dcd782378ebe1a15d2b6e3c697f4f88abf3b1"
+    },
+    "t055rec": {
+      "path": "inbox/ORCH_T-055_receipt.json",
+      "sha256": "d501a854ea20bb5c5135ade0b081b28ff45a8e804ae51637c9f3130507d88d5e"
+    },
+    "t056note": {
+      "path": "proofs/W2_THEO_T-056_hereditary_3core.md",
+      "sha256": "936daa1250830c090086a4babfa25621d0de5b9c20976455e294e895c21deb11"
+    },
+    "t056rec": {
+      "path": "inbox/ORCH_T-056_receipt.json",
+      "sha256": "404f9e3c587757521dc996763d0c533b575f21a7f19330e76753e7ad6bd92a94"
+    },
+    "t056env": {
+      "path": "inbox/THEORIST_T-056.json",
+      "sha256": "b7611006fb9f7bec6919d54392907246c50ed3e9f7c9a8969d3d6ed498866e91"
+    },
+    "t057env": {
+      "path": "inbox/REFEREE_T-057.json",
+      "sha256": "cb507f788b2b34247e3b25955718e4498dff9d9067978e3b565b193d6f06a182"
+    },
+    "t057rep": {
+      "path": "reports/W2_REF_T-057_t056_hereditary_3core.md",
+      "sha256": "a95274d30211c87b94923671c69d58c17136cb647723dee76c982538468bcb10"
+    },
+    "t057rec": {
+      "path": "inbox/ORCH_T-057_receipt.json",
+      "sha256": "c46c2fb5d7bd44840a7f0d957f79c57e47844736c6d2eb044bab9d14093b2bcf"
+    },
+    "t057opus": {
+      "path": "brain_io/T057_opus_high_out.md",
+      "sha256": "248b0234e6b290c4b864c4d8573493ffae14a1fda5a90d2c6b3e2b667e4fa2d5"
+    },
+    "t057sys": {
+      "path": "brain_io/T057_system.txt",
+      "sha256": "4450cdd0f99e4776deddc4ecdc2f754ed91916086186018c33ccb29c9b275e37"
+    },
+    "t057prompt": {
+      "path": "brain_io/T057_prompt.md",
+      "sha256": "f4c31be4e1fd425b467f357701f3fcf93cc7979c03b4f59d4fae3a821d2d3154"
+    },
+    "t057rws": {
+      "path": "brain_io/T057_ref_rw_check.py",
+      "sha256": "8ce694b51b97c79c19e2d6cb26f91a1ccda7c49fcd9810e5f585c5791eb35f3d"
+    },
+    "t057rwo": {
+      "path": "brain_io/T057_ref_rw_out.txt",
+      "sha256": "2492319a2e732395c7833cec97ea6da34004e3ff5f4e80ca306fef4b0ee7ac29"
+    },
+    "w1": {
+      "path": "reports/FINAL_REPORT.md",
+      "sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f"
+    },
+    "t2": {
+      "path": "runs/track_2_targeted_search/work/general_n16_cegar.py",
+      "sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94"
+    }
+  },
+  "spend_expected": 13.82469,
+  "nled_expected": 29
+}

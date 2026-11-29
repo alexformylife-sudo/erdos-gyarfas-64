@@ -1,0 +1,269 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-EXP-T-046-RECEIPT",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:49:37Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:49:37 CST",
+  "from": "EXPERIMENTER",
+  "to": "ORCH",
+  "task_id": "T-046",
+  "track": "TRACK_B_HEURISTIC",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P2",
+  "summary": "Track 3 near_misses exact count at 2026-11-29 15:48:22 CST is 102006. Read-only scan on taskset 6-7. Packet of 8 graphs: 6 with recorded hits only C16 (no recorded C4 or C8), 2 C8-only as contrast. timed_out_lengths nonempty count is 0. All still not CEs, not gold, not bounds. No C4 hit was recorded in any of the 102006 files; that is cycle_detect within its per-length time cap, not a proof of C4-freeness and not gold. No brain. No signal to standing PIDs. Heuristic 241371 still alive same PID.",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/reports/W2_EXP_T-046_near_miss_sample.md",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/manifest.json",
+    "/workspace/erdos64_workspace/inbox/ORCH_T-046_receipt.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_01_near_miss_n24_seed0_30456.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_02_near_miss_n24_seed0_44766.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_03_near_miss_n24_seed0_59076.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_04_near_miss_n24_seed0_73386.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_05_near_miss_n24_seed0_87696.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_06_near_miss_n24_seed0_102006.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_07_near_miss_n24_seed0_00694.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_08_near_miss_n24_seed0_30455.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "taskset -c 6-7 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/scan_t046.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "cumulative_usd_after": 5.1165,
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0
+  },
+  "graph_class": "heuristic_cubic_n24_near_miss_sample",
+  "n": 24,
+  "solver_status": "N/A_HEURISTIC_SAMPLE",
+  "wall_time_sec": 3.574,
+  "blocking_clauses_added": null,
+  "best_near_miss": {
+    "file": "near_miss_n24_seed0_102006.json",
+    "packet_path": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_06_near_miss_n24_seed0_102006.json",
+    "n": 24,
+    "min_degree": 3,
+    "sa_steps": 20401200,
+    "hit_lengths": [
+      16
+    ],
+    "timed_out_lengths": [],
+    "score": 4,
+    "label": "EMPIRICAL_OBSERVATION / cycle_detect near-miss, not a CE, not gold, not a bound"
+  },
+  "user_authorization_note": "ORCH envelope cites user t58u 15:42 CST. EXPERIMENTER did not independently witness that utterance.",
+  "payload": {
+    "sample_cst": "2026-11-29 15:48:22 CST",
+    "exact_json_count_at_sample": 102006,
+    "orch_approx_note": "ORCH ~96392 at 15:45 CST; directory still growing; exact count is this sample.",
+    "parse_errors": 0,
+    "n_histogram": {
+      "24": 102006
+    },
+    "min_degree_histogram": {
+      "3": 102006
+    },
+    "hit_length_histogram": {
+      "8": 30455,
+      "16": 72244
+    },
+    "hit_length_set_histogram": {
+      "16": 71551,
+      "8": 29762,
+      "8,16": 693
+    },
+    "score_histogram": {
+      "12": 693,
+      "4": 71551,
+      "8": 29762
+    },
+    "n_graphs_with_timed_out_lengths": 0,
+    "n_preferred_C16_only_recorded": 71551,
+    "n_c8_only": 29762,
+    "n_c8_and_c16": 693,
+    "note_C4": "Detector does search C4 (find_c4) and C8/C16 (MITM); L>n skipped so no C32/C64 on n=24. Zero recorded C4 hits is not a proof of C4-freeness and is not gold.",
+    "selected": [
+      {
+        "packet_index": 1,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_30456.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_01_near_miss_n24_seed0_30456.json",
+        "sha256": "872c5bf8a0ef5fe8ff43539133a24fb693c73853acdf544026931c135679fe59",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 6091200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 2,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_44766.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_02_near_miss_n24_seed0_44766.json",
+        "sha256": "95169163e087d24265c0fb5b007e3be94c22fe49fa1316311d5b12f36827044a",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 8953200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 3,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_59076.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_03_near_miss_n24_seed0_59076.json",
+        "sha256": "0ec3d2a14ac66435a42c9f70419fd02856b58a3509a13aa2bcc578dcf425adde",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 11815200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 4,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_73386.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_04_near_miss_n24_seed0_73386.json",
+        "sha256": "adb56f33268ed10de24713df8428bfe6d950204fe8e5194d55d5dd8e7c5171d3",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 14677200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 5,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_87696.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_05_near_miss_n24_seed0_87696.json",
+        "sha256": "dd159dc190b45a054b6877e1ce7ba197b2edb57fbaa62869ae0622c05a5f5aea",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 17539200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 6,
+        "role": "preferred_hits_avoid_C4_C8_only_C16_or_longer_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_102006.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_06_near_miss_n24_seed0_102006.json",
+        "sha256": "3799a8ac019a446daca9c09128e733d41f6b4a0650f1c9b4c4c975c17e6dd348",
+        "hit_lengths": [
+          16
+        ],
+        "timed_out_lengths": [],
+        "score": 4,
+        "sa_steps": 20401200,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 7,
+        "role": "contrast_typical_C8_hit_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_00694.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_07_near_miss_n24_seed0_00694.json",
+        "sha256": "0efd906bf50c059762dbdd8e10c7a991db2969f653301cbdac36c08cdd01d660",
+        "hit_lengths": [
+          8
+        ],
+        "timed_out_lengths": [],
+        "score": 8,
+        "sa_steps": 138800,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      },
+      {
+        "packet_index": 8,
+        "role": "contrast_typical_C8_hit_STILL_NOT_A_CE",
+        "src": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/near_misses/near_miss_n24_seed0_30455.json",
+        "packet": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet/sample_08_near_miss_n24_seed0_30455.json",
+        "sha256": "3c78dc0d79d5021cbc6ff87417bf98d8d3eb102fe99f8b9d2332af74117e5ced",
+        "hit_lengths": [
+          8
+        ],
+        "timed_out_lengths": [],
+        "score": 8,
+        "sa_steps": 6091000,
+        "recorded_hit_is_simple_cycle_in_edge_set": [
+          true
+        ],
+        "label": "near_miss_not_a_counterexample; cycle_profile_cycle_detect_not_gold; not a CE; gold not implied."
+      }
+    ],
+    "wrote_into_near_misses_dir": false,
+    "signalled_pids": [],
+    "live_pids_at_receipt": {
+      "196191": {
+        "alive": true,
+        "state": "S",
+        "ppid": 53
+      },
+      "196218": {
+        "alive": true,
+        "state": "R",
+        "ppid": 196191
+      },
+      "241073": {
+        "alive": true,
+        "state": "S",
+        "ppid": 53
+      },
+      "241076": {
+        "alive": true,
+        "state": "S",
+        "ppid": 53
+      },
+      "241098": {
+        "alive": true,
+        "state": "R",
+        "ppid": 53
+      },
+      "241371": {
+        "alive": true,
+        "state": "R",
+        "ppid": 241076
+      }
+    },
+    "hashes_untouched": {
+      "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5"
+    },
+    "external_brain_called": false
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Packet may go to THEORIST as structure samples only. Do not treat as CEs or as n=24 exclusion. T-045 continues separately."
+}

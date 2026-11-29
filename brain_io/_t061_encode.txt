@@ -1,0 +1,1 @@
+Do not encode S1, S2, T-055 S7, T-055 S8, (A), (B), the 3-core constraint, R-W, R-D, F3 cubic-restricted reading, T-058 Choice (i), T-059 OVERCLAIM_ONLY, T-060 Choice (b), T-060 S1-S18, Lemma 2.1, Corollary 2.2, Theorem 2.3, Theorem 2.5, L42, PC1-PC4, or C1-C4 into any solver.

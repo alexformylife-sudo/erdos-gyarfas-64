@@ -1,0 +1,378 @@
+{
+  "status": "RUNNING",
+  "task_id": "T-040",
+  "track": "track_2_targeted_search",
+  "direction": "A_general_delta3_n16",
+  "graph_class": "general_simple_delta_ge_3",
+  "n": 16,
+  "forbid_c4": true,
+  "sb_pin_maxdeg_n0": true,
+  "seed": 0,
+  "iterations": 83160,
+  "blocking_clauses_added": 83160,
+  "models_seen_count": 83160,
+  "blocked_cycle_len_histogram": {
+    "8": 83160
+  },
+  "models_seen_tail": [
+    {
+      "iteration": 83111,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83112,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83113,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83114,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83115,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83116,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83117,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83118,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83119,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83120,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83121,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83122,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83123,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83124,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83125,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83126,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83127,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83128,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83129,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83130,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83131,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83132,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83133,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83134,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83135,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83136,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83137,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83138,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83139,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83140,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83141,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83142,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83143,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83144,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83145,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83146,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83147,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83148,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83149,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83150,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83151,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83152,
+      "n_edges": 26,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83153,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83154,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83155,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83156,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83157,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83158,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83159,
+      "n_edges": 28,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    },
+    {
+      "iteration": 83160,
+      "n_edges": 27,
+      "verdict": "REJECTED_HAS_POWER_OF_TWO_CYCLE",
+      "is_certified_candidate": false,
+      "blocked_cycle_len": 8
+    }
+  ],
+  "certified_candidate": false,
+  "freeze_path": null,
+  "notes": [
+    "Track 2 Direction A: general simple δ≥3 n=16 SAT CEGAR. C4-forbidding and sb_pin_maxdeg_n0 are existence-lossless as documented in the module docstring. Not an enumeration of all n=16 graphs. Not a bound unless a later complete verified UNSAT is audited.",
+    "base_clauses=17196 n_edge_pairs=120 seed=0",
+    "forbidden_constraints_not_encoded=C2 refinements,C4 equality,Ducoffe strict >2/3,Lemma 2.1,Cor 2.2,Theorem 2.3,Theorem 2.5,DD (C2)/(C3),PC1-PC4,unpassed T-003/T-005 lemmas,Zenodo/arXiv 2026 PREPRINT_CLAIM bounds"
+  ],
+  "wall_time_sec": 15655.071,
+  "base_clause_count": 17196
+}

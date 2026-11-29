@@ -1,0 +1,90 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-THEO-T-048",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:58:16Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:58:16 CST",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-048",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P2",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 6.0,
+  "brain_policy": {
+    "required": true,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 2,
+    "emergency": false,
+    "empty_content_policy": "If EMPTY_CONTENT, you may retry once (user t58u unlocked). If still EMPTY, stop and report. Do not switch model."
+  },
+  "timeout_min": 35,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Structure note on T-046 Track 3 n=24 cubic near-miss packet. Inspiration only. Not a theorem, not a CE, not to be encoded.",
+  "payload": {
+    "packet_dir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/T-046_near_miss_packet",
+    "report": "/workspace/erdos64_workspace/reports/W2_EXP_T-046_near_miss_sample.md",
+    "exact_count_at_sample": 102006,
+    "labels": "All graphs are near_miss_not_a_counterexample. cycle_profile is cycle_detect, not gold. Recorded C16-only does not prove C4-free or C8-free. Heuristic non-discovery is not absence of a CE.",
+    "preferred": "samples 01-06 recorded hit C16 only. Contrast 07-08 recorded C8 only.",
+    "ask": "From the actual edge lists, describe recurring local structure (girth appearance, how the recorded C16 sits, whether C8 looks avoidable or forced in small cuts). Propose at most one precise candidate structural statement that could later be proved, or say none is justified. Do not assert it as a lemma. Do not use L42, Lemma 2.1, Cor 2.2, Thm 2.3, Thm 2.5, C2 refinements, C4 equality, or Ducoffe strict >2/3 as assumptions to encode.",
+    "write": "/workspace/erdos64_workspace/proofs/W2_THEO_T-048_near_miss_structure.md",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T048_gpt62sol_high_out.md",
+    "do_not_signal_241371": true,
+    "do_not_write_near_misses_dir": true,
+    "spend_at_dispatch_sum_estimated_usd": 5.32071
+  },
+  "acceptance_criteria": [
+    "Looked at the actual packet graphs, not only the histogram.",
+    "Every structural remark stays CANDIDATE / EMPIRICAL. No CE, no bound, no VERIFIED_LEMMA.",
+    "Brain call recorded, or EMPTY recorded.",
+    "Receipt inbox/ORCH_T-048_receipt.json."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-048_receipt.json"
+}

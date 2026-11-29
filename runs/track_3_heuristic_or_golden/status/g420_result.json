@@ -1,0 +1,51 @@
+{
+  "graph": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+  "n": 420,
+  "min_degree": 3,
+  "regular": true,
+  "run": {
+    "status": "EXITED",
+    "returncode": 0,
+    "pid": 241079,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-5",
+      "prlimit",
+      "--as=900000000",
+      "--",
+      "/workspace/erdos64_workspace/venv/bin/python",
+      "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold/run_gold_one.py",
+      "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+      "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold",
+      "600.0"
+    ],
+    "wall_time_sec": 12.504,
+    "treated_timeout_as_unsat": false
+  },
+  "gold_json_path": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold/gold_exoo_g420.json",
+  "treated_timeout_as_unsat": false,
+  "t012_modified": false,
+  "g450_opened": false,
+  "written_cst": "2026-11-29 14:37:59 CST",
+  "gold_accept": {
+    "verdict": "INCONCLUSIVE_ERROR",
+    "is_certified_candidate": false,
+    "treated_timeout_as_unsat": false,
+    "gold_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "gold_exit_code": 1,
+    "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/independent_eg_verifier.py --graph /workspace/erdos64_workspace/candidates/T-012/exoo_g420.json --sat-time-limit 600.0",
+    "wall_time_sec": 12.441037,
+    "stderr": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\nTraceback (most recent call last):\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1147, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1135, in main\n    result = verify(\n        vertices=data.get(\"vertices\"),\n    ...<2 lines>...\n        sat_time_limit_sec=args.sat_time_limit,\n    )\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 850, in verify\n    sat_out = find_cycle_sat(vlist, adj_lists, L, time_limit_sec=sat_time_limit_sec)\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 769, in find_cycle_sat\n    clauses.append([-p(0, u), -p(pos, v)])\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nMemoryError\n",
+    "stdout_head": "",
+    "gold": null,
+    "validated_cycles": [],
+    "notes": [
+      "gold verifier process failed; this is INCONCLUSIVE, not UNSAT"
+    ]
+  },
+  "verdict": "INCONCLUSIVE_ERROR",
+  "is_certified_candidate": false,
+  "classification": "INCONCLUSIVE",
+  "note": "gold verdict INCONCLUSIVE_ERROR is not a rejection and not a certified CE"
+}

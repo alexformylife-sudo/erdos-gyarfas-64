@@ -1,0 +1,701 @@
+{
+  "task_id": "T-049",
+  "kind": "pinned_find_cycle_dfs_agreement_addendum",
+  "note": "Pinned DFS uses the same min-vertex+orientation SB. Agreement is extra, not the existence oracle. Independent no-SB oracle is in independent_t049_lowmem_audit.json. Not a g420 result.",
+  "copy_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "pinned_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+  "n_rows": 73,
+  "n_fail": 0,
+  "fails": [],
+  "rows": [
+    {
+      "graph": "k4",
+      "n": 4,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "q3",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "q3",
+      "n": 8,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "petersen",
+      "n": 10,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "petersen",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "c5",
+      "n": 5,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "c8",
+      "n": 8,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "c8",
+      "n": 8,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "c16",
+      "n": 16,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "c16",
+      "n": 16,
+      "L": 8,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "c16",
+      "n": 16,
+      "L": 16,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "k33",
+      "n": 6,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "prism_y5",
+      "n": 10,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "prism_y5",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "k5",
+      "n": 5,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "k4_apex",
+      "n": 5,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "wagner",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "wagner",
+      "n": 8,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "heawood",
+      "n": 14,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "heawood",
+      "n": 14,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "y3_prism",
+      "n": 6,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "mobius8",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "mobius8",
+      "n": 8,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "mobius12",
+      "n": 12,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "mobius12",
+      "n": 12,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "k44",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "k44",
+      "n": 8,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "mitm_capped",
+      "agree": true
+    },
+    {
+      "graph": "k6",
+      "n": 6,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "c7",
+      "n": 7,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "lm_algo": "c4_common_neighbors",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i0",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i0",
+      "n": 8,
+      "L": 8,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i1",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i1",
+      "n": 8,
+      "L": 8,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i2",
+      "n": 8,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i2",
+      "n": 8,
+      "L": 8,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i3",
+      "n": 8,
+      "L": 4,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n8_i3",
+      "n": 8,
+      "L": 8,
+      "pinned": "UNSAT",
+      "lm_mitm": "UNSAT",
+      "lm_dfs": "UNSAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i0",
+      "n": 10,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i0",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i1",
+      "n": 10,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i1",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i2",
+      "n": 10,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i2",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i3",
+      "n": 10,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n10_i3",
+      "n": 10,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i0",
+      "n": 12,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i0",
+      "n": 12,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i1",
+      "n": 12,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i1",
+      "n": 12,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i2",
+      "n": 12,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i2",
+      "n": 12,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i3",
+      "n": 12,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n12_i3",
+      "n": 12,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i0",
+      "n": 14,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i0",
+      "n": 14,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i1",
+      "n": 14,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i1",
+      "n": 14,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i2",
+      "n": 14,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i2",
+      "n": 14,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i3",
+      "n": 14,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n14_i3",
+      "n": 14,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i0",
+      "n": 16,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i0",
+      "n": 16,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i0",
+      "n": 16,
+      "L": 16,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i1",
+      "n": 16,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i1",
+      "n": 16,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i1",
+      "n": 16,
+      "L": 16,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i2",
+      "n": 16,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i2",
+      "n": 16,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i2",
+      "n": 16,
+      "L": 16,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i3",
+      "n": 16,
+      "L": 4,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i3",
+      "n": 16,
+      "L": 8,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    },
+    {
+      "graph": "rand_n16_i3",
+      "n": 16,
+      "L": 16,
+      "pinned": "SAT",
+      "lm_mitm": "SAT",
+      "lm_dfs": "SAT",
+      "agree": true
+    }
+  ],
+  "wall_time_sec": 3.107,
+  "ran_exoo_g420": false,
+  "passed_allow_g420": false
+}

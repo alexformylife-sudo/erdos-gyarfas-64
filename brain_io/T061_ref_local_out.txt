@@ -1,0 +1,52 @@
+OK B1 cubic connected order 10 
+OK B1 joining is D0 
+OK B1 unique bridge 
+OK B1 sides disjoint 
+OK B1 only bridge leaves A 
+OK B1 H connected simple 
+OK B1 deg_H(u)=2 others 3 
+OK B1 2e=3a-1 a odd 
+OK B1 a>=5 
+OK B1 b odd >=5 
+OK B1 empty 3-core both sides 
+OK B1 H no bridge, H-u connected 
+OK B1 R-D cubic in F3 order 2a simple 
+OK B1 R-D new edge D0, cycles in one copy 
+OK B1 R-D new edge is D0 
+OK B1 no R-D cycle uses new edge 
+OK B1 R-W deg w >=4 leaves F3 
+OK B1 input not CE 
+OK B1 a=b=5 n=10 equiv 2 mod 4 
+OK B1 s9 crossed=False cubic simple order 
+OK B1 s9 order n-2 
+OK B1 s9 cycle using a fresh edge uses both; length >= 4 
+OK B1 s9 not CE 
+OK B1 s9 no-fresh cycles in one copy 
+OK B1 s9 crossed=True cubic simple order 
+OK B1 s9 order n-2 
+OK B1 s9 cycle using a fresh edge uses both; length >= 4 
+OK B1 s9 not CE 
+OK B1 s9 no-fresh cycles in one copy 
+OK B1 mixed s9 crossed=False cubic order n-2 
+OK B1 mixed s9 crossed=False fresh edges used together 
+OK B1 mixed s9 crossed=True cubic order n-2 
+OK B1 mixed s9 crossed=True fresh edges used together 
+OK B1 delete one vertex in F3 delta<=2 not CE 
+OK B3 disconnected cubic 
+OK B3 original edge still D0 
+OK B3 sides still 5,5 A union B != V 
+OK B3 2e=3a-1 still 
+OK B3 n=14 equiv 2 mod 4 coincidental, n != a+b 
+OK B3 not CE 
+OK J not in F3 
+OK J even side order 4, 2e != 3a-1 if cubic formula forced 
+OK J not CE 
+OK no simple order-1 deglist 
+OK no simple order-3 deglist 
+OK simple order-5 deglist exists (B1 side) 
+OK no simple order-4 deglist (odd handshaking) 
+OK single copy H cannot be completed to cubic simple by adding edges at u 
+OK B1 S8 no nonempty S in A-u with delta>=3 
+N_OK 49
+N_FAIL 0
+ALL_LOCAL True

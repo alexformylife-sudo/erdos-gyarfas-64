@@ -1,0 +1,94 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-REF-T-043",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:47:04Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:47:04 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-043",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 6.0,
+  "brain_policy": {
+    "required": true,
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "max_calls": 1,
+    "emergency": false
+  },
+  "timeout_min": 40,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Independent cold-start claude-opus-5-5 high mathematical audit of Track 2 n=16 encoding losslessness: complete C4 cut + sb_pin_maxdeg_n0. Not a bound. Do not modify the live script or the running PID 241098.",
+  "payload": {
+    "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "live_pid_readonly": 241098,
+    "launch_note": "/workspace/erdos64_workspace/runs/track_2_targeted_search/status/TRACK2_LAUNCH.json",
+    "claims_to_audit": [
+      "C4 cut: for all a<c and b,d distinct in V\\{a,c}, forbid x_ab,x_ad,x_cb,x_cd. Claim: a simple graph has a C4 iff this cut is violated. Claim: forbidding C4 is existence-lossless for a CE search because C4 is itself a 2^k-cycle. This is not an enumeration of all n=16 graphs.",
+      "sb_pin_maxdeg_n0 as implemented at lines 106-121: force edges {0,1},{0,2},{0,3}; x_{0,i} -> x_{0,i-1} for i=4..n-1; CardEnc.atleast(d0 + ~deg(v), bound=n-1) for each v>=1, intended as deg(0)>=deg(v). Docstring claims every unlabeled finite graph has a labeling satisfying this. Launch JSON said 'nested N(0) edges'; verify whether the code actually forces edges inside N(0) (it appears to force N(0) to be an initial segment of {1..n-1}, not edges among neighbors).",
+      "Joint existence-losslessness of δ≥3 + C4 cut + SB together. Produce a concrete labeled or unlabeled counterexample if any C4-free δ≥3 graph on n=16 (or smaller n, if the argument is n-general) cannot be represented.",
+      "What a future UNSAT of this CEGAR would and would not mean. Current job is RUNNING; iterations so far are C8 blocks only; not UNSAT; not a bound."
+    ],
+    "do_not_treat_running_search_as_unsat": true,
+    "coordinate": "VERIFIER T-044 runs an independent small-n code test of the same script copy. You may read T-044 receipt if it already exists; do not wait for it, and do not rubber-stamp it.",
+    "write": "/workspace/erdos64_workspace/reports/W2_REF_T-043_track2_sb_lossless.md",
+    "brain_cmd_shape": "python3 /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-043 --round 9 --model claude-opus-5-5 --reasoning-effort high --system-file ... --prompt-file ... --output-file /workspace/erdos64_workspace/brain_io/T043_opus_high_out.md"
+  },
+  "acceptance_criteria": [
+    "One opus-high call recorded in the ledger, unless cumulative would cross $85.",
+    "Verdict per claim: SOUND / GAP / FATAL, with a concrete counterexample graph if GAP or FATAL.",
+    "Does not call the live n=16 search a bound or UNSAT.",
+    "Did not modify general_n16_cegar.py or signal 241098. sha256 still matches after the task.",
+    "Receipt inbox/ORCH_T-043_receipt.json. claim_level at most CANDIDATE_RESULT / audit. Not a VERIFIER PASS of the search."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-043_receipt.json",
+  "current_spend_usd_at_dispatch": 5.1165
+}

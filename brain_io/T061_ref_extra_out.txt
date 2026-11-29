@@ -1,0 +1,21 @@
+xy in H False degG(u) 3 degH(u) 2
+OK F1 suppression order a-1, v not in Sup 
+OK F1 contract xu in H order a-1, v not in CH 
+OK F1 contract xu in G still has v, order n-1 
+OK F1 contracted vertex in G adjacent to v 
+OK F1 Sup not isomorphic to CG 
+OK F1 Sup isomorphic to contract xu in H (as simple graphs) 
+OK B1 H is 2-connected 
+OK B1 G not 2-connected, u cut 
+OK B1uK33 order 16 equiv 0 mod 4 cubic disconnected 
+OK B1uK33 sides still 5,5 odd, 2e=3a-1, n != a+b 
+OK B1uK33 has C4 not CE 
+OK B4 order 18 cubic connected 
+OK B4 sides 9,9 n equiv 2 mod 4 
+OK B4 2e=26=3*9-1 
+OK B4 no C4 has C8 not CE 
+OK B4 H empty 3-core, no bridge, H-u connected, 2-connected 
+OK B4 input not CE 
+N_OK 17
+N_FAIL 0
+ALL_EXTRA True

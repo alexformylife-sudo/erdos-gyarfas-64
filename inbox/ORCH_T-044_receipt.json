@@ -1,0 +1,196 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-VER-T-044-RECEIPT",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:02:54Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:02:54 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-044",
+  "track": "TRACK_2_TARGETED_SEARCH",
+  "msg_type": "VERIFICATION_VERDICT",
+  "priority": "P1",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "verdict": "PASS",
+  "target_artifact_id": "runs/track_2_targeted_search/work/general_n16_cegar.py#GeneralDelta3Encoding",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "search_pass": false,
+  "n16_losslessness_proof": false,
+  "self_certified_running_search": false,
+  "external_brain_called": false,
+  "emergency_used": false,
+  "signals_sent_to_241098": {
+    "sigterm_sigkill_sigint_sigstop_sigcont": false,
+    "kill_0_once": true,
+    "note": "One kill -0 at ~16:00 CST as liveness check after the test. Process still alive, same cmdline, lstart 2026-11-29 14:45:40 CST. Later liveness via /proc only."
+  },
+  "live_script_edited": false,
+  "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "copy_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "envelope_live_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "live_sha_match": true,
+  "pid_241098_alive": true,
+  "pid_241098_cmdline": [
+    "/workspace/erdos64_workspace/venv/bin/python",
+    "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "--n",
+    "16",
+    "--timeout-sec",
+    "69732",
+    "--seed",
+    "0",
+    "--workdir",
+    "/workspace/erdos64_workspace/runs/track_2_targeted_search/work",
+    "--json-out",
+    "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_result.json"
+  ],
+  "pid_241098_points_at_live": true,
+  "second_n16_cegar_started": false,
+  "n16_cegar_result_present": false,
+  "cores_used": "taskset 6-7 only",
+  "prlimit_as": "900000000",
+  "wrote_live_gold": false,
+  "imported_code_dir": false,
+  "summary": "T-044 代码测试 PASS，不是 n=16 证明，不是界，不是搜索 PASS。C4 cut 与全部简单 C4 边四元组在 n=4..16 子句集恒等，标记穷举 n<=7 零分歧。CardEnc 等价 deg(0)>=deg(v)，穷举 n=4,5,6 零分歧，n=7..16 抽样零分歧；n=4 强制边已含于 delta>=3 基 CNF（仅 K4），首轮夹具假失败已更正。n=6,7,8,9 无 C4-free delta>=3 图（真空 PASS）；n=10 恰 5 张，5/5 有 SB+C4 标号且副本编码器 SAT。n=16 SB 无损 = INCONCLUSIVE。未改活脚本，未启第二份 n=16，未调用外脑。曾一次 kill -0 241098，进程仍在。",
+  "artifact_refs": [
+    "reports/W2_VER_T-044_track2_sb_code_test.md",
+    "verifiers/t044_repro/independent_t044_sb_code_test.json",
+    "verifiers/t044_repro/independent_t044_sb_code_test.py",
+    "verifiers/t044_repro/n4_forced_redundancy.json",
+    "runs/track_2_targeted_search/work/T-044_audit/general_n16_cegar.py",
+    "runs/track_2_targeted_search/work/T-044_audit/t044_run.stdout",
+    "runs/track_2_targeted_search/work/T-044_audit/indep_d3_c4free_n10.g6"
+  ],
+  "reproducibility_cmd": "taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t044_repro/independent_t044_sb_code_test.py --out-json /workspace/erdos64_workspace/verifiers/t044_repro/independent_t044_sb_code_test.json",
+  "independent_verifier_path": "verifiers/t044_repro/independent_t044_sb_code_test.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "note": "Brain optional and not needed; code test settled the three claims on the n tested. No --emergency. Never read .env.secret."
+  },
+  "payload": {
+    "verdict": "PASS",
+    "lemma_verdict": "NONE",
+    "submitted_bound": false,
+    "search_pass": false,
+    "n16_losslessness_proof": false,
+    "report": "reports/W2_VER_T-044_track2_sb_code_test.md",
+    "report_sha256": "ca248a47e83f214c47b718fa0689cad0c49c4175c40f50806d89e279a91c107f",
+    "test_json": "verifiers/t044_repro/independent_t044_sb_code_test.json",
+    "test_json_sha256": "5e3284f2442100c69c94497fd43e2689456d6fd2ba6a7c1dec80e488690380e9",
+    "independent_script_sha256": "48f649d96df3c5bf5e11c3518d260fc6a65c9e6a22f5e5f121e8b794b4f95184",
+    "n4_addendum_sha256": "e9e76ef4b1804523b1ccaa5d1bcae680d5369a641852b69fda112b0d54b728da",
+    "geng_sha256": "eb205430a665f27a27b0b4dd4ffbc35c4419beea47cf23588c07c12b1547eb76",
+    "checklist_results": {
+      "live_sha_match_envelope_and_copy": true,
+      "pid_241098_points_at_live_readonly": true,
+      "c4_cut_iff": {
+        "verdict": "PASS",
+        "clause_set_equals_all_simple_c4_for_n": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "exhaustive_labeled_n": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "sampled_labeled_n": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_disagree": 0,
+        "positive_controls": {
+          "K33_all_720_labelings_cut_violated": true,
+          "C4_n4": true,
+          "P5_not_violated": true
+        }
+      },
+      "cardenc_deg_equiv": {
+        "verdict": "PASS",
+        "exhaustive_labeled_n": [
+          4,
+          5,
+          6
+        ],
+        "sampled_labeled_n": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_encoder_disagree": 0,
+        "n_fresh_kmtotalizer_disagree": 0,
+        "complementary_micro_n_bad": 0,
+        "n4_forced_units_already_in_delta3_base": true,
+        "n4_harness_false_fail_corrected": true,
+        "forced_units_in_sb_cnf_n5_to_n16": true,
+        "implication_chain_in_sb_cnf_n4_to_n16": true,
+        "positive_controls": {
+          "deg0_lt_deg1_unsat": true,
+          "deg0_eq_n_minus_1_sat": true
+        }
+      },
+      "sb_c4_existence_lossless": {
+        "n6": "PASS_VACUOUS_ZERO_GRAPHS",
+        "n7": "PASS_VACUOUS_ZERO_GRAPHS",
+        "n8": "PASS_VACUOUS_ZERO_GRAPHS",
+        "n9": "PASS_VACUOUS_ZERO_GRAPHS",
+        "n10": "PASS_5_of_5",
+        "n16": "INCONCLUSIVE_NOT_A_PROOF",
+        "n10_graph6": [
+          "I?qa``eeO",
+          "ICOf@pSb?",
+          "ICOedPKL?",
+          "ICOedO[X?",
+          "ICOedO[X_"
+        ],
+        "geng_all_matches_A000088": true,
+        "geng_d3_matches_independent_delta3": true,
+        "geng_d3f_matches_independent_c4free": true
+      },
+      "did_not_modify_live_or_start_second_n16": true,
+      "did_not_use_cores_0_5_for_tests": true,
+      "timeout_not_written_as_unsat": true
+    },
+    "counter_witness": null,
+    "required_fixes": [],
+    "residuals": [
+      "One kill -0 241098 at ~16:00 CST; no other signals.",
+      "First-run stdout recorded verdict REJECT due to n=4 harness extra-clause check; corrected by n4_forced_redundancy.json. Did not rerun the n=6..10 unlabeled sweep.",
+      "n=8,9,10 labeled 2^{C(n,2)} not swept; unlabeled space exhausted via geng+A000088+independent filters.",
+      "CardEnc labeled eval sampled for n=7..16.",
+      "Do not promote this PASS to an n=16 lemma, Track 2 search PASS, or bound."
+    ]
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Keep PID 241098 running. Do not treat T-044 as n=16 losslessness or a bound. If Track 2 later reports UNSAT, that still needs independent DRAT/gold audit and must not use TIMEOUT as UNSAT. n=16 SB existence-losslessness remains unproved."
+}

@@ -1,0 +1,19 @@
+{
+  "track": "track_1_n60_bipartite",
+  "role": "LIVE_JOB_POINTER_NOT_A_SECOND_N60",
+  "written_cst": "2026-11-29 14:30:43 CST",
+  "live_run_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+  "live_work_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work",
+  "runner_pid": 196191,
+  "child_pid": 196218,
+  "started_cst": "2026-11-29 12:33:29 CST",
+  "hard_end_cst": "2026-11-30 10:00:00",
+  "preloaded_blocking_clauses": 12884,
+  "preload_source": "T-011 gold 8689 + T-020 gold 4195; unique_edge_sets=12884; all C8; existence-sound; not bit-identical to a live Cadical clause set",
+  "do_not_start_second_n60": true,
+  "do_not_kill_live_job": true,
+  "do_not_move_live_work": true,
+  "isolation_rule": "Live CEGAR continues writing only under W2_T-038 work. This track_1 dir holds status + read-only snapshots copied OUT of live work. Track 2/3 must never write into W2_T-038 or this live work.",
+  "cpu_quota": "max 2 threads; currently 1 thread observed on child 196218",
+  "cpu_affinity_hint": "cpus 0-1"
+}

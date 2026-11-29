@@ -1,0 +1,50 @@
+{
+  "written_cst": "2026-11-29 19:09:51 CST",
+  "user_authorization": "t83u EMERGENCY_WINDDOWN grok quota 95 percent. Graceful SIGTERM. Do not SendToAgent. Do not call external brain.",
+  "signal": "SIGTERM only. No SIGKILL. Cmdline of each PID checked before signal.",
+  "term_sent_cst": "2026-11-29 19:07:44 CST",
+  "pids_all_exited": true,
+  "p0_candidate_counterexample": false,
+  "classification": "EARLY_STOP / INCONCLUSIVE. Never UNSAT. Never a bound. Never a counterexample.",
+  "track_1_t038_n60": {
+    "wrapper": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/n60_resume_wrapper_result.json",
+    "wrapper_solver_status_on_disk": "ERROR",
+    "returncode": -15,
+    "returncode_meaning": "SIGTERM (-15)",
+    "treated_timeout_as_unsat": false,
+    "certified_unsat": false,
+    "child_n60_resume_result_present": false,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Wrapper wrote ERROR because rc=-15. That is not UNSAT and not a bound.",
+    "preloaded_blocking_clauses": 12884,
+    "w2_gold_graph_count_after_stop": 9577,
+    "gold_graphs_are_rejected_sat_models_not_ces": true,
+    "hard_end_was": "2026-11-30 10:00 CST, not reached"
+  },
+  "track_2_n16": {
+    "n16_cegar_result_present": false,
+    "partial_not_rewritten": true,
+    "partial_status_on_disk": "RUNNING",
+    "iterations": 83160,
+    "blocking_clauses_added": 83160,
+    "blocked_cycle_len_histogram": {
+      "8": 83160
+    },
+    "certified_candidate": false,
+    "gold_graph_count_after_stop": 83179,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Partial still says RUNNING. No result JSON. Not UNSAT. Not a bound. Not an n=16 proof. C4+SB losslessness still not locked."
+  },
+  "track_3_n24_heuristic_and_g420": {
+    "heuristic_result_present": false,
+    "near_miss_json_count_after_stop": 462828,
+    "near_miss_label": "near_miss_not_a_counterexample; cycle_detect is not gold",
+    "g420_as_900mb": "INCONCLUSIVE",
+    "g420_as_2gb": "INCONCLUSIVE (std::bad_alloc / MemoryError)",
+    "n420_lowmem_run": false,
+    "g450_opened": false,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Near-misses are not counterexamples. g420 not excluded."
+  },
+  "t061_returned": false,
+  "w1_final_sha256_unchanged": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+  "spend_usd_sum_estimated": 16.06314,
+  "ledger_lines": 32
+}

@@ -1,16 +1,9 @@
-# Secrets and local environments — never commit
+
+# ??????? 2 ?????????
 .env
-.env.*
-.env.secret
-
-# Local Python env and caches
-venv/
-.venv/
-__pycache__/
-*.pyc
-*.pyo
-
-# Rejected SAT models from the cubic-bipartite search.
-# These are NOT counterexamples. Hashes of the excluded files are in
-# EXCLUDED_GOLD_GRAPHS.sha256 (12898 files).
-_gold_graph_*.json
+*.key
+*secret*
+*token*
+*_gold_graph_*.json
+*near_miss*.json
+*.log

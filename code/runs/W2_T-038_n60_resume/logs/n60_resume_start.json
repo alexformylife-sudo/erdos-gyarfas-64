@@ -1,0 +1,42 @@
+{
+  "task_id": "T-038",
+  "research_window": 2,
+  "n": 60,
+  "n62_started": false,
+  "resume": true,
+  "started_utc": "2026-11-29T04:33:29.921973+00:00",
+  "started_asia_shanghai": "2026-11-29 12:33:29 CST",
+  "hard_end_cst": "2026-11-30 10:00:00",
+  "wall_timeout_sec": 77190.078027,
+  "grace_sec": 120.0,
+  "export_proof": true,
+  "check_proof": true,
+  "gold_sat_time_limit_sec": null,
+  "preloaded_blocking_clauses": 12884,
+  "reconstruction_summary_path": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/reconstructed_blocking_cycles_summary.json",
+  "hashes_checked": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "code/runs/T-020_n60_resume/work/n60_resume_result.json": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+    "code/runs/T-020_n60_resume/run_n60_resume.py": "eb32dcf493fb06e2a4f2ff9629eafbd76b7d2837b81473d373a038957086b442",
+    "code/runs/T-020_n60_resume/reconstruct_blocking_clauses.py": "2fa64bcaf5c1991b47ca6e50c008dd422e4598f52e1a591144723065e6ae1168",
+    "code/runs/T-020_n60_resume/resume_cegar.py": "31fec1441b6285b8002797d8c504c38f77db32131ac4f4b0f2ec6b0a97e2e1ef",
+    "code/runs/T-020_n60_resume/launch_n60_resume.sh": "963c339fb5efd8b1c8333d4b28fa3950c32b5ffa98d3422ac6fcc44a64d375c0"
+  },
+  "authorize_file": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/AUTHORIZATION_FROM_ORCH.json",
+  "runner_pid": 196191,
+  "treated_timeout_as_unsat": false,
+  "live_t011_auth_not_overwritten": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/AUTHORIZATION_FROM_ORCH.json",
+  "t020_files_not_modified": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+  "t012_files_not_modified": "/workspace/erdos64_workspace/code/runs/T-012",
+  "final_report_not_modified": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+  "preload_gold_dirs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work"
+  ],
+  "n62_denied": true,
+  "mid_run_gold_graphs_are_not_counterexamples": true
+}

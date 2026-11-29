@@ -1,0 +1,194 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-REF-T-051-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:24:40.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:24:40 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-051",
+  "continues": "T-047",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-051: one claude-opus-5-5 high default-stream call OK (235.01 s, $1.32602). Independent line-check: OVERCLAIM_ONLY, nothing FATAL. T047-G1 repaired S10 with delta(H)>=3 is SOUND. T047-G2 D0 and L42.1 S4 under D0 are SOUND; S1 A,B well-defined. G3-G5 substance repaired. NOT CLOSED kept. Call 1 CLOSED not adopted. L42.1/L42.2 SOUND as candidate, not C1, not S10. Section 7 not PASSed word for word (in addition understates R1; non-implication paragraph is not a proved independence). approved_statement_wording null. Not locked. Not encoded. T-042 and T-050 not rewritten. SUM estimated_usd $7.98634.",
+  "artifact_refs": {
+    "report": "/workspace/erdos64_workspace/reports/W2_REF_T-051_t050_L42_repair.md",
+    "report_sha256": "1c8a731c3fecfd87127cd1731503f50a5a8560a3234f4ac586a330502ca6ed13",
+    "target": "/workspace/erdos64_workspace/proofs/W2_THEO_T-050_L42_repair.md",
+    "target_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "addendum": "/workspace/erdos64_workspace/proofs/W2_THEO_T-050_selftest.py",
+    "addendum_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "t042": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-051.json",
+    "envelope_sha256": "4c86f16df3409bced9e8b5f7ef96b9dfa5936df98db4ae10ef4873f59611be14",
+    "brain_system": "/workspace/erdos64_workspace/brain_io/T051_system.txt",
+    "brain_system_sha256": "44e5a010a620e14576860d1da083a2b484ba968fb6e1d741e0ecb4a43515ceab",
+    "brain_prompt": "/workspace/erdos64_workspace/brain_io/T051_prompt.md",
+    "brain_prompt_sha256": "fe621cdce5f20e7078cea3a1fe88989d8e7d8e05b64322eb6f25ad30e7306d32",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T051_opus_high_out.md",
+    "brain_output_sha256": "649eac76d05a8c201545a2f4851d2e2bddb9b729cf45bcd476efaea73c21c48a",
+    "brain_output_created": true,
+    "gpt_t050_used_as_authority": false
+  },
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-051 --round 10 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T051_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T051_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T051_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "OK",
+    "empty_content": false,
+    "prompt_tokens": 30898,
+    "completion_tokens": 25426,
+    "wall_time_sec": 235.01,
+    "estimated_usd": 1.32602,
+    "sum_estimated_usd_at_dispatch": 6.66032,
+    "sum_estimated_usd": 7.98634,
+    "hard_stop_usd": 85.0,
+    "retry": false,
+    "emergency": false,
+    "no_stream": false,
+    "t043b_opus_still_empty": true,
+    "third_track2_opus": false
+  },
+  "payload": {
+    "verdict": "OVERCLAIM_ONLY",
+    "target_artifact_id": "proofs/W2_THEO_T-050_L42_repair.md",
+    "step_by_step_audit": [
+      {
+        "step_id": "T047-G1_repaired_S10",
+        "status": "SOUND",
+        "critique": "delta(H)>=3 replaces the false equality. Connectedness under strong closure holds. Candidate, not locked, not L42.2."
+      },
+      {
+        "step_id": "T047-G2_D0",
+        "status": "SOUND",
+        "critique": "Bridge iff deletion strictly increases the number of components. Not the disconnects-a-connected-graph reading."
+      },
+      {
+        "step_id": "T047-G2_S4",
+        "status": "SOUND",
+        "critique": "Under D0, u,v same component of G; far D exists if G is disconnected; D is a component of G-e; weak closure quantifies over any component of H-e, matching T-042; delta(G[D])>=3; |D|<n."
+      },
+      {
+        "step_id": "T047-G2_bridgeless_disconnected",
+        "status": "SOUND",
+        "critique": "L42.1 does not claim connectedness. R1 would be needed, and it needs strong closure."
+      },
+      {
+        "step_id": "T047-G2_S1_A_B",
+        "status": "SOUND",
+        "critique": "D0 forces u,v into distinct components of G-e. A,B well-defined even if G is disconnected. L42.2 degree argument rechecked under D0."
+      },
+      {
+        "step_id": "T047-G3",
+        "status": "SOUND",
+        "critique": "Tautological, not vacuous. Cubic class fails weak closure. L42 does not apply to cubic-restricted minimality. R1 still does."
+      },
+      {
+        "step_id": "T047-G4",
+        "status": "SOUND",
+        "critique": "Quantifiers added. Vacuity is not a proof of nonexistence. NOT CLOSED kept. MINOR looseness of the either-way sentence."
+      },
+      {
+        "step_id": "T047-G5",
+        "status": "SOUND",
+        "critique": "Cannot be closed is not a refutation of the cubic Lemma 2.1 conclusion."
+      },
+      {
+        "step_id": "section7_L42.1_L42.2",
+        "status": "SOUND",
+        "critique": "Candidate. Not C1. Not repaired S10."
+      },
+      {
+        "step_id": "section7_in_addition",
+        "status": "GAP",
+        "critique": "Requires weak+strong; R1 needs only strong. Why wording is null."
+      },
+      {
+        "step_id": "section7_nonimplications",
+        "status": "SOUND",
+        "critique": "Read as not claimed, not as proved independence. equal sides undefined in this note."
+      },
+      {
+        "step_id": "addendum",
+        "status": "SOUND",
+        "critique": "ALL_ASSERTIONS_PASSED on REFEREE rerun, cores 6-7. Not a proof."
+      }
+    ],
+    "adversarial_tests_run": [
+      "Full T-050 note vs T-042 S10, S1, S4, weak-closure quantifier, C1, D0",
+      "Addendum taskset 6-7 exit 0 ALL_ASSERTIONS_PASSED, not a proof",
+      "K4 sqcup K5: no D0-bridge, deltas 3 and 4",
+      "K4 sqcup (K4-bridge-K4): D0, 2 to 3 components, far K4 is a component of G-e, A!=B, decrease exactly 1",
+      "K5 sqcup (K4-bridge-K4): far delta 4",
+      "B3 iso class weak holds strong fails; cubic B4 sides degree 2",
+      "One opus-high call, not rubber-stamped; gpt T-050 not authority"
+    ],
+    "blocking_issues": [
+      {
+        "issue_id": "T051-W1",
+        "severity": "MINOR",
+        "exact_location": "Section 7, If in addition F satisfies strong closure",
+        "counterexample_or_gap": "R1 needs only strong closure; this sentence also requires weak, so it does not cover the cubic class, unlike R6.",
+        "required_fix": "Restate R1 on strong closure alone, or do not present the sentence as repaired S10. Wording stays null until then."
+      },
+      {
+        "issue_id": "T051-W2",
+        "severity": "MINOR",
+        "exact_location": "R21 either-way sentence",
+        "counterexample_or_gap": "If no bipartite CE exists, P is vacuously true.",
+        "required_fix": "Keep the two bullets. Keep NOT CLOSED. Do not encode. Do not treat P as a proof of nonexistence."
+      },
+      {
+        "issue_id": "T051-W3",
+        "severity": "MINOR",
+        "exact_location": "Section 7 non-implication paragraph",
+        "counterexample_or_gap": "Independence cannot be exhibited without a CE. equal sides is not defined here. Cubic sentence must not be applied to R1.",
+        "required_fix": "Write as does not claim / does not prove."
+      },
+      {
+        "issue_id": "T051-W4",
+        "severity": "MINOR",
+        "exact_location": "Addendum B1",
+        "counterexample_or_gap": "Code asserts some C4 in G, not C4 in each component.",
+        "required_fix": "Optional. Does not affect the lemma."
+      },
+      {
+        "issue_id": "T051-R1",
+        "severity": "MAJOR",
+        "exact_location": "L42 / repaired S10 / any solver / T-042 as cited alone",
+        "counterexample_or_gap": "Candidate only. T-042 still has the false S10 equality and the word vacuous.",
+        "required_fix": "Do not lock. Do not encode. Do not write verified_results. Cite T-050 for the repaired steps."
+      }
+    ],
+    "approved_statement_wording": null,
+    "g1_repaired": true,
+    "g2_repaired": true,
+    "not_closed_residual": true,
+    "call1_closed_adopted": false,
+    "l42_status": "CANDIDATE_RESULT",
+    "s10_status": "CANDIDATE_RESULT",
+    "opus_disagreements": [
+      "Opus blocking that L42.2 proof is not in the audited text: rejected. T-042 S2-S3 rechecked under D0 together with R15.",
+      "Opus blocking that D3 versus T-042 is unchecked: rejected. T-042 weak closure is any component of H-e.",
+      "Opus blocking that F0, S11, S14, Lemma 2.1 text were absent from the prompt: rejected after local T-042 and dd.html check.",
+      "Opus R18 full-hypothesis emptiness: rejected. R18 is about has a bridge on cubic graphs.",
+      "Opus R21 P iff no bipartite CE as a required statement / either-way is FALSE: rejected as blocking. Recorded as MINOR T051-W2. Do not treat the biconditional as a proof.",
+      "Opus R24 last sentence ill-formed: rejected. It is a true non-claim.",
+      "Opus non-implications require a CE model to be stated: rejected as blocking. Recorded as MINOR T051-W3.",
+      "Opus L42.2 implies C1 on bridge edges, so 'not C1' is unargued: rejected. That is not C1. Neither implies the other.",
+      "Accepted: section 7 in addition understates R1. Accepted: addendum C4-per-component and H overload are MINOR. Accepted: addendum does not prove L42 or S10."
+    ],
+    "do_not_lock": true,
+    "do_not_encode": true,
+    "verified_results_written": false,
+    "t042_rewritten": false,
+    "t050_rewritten": false,
+    "track_pid_signaled": false
+  },
+  "recommended_next_action": "Ingest T-051 as OVERCLAIM_ONLY / CANDIDATE_RESULT. Record T047-G1 and T047-G2 as repaired in T-050, not in T-042. Do not lock. Do not encode. Do not rewrite T-042 or T-050 from this receipt. approved_statement_wording remains null. Optional tightening of T051-W1-W3. Do not signal Track PIDs. Do not call any running search UNSAT or a bound. T-043B remains EMPTY x2; no third Track 2 opus."
+}

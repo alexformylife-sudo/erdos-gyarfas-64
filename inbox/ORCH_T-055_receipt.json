@@ -1,0 +1,272 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R11-REF-T-055-RECEIPT",
+  "round": 11,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T09:05:00.846421+00:00",
+  "timestamp_asia_shanghai": "2026-11-29 17:05:00 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-055",
+  "continues": "T-054",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-055 OVERCLAIM_ONLY / CANDIDATE_RESULT. OBSTRUCTION_NO_PROOF accurate as candidate for the reductions on file. Nothing found forbids a D0-bridge from (A)+(B)+delta>=3+V-minimality without contraction, Lemma 2.1, or Corollary 2.2. S7 and S8 SOUND as candidate, do not forbid the bridge, not Corollary 2.2. S10 first sentence and status exhaustiveness MINOR overclaim. F0/hereditary 3-core of each side is an unaudited ordinary constraint that still does not forbid the bridge. NOT CLOSED. Call 1 CLOSED not adopted. Cite T-050 R1-R5, not unrepaired T-042 S10. Do not lock, encode, write verified_results, or rewrite T-042/T-050/T-052/T-054. One opus-high OK $1.52171. Local checks not opus-backed. SUM estimated_usd $11.27978.",
+  "artifact_refs": [
+    "reports/W2_REF_T-055_t054_bridge_obstruction.md",
+    "proofs/W2_THEO_T-054_bridge_from_AB.md",
+    "brain_io/T055_opus_high_out.md",
+    "brain_io/T055_system.txt",
+    "brain_io/T055_prompt.md",
+    "inbox/REFEREE_T-055.json",
+    "inbox/ORCH_T-054_receipt.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-055 --round 11 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T055_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T055_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T055_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "OK",
+    "empty_content": false,
+    "prompt_tokens": 40267,
+    "completion_tokens": 27976,
+    "wall_time_sec": 288.95,
+    "estimated_usd": 1.52171,
+    "sum_estimated_usd_at_dispatch": 9.75807,
+    "sum_estimated_usd": 11.27978,
+    "hard_stop_usd": 85.0,
+    "retry": false,
+    "emergency": false,
+    "no_stream": false,
+    "model_switched": false,
+    "track2_retried": false,
+    "t043b_opus_still_empty": true,
+    "third_track2_opus": false,
+    "output_file": "brain_io/T055_opus_high_out.md",
+    "output_sha256": "e934304dbfa48017fde5a4632365f6c2734eaae23d0b99e8c3db4bbf9091b950",
+    "system_sha256": "88b922748188075a5cb4a19162c3390c195fa389ff484e97a2cac69d813ec2a7",
+    "prompt_sha256": "899e3ce9bb9bdcaa413294a3dd4fc01583e1137d5bcbaf8e75b9620d78c00531",
+    "timestamp_utc": "2026-11-29T09:02:01.538263+00:00",
+    "gpt_t054_not_authority": true,
+    "gpt_t054_inserted_in_prompt": false
+  },
+  "payload": {
+    "verdict": "OVERCLAIM_ONLY",
+    "target_artifact_id": "proofs/W2_THEO_T-054_bridge_from_AB.md",
+    "target_sha256": "89b6703c9d931b4b16cef3bf6e92efb48a424b08ba669465c1462bac2a8e47f5",
+    "claim_level": "CANDIDATE_RESULT",
+    "theorist_verdict_obstruction_no_proof": "ACCURATE_AS_CANDIDATE_FOR_REDUCTIONS_ON_FILE",
+    "anything_found_that_forbids_d0_bridge": false,
+    "s7_status": "SOUND_AS_CANDIDATE",
+    "s8_status": "SOUND_AS_CANDIDATE",
+    "s7_s8_forbid_bridge": false,
+    "s7_s8_are_corollary_22": false,
+    "s7_s8_are_2_edge_connectivity": false,
+    "silent_contraction_or_lemma21_or_cor22": false,
+    "connectedness_cites": "T-050 R1-R5 (delta(H) >= 3), L42.1 / (B); never unrepaired T-042 S10; T-042 S12 not cited as closing 2-edge-connectivity",
+    "not_closed": true,
+    "call1_closed_adopted": false,
+    "schematics_treated_as_ce": false,
+    "gold_7_check_claimed": false,
+    "vacuity_treated_as_proof": false,
+    "locked": false,
+    "encoded": false,
+    "verified_results_written": false,
+    "t042_rewritten": false,
+    "t050_rewritten": false,
+    "t052_rewritten": false,
+    "t054_rewritten": false,
+    "w1_final_rewritten": false,
+    "track_pid_signaled": false,
+    "track2_retried": false,
+    "opus_rubber_stamped": false,
+    "l42_wording_loop": "STOPPED. T053-W2 not in scope.",
+    "step_by_step_audit": [
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "Conclusion exactly-two-components and V(G)=A cup B is true under connectedness and R15/D0. Written reason does not exclude a third component of G-e. T055-W1 MINOR."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "delta(G[A])=2, u unique vertex of degree less than 3 in G[A]. Same for G[B]."
+      },
+      {
+        "step_id": "S3",
+        "status": "SOUND",
+        "critique": "V-minimality does not fire on G[A] or G[B]. Quantifier every D0-bridge, both sides."
+      },
+      {
+        "step_id": "S4",
+        "status": "SOUND",
+        "critique": "delta(X)>=3 iff both neighbours of u in A have deg >= 4. Same for Y."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "Every component of X contains x or y. At most two components. Local S7G confirms the shape on a non-CE."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "Table cells correct. Neither closure puts the vertex-deleted graphs into F in general. F0 exception correct. T055-W2 MINOR on the 'only if parent in F' sentence."
+      },
+      {
+        "step_id": "S7",
+        "status": "SOUND",
+        "critique": "If X disconnected, ux and uy are D0-bridges; V(G) minus Cx connected; (A) gives deg x = deg y = 3. Does not forbid e. Not Corollary 2.2. S7nonCE shows the degree conclusion needs (A)."
+      },
+      {
+        "step_id": "S8",
+        "status": "SOUND",
+        "critique": "If X in F, at least one of deg x, deg y equals 3. Works whether or not X is connected. Does not force both when X is connected. With S4, delta(X)=2. Does not forbid e. B-T054-3 does not contradict S8."
+      },
+      {
+        "step_id": "S9",
+        "status": "SOUND",
+        "critique": "Suppression that adds xy is forbidden contraction. xy already present is X. Cycle through e would give a u-v path in G-e. Lemma 2.1 / Corollary 2.2 not used. NOT CLOSED."
+      },
+      {
+        "step_id": "S10",
+        "status": "GAP",
+        "critique": "Hedged last sentences SOUND (reductions on file do not rule out a D0-bridge; not existence; not nonexistence; no forbidden tool used). First sentence 'every ordinary deletion' OVERCLAIM. T055-W3."
+      },
+      {
+        "step_id": "status_paragraph_line11",
+        "status": "GAP",
+        "critique": "'The reductions that would continue the argument are...' reads as exhaustive. Not proved. T055-W3."
+      },
+      {
+        "step_id": "section2_nonclaims",
+        "status": "SOUND",
+        "critique": "Adequate. Does not treat S7/S8 as 2-edge-connectivity. Does not say the six-row list is exhaustive."
+      },
+      {
+        "step_id": "B-T054-1-2-3-4",
+        "status": "SOUND",
+        "critique": "Non-CE schematics with C4. Locally verified. Not used as CEs. Gold 7-check not claimed."
+      },
+      {
+        "step_id": "B-T054-5",
+        "status": "SOUND",
+        "critique": "Vacuity is not a proof."
+      },
+      {
+        "step_id": "3core_ordinary_reduction",
+        "status": "GAP",
+        "critique": "Unaudited ordinary iterated vertex deletion. In F0 or a hereditary class, nonempty 3-core of a side would be a smaller CE, so sides would be 2-degenerate. Does not forbid a D0-bridge. B-T054-1 witness on a non-CE. T-042 S6 (L42 alone) not contradicted. T055-W4."
+      },
+      {
+        "step_id": "cite_repaired_connectedness",
+        "status": "SOUND",
+        "critique": "T-050 R1-R5, not unrepaired T-042 S10. S12 not used as closing."
+      },
+      {
+        "step_id": "NOT_CLOSED_Call1",
+        "status": "SOUND",
+        "critique": "NOT CLOSED kept. Call 1 CLOSED not adopted."
+      }
+    ],
+    "adversarial_tests_run": [
+      "B-T054-1 n=10 cubic connected D0-bridge ends deg 3, sides delta 2 not cubic, C4, both sides 3-core empty, whole-graph 3-core is G. Not a CE. Not opus-backed.",
+      "B-T054-2 n=9 delta 3 D0-bridge ends deg 4 and 5, sides delta 3 and 4, C4, does not satisfy L42.2. Not a CE. Not opus-backed.",
+      "B-T054-3 n=11 delta 3 D0-bridge ends deg 3; K4-side minus end delta 2 3-core empty; K5-side minus end n=5 delta 3 3-core nonempty; C4. Does not contradict S8. Not a CE. Not opus-backed.",
+      "B-T054-4 K4 sqcup K4 disconnected cubic no D0-bridge, components keep degrees, C4.",
+      "S7G n=22 cubic, X disconnected, ux and uy and uv are D0-bridges, Cx component of G-ux, V(G) minus Cx connected, ncomp 1 to 2, deg x = deg y = 3. Not a CE.",
+      "S7nonCE X disconnected, deg u=3, neighbour degrees 4 and 5, ux and uy still D0-bridges. S7 degree conclusion needs (A). Not a CE.",
+      "First S7nonCE construct had an unused isolated vertex z2 (test bug, delta 0); removed; not a graph fact.",
+      "D0 compared with nx.bridges on these graphs. C4 by 4-vertex subgraphs / simple cycles."
+    ],
+    "blocking_issues": [
+      {
+        "issue_id": "T055-W3",
+        "severity": "MINOR",
+        "exact_location": "proofs/W2_THEO_T-054_bridge_from_AB.md line 11 status paragraph; S10 first sentence line 73",
+        "counterexample_or_gap": "Every ordinary deletion, and 'the reductions that would continue are contraction and Lemma 2.1 / Corollary 2.2', are unaudited as exhaustive. Only the six-row S6 table is on file. S10 hedge 'by the reductions on file' stands.",
+        "required_fix": "Do not promote exhaustiveness. Do not lock. Optional future note may name the six graphs and say the list is not proved exhaustive. Do not rewrite T-054 from this receipt."
+      },
+      {
+        "issue_id": "T055-W4",
+        "severity": "MINOR",
+        "exact_location": "unaudited; S6/S10. Relevant contrast: T-042 S6 (L42 alone does not imply 2-degenerate sides)",
+        "counterexample_or_gap": "In F0 or a hereditary class, iterated ordinary vertex deletion (3-core of each side, no edge added) would yield a smaller CE if nonempty, so sides would be 2-degenerate. Also no proper induced subgraph of a V-minimal CE in F0 has delta >= 3. Neither forbids a D0-bridge. B-T054-1 has empty 3-cores and still has the bridge (not a CE).",
+        "required_fix": "Record as an unaudited constraint that does not forbid the bridge. Not Corollary 2.2. Do not encode. Do not lock."
+      },
+      {
+        "issue_id": "T055-W1",
+        "severity": "MINOR",
+        "exact_location": "S1 line 28, sentence beginning 'Because G is connected and e is the only edge'",
+        "counterexample_or_gap": "Conclusion true. Reason does not exclude a third component of G-e. Correct reason: such a component would already be a component of G.",
+        "required_fix": "Optional reason repair in a future note. Do not rewrite T-054 here."
+      },
+      {
+        "issue_id": "T055-W2",
+        "severity": "MINOR",
+        "exact_location": "S6 paragraph after the table, line 49",
+        "counterexample_or_gap": "Strong closure is one-directional. 'Only if that parent graph is already in F' over-reads as a biconditional.",
+        "required_fix": "Optional reword. Table cells stay SOUND."
+      },
+      {
+        "issue_id": "T055-W5",
+        "severity": "MINOR",
+        "exact_location": "S7 closing paragraph line 58",
+        "counterexample_or_gap": "'Even less of a CE' is empty wording.",
+        "required_fix": "Ignore. Does not affect the S7 lead sentence."
+      },
+      {
+        "issue_id": "T055-R1",
+        "severity": "MAJOR",
+        "exact_location": "process / standing",
+        "counterexample_or_gap": "Standing: do not lock or encode S7, S8, (A), (B), Lemma 2.1, Corollary 2.2, or the 3-core constraint; do not write verified_results; do not cite unrepaired T-042 S10; do not cite T-042 S12 as closing 2-edge-connectivity; do not rewrite T-042/T-050/T-052/T-054/W1 FINAL; do not adopt Call 1 CLOSED; keep NOT CLOSED; do not treat S7 or S8 as Corollary 2.2; do not signal Track PIDs; do not retry Track 2.",
+        "required_fix": "Standing. Even a wording PASS remains CANDIDATE. ORCH must not self-promote."
+      }
+    ],
+    "approved_statement_wording": {
+      "S7_lead": "If \\(X\\) is disconnected, then \\(\\deg_G(x)=\\deg_G(y)=3\\).",
+      "S8_lead": "If \\(X\\in\\mathcal{F}\\), then at least one of \\(\\deg_G(x)\\) and \\(\\deg_G(y)\\) equals 3.",
+      "under_hypotheses": "T-054 section 0 and S1 through S6 (both closures, G a V-minimal CE in F, e a D0-bridge, X = G[A minus u] as in S4)",
+      "includes_headings_or_s10_or_status": false,
+      "does_not_forbid_d0_bridge": true,
+      "not_corollary_22": true,
+      "still_candidate": true,
+      "verified_results": false,
+      "S10_first_sentence": null,
+      "status_paragraph_exhaustiveness": null,
+      "word_for_word_of": "T-054 S7 lead sentence and S8 lead sentence only"
+    },
+    "opus_accepted": [
+      "Q1 no forbidden tool; S7/S8 not Corollary 2.2",
+      "S2 S3 S4 S5 S7 S8 SOUND as candidate",
+      "S6 table cells SOUND",
+      "Q10 no missed reduction that forbids a bridge; 3-core constraint in F0/hereditary does not forbid",
+      "Q12 S10 first sentence and status exhaustiveness overclaim",
+      "Q13 non-claims and vacuity SOUND",
+      "Q14 schematics SOUND",
+      "Q15 NOT CLOSED, Call 1 not adopted, S12 not used as closing"
+    ],
+    "opus_rejected_as_blocking": [
+      "Q2 as breaking S1; conclusion SOUND, reason incomplete only (T055-W1 MINOR)",
+      "Q11 2^k+1 unsupported; on-file T-042 line 18 HTML convention; path contradiction needs only some cycle through e",
+      "Q7 'only if parent in F' as more than MINOR",
+      "Any reading that the 3-core constraint forbids a D0-bridge or that S7/S8 close 2-edge-connectivity",
+      "A required rewrite of T-054 from this review"
+    ],
+    "local_checks_opus_backed": false,
+    "local_checks_all_passed": true,
+    "local_checks_n": 54,
+    "local_script": "/tmp/t055/local_checks.py",
+    "local_output": "/tmp/t055/local_out.txt",
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "t050_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t050_selftest_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "t052_sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e",
+    "t054_sha256": "89b6703c9d931b4b16cef3bf6e92efb48a424b08ba669465c1462bac2a8e47f5",
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "report_sha256": "f0039b7bfe257acb6fd5cb00656dcd782378ebe1a15d2b6e3c697f4f88abf3b1"
+  },
+  "recommended_next_action": "Ingest T-055 as OVERCLAIM_ONLY / CANDIDATE_RESULT. Keep THEORIST OBSTRUCTION_NO_PROOF as a candidate description of the reductions on file. approved_statement_wording is the S7 and S8 lead sentences only, still CANDIDATE, and they do not forbid a D0-bridge and are not Corollary 2.2. S10 first sentence and status exhaustiveness are null. Do not lock. Do not encode. Do not write verified_results. Do not rewrite T-042, T-050, T-052, or T-054 from this receipt. Cite T-050 R1-R5, not unrepaired T-042 S10. Optional future note may hedge S10 / line 11 and record the F0 3-core constraint as not forbidding a bridge. Keep NOT CLOSED. Do not adopt Call 1 CLOSED. Do not treat S7 or S8 as Corollary 2.2. Do not signal Track PIDs. Do not call any running search UNSAT or a bound. Do not retry Track 2. T-043B remains EMPTY x2; no third Track 2 opus."
+}

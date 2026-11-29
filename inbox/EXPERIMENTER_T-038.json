@@ -1,0 +1,135 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R1-EXP-T-038",
+  "round": 7,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T04:28:45Z",
+  "timestamp_asia_shanghai": "2026-11-29 12:28:45 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-038",
+  "track": "TRACK_A_CEGAR",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "Window 2, user-authorized 2026-11-29 ~12:26 CST. Launch exactly ONE cubic-bipartite n=60 CEGAR resume in a NEW run directory. Preload existence-sound blocking clauses from ALL window-1 gold graphs (T-011 work 8689 + T-020 work 4195; expected unique ~12884). Continue excluding SAT models that have a 2^k cycle. Do not overwrite or delete window-1 FINAL_REPORT.md or any T-008/T-011/T-020/T-012 run records. Do not start n=62. Do not start a second concurrent n=60. Do not call the external brain. TIMEOUT is never UNSAT.",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 45,
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/run_n60_resume.py",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/reconstruct_blocking_clauses.py",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/launch_n60_resume.sh",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/AUTHORIZATION_FOR_RESUME.json",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "/workspace/erdos64_workspace/code/cubic_bipartite_cegar.py",
+    "/workspace/erdos64_workspace/code/gold_accept.py",
+    "/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py"
+  ],
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "external_api_usage": {
+    "allow_external_brain": false,
+    "api_budget_hint_usd": 0.0,
+    "brain_policy": "No external-brain call."
+  },
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "user_authorization_cst": "2026-11-29 ~12:26 CST, user in ORCH chat: start second window as specified; new report; do not overwrite window-1 FINAL_REPORT.md",
+    "new_run_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+    "do_not_modify": [
+      "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold",
+      "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+      "/workspace/erdos64_workspace/code/runs/T-012"
+    ],
+    "copy_runner_into_new_dir": true,
+    "do_not_reuse_T020_launcher_in_place": "T-020 runner hardcodes T-020 work dir, reconstructs only T-011 gold (8689), and hard_end_cst is already past. Copy and adapt into W2_T-038_n60_resume. Leave T-020 files byte-identical.",
+    "preload_gold_dirs": [
+      "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+      "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work"
+    ],
+    "expected_gold_counts": {
+      "t011": 8689,
+      "t020": 4195,
+      "sum": 12884
+    },
+    "t020_terminal": {
+      "path": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json",
+      "sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+      "status": "TIMEOUT",
+      "treated_timeout_as_unsat": false,
+      "certified_candidate": null,
+      "preloaded_blocking_clauses": 8689,
+      "blocking_clauses_added": 12884,
+      "classification": "TIMEOUT/INCONCLUSIVE, never UNSAT, not a bound"
+    },
+    "authorization_n60": "ALLOW_ONE_RESUME_JOB_ONLY",
+    "authorization_n62": "DENY",
+    "n": 60,
+    "graph_class": "cubic_bipartite",
+    "forbid_c4": true,
+    "sb_pin_n0": true,
+    "seed": 0,
+    "hard_end_cst": "2026-11-30 10:00:00",
+    "wall_timeout_sec_cap": 78000,
+    "grace_sec": 120,
+    "per_solve_timeout_sec": null,
+    "gold_sat_time_limit_sec": null,
+    "max_models": null,
+    "export_proof": true,
+    "check_proof": true,
+    "constraints_forbidden": [
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3",
+      "Lemma 2.1",
+      "Cor 2.2",
+      "Theorem 2.3",
+      "Theorem 2.5",
+      "DD (C2)/(C3)",
+      "PC1-PC4",
+      "any unpassed T-003/T-005 lemma as a hard SAT constraint"
+    ],
+    "required_live_sha256": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "honesty": {
+      "TIMEOUT_is_never_UNSAT": true,
+      "ERROR_empty_killed_max_models_is_never_UNSAT_or_a_bound": true,
+      "mid_run_gold_graphs_are_not_counterexamples": true,
+      "unverified_DRAT_is_not_a_certificate": true,
+      "do_not_encode_unlocked_lemmas": true
+    },
+    "launch_guards": [
+      "Refuse if any n=60 CEGAR/solver process is already alive (T-008, T-020, W2_T-038, cubic_bipartite_cegar n=60, cadical/kissat bound to those jobs).",
+      "Refuse if a certified candidate already exists; freeze and escalate P0, do not continue excluding.",
+      "Refuse n=62 always.",
+      "Extend is_n60_cegar_command so the new job also counts as an n=60 job for future concurrent guards.",
+      "Write gold graphs and the result JSON only under the NEW work dir. Do not write into T-020 or T-008 work dirs.",
+      "Do not SIGKILL any historical PID. If a live n=60 is found, do not start; report PIDs and cmd."
+    ]
+  },
+  "acceptance_criteria": [
+    "Window-1 reports/FINAL_REPORT.md sha256 remains 97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f. T-020 n60_resume_result.json sha256 remains 2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12.",
+    "New auth file code/runs/W2_T-038_n60_resume/AUTHORIZATION_FROM_ORCH.json (or equivalent) with hard_end 2026-11-30 10:00 CST, n62 DENY, forbidden constraints listed.",
+    "Preload reconstructs from BOTH gold dirs; report unique_edge_sets (expect 12884 if no overlap). Existence-sound, not claimed bit-identical to a live clause set unless proven.",
+    "At most one n=60 process. Launch via nohup in the new dir. Record pid, start.json, wall_timeout_sec, preloaded count.",
+    "treated_timeout_as_unsat must be false. A later TIMEOUT/ERROR/kill is INCONCLUSIVE, never UNSAT, never a bound. _gold_graph_*.json are rejected models, not CEs. SAT_CERTIFIED_CANDIDATE if and only if gold verifier accepts; then stop and write P0 receipt, do not keep searching.",
+    "Do not call the external brain. Do not edit independent_eg_verifier.py or the pinned encoder. Never read .env.secret.",
+    "Write reports/W2_EXP_T-038_n60_resume.md and inbox/ORCH_T-038_receipt.json. If launch is refused, still write the receipt with the refuse reason."
+  ],
+  "standing": {
+    "allow_external_brain": false,
+    "do_not_overwrite_window1_final_report": true,
+    "do_not_kill_or_rewrite_t011_t012_t020_artifacts": true,
+    "authorization_n62": "DENY",
+    "no_opus_retry": true
+  }
+}

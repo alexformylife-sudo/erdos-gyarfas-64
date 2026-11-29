@@ -1,0 +1,231 @@
+OK  B1 simple
+OK  B1 e is D0 and nx.bridges
+OK  B1 A,B distinct nonempty
+OK  B1 a+b <= n
+OK  B1 only e leaves A
+OK  B1 no A-outside edge
+OK  B1 H connected
+OK  B1 deg_H(u) = deg_G(u)-1
+OK  B1 other deg_H = deg_G
+OK  B1 a >= 3 and deg_H(u) >= 2
+OK  B1 input not CE
+OK  B1 R-W simple
+OK  B1 R-W order 2a-1
+OK  B1 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  B1 R-W 2a-1 < n
+OK  B1 deg w = 2(deg_G(u)-1)
+OK  B1 delta(W) >= 3 and deg w >= 4
+OK  B1 R-W leaves F3
+OK  B1 R-W cycles lift to H same length
+OK  B1 R-W no simple cycle meets both copies
+OK  B1 R-W not CE
+OK  B1 R-D simple
+OK  B1 R-D order 2a
+OK  B1 R-D new edge D0
+OK  B1 R-D no simple cycle uses new edge
+OK  B1 R-D copy of u has deg_G(u)
+OK  B1 R-D other deg equals G
+OK  B1 R-D not CE
+OK  B1 R-D stays cubic and in F3
+OK  B1 side H in F3 not cubic
+OK  B1 cubic n=10 a=b=5
+OK  B1 R-D order equals n equals a+b equals 2a
+OK  B1 R-W deg w
+OK  B1 F3 weakly closed on this bridge: side in F3
+OK  B1uK4 simple
+OK  B1uK4 e is D0 and nx.bridges
+OK  B1uK4 A,B distinct nonempty
+OK  B1uK4 a+b <= n
+OK  B1uK4 only e leaves A
+OK  B1uK4 no A-outside edge
+OK  B1uK4 H connected
+OK  B1uK4 deg_H(u) = deg_G(u)-1
+OK  B1uK4 other deg_H = deg_G
+OK  B1uK4 a >= 3 and deg_H(u) >= 2
+OK  B1uK4 input not CE
+OK  B1uK4 R-W simple
+OK  B1uK4 R-W order 2a-1
+OK  B1uK4 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  B1uK4 R-W 2a-1 < n
+OK  B1uK4 deg w = 2(deg_G(u)-1)
+OK  B1uK4 delta(W) >= 3 and deg w >= 4
+OK  B1uK4 R-W leaves F3
+OK  B1uK4 R-W cycles lift to H same length
+OK  B1uK4 R-W no simple cycle meets both copies
+OK  B1uK4 R-W not CE
+OK  B1uK4 R-D simple
+OK  B1uK4 R-D order 2a
+OK  B1uK4 R-D new edge D0
+OK  B1uK4 R-D no simple cycle uses new edge
+OK  B1uK4 R-D copy of u has deg_G(u)
+OK  B1uK4 R-D other deg equals G
+OK  B1uK4 R-D not CE
+OK  B1uK4 R-D stays cubic and in F3
+OK  B1uK4 side H in F3 not cubic
+OK  B1uK4 n=14 disconnected a=b=5 a+b < n
+OK  B1uK4 R-W 9 < 10 <= 14
+OK  B5 simple
+OK  B5 e is D0 and nx.bridges
+OK  B5 A,B distinct nonempty
+OK  B5 a+b <= n
+OK  B5 only e leaves A
+OK  B5 no A-outside edge
+OK  B5 H connected
+OK  B5 deg_H(u) = deg_G(u)-1
+OK  B5 other deg_H = deg_G
+OK  B5 a >= 3 and deg_H(u) >= 2
+OK  B5 input not CE
+OK  B5 R-W simple
+OK  B5 R-W order 2a-1
+OK  B5 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  B5 R-W 2a-1 < n
+OK  B5 deg w = 2(deg_G(u)-1)
+OK  B5 delta(W) >= 3 and deg w >= 4
+OK  B5 R-W leaves F3
+OK  B5 R-W cycles lift to H same length
+OK  B5 R-W no simple cycle meets both copies
+OK  B5 R-W not CE
+OK  B5 R-D simple
+OK  B5 R-D order 2a
+OK  B5 R-D new edge D0
+OK  B5 R-D no simple cycle uses new edge
+OK  B5 R-D copy of u has deg_G(u)
+OK  B5 R-D other deg equals G
+OK  B5 R-D not CE
+OK  B5 n=11 sides 5 and 6 delta=3
+OK  B5 smaller side order 5, sum binom(deg,2) >= 13 > 10
+OK  J simple
+OK  J e is D0 and nx.bridges
+OK  J A,B distinct nonempty
+OK  J a+b <= n
+OK  J only e leaves A
+OK  J no A-outside edge
+OK  J H connected
+OK  J deg_H(u) = deg_G(u)-1
+OK  J other deg_H = deg_G
+OK  J a >= 3 and deg_H(u) >= 2
+OK  J input not CE
+OK  J R-W simple
+OK  J R-W order 2a-1
+OK  J 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  J R-W 2a-1 < n
+OK  J deg w = 2(deg_G(u)-1)
+OK  J delta(W) >= 3 and deg w >= 4
+OK  J R-W leaves F3
+OK  J R-W cycles lift to H same length
+OK  J R-W no simple cycle meets both copies
+OK  J R-W not CE
+OK  J R-D simple
+OK  J R-D order 2a
+OK  J R-D new edge D0
+OK  J R-D no simple cycle uses new edge
+OK  J R-D copy of u has deg_G(u)
+OK  J R-D other deg equals G
+OK  J R-D not CE
+OK  J n=9 ends deg 4 and 5 sides 4 and 5
+OK  J R-W deg w = 6 order 7
+OK  J R-W and R-D not iso to K4, K5, or J
+OK  K4join simple
+OK  K4join e is D0 and nx.bridges
+OK  K4join A,B distinct nonempty
+OK  K4join a+b <= n
+OK  K4join only e leaves A
+OK  K4join no A-outside edge
+OK  K4join H connected
+OK  K4join deg_H(u) = deg_G(u)-1
+OK  K4join other deg_H = deg_G
+OK  K4join a >= 3 and deg_H(u) >= 2
+OK  K4join input not CE
+OK  K4join R-W simple
+OK  K4join R-W order 2a-1
+OK  K4join 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  K4join R-W 2a-1 < n
+OK  K4join deg w = 2(deg_G(u)-1)
+OK  K4join delta(W) >= 3 and deg w >= 4
+OK  K4join R-W leaves F3
+OK  K4join R-W cycles lift to H same length
+OK  K4join R-W no simple cycle meets both copies
+OK  K4join R-W not CE
+OK  K4join R-D simple
+OK  K4join R-D order 2a
+OK  K4join R-D new edge D0
+OK  K4join R-D no simple cycle uses new edge
+OK  K4join R-D copy of u has deg_G(u)
+OK  K4join R-D other deg equals G
+OK  K4join R-D not CE
+OK  K4join maxdeg=4 ends deg 4
+OK  K4join R-W deg w=6 leaves maxdeg<=4
+OK  B1 end deg 3, R-W deg w = 4 stays in maxdeg <= 4
+OK  K33join simple
+OK  K33join e is D0 and nx.bridges
+OK  K33join A,B distinct nonempty
+OK  K33join a+b <= n
+OK  K33join only e leaves A
+OK  K33join no A-outside edge
+OK  K33join H connected
+OK  K33join deg_H(u) = deg_G(u)-1
+OK  K33join other deg_H = deg_G
+OK  K33join a >= 3 and deg_H(u) >= 2
+OK  K33join input not CE
+OK  K33join R-W simple
+OK  K33join R-W order 2a-1
+OK  K33join 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  K33join R-W 2a-1 < n
+OK  K33join deg w = 2(deg_G(u)-1)
+OK  K33join delta(W) >= 3 and deg w >= 4
+OK  K33join R-W leaves F3
+OK  K33join R-W cycles lift to H same length
+OK  K33join R-W no simple cycle meets both copies
+OK  K33join R-W not CE
+OK  K33join R-D simple
+OK  K33join R-D order 2a
+OK  K33join R-D new edge D0
+OK  K33join R-D no simple cycle uses new edge
+OK  K33join R-D copy of u has deg_G(u)
+OK  K33join R-D other deg equals G
+OK  K33join R-D not CE
+OK  K33join n=12 bipartite not cubic ends deg 4
+OK  K33join R-W bipartite order 11 deg w=6
+OK  K33join R-D bipartite, copies of end deg 4, maxdeg=4, leaves F3
+OK  K33join side is K33, deg_H(u)=3
+OK  B4side n=9 unique deg2 at s
+OK  B4 simple
+OK  B4 e is D0 and nx.bridges
+OK  B4 A,B distinct nonempty
+OK  B4 a+b <= n
+OK  B4 only e leaves A
+OK  B4 no A-outside edge
+OK  B4 H connected
+OK  B4 deg_H(u) = deg_G(u)-1
+OK  B4 other deg_H = deg_G
+OK  B4 a >= 3 and deg_H(u) >= 2
+OK  B4 input not CE
+OK  B4 R-W simple
+OK  B4 R-W order 2a-1
+OK  B4 2a-1 < a+b whenever a <= b, and a+b <= n
+OK  B4 R-W 2a-1 < n
+OK  B4 deg w = 2(deg_G(u)-1)
+OK  B4 delta(W) >= 3 and deg w >= 4
+OK  B4 R-W leaves F3
+OK  B4 R-W cycles lift to H same length
+OK  B4 R-W no simple cycle meets both copies
+OK  B4 R-W not CE
+OK  B4 R-D simple
+OK  B4 R-D order 2a
+OK  B4 R-D new edge D0
+OK  B4 R-D no simple cycle uses new edge
+OK  B4 R-D copy of u has deg_G(u)
+OK  B4 R-D other deg equals G
+OK  B4 R-D not CE
+OK  B4 R-D stays cubic and in F3
+OK  B4 side H in F3 not cubic
+OK  B4 n=18 cubic no C_len4 has C_len8
+OK  B4 R-W order 17 deg w=4
+OK  B4 R-D cubic order 18
+OK  B1 deleting a vertex does not raise maxdeg
+OK  B4 deleting a vertex does not raise maxdeg
+OK  K33join deleting a vertex does not raise maxdeg
+OK  J deleting a vertex does not raise maxdeg
+N_OK 228
+N_FAIL 0
+ALL_LOCAL True

@@ -1,0 +1,78 @@
+OK  F0 hereditary (every induced subgraph is a simple graph)
+OK  K4 every nonempty proper induced subgraph has a vertex of degree at most 2
+OK  3-prism every nonempty proper induced subgraph has a vertex of degree at most 2
+OK  Petersen every nonempty proper induced subgraph has a vertex of degree at most 2
+OK  B1 n=10
+OK  B1 connected
+OK  B1 cubic
+OK  B1 joining is D0
+OK  B1 D0 equals nx.bridges
+OK  B1 only D0 is joining
+OK  B1 ends degree 3
+OK  B1 exactly two components of G-e
+OK  B1 sides delta 2
+OK  B1 sides empty 3-core
+OK  B1 whole 3-core is G
+OK  B1 has cycle length 4
+B1 cycle lens [3, 4, 5]
+OK  H connected
+OK  H no D0-bridge
+OK  H D0 equals nx.bridges
+OK  H every edge lies on a triangle
+OK  H deg t = 2
+OK  H 3-core is K4
+OK  H has cycle length 4
+OK  J connected
+OK  J only D0 is joining
+OK  J D0 equals nx.bridges
+OK  J sides isomorphic to H
+OK  K4 isomorphic to neither H nor J
+OK  J has cycle length 4
+OK  class {H,J} both connected
+OK  B4 side n=9
+OK  B4 side min degree 2 at unique s, others at least 3
+OK  B4 side empty 3-core
+B4 side cycle lens [3, 5, 6, 7, 8, 9]
+OK  B4 side cycle lens are 3,5,6,7,8,9
+OK  B4 n=18
+OK  B4 m=27
+OK  B4 connected
+OK  B4 cubic
+OK  B4 joining is D0
+OK  B4 D0 equals nx.bridges and only joining
+OK  B4 sides min degree 2 and empty 3-core
+OK  B4 whole 3-core is G
+OK  B4 X connected and min degree 2
+OK  B4 neighbours of end are A5 and At
+OK  B4 those neighbours have degree 3 in G
+OK  B4 X connected so T-055-S7 hypothesis fails
+OK  B4 G-u other end degree 2
+OK  B4 G-u empty 3-core
+B4 cycle lens [3, 5, 6, 7, 8, 9]
+OK  B4 has cycle length 8 and not 4
+OK  Pet n=22
+OK  Pet connected cubic
+OK  Pet joining D0 only
+OK  Pet sides empty 3-core
+Pet cycle lens [5, 6, 7, 8, 9, 10]
+OK  Pet girth 5, has cycle length 8, no cycle length 4
+OK  Hw n=30
+OK  Hw connected cubic
+OK  Hw joining D0 only
+OK  Hw sides empty 3-core
+Hw cycle lens [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+OK  Hw girth 6, has cycle length 8, no cycle length 4
+OK  B5 n=11
+OK  B5 connected
+OK  B5 delta 3
+OK  B5 joining D0
+OK  B5 D0 equals nx.bridges
+OK  B5 ends degree 3
+OK  B5 K4-side empty 3-core
+OK  B5 K5-side min degree 2 at end and 3-core order 5
+OK  B5 has cycle length 4
+B5 cycle lens [3, 4, 5, 6]
+B5 degrees [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+N_OK 68
+N_FAIL 0
+ALL_LOCAL True

@@ -1,0 +1,209 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-REF-T-053-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:38:58.280Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:38:58 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-053",
+  "continues": "T-051",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-053: exactly one claude-opus-5-5 high default-stream call OK (285.25 s, $1.52775), not rubber-stamped. Independent line-check: OVERCLAIM_ONLY, nothing FATAL. T051-W1 repaired by the split. (A) L42.1/L42.2 under weak closure and D0 only is SOUND as candidate. (B) connectedness under strong closure alone, T-050 R1-R5, delta(H)>=3, is SOUND as candidate; covers F0, bipartite, and cubic; does not forbid a bridge. Section 7 not presented as R1. NOT CLOSED kept. Call 1 CLOSED not adopted. Unrepaired T-042 S10 not cited as the repaired step. approved_statement_wording: (A) and (B) hypothesis+conclusions only, still CANDIDATE. Headings, dependence, and scope are not included. T053-W2 MINOR: P is equivalent to no bipartite CE; the equivalence is not a proof. Not locked. Not encoded. T-042, T-050, T-052 not rewritten. SUM estimated_usd $9.51409.",
+  "artifact_refs": {
+    "report": "/workspace/erdos64_workspace/reports/W2_REF_T-053_t052_L42_wording.md",
+    "report_sha256": "0dfc9a5be3a143cef0a1a1561e1cbd84e4093039ea9ccace3004eb7a3d35361d",
+    "target": "/workspace/erdos64_workspace/proofs/W2_THEO_T-052_L42_wording.md",
+    "target_sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e",
+    "t050": "/workspace/erdos64_workspace/proofs/W2_THEO_T-050_L42_repair.md",
+    "t050_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t050_selftest": "/workspace/erdos64_workspace/proofs/W2_THEO_T-050_selftest.py",
+    "t050_selftest_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "t042": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-053.json",
+    "envelope_sha256": "4e4014953b54eef38b55f1f815621aa82c11122137faa0af92e874b363ac88fc",
+    "brain_system": "/workspace/erdos64_workspace/brain_io/T053_system.txt",
+    "brain_system_sha256": "f097f61df2530871df03935062b233f95fcbe0c57eee1375dc6fc9e87e2638de",
+    "brain_prompt": "/workspace/erdos64_workspace/brain_io/T053_prompt.md",
+    "brain_prompt_sha256": "5b3126573cf12f452bdf67607d2ee69f2628fb474fa6c568c70591a88f78a3cd",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T053_opus_high_out.md",
+    "brain_output_sha256": "2fceb3d1082e639984d34c0bc76f438a45bcb056e089103e1f1c5583ffab8b47",
+    "brain_output_created": true,
+    "local_checks": "/tmp/t053/local_checks.py",
+    "gpt_used_as_authority": false,
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "live_script_unchanged": true
+  },
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-053 --round 10 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T053_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T053_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T053_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "OK",
+    "empty_content": false,
+    "prompt_tokens": 36255,
+    "completion_tokens": 29130,
+    "wall_time_sec": 285.25,
+    "estimated_usd": 1.52775,
+    "sum_estimated_usd_at_dispatch": 7.98634,
+    "sum_estimated_usd": 9.51409,
+    "hard_stop_usd": 85.0,
+    "retry": false,
+    "emergency": false,
+    "no_stream": false,
+    "t043b_opus_still_empty": true,
+    "third_track2_opus": false,
+    "track2_retried": false
+  },
+  "payload": {
+    "verdict": "OVERCLAIM_ONLY",
+    "target_artifact_id": "proofs/W2_THEO_T-052_L42_wording.md",
+    "claim_level": "CANDIDATE_RESULT",
+    "t051_w1_repaired": true,
+    "a_adds_strong_closure": false,
+    "b_adds_weak_closure": false,
+    "b_covers_cubic": true,
+    "b_forbids_bridge": false,
+    "section7_presented_as_R1": false,
+    "not_closed": true,
+    "call1_closed_adopted": false,
+    "t042_s10_cited_as_repaired": false,
+    "locked": false,
+    "encoded": false,
+    "verified_results_written": false,
+    "t042_rewritten": false,
+    "t050_rewritten": false,
+    "t052_rewritten": false,
+    "track_pid_signaled": false,
+    "track2_retried": false,
+    "opus_rubber_stamped": false,
+    "step_by_step_audit": [
+      {
+        "step_id": "T051-W1_split",
+        "status": "SOUND",
+        "critique": "(A) weak closure and D0 only. (B) strong closure only. Cubic inside (B), outside (A). Section 7 not presented as R1."
+      },
+      {
+        "step_id": "A_L42.1_L42.2",
+        "status": "SOUND",
+        "critique": "Candidate. T-050 R8-R14 and T-042 S1-S3 under R15/D0. Not C1. Not R1. Far component of G-e is a legitimate weak-closure trigger."
+      },
+      {
+        "step_id": "B_R1_R5",
+        "status": "SOUND",
+        "critique": "Candidate. delta(H)>=3. Cite T-050 R1-R5, not unrepaired T-042 S10. Does not forbid a bridge. Not L42.2."
+      },
+      {
+        "step_id": "B_F0_bipartite_cubic",
+        "status": "SOUND",
+        "critique": "Each class is strongly closed. Degrees in a component of a cubic graph are preserved. Does not forbid a bridge."
+      },
+      {
+        "step_id": "A_cubic_restricted",
+        "status": "SOUND",
+        "critique": "Cubic class fails weak closure (deg 2 on the side of a D0-bridge). B4 verified. Tautology remark kept off (B) and R1."
+      },
+      {
+        "step_id": "T051-W3_nonclaims",
+        "status": "SOUND",
+        "critique": "Non-claims, not proved independence. Equal order and equal size defined, not proved."
+      },
+      {
+        "step_id": "T051-W2_bullets_NOT_CLOSED",
+        "status": "SOUND",
+        "critique": "Two bullets kept. Vacuity is not a proof of nonexistence. Call 1 CLOSED not adopted. NOT CLOSED kept."
+      },
+      {
+        "step_id": "T051-W2_P_not_equivalent_sentence",
+        "status": "GAP",
+        "critique": "P iff no bipartite CE, on the V-minimal and lex-minimal readings. Forbidding the equivalence overclaims. The equivalence is not a proof of either side."
+      },
+      {
+        "step_id": "G5_cannot_be_closed",
+        "status": "SOUND",
+        "critique": "Not a refutation of cubic Lemma 2.1. Not a statement that (B) fails on cubic. NOT CLOSED."
+      },
+      {
+        "step_id": "CANDIDATE_LEMMA_heading",
+        "status": "SOUND",
+        "critique": "File-level CANDIDATE_RESULT. Not a lock, not VERIFIED_LEMMA, not originality. Labelling differs from the (B) heading. Not a promotion."
+      },
+      {
+        "step_id": "line42_B_needs_strong",
+        "status": "GAP",
+        "critique": "MINOR. True as a description of statement (B); not a proved necessity."
+      }
+    ],
+    "adversarial_tests_run": [
+      "B1 K4 sqcup K5: no D0-bridge; component deltas 3,4; both contain C4",
+      "B4 cubic with D0-bridge; sides mindeg 2, not cubic; B4 itself cubic and connected",
+      "K4 sqcup K4: disconnected cubic, components cubic, no D0-bridge",
+      "M = K5 sqcup (K4-bridge-K4): one D0-bridge, ncomp 2 to 3, far K5 remains a component of M-e, delta 4; A,B distinct; add-back decreases ncomp by 1",
+      "Mixed-degree bridge deg 4 and 3: degree-4 side delta 3 after deletion",
+      "B3 up to iso: weak holds, strong fails (n=8 m=13 component)",
+      "K3,3 sqcup K3,4 components bipartite",
+      "cycle_basis C4 false negative on K4/K5 was a test bug; C4 confirmed by 4-vertex subgraphs"
+    ],
+    "blocking_issues": [
+      {
+        "issue_id": "T053-W2",
+        "severity": "MINOR",
+        "exact_location": "proofs/W2_THEO_T-052_L42_wording.md line 106",
+        "counterexample_or_gap": "P is equivalent to no bipartite CE under V-minimal (and lex-minimal) quantification, by R20 plus existence of a minimum-order member.",
+        "required_fix": "If the sentence is kept, say the equivalence is not a proof of either side and not a transfer. Do not say they are not equivalent. Do not encode P. Keep NOT CLOSED."
+      },
+      {
+        "issue_id": "T053-W1",
+        "severity": "MINOR",
+        "exact_location": "lines 42 and 67",
+        "counterexample_or_gap": "'(B) needs strong closure' is not a proved necessity. Line 67 omits that L42.2 is also conditional on a bridge.",
+        "required_fix": "Optional. Read as description of the two statements. Line 70 already declines proved independence."
+      },
+      {
+        "issue_id": "T053-W3",
+        "severity": "MINOR",
+        "exact_location": "line 9; Dependence paragraphs; headings",
+        "counterexample_or_gap": "Status phrases are not proof. 'Combined sentence is true' is candidate-level. CANDIDATE_LEMMA vs CANDIDATE is labelling only.",
+        "required_fix": "Optional. Not in approved wording. Do not treat as lock."
+      },
+      {
+        "issue_id": "T053-R1",
+        "severity": "MAJOR",
+        "exact_location": "standing",
+        "counterexample_or_gap": "Wording PASS is still CANDIDATE_RESULT.",
+        "required_fix": "Do not lock, encode, or write verified_results. Do not cite unrepaired T-042 S10. Do not rewrite T-042, T-050, or T-052. Do not signal Track PIDs."
+      }
+    ],
+    "approved_statement_wording": {
+      "A": "**Hypothesis.** Let \\(\\mathcal{F}\\) be a class of finite simple undirected graphs that satisfies weak closure (D3), with bridge in the sense of D0. No strong-closure hypothesis is added. Let \\(G\\) be a V-minimal CE within \\(\\mathcal{F}\\) (D1, D2).\n\n**Conclusion.**\n\n1. **(L42.1)** If \\(G\\) has at least one D0-bridge, then \\(G\\) is connected.\n2. **(L42.2)** If \\(e=uv\\) is a D0-bridge of \\(G\\), then \\(\\deg_G(u)=\\deg_G(v)=3\\).",
+      "B": "**Hypothesis.** Let \\(\\mathcal{F}\\) be a class of finite simple undirected graphs that satisfies strong closure (D3). No weak-closure hypothesis is added. Let \\(G\\) be a V-minimal CE within \\(\\mathcal{F}\\).\n\n**Conclusion.** \\(G\\) is connected.",
+      "includes_headings_dependence_scope": false,
+      "still_candidate": true,
+      "verified_results": false,
+      "word_for_word_of": "T-052 Statement (A)/(B) Hypothesis and Conclusion only"
+    },
+    "opus_accepted": [
+      "Accept (A) and (B) hypothesis+conclusions as candidate",
+      "P iff no bipartite CE (T053-W2)",
+      "Status phrases are not proof",
+      "S2-S3 rechecked under D0"
+    ],
+    "opus_rejected_as_blocking": [
+      "Q6 B4 not exhibited in Document A",
+      "Q7 2^k non-claim allegedly false",
+      "S11 not in the materials (T-042 line 78)",
+      "published proof does not transfer unsupported",
+      "K4 sqcup K5 not a witness of the false equality inference",
+      "labelled-up-to-isomorphism incoherent",
+      "Rename CANDIDATE_LEMMA as required",
+      "Null-graph convention gap in (B)",
+      "Triangle-contraction / odd-order remarks as new theorems"
+    ]
+  },
+  "recommended_next_action": "Ingest T-053 as OVERCLAIM_ONLY / CANDIDATE_RESULT. approved_statement_wording is (A) and (B) hypothesis+conclusions only, still CANDIDATE. Do not lock. Do not encode. Do not write verified_results. Do not rewrite T-042, T-050, or T-052 from this receipt. Cite T-050 R1-R5 for (B), not unrepaired T-042 S10. Optional tightening of T053-W2 (P iff no bipartite CE is not a proof) and T053-W1/W3 commentary. Keep NOT CLOSED. Do not adopt Call 1 CLOSED. Do not signal Track PIDs. Do not call any running search UNSAT or a bound. Do not retry Track 2. T-043B remains EMPTY x2; no third Track 2 opus."
+}

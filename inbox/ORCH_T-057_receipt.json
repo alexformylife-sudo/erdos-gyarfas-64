@@ -1,0 +1,331 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R12-REF-T-057-RECEIPT",
+  "round": 12,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T09:53:34.934081+00:00",
+  "timestamp_asia_shanghai": "2026-11-29 17:53:34 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-057",
+  "continues": "T-056",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-057 GAP_REPAIRABLE / CANDIDATE_RESULT. Part 1 S1 and S2 SOUND as candidate under D-H; S2 does not itself forbid a D0-bridge. Written ordinary vertex-deletion reductions in Part 2 do not forbid a D0-bridge and do not force a simple 2^k-cycle. PART2_OBSTRUCTION accurate only for those written reductions, as S10 already hedges. Missed R-W (identify two copies of a side at the bridge end) yields a smaller CE in F0, so a V-minimal CE in F0 has no D0-bridge, still candidate, not locked, not encoded. R-W is not ordinary vertex deletion and is not contraction of an edge of G; if copy-identification is declared forbidden contraction, R-W is out and only R-D equal sides remains, which still does not forbid the bridge. T057-G2: Part 1 does apply to cubic-restricted V-minimality via the hereditary class of maximum degree at most 3. NOT CLOSED kept. Call 1 CLOSED not adopted. Do not lock or encode.",
+  "artifact_refs": [
+    "reports/W2_REF_T-057_t056_hereditary_3core.md",
+    "proofs/W2_THEO_T-056_hereditary_3core.md",
+    "brain_io/T057_opus_high_out.md",
+    "brain_io/T057_system.txt",
+    "brain_io/T057_prompt.md",
+    "inbox/REFEREE_T-057.json",
+    "inbox/ORCH_T-056_receipt.json",
+    "proofs/W2_THEO_T-050_L42_repair.md",
+    "proofs/W2_THEO_T-052_L42_wording.md",
+    "proofs/W2_THEO_T-054_bridge_from_AB.md",
+    "reports/W2_REF_T-055_t054_bridge_obstruction.md",
+    "proofs/W2_THEO_T-042_lemma_attempt.md"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-057 --round 12 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T057_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T057_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T057_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "OK",
+    "empty_content": false,
+    "emergency": false,
+    "retried": false,
+    "model_switched": false,
+    "prompt_tokens": 61358,
+    "completion_tokens": 43428,
+    "wall_time_sec": 429.31,
+    "estimated_usd": 2.3507,
+    "timestamp_utc": "2026-11-29T09:44:55.435495+00:00",
+    "output_file": "brain_io/T057_opus_high_out.md",
+    "output_sha256": "248b0234e6b290c4b864c4d8573493ffae14a1fda5a90d2c6b3e2b667e4fa2d5",
+    "system_sha256": "4450cdd0f99e4776deddc4ecdc2f754ed91916086186018c33ccb29c9b275e37",
+    "prompt_sha256": "f4c31be4e1fd425b467f357701f3fcf93cc7979c03b4f59d4fae3a821d2d3154",
+    "gpt_file_included_in_prompt": false,
+    "gpt_file_authority": false,
+    "sum_estimated_usd_at_dispatch": 11.47399,
+    "sum_estimated_usd_ledger": 13.82469,
+    "hard_stop_usd": 85.0,
+    "ledger_rewritten": false
+  },
+  "payload": {
+    "verdict": "GAP_REPAIRABLE",
+    "target_artifact_id": "proofs/W2_THEO_T-056_hereditary_3core.md",
+    "target_sha256": "936daa1250830c090086a4babfa25621d0de5b9c20976455e294e895c21deb11",
+    "claim_level": "CANDIDATE_RESULT",
+    "theorist_verdict_part1_ok_part2_obstruction": "ACCURATE_AS_CANDIDATE_FOR_WRITTEN_ORDINARY_VERTEX_DELETION_REDUCTIONS_ONLY",
+    "part1_s1_status": "SOUND_AS_CANDIDATE",
+    "part1_s2_status": "SOUND_AS_CANDIDATE",
+    "part1_s2_forbids_d0_bridge": false,
+    "part1_treated_as_locked_lemma": false,
+    "s3_boundary2_membership_gap_valid": true,
+    "t042_s6_contradicted": false,
+    "anything_found_that_forbids_d0_bridge": true,
+    "forbidding_construction": "R-W: two copies of G[A] with the two copies of u identified. In F0 this is a smaller CE if |A| <= |B|, and symmetrically on B, contradiction. Candidate only. Not ordinary vertex deletion. Not contraction of an edge of G. Not locked. Not encoded.",
+    "r_d_forbids_d0_bridge": false,
+    "r_d_constraint": "In F0, R-D (two copies of a side joined by a new edge) forces |A| = |B| and does not forbid the bridge. Does not contradict T-042 S6.",
+    "r_w_is_contraction_of_an_edge_of_G": false,
+    "r_w_stays_in_general_DH_class": false,
+    "r_w_stays_in_F3_max_degree_at_most_3": false,
+    "r_d_stays_in_F3_when_side_end_degree_2": true,
+    "t055_s7_status": "SOUND_AS_CANDIDATE",
+    "t055_s8_status": "SOUND_AS_CANDIDATE",
+    "t055_s7_s8_forbid_bridge": false,
+    "t055_s7_s8_are_corollary_22": false,
+    "t055_s7_s8_are_2_edge_connectivity": false,
+    "t056_s8_is_t055_s8": false,
+    "t056_s8_status": "SOUND_AS_CANDIDATE",
+    "s5_X_in_F_by_DH": true,
+    "s5_delta_X_equals_2": true,
+    "s5_forbids_e": false,
+    "silent_contraction_or_lemma21_or_cor22_in_written_steps": false,
+    "s4_connectedness_cites": "T-050 R1-R5 (delta(H) >= 3) for (B); L42.1 / T-050 R8-R14 valid redundant alternative once a bridge is assumed; never unrepaired T-042 S10; T-042 S12 not cited as closing 2-edge-connectivity",
+    "s4_or_by_l42_1_is_gap": false,
+    "s4_or_by_l42_1_is_silent_appeal_to_unrepaired_s10": false,
+    "boundary3_both_sides_empty_3core_as_written": true,
+    "boundary3_cycle_list_complete_as_written": true,
+    "boundary3_treated_as_ce": false,
+    "boundary3_proves_every_such_graph_has_2k_cycle": false,
+    "boundary3_locally_constructed": false,
+    "boundary1_4_5_treated_as_ce": false,
+    "boundary6_vacuity_treated_as_proof": false,
+    "cubic_class_3regular_is_hereditary": false,
+    "part1_applies_to_cubic_restricted_via_F3": true,
+    "note_says_part1_does_not_apply_to_cubic_restricted": true,
+    "that_sentence_false_as_stated": true,
+    "non_claims_adequate_for_written_reductions": true,
+    "ordinary_reductions_proved_exhaustive": false,
+    "proves_bridged_ce_exists": false,
+    "proves_no_bridged_ce_exists": false,
+    "proves_no_other_non_contraction_proof_exists": false,
+    "not_closed": true,
+    "call1_closed_adopted": false,
+    "l42_wording_loop": "STOPPED. T053-W2 not in scope.",
+    "locked": false,
+    "encoded": false,
+    "verified_results_written": false,
+    "t042_rewritten": false,
+    "t050_rewritten": false,
+    "t052_rewritten": false,
+    "t054_rewritten": false,
+    "t055_report_rewritten": false,
+    "t056_rewritten": false,
+    "w1_final_rewritten": false,
+    "track_pid_signaled": false,
+    "track2_retried": false,
+    "opus_rubber_stamped": false,
+    "gold_7_check_claimed": false,
+    "step_by_step_audit": [
+      {
+        "step_id": "D-H / D-C",
+        "status": "SOUND",
+        "critique": "Hereditary implies both closures. Converse false. 3-core equals 2-degenerate emptiness."
+      },
+      {
+        "step_id": "S1",
+        "status": "SOUND",
+        "critique": "Only D-H and V-minimality. G[S] need not be connected. T057-W1 MINOR: keep nonempty on the therefore sentence."
+      },
+      {
+        "step_id": "S2",
+        "status": "SOUND",
+        "critique": "Empty 3-core of each side under D-H. Does not itself forbid the D0-bridge. Does not use (A). Under D-H, S1 on S=A also gives deg u = 3."
+      },
+      {
+        "step_id": "S3 / Boundary 2",
+        "status": "SOUND",
+        "critique": "Valid membership-gap that weak plus strong need not put the 3-core in F. Class contains no CE. T-042 S6 not contradicted. T057-W2 MINOR: read 'need not fire' / 'still does not give it' as the argument does not give it."
+      },
+      {
+        "step_id": "S4",
+        "status": "SOUND",
+        "critique": "Connectedness R1-R5. L42.1 is a valid redundant alternative, not unrepaired S10. T055-W1 reason correct. T057-W3 MINOR: x, y not restated; they are T-054 S4."
+      },
+      {
+        "step_id": "S5",
+        "status": "SOUND",
+        "critique": "X in F by D-H. T-055-S8 gives delta(X)=2. Does not forbid e. Not Corollary 2.2. T-055-S7 not needed for delta(X)=2."
+      },
+      {
+        "step_id": "S6",
+        "status": "SOUND",
+        "critique": "Later remainders fail delta>=3 by S1. Process ends empty. V-minimality never fires."
+      },
+      {
+        "step_id": "SG",
+        "status": "SOUND",
+        "critique": "3-core of G is G. G-u has deg v = 2 and empty 3-core. Not a smaller CE."
+      },
+      {
+        "step_id": "T-056-S8",
+        "status": "SOUND",
+        "critique": "A cycle cannot use the D0-bridge. Not Lemma 2.1 or Corollary 2.2. Does not force a 2^k-cycle. Not T-055-S8."
+      },
+      {
+        "step_id": "S9",
+        "status": "SOUND",
+        "critique": "Suppression that adds an edge is contraction and forbidden. Does not claim exhaustiveness. Does not mention R-W or R-D. T057-W4 MINOR walk vs cycle."
+      },
+      {
+        "step_id": "S10 / status",
+        "status": "GAP",
+        "critique": "Hedges SOUND for the reductions written. F0 reading that nothing from the hypotheses produces a smaller CE is false of R-W (T057-G1)."
+      },
+      {
+        "step_id": "Boundary 3",
+        "status": "SOUND",
+        "critique": "Written argument: both sides empty 3-core; no C4, no C8, has C16; not a CE; does not prove every such graph has a 2^k-cycle. T057-W5 MINOR j != i. Not constructed locally. Brain reason not audited."
+      },
+      {
+        "step_id": "Boundary 1, 4, 5",
+        "status": "SOUND",
+        "critique": "Not treated as CEs. Local checks match. Boundary 1 cubic/(A) sentence is T057-G2."
+      },
+      {
+        "step_id": "Boundary 6",
+        "status": "SOUND",
+        "critique": "Vacuity is not a proof."
+      },
+      {
+        "step_id": "Cubic class / section 3 last bullet",
+        "status": "GAP",
+        "critique": "T057-G2. Cubic graphs are not hereditary. Part 1 does apply via F3 = maximum degree at most 3."
+      },
+      {
+        "step_id": "Non-claims / citations / NOT CLOSED",
+        "status": "SOUND",
+        "critique": "R1-R5 not unrepaired S10. S12 not cited as closing. Call 1 not adopted. NOT CLOSED kept. Should name R-W / R-D as not analysed."
+      }
+    ],
+    "adversarial_tests_run": [
+      "Local /tmp/t057/local_checks.py, 68 OK, ALL_LOCAL True, not opus-backed. Boundary 1, 2, 4, Petersen pair, Heawood pair, Boundary 5, K4 / 3-prism / Petersen proper-induced degree drop. No tested graph is a CE. Gold 7-check not run. Boundary 3 not constructed.",
+      "Local /tmp/t057/rw_check.py, 24 OK, ALL_RW True, not opus-backed. R-W and R-D on Boundary 1, 4, 5 non-CEs: orders, delta, deg(w)=4, simplicity, no simple cycle meets both copies, R-W not in F3, R-D cubic when the original is. Does not exercise V-minimality of a CE.",
+      "Hand line-check of R-W: W simple, deg(w)=2(deg_G(u)-1) >= 4, other degrees at least 3, w a cut vertex, every simple cycle of W is a cycle of G[A], order 2|A|-1 < |A|+|B| whenever |A| <= |B|.",
+      "Hand line-check of R-D: new edge is a D0-bridge, order 2|A|, forces |A|=|B| in F0, does not forbid the bridge."
+    ],
+    "blocking_issues": [
+      {
+        "issue_id": "T057-G1",
+        "severity": "MAJOR",
+        "exact_location": "proofs/W2_THEO_T-056_hereditary_3core.md status paragraph line 11; Part 2 S9-S10 lines 68-70; title 'remaining obstruction'",
+        "counterexample_or_gap": "R-W: identify two copies of G[A] at u. In F0 this is a CE of order 2|A|-1, strictly smaller than G if |A| <= |B|. Symmetric on B. So no V-minimal CE in F0 has a D0-bridge. Not ordinary vertex deletion. Not contraction of an edge of G. Uses neither (A), T-055-S7, T-055-S8, S1, S2, Lemma 2.1, nor Corollary 2.2. R-D only forces equal sides and does not forbid the bridge. In a general D-H class R-W need not stay in F. In F3 (max degree at most 3) R-W leaves the class (deg w = 4) and does not forbid. S10 hedges already say the list is not exhaustive and that this is not a proof that no other non-contraction proof exists. The F0 reading of the obstruction is still a gap relative to the question asked.",
+        "required_fix": "In a new note if assigned: either write R-W and R-D and restrict the remaining obstruction to ordinary vertex deletion / induced subgraphs and to classes where R-W need not lie in F, withdrawing the F0 'nothing forbids' reading; or explicitly declare copy-identification (equivalently contracting the new edge of R-D) to be forbidden contraction, keep the written-reductions obstruction, and record R-D equal sides in F0 if R-D is admitted. Do not lock R-W. Do not encode it. Do not rewrite T-056 from this receipt. Do not treat R-W as closing Corollary 2.2 or contraction-scope."
+      },
+      {
+        "issue_id": "T057-G2",
+        "severity": "MAJOR",
+        "exact_location": "proofs/W2_THEO_T-056_hereditary_3core.md section 3 last bullet line 88; Boundary 1 cubic sentence line 98",
+        "counterexample_or_gap": "The class of cubic graphs is not hereditary, so Part 1 does not apply when F is that class. Cubic-restricted V-minimality is V-minimality in F3 = graphs of maximum degree at most 3, which is hereditary, so Part 1 S1 and S2 apply, and (A) applies and L42.2 is tautological. 'Part 1 does not apply to cubic-restricted minimality' is false as stated. Boundary 1 'outside (A) because the cubic class fails weak closure' is true for F = cubic graphs and false for F3. B1 is not a CE. This is not a transfer of Lemma 2.1 or Corollary 2.2.",
+        "required_fix": "Distinguish the cubic class from F3. Say Part 1 does not apply when F is the class of cubic graphs, and that it does apply when F = F3. Do not lock. Do not encode. Do not rewrite T-056 from this receipt unless a new note is assigned."
+      },
+      {
+        "issue_id": "T057-W1",
+        "severity": "MINOR",
+        "exact_location": "S1 therefore sentence, line 36",
+        "counterexample_or_gap": " 'No proper induced subgraph' should keep nonempty. The quantifier sentence already has it. Empty is not a CE.",
+        "required_fix": "Optional wording. Do not rewrite T-056 from this receipt."
+      },
+      {
+        "issue_id": "T057-W2",
+        "severity": "MINOR",
+        "exact_location": "S3 last sentence line 46; status paragraph line 11 'weak plus strong closure still does not give it'",
+        "counterexample_or_gap": "Boundary 2 shows the 3-core need not lie in F. It is not a CE-model. Read as 'the argument does not give 2-degenerate sides'. T-042 S6 not contradicted.",
+        "required_fix": "Optional. Do not rewrite T-056 from this receipt."
+      },
+      {
+        "issue_id": "T057-W3",
+        "severity": "MINOR",
+        "exact_location": "S4 line 54 / S5 line 56, x and y used without restatement",
+        "counterexample_or_gap": "x, y, p, q are T-054 S4, assumed by the T-055 leads under T-054 section 0 and S1 through S6. Math of S5 holds given that definition.",
+        "required_fix": "Optional: restate N_G(u) = {v, x, y}. Do not rewrite T-056 from this receipt."
+      },
+      {
+        "issue_id": "T057-W4",
+        "severity": "MINOR",
+        "exact_location": "S9 line 68, 'walk' through w",
+        "counterexample_or_gap": "A cycle of the suppressed graph through ab corresponds to a cycle of G through w of length one greater. Content SOUND.",
+        "required_fix": "Optional. Do not rewrite T-056 from this receipt."
+      },
+      {
+        "issue_id": "T057-W5",
+        "severity": "MINOR",
+        "exact_location": "Boundary 3, G[B_i] deletion, line 106",
+        "counterexample_or_gap": "When v_j is deleted, s_j drops to degree 2 only for j != i, because s_i is not in G[B_i]. Conclusion (empty 3-core of G[B_i]) still holds.",
+        "required_fix": "Optional. Do not rewrite T-056 from this receipt."
+      }
+    ],
+    "approved_statement_wording": {
+      "still_candidate": true,
+      "s2_3core_empty": "Hence the 3-core of \\(G[A]\\) is empty, equivalently \\(G[A]\\) is 2-degenerate. The same holds for \\(G[B]\\).",
+      "s10_hedge_four_sentences": "It is **not** a proof that a V-minimal CE with a D0-bridge exists. It is **not** a proof that none exists. It is **not** a proof that no other non-contraction proof exists. The list is not proved exhaustive.",
+      "under_hypotheses": "D-H and G a V-minimal CE in F, for the S2 sentences; S10 hedges as written in T-056 S10. Neither forbids a D0-bridge by itself. Neither is Corollary 2.2.",
+      "does_not_forbid_d0_bridge_by_itself": true,
+      "not_corollary_22": true,
+      "s10_obstruction_sentence_without_by_those_reductions": null,
+      "status_F0_nothing_produces_smaller_ce": null,
+      "part1_does_not_apply_to_cubic_restricted": null,
+      "s2_does_not_forbid_if_read_as_nothing_forbids_in_F0": null,
+      "s1_therefore_without_nonempty": null,
+      "r_w_sentence": null,
+      "t055_s7_unchanged": "If \\(X\\) is disconnected, then \\(\\deg_G(x)=\\deg_G(y)=3\\).",
+      "t055_s8_unchanged": "If \\(X\\in\\mathcal{F}\\), then at least one of \\(\\deg_G(x)\\) and \\(\\deg_G(y)\\) equals 3.",
+      "A_B_reworded": false
+    },
+    "opus_accepted": [
+      "Q1 D-H / D-C",
+      "S1 and S2 substance; S2 does not itself forbid the bridge",
+      "S3 membership-gap; T-042 S6 not contradicted",
+      "Q5 no silent forbidden tool in the written steps",
+      "S4 connectedness R1-R5; L42.1 valid alternative; T055-W1 reason",
+      "S5, S6, SG, T-056-S8 substance",
+      "S9 suppression vs ordinary deletion; exhaustiveness refusal",
+      "S10 hedges for reductions written",
+      "Boundary 3 cycle list and not-a-CE",
+      "Boundary 4, 5, 6",
+      "Q17 citations, NOT CLOSED, Call 1 not adopted, PART1_OK not locked",
+      "F1 R-W / R-D as a missed construction (REFEREE independently verified)",
+      "F3 / Q16 cubic via F3"
+    ],
+    "opus_rejected_as_blocking": [
+      "Q4 last sentence / status 'still does not give it' as more than T057-W2 MINOR",
+      "Q6 undefined x, y as more than T057-W3 MINOR",
+      "F2 that (A), T-055-S7, T-055-S8 candidate labels are moot and should be treated as such",
+      "Any reading that R-W is a locked theorem or closes Corollary 2.2 / contraction-scope",
+      "Any required rewrite of T-042, T-050, T-052, T-054, T-055, or T-056 from this report",
+      "Q18 (c) S2 does not forbid, if read as nothing forbids in F0"
+    ],
+    "local_checks_opus_backed": false,
+    "local_checks_all_passed": true,
+    "local_checks_n": 68,
+    "local_script": "/tmp/t057/local_checks.py",
+    "local_output": "/tmp/t057/local_out.txt",
+    "rw_local_all_passed": true,
+    "rw_local_n": 24,
+    "rw_local_script": "/tmp/t057/rw_check.py",
+    "orch_local_used_as_authority": false,
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "t050_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t050_selftest_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "t052_sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e",
+    "t054_sha256": "89b6703c9d931b4b16cef3bf6e92efb48a424b08ba669465c1462bac2a8e47f5",
+    "t055_report_sha256": "f0039b7bfe257acb6fd5cb00656dcd782378ebe1a15d2b6e3c697f4f88abf3b1",
+    "t056_sha256": "936daa1250830c090086a4babfa25621d0de5b9c20976455e294e895c21deb11",
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "report_sha256": "a95274d30211c87b94923671c69d58c17136cb647723dee76c982538468bcb10",
+    "rw_local_output": "/tmp/t057/rw_out.txt",
+    "durable_local_scripts": [
+      "brain_io/T057_ref_local_checks.py",
+      "brain_io/T057_ref_local_out.txt",
+      "brain_io/T057_ref_rw_check.py",
+      "brain_io/T057_ref_rw_out.txt"
+    ]
+  },
+  "recommended_next_action": "Ingest T-057 as GAP_REPAIRABLE / CANDIDATE_RESULT. Do not lock Part 1, S1, S2, T-055-S7, T-055-S8, (A), (B), the 3-core constraint, R-W, R-D, Lemma 2.1, or Corollary 2.2. Do not encode any of them. Do not write verified_results. Do not treat the Part 2 obstruction as a proof that a bridged CE exists or that none exists. Do not treat R-W as locked or as closing Corollary 2.2. Keep NOT CLOSED. Do not adopt Call 1 CLOSED. Cite T-050 R1-R5, not unrepaired T-042 S10. Do not cite T-042 S12 as closing 2-edge-connectivity. Do not rewrite T-042, T-050, T-052, T-054, the T-055 report, the T-056 note, or W1 FINAL. If a follow-up note is assigned, settle T057-G1 and T057-G2. Do not signal Track PIDs. Do not call any running search UNSAT or a bound. L42 wording loop stays STOPPED."
+}

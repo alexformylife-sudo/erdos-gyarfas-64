@@ -1,0 +1,29 @@
+OK  B1 |A|=|B|=5, |G|=10
+OK  B1 R-W n=2|A|-1=9
+OK  B1 R-W simple
+OK  B1 R-W delta>=3
+OK  B1 R-W deg w = 4
+OK  B1 R-W no simple cycle meets both copies
+OK  B1 R-W still has cycle length 4, not a CE
+OK  B1 R-D n=10 = |G|, cubic
+OK  B1 R-D joining is D0-bridge
+OK  B1 R-D ncomp increases
+OK  B1 R-D no cycle meets both copies
+OK  B1 R-W order strictly smaller than G
+OK  B1 R-W not in Delta<=3
+OK  B1 R-D in Delta<=3
+OK  B4 |A|=9 |G|=18
+OK  B4 R-W n=17 < 18, delta>=3, deg w=4
+OK  B4 R-W no cycle meets both copies
+OK  B4 R-W has cycle length 8, not a CE
+OK  B4 R-D n=18 cubic
+OK  B4 R-D no cycle meets both copies
+B5 |A|,|B|,|G| 5 6 11
+OK  B5 R-W on smaller-or-equal side has strictly smaller order and delta>=3
+OK  B5 R-W no cycle meets both copies
+OK  B5 R-D on smaller side order <= |G|; equal only if |A|=|B|
+B5 R-D n 10 R-W n 9
+OK  B1 R-W is simple Graph
+N_OK 24
+N_FAIL 0
+ALL_RW True

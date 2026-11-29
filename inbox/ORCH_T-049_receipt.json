@@ -1,0 +1,663 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-VER-T-049-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:16:19Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:16:19 CST",
+  "from": "VERIFIER",
+  "to": "ORCH",
+  "task_id": "T-049",
+  "continues": "T-045",
+  "msg_type": "VERIFICATION_VERDICT",
+  "priority": "P1",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "verdict": "PASS",
+  "target_artifact_id": "runs/g420_lowmem_exact/lowmem_exact.py",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "search_pass": false,
+  "g420_result": false,
+  "ran_n420": false,
+  "self_certified_running_search": false,
+  "external_brain_called": false,
+  "emergency_used": false,
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "live_script_edited": false,
+  "live_script_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "copy_script_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "envelope_live_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "test_sha256": "caa61b55ba326a1a27aeaea152926d48c91bfed70fe58e4f00aef5bc24459dc6",
+  "envelope_test_sha256": "caa61b55ba326a1a27aeaea152926d48c91bfed70fe58e4f00aef5bc24459dc6",
+  "envelope_sha256": "2048fb61515d1220164aa139c3bbf4ee0d152dcdb24d6e64542a57436f44d567",
+  "live_sha_match": true,
+  "pinned_verifier_edited": false,
+  "pinned_verifier_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+  "passed_allow_g420": false,
+  "ran_exoo_g420": false,
+  "summary": "T-049 独立代码审计 PASS，仅 EMPIRICAL_OBSERVATION。不是 g420 结果，不是界，不是 CE，未授权跑 n=420。C4 位集与独立暴力/走查在穷举 n=4..7 及 n=8..16 抽样零分歧。MITM 触顶 cap 只回退 DFS，从未把未完成 MITM 报成 UNSAT。DFS 最小顶点+定向 SB 对无 SB 存在性 oracle 在穷举 n<=6、n=7 步长抽样、n=8..12 抽样及 18 张结构图全部 L 零反例。timeout/RSS/异常均为 INCONCLUSIVE。CLI 拒绝文件名含 exoo_g420 的假文件且未传 --allow-g420。单元测试在 T-049_audit 复跑 13/13，未覆盖 status/unit_test_result.json。未调用外脑。",
+  "artifact_refs": [
+    "runs/g420_lowmem_exact/T-049_audit/independent_t049_lowmem_audit.json",
+    "runs/g420_lowmem_exact/T-049_audit/independent_t049_pinned_agree.json",
+    "runs/g420_lowmem_exact/T-049_audit/t049_unit_test_rerun.json",
+    "verifiers/t049_repro/independent_t049_lowmem_audit.py",
+    "verifiers/t049_repro/independent_t049_pinned_agree.py",
+    "runs/g420_lowmem_exact/T-049_audit/lowmem_exact.py"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t049_repro/independent_t049_lowmem_audit.py",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": null,
+    "est_usd_this_msg": 0.0,
+    "spend_at_dispatch_sum_estimated_usd": 5.42503,
+    "cumulative_usd_after": 6.66032,
+    "cumulative_usd_note": "Sum of estimated_usd in api_cost_ledger.jsonl at receipt write. VERIFIER made 0 brain calls. Later THEORIST/REFEREE rows after dispatch are not VERIFIER spend. Hard stop $85. No --emergency.",
+    "allow_external_brain": true,
+    "api_budget_hint_usd": 4.0,
+    "hard_stop_usd": 85.0,
+    "emergency": false,
+    "brain_settled_by_code": true
+  },
+  "payload": {
+    "verdict": "PASS",
+    "target_artifact_id": "runs/g420_lowmem_exact/lowmem_exact.py",
+    "classification": "EMPIRICAL_OBSERVATION_CODE_AUDIT_AND_SMALL_GRAPH_UNIT_TESTS_ONLY",
+    "g420_result": false,
+    "not_a_bound": true,
+    "not_gold": true,
+    "not_ce": true,
+    "authorization_to_run_n420": false,
+    "code_origin": "Local EXPERIMENTER fallback after two T-045 gpt-6.2-sol EMPTY_CONTENT calls. Not brain-generated. AST confirms no pysat / find_cycle_sat / verify().",
+    "checklist_results": {
+      "1_origin_ast": {
+        "result": true,
+        "ast": {
+          "imported_top": [
+            "__future__",
+            "argparse",
+            "json",
+            "resource",
+            "sys",
+            "time",
+            "dataclasses",
+            "pathlib",
+            "typing"
+          ],
+          "pysat_imported": false,
+          "bad_calls": [],
+          "text_marks": [],
+          "mentions_real_g420_path": false,
+          "pass": true
+        }
+      },
+      "2_c4_bitset_iff": {
+        "result": true,
+        "exhaustive": {
+          "4": {
+            "labeled_graphs": 64,
+            "with_c4": 10,
+            "disagree": 0
+          },
+          "5": {
+            "labeled_graphs": 1024,
+            "with_c4": 476,
+            "disagree": 0
+          },
+          "6": {
+            "labeled_graphs": 32768,
+            "with_c4": 24784,
+            "disagree": 0
+          },
+          "7": {
+            "labeled_graphs": 2097152,
+            "with_c4": 1933712,
+            "disagree": 0
+          }
+        },
+        "samples": {
+          "8": {
+            "n_samples": 400,
+            "with_c4": 267,
+            "disagree": 0
+          },
+          "9": {
+            "n_samples": 400,
+            "with_c4": 310,
+            "disagree": 0
+          },
+          "10": {
+            "n_samples": 400,
+            "with_c4": 321,
+            "disagree": 0
+          },
+          "11": {
+            "n_samples": 400,
+            "with_c4": 332,
+            "disagree": 0
+          },
+          "12": {
+            "n_samples": 400,
+            "with_c4": 342,
+            "disagree": 0
+          },
+          "13": {
+            "n_samples": 200,
+            "with_c4": 183,
+            "disagree": 0
+          },
+          "14": {
+            "n_samples": 200,
+            "with_c4": 179,
+            "disagree": 0
+          },
+          "15": {
+            "n_samples": 200,
+            "with_c4": 186,
+            "disagree": 0
+          },
+          "16": {
+            "n_samples": 200,
+            "with_c4": 182,
+            "disagree": 0
+          }
+        },
+        "controls": [
+          {
+            "graph": "k4",
+            "expect_c4": true,
+            "got_c4": true,
+            "lm_wit": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "ok": true
+          },
+          {
+            "graph": "k33",
+            "expect_c4": true,
+            "got_c4": true,
+            "lm_wit": [
+              0,
+              3,
+              1,
+              4
+            ],
+            "ok": true
+          },
+          {
+            "graph": "c4",
+            "expect_c4": true,
+            "got_c4": true,
+            "lm_wit": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "ok": true
+          },
+          {
+            "graph": "q3",
+            "expect_c4": true,
+            "got_c4": true,
+            "lm_wit": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "ok": true
+          },
+          {
+            "graph": "petersen",
+            "expect_c4": false,
+            "got_c4": false,
+            "lm_wit": null,
+            "ok": true
+          },
+          {
+            "graph": "c5",
+            "expect_c4": false,
+            "got_c4": false,
+            "lm_wit": null,
+            "ok": true
+          },
+          {
+            "graph": "c16",
+            "expect_c4": false,
+            "got_c4": false,
+            "lm_wit": null,
+            "ok": true
+          },
+          {
+            "graph": "heawood",
+            "expect_c4": false,
+            "got_c4": false,
+            "lm_wit": null,
+            "ok": true
+          }
+        ],
+        "n_disagree": 0
+      },
+      "3_mitm_cap_not_unsat": {
+        "result": true,
+        "n_direct_flag_cases": 70,
+        "cap_incomplete_unsat": [
+          {
+            "graph": "c16",
+            "L": 8,
+            "cap": 1,
+            "mitm_wit": false,
+            "completed": false,
+            "search_status": "UNSAT",
+            "algo": "mitm_capped_then_dfs_bitmask",
+            "dfs_status": "UNSAT",
+            "oracle_exists": false
+          },
+          {
+            "graph": "c16",
+            "L": 8,
+            "cap": 2,
+            "mitm_wit": false,
+            "completed": false,
+            "search_status": "UNSAT",
+            "algo": "mitm_capped_then_dfs_bitmask",
+            "dfs_status": "UNSAT",
+            "oracle_exists": false
+          },
+          {
+            "graph": "c16",
+            "L": 8,
+            "cap": 5,
+            "mitm_wit": false,
+            "completed": false,
+            "search_status": "UNSAT",
+            "algo": "mitm_capped_then_dfs_bitmask",
+            "dfs_status": "UNSAT",
+            "oracle_exists": false
+          }
+        ],
+        "complete_vs_dfs": [
+          {
+            "graph": "q3",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "petersen",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "c16",
+            "L": 8,
+            "mitm_status": "UNSAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "c16",
+            "L": 16,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "prism_y5",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "wagner",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "k44",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "heawood",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "mobius8",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          },
+          {
+            "graph": "mobius12",
+            "L": 8,
+            "mitm_status": "SAT",
+            "algo": "mitm_capped",
+            "ok_vs_oracle": true
+          }
+        ],
+        "random": {
+          "n_checked": 100,
+          "disagree": 0
+        },
+        "global_stored_doc_mismatch": "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT."
+      },
+      "4_dfs_sb_existence_lossless": {
+        "result": true,
+        "exhaustive": {
+          "4": {
+            "labeled_graphs": 64,
+            "pairs_checked": 128,
+            "disagree": 0,
+            "stopped_early": false
+          },
+          "5": {
+            "labeled_graphs": 1024,
+            "pairs_checked": 3072,
+            "disagree": 0,
+            "stopped_early": false
+          },
+          "6": {
+            "labeled_graphs": 32768,
+            "pairs_checked": 131072,
+            "disagree": 0,
+            "stopped_early": false
+          },
+          "7_stride17": {
+            "pairs_checked": 616810,
+            "disagree": 0,
+            "stopped_early": false
+          }
+        },
+        "samples": {
+          "8": {
+            "n_graphs": 60,
+            "pairs_checked": 360,
+            "disagree": 0
+          },
+          "9": {
+            "n_graphs": 60,
+            "pairs_checked": 420,
+            "disagree": 0
+          },
+          "10": {
+            "n_graphs": 60,
+            "pairs_checked": 480,
+            "disagree": 0
+          },
+          "11": {
+            "n_graphs": 24,
+            "pairs_checked": 216,
+            "disagree": 0
+          },
+          "12": {
+            "n_graphs": 24,
+            "pairs_checked": 240,
+            "disagree": 0
+          }
+        },
+        "struct_pow2_lm": {
+          "k4": {
+            "4": "SAT"
+          },
+          "q3": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "petersen": {
+            "4": "UNSAT",
+            "8": "SAT"
+          },
+          "c5": {
+            "4": "UNSAT"
+          },
+          "c8": {
+            "4": "UNSAT",
+            "8": "SAT"
+          },
+          "c16": {
+            "4": "UNSAT",
+            "8": "UNSAT",
+            "16": "SAT"
+          },
+          "k33": {
+            "4": "SAT"
+          },
+          "prism_y5": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "k5": {
+            "4": "SAT"
+          },
+          "k4_apex": {
+            "4": "SAT"
+          },
+          "wagner": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "heawood": {
+            "4": "UNSAT",
+            "8": "SAT"
+          },
+          "y3_prism": {
+            "4": "SAT"
+          },
+          "mobius8": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "mobius12": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "k44": {
+            "4": "SAT",
+            "8": "SAT"
+          },
+          "k6": {
+            "4": "SAT"
+          },
+          "c7": {
+            "4": "UNSAT"
+          }
+        },
+        "counter_witness": null,
+        "oracle": "no-SB DFS + n<=8 subset permutation enumerator; NX simple_cycles on samples. Pinned DFS is agreement only."
+      },
+      "5_timeout_rss_error_inconclusive": {
+        "result": true,
+        "timeout_statuses": [
+          "INCONCLUSIVE"
+        ],
+        "rss_statuses": [
+          "INCONCLUSIVE"
+        ],
+        "exception": [
+          {
+            "status": "INCONCLUSIVE",
+            "detail": "error Boom: injected; INCONCLUSIVE, not UNSAT",
+            "algo": "dfs_bitmask"
+          }
+        ],
+        "range_L_gt_n": {
+          "status": "UNSAT",
+          "algo": "range",
+          "detail": "L out of range for this n; no simple L-cycle exists"
+        },
+        "global_timeout": {
+          "statuses": [
+            [
+              4,
+              "INCONCLUSIVE",
+              "not_started"
+            ],
+            [
+              8,
+              "INCONCLUSIVE",
+              "not_started"
+            ],
+            [
+              16,
+              "INCONCLUSIVE",
+              "not_started"
+            ]
+          ],
+          "any_unsat_not_started": false
+        },
+        "treated_timeout_as_unsat_always_false": true
+      },
+      "6_cli_refuses_exoo_g420_without_flag": {
+        "result": true,
+        "fake_names_refused": [
+          {
+            "filename": "exoo_g420.json",
+            "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+            "api_refused": true,
+            "cli_rc": 1,
+            "cli_refused": true,
+            "allow_g420_passed": false
+          },
+          {
+            "filename": "EXOO_G420.json",
+            "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/EXOO_G420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+            "api_refused": true,
+            "cli_rc": 1,
+            "cli_refused": true,
+            "allow_g420_passed": false
+          },
+          {
+            "filename": "foo_exoo_g420_bar.json",
+            "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/foo_exoo_g420_bar.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+            "api_refused": true,
+            "cli_rc": 1,
+            "cli_refused": true,
+            "allow_g420_passed": false
+          },
+          {
+            "filename": "exoo_g420_copy.json",
+            "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420_copy.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+            "api_refused": true,
+            "cli_rc": 1,
+            "cli_refused": true,
+            "allow_g420_passed": false
+          }
+        ],
+        "ordinary_k4_cli_rc": 0,
+        "passed_allow_g420": false,
+        "ran_exoo_g420": false,
+        "path_name_only_guard": {
+          "path_pattern": "<tmpdir>/fake_exoo_g420_dir/k4.json",
+          "loaded_without_flag": true,
+          "raised": null,
+          "note": "Guard uses Path.name (filename), not the full path string."
+        }
+      },
+      "7_unit_tests_rerun": {
+        "result": true,
+        "status": "PASS",
+        "n_ok": 13,
+        "log": "/workspace/erdos64_workspace/runs/g420_lowmem_exact/T-049_audit/unittest/unittest.stderr.log",
+        "log_sha256": "f5e4946a984dc056819318a7c6d09ec2d144f12a6b73e1766b185156fd8026a5",
+        "did_not_overwrite_status": true
+      },
+      "8_pinned_dfs_agreement": {
+        "result": true,
+        "n_rows": 73,
+        "n_fail": 0
+      }
+    },
+    "counter_witness": null,
+    "search_graph_non_pow2": {
+      "3": {
+        "raised": true,
+        "error": "length 3 is not a power of two"
+      },
+      "4": {
+        "raised": false,
+        "status": "SAT",
+        "algo": "c4_common_neighbors"
+      },
+      "5": {
+        "raised": true,
+        "error": "length 5 is not a power of two"
+      },
+      "6": {
+        "raised": true,
+        "error": "length 6 is not a power of two"
+      },
+      "7": {
+        "raised": true,
+        "error": "length 7 is not a power of two"
+      },
+      "8": {
+        "raised": false,
+        "status": "UNSAT",
+        "algo": "range"
+      }
+    },
+    "independent_verifier_path": {
+      "audit_script": "verifiers/t049_repro/independent_t049_lowmem_audit.py",
+      "audit_script_sha256": "45cde862be0ab665fa0ecf681a12c66fee53e0f9b16212dc52594b1f500048a9",
+      "pinned_agree_script": "verifiers/t049_repro/independent_t049_pinned_agree.py",
+      "pinned_agree_script_sha256": "7b1e98154cf09589a5f6dd9f25b6c1a84683fe7a5662d0d087b6adcec1a2b6b3",
+      "audit_json": "runs/g420_lowmem_exact/T-049_audit/independent_t049_lowmem_audit.json",
+      "audit_json_sha256": "d6e66b49899d7800fe377ee919fc18880ecaed16321de8ec71f3cc0fe7859904",
+      "pinned_agree_json": "runs/g420_lowmem_exact/T-049_audit/independent_t049_pinned_agree.json",
+      "pinned_agree_json_sha256": "3842bd117d985e343c71e3a0743e0019c20936dbbf4a7d666c6594e6ed61df93",
+      "unit_rerun_json": "runs/g420_lowmem_exact/T-049_audit/t049_unit_test_rerun.json",
+      "unit_rerun_json_sha256": "7f64f9c5769054ee51a16434a609835600e85f56c6901667b1417e80f5764951",
+      "copy_of_code": "runs/g420_lowmem_exact/T-049_audit/lowmem_exact.py",
+      "repro_audit": "taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t049_repro/independent_t049_lowmem_audit.py",
+      "repro_pinned_agree": "taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/verifiers/t049_repro/independent_t049_pinned_agree.py",
+      "repro_unittest": "cd /workspace/erdos64_workspace/runs/g420_lowmem_exact && taskset -c 6-7 prlimit --as=900000000 -- /workspace/erdos64_workspace/venv/bin/python -m unittest test_lowmem_exact -v  (redirect logs under T-049_audit/unittest/; do NOT run run_unit_tests.py or run_unit_tests.sh)"
+    },
+    "required_fixes": [],
+    "non_blocking_notes": [
+      "search_graph/CLI --lengths raises ValueError on non-2^k rather than INCONCLUSIVE. T-045 spec is 2^k lengths. Algorithm search_length/find_cycle_dfs still run for any L>=3.",
+      "pinned find_cycle_dfs agreement skipped/error: AttributeError: 'NoneType' object has no attribute '__dict__'",
+      "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT.",
+      "load_graph_json checks only Path.name for 'exoo_g420', not the parent directory. A path like .../exoo_g420/graph.json would not be refused. Filename-only matches the envelope wording 'path whose name contains exoo_g420' if name means filename.",
+      "Listed candidates/T-012/ once and ran ls -l on the exoo_g420.json filename (metadata only: mode/size/mtime). Did not read, json-load, or run the file. Will not do that again.",
+      "Unit tests import the LIVE module because test_lowmem_exact.py inserts runs/g420_lowmem_exact on sys.path. Live sha equals copy equals envelope.",
+      "Did not use kill or kill -0. Track PID liveness via /proc only."
+    ],
+    "status_unit_test_result_sha256": "f0f5e8a748648f49e3a798a4e429782e9a7b5865303d96c36f759e6827f37ff7",
+    "status_orch_unit_test_rerun_sha256": "7c3c719f7244279ab4a1171017ade49eb672373a69208d7b952124e35c1d1503",
+    "status_files_unchanged": true,
+    "imported_code_dir_as_implementation": false,
+    "cores_used": "taskset 6-7 only",
+    "prlimit_as": "900000000",
+    "track_pids_signaled": false,
+    "track_pids_proc_alive": {
+      "196191": true,
+      "196218": true,
+      "241073": true,
+      "241098": true,
+      "241076": true,
+      "241371": true
+    },
+    "audit_wall_time_sec": 189.068,
+    "audit_started_cst": "2026-11-29 16:11:01 CST",
+    "audit_finished_cst": "2026-11-29 16:14:10 CST"
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Ingest as EMPIRICAL_OBSERVATION code audit + small-graph unit tests only. Do not treat as a g420 / n=420 result. Optional non-blocking: document MITM stored as global not per-start; consider refusing exoo_g420 in the full path not only Path.name. Do not run Exoo g420 without a later envelope."
+}

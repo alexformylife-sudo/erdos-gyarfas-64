@@ -1,0 +1,123 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2-SCOUT-T-039-RECEIPT",
+  "round": 7,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T04:35:24Z",
+  "timestamp_asia_shanghai": "2026-11-29 12:35:24 CST (Asia/Shanghai)",
+  "from": "SCOUT",
+  "to": "ORCH",
+  "task_id": "T-039",
+  "continues": "T-036",
+  "track": "LIT_LOCK",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "LITERATURE_LOCK_REFRESH",
+  "priority": "P1",
+  "summary": "T-039 完成。自 T-036（2026-11-29 10:31 CST）以来官方页/历史/论坛、已登记 arXiv、相关 GitHub 与已跟踪 Zenodo 均无实质新事实，猜想仍开放（奖金 $1000，证明解说 0，最后编辑 2026-04-10）。结果 NO_MATERIAL_CHANGE。另检出 4 条早于本窗口、且未写入 T-001 登记的 Zenodo 预印本/工件（Zhang 72、Zhuge 70、Callens 68 复算、Henry f(5)≤370），只写入 window-2 补充文件，一律 PREPRINT_CLAIM，不得锁定，不得把立方反例下界从 30 提高。未改 FINAL_REPORT.md（sha256 仍 97c0e8cf…），未改 literature_registry.json，未调用外脑，未动 T-011/T-012/T-020。",
+  "artifact_refs": [
+    "/workspace/erdos64_workspace/inbox/ORCH_T-039_receipt.json",
+    "/workspace/erdos64_workspace/reports/W2_SCOUT_T-039_lit_refresh.md",
+    "/workspace/erdos64_workspace/literature_registry_w2_supplement.json"
+  ],
+  "requires_gate": [],
+  "reproducibility_cmd": "NONE",
+  "external_api_usage": {
+    "calls_made": 0,
+    "model_used": "NONE",
+    "est_usd_this_msg": 0.0,
+    "budget_authorized_usd": 0.0,
+    "brain_policy": "No external-brain call, as instructed."
+  },
+  "payload": {
+    "task_status": "COMPLETED",
+    "problem_status": {
+      "is_open": true,
+      "last_checked_url": "https://www.erdosproblems.com/64",
+      "last_updated": "2026-04-10 07:13:03",
+      "prize_as_shown": "$1000",
+      "proof_expositions": 0,
+      "forum_comments": 3,
+      "proof_claims": 3,
+      "forum_latest_comment_still": "sallerk — 06:10 on 31 Aug 2026",
+      "history_snapshots_still": [
+        "2025-10-20 00:00:00",
+        "2026-04-10 07:13:03"
+      ],
+      "visible_text_vs_t036": "identical (Cloudflare email/challenge tokens only)",
+      "notes": "Official page, history, and forum re-fetched; no Solved announcement; Liu–Montgomery credit unchanged. JS status widget still not a Solved mark."
+    },
+    "literature_refresh": {
+      "window_since": "2026-11-29 10:31:08 CST (Asia/Shanghai) / 2026-11-29T02:31:08Z (T-036)",
+      "result": "NO_MATERIAL_CHANGE",
+      "registered_arxiv_new_versions": false,
+      "new_problem64_arxiv_in_window": false,
+      "github_commits_since_t036": {
+        "sallerk/erdos-notes": 0,
+        "lollipoll/erdos-gyarfas": 0,
+        "doublegate/Erdos_64": 0
+      },
+      "lollipoll_last_push_utc": "2026-11-27T21:15:24Z (before T-001 and before this window; not locked)",
+      "aixiv_org": "FETCH_FAILED_THIS_PASS (TLS EOF); aixiv.261126.000002 remains UNVERIFIED_AI_CLAIM; not a new fact",
+      "aixiv_online_erdos64": "HTTP 200; not resolved; newest listed result 2026-10-19; not a W2 delta",
+      "erdosproblems_ai_E0064": "HTTP 200; Updated Oct 14; Falsifiable label; 17 claims, none settles; not a W2 delta",
+      "markstrom_data_page": "HTTP 500 this pass; not used; cubic CE lower bound stays 30",
+      "tracked_zenodo_unchanged": [
+        "10.5281/zenodo.21190438",
+        "10.5281/zenodo.21762106",
+        "10.5281/zenodo.22180583"
+      ]
+    },
+    "previously_unlogged_but_pre_window": {
+      "logged_in": "/workspace/erdos64_workspace/literature_registry_w2_supplement.json",
+      "merged_into_literature_registry": false,
+      "locked": false,
+      "raises_cubic_ce_from_30": false,
+      "items": [
+        {
+          "doi": "10.5281/zenodo.22728411",
+          "who": "Zhang, Jianing",
+          "claim": "cubic bipartite n≤70 / CE≥72",
+          "zenodo_date": "2026-09-12",
+          "status": "PREPRINT_CLAIM"
+        },
+        {
+          "doi": "10.5281/zenodo.21981786",
+          "who": "Zhuge, Yihan",
+          "claim": "artifact for cubic bipartite n≤68 / CE≥70",
+          "zenodo_date": "2026-08-17",
+          "status": "PREPRINT_CLAIM"
+        },
+        {
+          "doi": "10.5281/zenodo.23846709",
+          "who": "Callens, Xavier",
+          "claim": "re-check cubic bipartite n≤68; author says not a new bound",
+          "zenodo_date": "2026-10-31",
+          "status": "PREPRINT_CLAIM"
+        },
+        {
+          "doi": "10.5281/zenodo.23886386",
+          "who": "Henry, Kias",
+          "claim": "f(5)≤370 construction with a 64-cycle witness; not an EG counterexample",
+          "zenodo_date": "created 2026-11-02 / publication_date 2026-11-03",
+          "status": "PREPRINT_CLAIM"
+        }
+      ]
+    },
+    "constraints_held": {
+      "final_report_edited": false,
+      "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "literature_registry_rewritten": false,
+      "literature_registry_sha256": "74f583d223dcd3c1144d85a5cf0e95824f5f521e8fa37c76e1f75aadf4e8c964",
+      "preprints_or_forum_n62_locked": false,
+      "cubic_ce_lower_bound_still": 30,
+      "n15_n28_still_author_reported": true,
+      "c1_c4_thm23_thm25_pc1_pc4_described_as_locked_team_theorems": false,
+      "t011_t012_t020_touched": false,
+      "solvers_started_or_killed": false,
+      "env_secret_read": false,
+      "citations_invented": false
+    }
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "Treat T-039 as NO_MATERIAL_CHANGE for Window 2. Do not rewrite window-1 FINAL_REPORT.md. Do not lock the four pre-window Zenodo records in the supplement; they are PREPRINT_CLAIM only and must not raise the cubic CE bound from 30 or be encoded into n=60. Leave T-011/T-012/T-020 and literature_registry.json untouched."
+}

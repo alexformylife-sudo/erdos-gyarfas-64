@@ -1,0 +1,19 @@
+{
+  "track": "track_2",
+  "classification": "EARLY_STOP / INCONCLUSIVE, never UNSAT, never a bound",
+  "written_cst": "2026-11-29 19:09:51 CST",
+  "detail": {
+    "n16_cegar_result_present": false,
+    "partial_not_rewritten": true,
+    "partial_status_on_disk": "RUNNING",
+    "iterations": 83160,
+    "blocking_clauses_added": 83160,
+    "blocked_cycle_len_histogram": {
+      "8": 83160
+    },
+    "certified_candidate": false,
+    "gold_graph_count_after_stop": 83179,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Partial still says RUNNING. No result JSON. Not UNSAT. Not a bound. Not an n=16 proof. C4+SB losslessness still not locked."
+  },
+  "partial_file_not_rewritten": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_partial.json"
+}

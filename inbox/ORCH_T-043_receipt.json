@@ -1,0 +1,192 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-REF-T-043-RECEIPT",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:55:21.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:55:21 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-043",
+  "continues": null,
+  "track": "track_2_targeted_search",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-043 cold-start audit of Track 2 general_n16_cegar.py (sha256 37140090...3e94): OVERCLAIM_ONLY at CANDIDATE_RESULT. Authorized one claude-opus-5-5 high default-stream call returned EMPTY_CONTENT after 52.62 s; recorded; no retry; no output file; no model switch; no --emergency. Independent local line-check and small-n tests on a script copy: C4 cut iff C4 SOUND; C4-forbid lossless for a CE search SOUND; sb_pin_maxdeg_n0 code SOUND jointly with Delta>=3 and does NOT force edges inside N(0); standalone docstring 'every finite graph' GAP (P_4, C_5, C_6); launch 'nested N(0) edges' FALSE as a description of the code; joint delta>=3+C4+SB candidately SOUND n-general, no lost C4-free delta>=3 class exhibited, not locked. Live PID 241098 still RUNNING, C8 blocks only, no result file: not UNSAT, not a bound. Script unmodified, PID not signaled. Did not wait for or rubber-stamp T-044. Not a VERIFIER PASS of the search.",
+  "artifact_refs": {
+    "report": "/workspace/erdos64_workspace/reports/W2_REF_T-043_track2_sb_lossless.md",
+    "report_sha256": "6a3fcfde37b4955162da9b6e73e637cab116950ff5ba41f022fc3c21714c8adb",
+    "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-043.json",
+    "envelope_sha256": "b7c26cfab670d61fb1b7a81464da275c1c4f2fdfccc348383b2b6daad66b5091",
+    "brain_system": "/workspace/erdos64_workspace/brain_io/T043_system.txt",
+    "brain_prompt": "/workspace/erdos64_workspace/brain_io/T043_prompt.md",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T043_opus_high_out.md",
+    "brain_output_created": false
+  },
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-043 --round 9 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T043_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T043_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T043_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "EMPTY_CONTENT",
+    "estimated_usd": 0.0,
+    "origin_billing_unknown": true,
+    "cumulative_usd_as_recorded_on_ledger_line": 5.1165,
+    "retry": false,
+    "emergency": false,
+    "no_stream": false
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "T043-W1",
+      "severity": "MINOR",
+      "exact_location": "general_n16_cegar.py docstring lines 9-14",
+      "counterexample_or_gap": "SB alone cannot represent Delta<=2 graphs: P_4, C_5, C_6",
+      "required_fix": "Do not edit the live running script. After the job ends or in a future copy, restrict the sentence to Delta>=3 / joint delta>=3."
+    },
+    {
+      "issue_id": "T043-W2",
+      "severity": "MINOR",
+      "exact_location": "runs/track_2_targeted_search/status/TRACK2_LAUNCH.json encoding_note",
+      "counterexample_or_gap": "'nested N(0) edges' is inaccurate; code does not force edges inside N(0)",
+      "required_fix": "Correct the launch note and any W2 text that copies it. Do not describe SB as forcing a clique/path/edges among N(0)."
+    },
+    {
+      "issue_id": "T043-R1",
+      "severity": "MAJOR",
+      "exact_location": "PID 241098 / future n16_cegar_result.json",
+      "counterexample_or_gap": "Job is RUNNING; histogram C8 only; no result file",
+      "required_fix": "Never report the current job as UNSAT or as a bound. TIMEOUT/ERROR/INCONCLUSIVE/missing file is not UNSAT. A later solver False is still not a submitted bound until independent gold/DRAT audit."
+    }
+  ],
+  "recommended_next_action": "Accept T-043 as OVERCLAIM_ONLY at CANDIDATE_RESULT. Do not treat the live n=16 CEGAR as UNSAT or as a bound. Do not edit general_n16_cegar.py or signal 241098 while it runs. Correct launch-note wording 'nested N(0) edges' in any W2 text that copies it. Restrict the SB docstring to Delta>=3 only in a future non-live copy. Do not promote this audit to verified_results. Do not rubber-stamp T-044 from this receipt. Do not retry the EMPTY_CONTENT opus call unless the user newly authorizes another call. Do not encode unlocked lemmas.",
+  "payload": {
+    "verdict": "OVERCLAIM_ONLY",
+    "target_artifact_id": "runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "target_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "input_claim_level": "CANDIDATE_RESULT",
+    "claim_level": "CANDIDATE_RESULT",
+    "promoted_to_verified_results": false,
+    "locked_as_theorem": false,
+    "new_hypotheses_opened": false,
+    "opus_audit_rubber_stamped": false,
+    "brain_called": true,
+    "brain_call_status": "EMPTY_CONTENT",
+    "brain_retry_after_empty_content": false,
+    "empty_content_or_524": true,
+    "http_code": null,
+    "error_detail": "stream or body contained no assistant content",
+    "brain_wall_time_sec": 52.62,
+    "brain_estimated_usd": 0.0,
+    "origin_billing_unknown": true,
+    "opus_output_file_created": false,
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "emergency": false,
+    "no_stream": false,
+    "live_script_modified": false,
+    "pid_241098_signaled": false,
+    "live_script_sha256_after": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "pid_241098_at_receipt": "241098    01:09:41 S",
+    "n16_cegar_result_exists": false,
+    "partial_status": "RUNNING",
+    "partial_iterations": 27620,
+    "partial_blocked_cycle_len_histogram": {
+      "8": 27620
+    },
+    "partial_certified_candidate": false,
+    "running_search_called_unsat": false,
+    "running_search_called_a_bound": false,
+    "t044_waited_for": false,
+    "t044_rubber_stamped": false,
+    "t044_receipt_existed_at_write": false,
+    "t044_report_existed_at_write": false,
+    "step_by_step_audit": [
+      {
+        "step_id": "C1_c4_cut_iff",
+        "status": "SOUND",
+        "critique": "For all a<c and distinct b,d in V\\{a,c}, the clause forbids ab,ad,cb,cd. In a simple loopless graph this holds iff a C4 exists. n-general. Exhaustive labeled n=4,5,6: 0 disagreements. Cube Q3 rejected iff C4 cut on."
+      },
+      {
+        "step_id": "C2_c4_forbid_lossless_for_CE",
+        "status": "SOUND",
+        "critique": "C4 is a simple 2^2-cycle, so a graph with a C4 is not a CE. Not an enumeration of all n=16 graphs. Not a non-existence proof on n=16."
+      },
+      {
+        "step_id": "C3_sb_pin_maxdeg_n0_code",
+        "status": "SOUND",
+        "critique": "Lines 106-121 force {0,1},{0,2},{0,3}, force N(0) to be an initial segment of {1..n-1}, and CardEnc.atleast(d0+~deg(v), n-1) iff deg(0)>=deg(v) even with overlapping x_{0,v} (cancels). Does NOT force any edge inside N(0). Requires Delta>=3."
+      },
+      {
+        "step_id": "C3_sb_docstring_every_finite_graph",
+        "status": "GAP",
+        "critique": "Standalone docstring is false for Delta<=2. Counterexamples: P_4 on n=4, C_5, C_6. Irrelevant to a delta>=3 search. Do not edit the live running script."
+      },
+      {
+        "step_id": "C3_launch_nested_N0_edges",
+        "status": "FALSE",
+        "critique": "TRACK2_LAUNCH.json encoding_note 'nested N(0) edges' does not match the code. Unit-forced edges at n=8 and n=16 are only {0,1},{0,2},{0,3}."
+      },
+      {
+        "step_id": "C4_joint_delta3_c4_sb",
+        "status": "SOUND",
+        "critique": "n-general candidate argument: label a max-degree vertex 0 and N(0) as {1..d}. No C4-free delta>=3 graph found without an SB+CNF labeling. Small-n tests support but do not replace the relabeling argument and are not an n=16 enumeration. Not locked."
+      },
+      {
+        "step_id": "C5_unsat_meaning_and_running_job",
+        "status": "SOUND",
+        "critique": "Job RUNNING, C8 blocks only, no result file: not UNSAT, not a bound. A later solver False would mean no remaining labeled model of the accumulated CNF, and would still not be a submitted bound until gold and any DRAT are independently audited. Gold itself was not line-checked in T-043."
+      }
+    ],
+    "adversarial_tests_run": [
+      "A-1 C4 cut iff C4, all labeled n=4,5,6",
+      "A-2 Cube Q3 with/without C4 cut",
+      "A-3 Unit-forced edges n=8,16; no N(0) internal edge",
+      "A-4 deg(0)>=deg(v) identity with overlapping literal, all n=6",
+      "A-5 Sampled SB models n=4..8",
+      "A-6 P_4, C_5, C_6 vs standalone SB docstring",
+      "A-7 Exhaustive C4-free delta>=3 n=4..7 (0 graphs)",
+      "A-8 Independent backtrack C4-free delta>=3 n=8,9 (0 graphs)",
+      "A-9 Petersen 4320 SB labelings of a fixed vertex, all CNF-accepted",
+      "A-10 Incomplete 25+25 labeled models n=10,11 each had SB+CNF labeling",
+      "A-11 Live PID, script hash, result file, partial histogram"
+    ],
+    "blocking_issues": [
+      {
+        "issue_id": "T043-W1",
+        "severity": "MINOR",
+        "exact_location": "general_n16_cegar.py docstring lines 9-14",
+        "counterexample_or_gap": "SB alone cannot represent Delta<=2 graphs: P_4, C_5, C_6",
+        "required_fix": "Do not edit the live running script. After the job ends or in a future copy, restrict the sentence to Delta>=3 / joint delta>=3."
+      },
+      {
+        "issue_id": "T043-W2",
+        "severity": "MINOR",
+        "exact_location": "runs/track_2_targeted_search/status/TRACK2_LAUNCH.json encoding_note",
+        "counterexample_or_gap": "'nested N(0) edges' is inaccurate; code does not force edges inside N(0)",
+        "required_fix": "Correct the launch note and any W2 text that copies it. Do not describe SB as forcing a clique/path/edges among N(0)."
+      },
+      {
+        "issue_id": "T043-R1",
+        "severity": "MAJOR",
+        "exact_location": "PID 241098 / future n16_cegar_result.json",
+        "counterexample_or_gap": "Job is RUNNING; histogram C8 only; no result file",
+        "required_fix": "Never report the current job as UNSAT or as a bound. TIMEOUT/ERROR/INCONCLUSIVE/missing file is not UNSAT. A later solver False is still not a submitted bound until independent gold/DRAT audit."
+      }
+    ],
+    "approved_statement_wording": null,
+    "permitted_candidate_wording_not_for_verified_results": "On the live Track 2 script general_n16_cegar.py (sha256 37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94), the complete C4 cut is equivalent to the simple graph containing a C4, and forbidding C4 is existence-lossless for an Erdos-Gyárfás counterexample search because C4 is a 2^k-cycle. The implemented sb_pin_maxdeg_n0 does not force edges inside N(0); it forces {0,1},{0,2},{0,3}, forces N(0) to be an initial segment of {1..n-1}, and constrains deg(0)>=deg(v). Jointly with delta>=3, this SB is candidately existence-lossless for unlabeled simple graphs. The standalone docstring claim that every finite graph has such a labeling is false when Delta<=2. The live n=16 CEGAR is running, is not UNSAT, and is not a bound. This is not a VERIFIER PASS and not a certified non-existence result on n=16.",
+    "ledger_nlines_after_call": 17,
+    "ledger_last_cumulative_usd": 5.1165,
+    "ledger_note": "Line 15 THEORIST T-042 estimated $0.09562 cumulative $5.2121; lines 16 T-045 and 17 T-043 EMPTY_CONTENT $0 wrote cumulative back to $5.1165. REFEREE did not rewrite the ledger.",
+    "do_not_encode_unlocked_lemmas": true,
+    "second_n16_or_n60_or_n62_started": false,
+    "self_tests_used_as_lemma_pass": false,
+    "report_path": "/workspace/erdos64_workspace/reports/W2_REF_T-043_track2_sb_lossless.md",
+    "report_sha256": "6a3fcfde37b4955162da9b6e73e637cab116950ff5ba41f022fc3c21714c8adb"
+  }
+}

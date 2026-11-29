@@ -1,0 +1,88 @@
+B1_n10 {'n': 10, 'm': 15, 'connected': True, 'delta': 3, 'regular3': True, 'd0': [(('A', 's'), ('B', 's'))], 'nxbr_eq': True, 'core3_n': 10, 'cyc': [3, 4, 5], 'has4': True, 'has8': False, 'has16': False, 'girth': 3}
+OK  B1.n got 10 exp 10
+OK  B1.connected got True exp True
+OK  B1.regular3 got True exp True
+OK  B1.nbridges got 1 exp 1
+OK  B1.nxbr got True exp True
+OK  B1.coreG got 10 exp 10
+OK  B1.has4 got True exp True
+OK  B1.sides got [(5, 2, 0), (5, 2, 0)] exp [(5, 2, 0), (5, 2, 0)]
+B2_H {'n': 5, 'm': 8, 'connected': True, 'delta': 2, 'regular3': False, 'd0': [], 'nxbr_eq': True, 'core3_n': 4, 'cyc': [3, 4, 5], 'has4': True, 'has8': False, 'has16': False, 'girth': 3}
+OK  B2H.n got 5 exp 5
+OK  B2H.connected got True exp True
+OK  B2H.delta got 2 exp 2
+OK  B2H.d0 got [] exp []
+OK  B2H.core3 got 4 exp 4
+OK  B2H.has4 got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.triangle got True exp True
+OK  B2H.core_iso_K4 got True exp True
+B2_J {'n': 10, 'm': 17, 'connected': True, 'delta': 3, 'regular3': False, 'd0': [('at', 'bt')], 'nxbr_eq': True, 'core3_n': 10, 'cyc': [3, 4, 5], 'has4': True, 'has8': False, 'has16': False, 'girth': 3}
+OK  B2J.n got 10 exp 10
+OK  B2J.connected got True exp True
+OK  B2J.d0 got [('at', 'bt')] exp [('at', 'bt')]
+OK  B2J.has4 got True exp True
+OK  B2J.nsides got 2 exp 2
+OK  B2J.side0_iso_H got True exp True
+OK  B2J.side1_iso_H got True exp True
+OK  B2.K4_not_H got False exp False
+OK  B2.K4_not_J got False exp False
+OK  B4side.deg_s got 2 exp 2
+OK  B4side.others3 got True exp True
+OK  B4side.core got 0 exp 0
+OK  B4side.cyc got [3, 5, 6, 7, 8, 9] exp [3, 5, 6, 7, 8, 9]
+B4_n18 {'n': 18, 'm': 27, 'connected': True, 'delta': 3, 'regular3': True, 'd0': [('Ls', 'Rs')], 'nxbr_eq': True, 'core3_n': 18, 'cyc': [3, 5, 6, 7, 8, 9], 'has4': False, 'has8': True, 'has16': False, 'girth': 3}
+OK  B4.n got 18 exp 18
+OK  B4.m got 27 exp 27
+OK  B4.connected got True exp True
+OK  B4.regular3 got True exp True
+OK  B4.delta got 3 exp 3
+OK  B4.coreG got 18 exp 18
+OK  B4.has4 got False exp False
+OK  B4.has8 got True exp True
+OK  B4.d0 got [('Ls', 'Rs')] exp [('Ls', 'Rs')]
+OK  B4.nxbr got True exp True
+OK  B4.sides got [(9, 2, 0), (9, 2, 0)] exp [(9, 2, 0), (9, 2, 0)]
+OK  B4.Xconn got True exp True
+OK  B4.Xdelta got 2 exp 2
+OK  B4.nbrs3 got True exp True
+OK  B4.Xnbrs got ['L5', 'Lt'] exp ['L5', 'Lt']
+OK  B4.Gu_degRs got 2 exp 2
+OK  B4.Gu_core got 0 exp 0
+B4_petersen_n22 {'n': 22, 'm': 33, 'connected': True, 'delta': 3, 'regular3': True, 'd0': [(('A', 's'), ('B', 's'))], 'nxbr_eq': True, 'core3_n': 22, 'cyc': [5, 6, 7, 8, 9, 10], 'has4': False, 'has8': True, 'has16': False, 'girth': 5}
+OK  B4P.n got 22 exp 22
+OK  B4P.connected got True exp True
+OK  B4P.regular3 got True exp True
+OK  B4P.girth got 5 exp 5
+OK  B4P.has8 got True exp True
+OK  B4P.nbridges got 1 exp 1
+OK  B4P.sides_core got [0, 0] exp [0, 0]
+B4_heawood_n30 {'n': 30, 'm': 45, 'connected': True, 'delta': 3, 'regular3': True, 'd0': [(('A', 's'), ('B', 's'))], 'nxbr_eq': True, 'core3_n': 30, 'cyc': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 'has4': False, 'has8': True, 'has16': False, 'girth': 6}
+OK  B4H.n got 30 exp 30
+OK  B4H.connected got True exp True
+OK  B4H.regular3 got True exp True
+OK  B4H.girth got 6 exp 6
+OK  B4H.has8 got True exp True
+OK  B4H.nbridges got 1 exp 1
+OK  B4H.sides_core got [0, 0] exp [0, 0]
+OK  drop_K4 got True exp True
+OK  drop_prism got True exp True
+OK  drop_petersen got True exp True
+B5_n11 {'n': 11, 'm': 19, 'connected': True, 'delta': 3, 'regular3': False, 'd0': [('sa', 'sb')], 'nxbr_eq': True, 'core3_n': 11, 'cyc': [3, 4, 5, 6], 'has4': True, 'has8': False, 'has16': False, 'girth': 3}
+OK  B5.n got 11 exp 11
+OK  B5.connected got True exp True
+OK  B5.delta got 3 exp 3
+OK  B5.nbridges got 1 exp 1
+OK  B5.d0 got [('sa', 'sb')] exp [('sa', 'sb')]
+OK  B5.has4 got True exp True
+OK  B5.sides_n got [5, 6] exp [5, 6]
+OK  B5.K4side_core got (5, 2, 0) exp (5, 2, 0)
+OK  B5.K5side_core_n got 5 exp 5
+ALL_LOCAL True
+N_EXPECT_OK_REACHED

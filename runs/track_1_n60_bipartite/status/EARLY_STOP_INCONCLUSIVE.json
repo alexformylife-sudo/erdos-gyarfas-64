@@ -1,0 +1,19 @@
+{
+  "track": "track_1",
+  "classification": "EARLY_STOP / INCONCLUSIVE, never UNSAT",
+  "written_cst": "2026-11-29 19:09:51 CST",
+  "detail": {
+    "wrapper": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/n60_resume_wrapper_result.json",
+    "wrapper_solver_status_on_disk": "ERROR",
+    "returncode": -15,
+    "returncode_meaning": "SIGTERM (-15)",
+    "treated_timeout_as_unsat": false,
+    "certified_unsat": false,
+    "child_n60_resume_result_present": false,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Wrapper wrote ERROR because rc=-15. That is not UNSAT and not a bound.",
+    "preloaded_blocking_clauses": 12884,
+    "w2_gold_graph_count_after_stop": 9577,
+    "gold_graphs_are_rejected_sat_models_not_ces": true,
+    "hard_end_was": "2026-11-30 10:00 CST, not reached"
+  }
+}

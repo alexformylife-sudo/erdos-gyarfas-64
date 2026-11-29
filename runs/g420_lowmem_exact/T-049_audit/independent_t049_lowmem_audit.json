@@ -1,0 +1,2786 @@
+{
+  "task_id": "T-049",
+  "kind": "independent_code_audit_lowmem_exact",
+  "started_cst": "2026-11-29 16:11:01 CST",
+  "copy_path": "/workspace/erdos64_workspace/runs/g420_lowmem_exact/T-049_audit/lowmem_exact.py",
+  "live_path": "/workspace/erdos64_workspace/runs/g420_lowmem_exact/lowmem_exact.py",
+  "copy_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "live_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "expected_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "sha_match": true,
+  "pinned_verifier_sha256": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+  "has_networkx": true,
+  "status_unit_sha_before": "f0f5e8a748648f49e3a798a4e429782e9a7b5865303d96c36f759e6827f37ff7",
+  "status_orch_sha_before": "7c3c719f7244279ab4a1171017ade49eb672373a69208d7b952124e35c1d1503",
+  "failures": [],
+  "notes": [
+    "search_graph/CLI --lengths raises ValueError on non-2^k rather than INCONCLUSIVE. T-045 spec is 2^k lengths. Algorithm search_length/find_cycle_dfs still run for any L>=3.",
+    "pinned find_cycle_dfs agreement skipped/error: AttributeError: 'NoneType' object has no attribute '__dict__'",
+    "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT.",
+    "load_graph_json checks only Path.name for 'exoo_g420', not the parent directory. A path like .../exoo_g420/graph.json would not be refused. Filename-only matches the envelope wording 'path whose name contains exoo_g420' if name means filename."
+  ],
+  "checks": {
+    "ast": {
+      "imported_top": [
+        "__future__",
+        "argparse",
+        "json",
+        "resource",
+        "sys",
+        "time",
+        "dataclasses",
+        "pathlib",
+        "typing"
+      ],
+      "pysat_imported": false,
+      "bad_calls": [],
+      "text_marks": [],
+      "mentions_real_g420_path": false,
+      "pass": true
+    },
+    "search_graph_power_of_two_only": {
+      "3": {
+        "raised": true,
+        "error": "length 3 is not a power of two"
+      },
+      "4": {
+        "raised": false,
+        "status": "SAT",
+        "algo": "c4_common_neighbors"
+      },
+      "5": {
+        "raised": true,
+        "error": "length 5 is not a power of two"
+      },
+      "6": {
+        "raised": true,
+        "error": "length 6 is not a power of two"
+      },
+      "7": {
+        "raised": true,
+        "error": "length 7 is not a power of two"
+      },
+      "8": {
+        "raised": false,
+        "status": "UNSAT",
+        "algo": "range"
+      }
+    },
+    "c4": {
+      "exhaustive": {
+        "4": {
+          "labeled_graphs": 64,
+          "with_c4": 10,
+          "disagree": 0,
+          "examples": []
+        },
+        "5": {
+          "labeled_graphs": 1024,
+          "with_c4": 476,
+          "disagree": 0,
+          "examples": []
+        },
+        "6": {
+          "labeled_graphs": 32768,
+          "with_c4": 24784,
+          "disagree": 0,
+          "examples": []
+        },
+        "7": {
+          "labeled_graphs": 2097152,
+          "with_c4": 1933712,
+          "disagree": 0,
+          "examples": []
+        }
+      },
+      "samples": {
+        "8": {
+          "n_samples": 400,
+          "with_c4": 267,
+          "disagree": 0
+        },
+        "9": {
+          "n_samples": 400,
+          "with_c4": 310,
+          "disagree": 0
+        },
+        "10": {
+          "n_samples": 400,
+          "with_c4": 321,
+          "disagree": 0
+        },
+        "11": {
+          "n_samples": 400,
+          "with_c4": 332,
+          "disagree": 0
+        },
+        "12": {
+          "n_samples": 400,
+          "with_c4": 342,
+          "disagree": 0
+        },
+        "13": {
+          "n_samples": 200,
+          "with_c4": 183,
+          "disagree": 0
+        },
+        "14": {
+          "n_samples": 200,
+          "with_c4": 179,
+          "disagree": 0
+        },
+        "15": {
+          "n_samples": 200,
+          "with_c4": 186,
+          "disagree": 0
+        },
+        "16": {
+          "n_samples": 200,
+          "with_c4": 182,
+          "disagree": 0
+        }
+      },
+      "controls": [
+        {
+          "graph": "k4",
+          "expect_c4": true,
+          "got_c4": true,
+          "lm_wit": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "ok": true
+        },
+        {
+          "graph": "k33",
+          "expect_c4": true,
+          "got_c4": true,
+          "lm_wit": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "graph": "c4",
+          "expect_c4": true,
+          "got_c4": true,
+          "lm_wit": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ok": true
+        },
+        {
+          "graph": "q3",
+          "expect_c4": true,
+          "got_c4": true,
+          "lm_wit": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "ok": true
+        },
+        {
+          "graph": "petersen",
+          "expect_c4": false,
+          "got_c4": false,
+          "lm_wit": null,
+          "ok": true
+        },
+        {
+          "graph": "c5",
+          "expect_c4": false,
+          "got_c4": false,
+          "lm_wit": null,
+          "ok": true
+        },
+        {
+          "graph": "c16",
+          "expect_c4": false,
+          "got_c4": false,
+          "lm_wit": null,
+          "ok": true
+        },
+        {
+          "graph": "heawood",
+          "expect_c4": false,
+          "got_c4": false,
+          "lm_wit": null,
+          "ok": true
+        }
+      ]
+    },
+    "dfs_sb": {
+      "exhaustive": {
+        "4": {
+          "labeled_graphs": 64,
+          "pairs_checked": 128,
+          "disagree": 0,
+          "stopped_early": false
+        },
+        "5": {
+          "labeled_graphs": 1024,
+          "pairs_checked": 3072,
+          "disagree": 0,
+          "stopped_early": false
+        },
+        "6": {
+          "labeled_graphs": 32768,
+          "pairs_checked": 131072,
+          "disagree": 0,
+          "stopped_early": false
+        },
+        "7_stride17": {
+          "pairs_checked": 616810,
+          "disagree": 0,
+          "stopped_early": false
+        }
+      },
+      "samples": {
+        "8": {
+          "n_graphs": 60,
+          "pairs_checked": 360,
+          "disagree": 0
+        },
+        "9": {
+          "n_graphs": 60,
+          "pairs_checked": 420,
+          "disagree": 0
+        },
+        "10": {
+          "n_graphs": 60,
+          "pairs_checked": 480,
+          "disagree": 0
+        },
+        "11": {
+          "n_graphs": 24,
+          "pairs_checked": 216,
+          "disagree": 0
+        },
+        "12": {
+          "n_graphs": 24,
+          "pairs_checked": 240,
+          "disagree": 0
+        }
+      },
+      "struct": [
+        {
+          "graph": "k4",
+          "n": 4,
+          "n_edges": 6,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                2,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "graph": "q3",
+          "n": 8,
+          "n_edges": 12,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                3,
+                2
+              ]
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                3,
+                2,
+                6,
+                4
+              ]
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                3,
+                2,
+                6,
+                7,
+                5,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "graph": "petersen",
+          "n": 10,
+          "n_edges": 15,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                8,
+                5
+              ]
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                7,
+                5
+              ]
+            },
+            "9": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                6,
+                8,
+                5
+              ]
+            },
+            "10": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            }
+          }
+        },
+        {
+          "graph": "c5",
+          "n": 5,
+          "n_edges": 5,
+          "min_deg": 2,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "graph": "c8",
+          "n": 8,
+          "n_edges": 8,
+          "min_deg": 2,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "graph": "c16",
+          "n": 16,
+          "n_edges": 16,
+          "min_deg": 2,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "9": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "10": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "11": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "12": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "13": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "14": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "15": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "16": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          }
+        },
+        {
+          "graph": "k33",
+          "n": 6,
+          "n_edges": 9,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                3,
+                1,
+                4
+              ]
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                3,
+                1,
+                4,
+                2,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "graph": "prism_y5",
+          "n": 10,
+          "n_edges": 15,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                6,
+                5
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                7,
+                6,
+                5
+              ]
+            },
+            "7": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                5
+              ]
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                8,
+                7,
+                6,
+                5
+              ]
+            },
+            "9": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                7,
+                8,
+                3,
+                4,
+                9,
+                5
+              ]
+            },
+            "10": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                8,
+                7,
+                6,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "graph": "k5",
+          "n": 5,
+          "n_edges": 10,
+          "min_deg": 4,
+          "lengths": {
+            "3": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "graph": "k4_apex",
+          "n": 5,
+          "n_edges": 9,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                3,
+                2,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "graph": "wagner",
+          "n": 8,
+          "n_edges": 12,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                4,
+                3,
+                7
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                6,
+                5,
+                4
+              ]
+            },
+            "7": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                6,
+                7,
+                3,
+                4
+              ]
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "graph": "heawood",
+          "n": 14,
+          "n_edges": 21,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                8,
+                13
+              ]
+            },
+            "9": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "10": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                13
+              ]
+            },
+            "11": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "12": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                11,
+                10,
+                9,
+                8,
+                13
+              ]
+            },
+            "13": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "14": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          }
+        },
+        {
+          "graph": "y3_prism",
+          "n": 6,
+          "n_edges": 9,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                4,
+                3
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                5,
+                3
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                5,
+                4,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "graph": "mobius8",
+          "n": 8,
+          "n_edges": 12,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                4,
+                3,
+                7
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                6,
+                5,
+                4
+              ]
+            },
+            "7": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                6,
+                7,
+                3,
+                4
+              ]
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "graph": "mobius12",
+          "n": 12,
+          "n_edges": 18,
+          "min_deg": 3,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                6,
+                5,
+                11
+              ]
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                8,
+                7,
+                6
+              ]
+            },
+            "7": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                9,
+                8,
+                7,
+                6
+              ]
+            },
+            "9": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                10,
+                11,
+                5,
+                6
+              ]
+            },
+            "10": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                10,
+                9,
+                8,
+                7,
+                6
+              ]
+            },
+            "11": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                8,
+                9,
+                3,
+                4,
+                10,
+                11,
+                5,
+                6
+              ]
+            },
+            "12": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          }
+        },
+        {
+          "graph": "k44",
+          "n": 8,
+          "n_edges": 16,
+          "min_deg": 4,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                4,
+                1,
+                5
+              ]
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                4,
+                1,
+                5,
+                2,
+                6
+              ]
+            },
+            "7": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "8": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                4,
+                1,
+                5,
+                2,
+                6,
+                3,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "graph": "k6",
+          "n": 6,
+          "n_edges": 15,
+          "min_deg": 5,
+          "lengths": {
+            "3": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "4": {
+              "lm": "SAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "5": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "6": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "graph": "c7",
+          "n": 7,
+          "n_edges": 7,
+          "min_deg": 2,
+          "lengths": {
+            "3": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "4": {
+              "lm": "UNSAT",
+              "algo": "c4_common_neighbors",
+              "ok": true,
+              "wit": null
+            },
+            "5": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "6": {
+              "lm": "UNSAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": null
+            },
+            "7": {
+              "lm": "SAT",
+              "algo": "dfs_bitmask",
+              "ok": true,
+              "wit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          }
+        }
+      ],
+      "pinned_agreement": [],
+      "pinned_load_ok": false
+    },
+    "mitm": {
+      "cap_cases": [],
+      "complete_vs_dfs": [
+        {
+          "graph": "q3",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "mitm_status": "UNSAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "mitm_status": "SAT",
+          "algo": "mitm_capped",
+          "ok_vs_oracle": true
+        }
+      ],
+      "direct_completed_flag": [
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "UNSAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": false,
+          "completed": true,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": false,
+          "completed": true,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": false,
+          "completed": true,
+          "search_status": "UNSAT",
+          "algo": "mitm_capped",
+          "dfs_status": "UNSAT",
+          "oracle_exists": false
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 1,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 2,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 5,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "prism_y5",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "wagner",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius8",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 0,
+          "mitm_wit": false,
+          "completed": null,
+          "search_status": "SAT",
+          "algo": "dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 1,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 2,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 5,
+          "mitm_wit": false,
+          "completed": false,
+          "search_status": "SAT",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 20,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 100,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "cap": 1000000,
+          "mitm_wit": true,
+          "completed": true,
+          "search_status": "SAT",
+          "algo": "mitm_capped",
+          "dfs_status": "SAT",
+          "oracle_exists": true
+        }
+      ],
+      "global_stored_note": "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT."
+    },
+    "mitm_random": {
+      "n_checked": 100,
+      "disagree": 0
+    },
+    "inconclusive": {
+      "timeout": [
+        {
+          "graph": "petersen",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.9895000150427222e-05
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 5.391000740928575e-06
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 2.015000063693151e-06
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 4.012999852420762e-06
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.8169994291383773e-06
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 3.868000931106508e-06
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.4849974832031876e-06
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 3.3850010368041694e-06
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.6779995348770171e-06
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 3.6720011848956347e-06
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.6590020095463842e-06
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 3.4469994716346264e-06
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "algo": "dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 1.8659993656910956e-06
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "algo": "mitm_capped_then_dfs_bitmask",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "wall": 3.97700205212459e-06
+        },
+        {
+          "graph": "k12",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (timeout); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask",
+          "wall": 1.959000655915588e-06
+        }
+      ],
+      "rss": [
+        {
+          "graph": "petersen",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "petersen",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "heawood",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "c16",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "c16",
+          "L": 16,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "k44",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "q3",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "use_mitm": false,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        },
+        {
+          "graph": "mobius12",
+          "L": 8,
+          "use_mitm": true,
+          "status": "INCONCLUSIVE",
+          "detail": "incomplete search (rss_budget); INCONCLUSIVE, not UNSAT",
+          "algo": "mitm_capped_then_dfs_bitmask"
+        }
+      ],
+      "overrun": [
+        {
+          "graph": "petersen",
+          "L": 16,
+          "timeout_sec": 1e-06,
+          "status": "UNSAT",
+          "wall": 7.109993021003902e-07,
+          "detail": "L out of range for this n; no simple L-cycle exists"
+        },
+        {
+          "graph": "petersen",
+          "L": 16,
+          "timeout_sec": 0.0001,
+          "status": "UNSAT",
+          "wall": 3.579989424906671e-07,
+          "detail": "L out of range for this n; no simple L-cycle exists"
+        },
+        {
+          "graph": "petersen",
+          "L": 16,
+          "timeout_sec": 0.001,
+          "status": "UNSAT",
+          "wall": 1.949993020389229e-07,
+          "detail": "L out of range for this n; no simple L-cycle exists"
+        },
+        {
+          "graph": "petersen",
+          "L": 16,
+          "timeout_sec": 0.01,
+          "status": "UNSAT",
+          "wall": 1.679982233326882e-07,
+          "detail": "L out of range for this n; no simple L-cycle exists"
+        }
+      ],
+      "exception": [
+        {
+          "status": "INCONCLUSIVE",
+          "detail": "error Boom: injected; INCONCLUSIVE, not UNSAT",
+          "algo": "dfs_bitmask"
+        }
+      ],
+      "range_L_gt_n": {
+        "status": "UNSAT",
+        "algo": "range",
+        "detail": "L out of range for this n; no simple L-cycle exists"
+      }
+    },
+    "global_timeout_not_started": {
+      "statuses": [
+        [
+          4,
+          "INCONCLUSIVE",
+          "not_started"
+        ],
+        [
+          8,
+          "INCONCLUSIVE",
+          "not_started"
+        ],
+        [
+          16,
+          "INCONCLUSIVE",
+          "not_started"
+        ]
+      ],
+      "any_unsat_not_started": false
+    },
+    "cli": {
+      "cases": [
+        {
+          "filename": "exoo_g420.json",
+          "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+          "api_refused": true,
+          "cli_rc": 1,
+          "cli_refused": true,
+          "allow_g420_passed": false
+        },
+        {
+          "filename": "EXOO_G420.json",
+          "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/EXOO_G420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+          "api_refused": true,
+          "cli_rc": 1,
+          "cli_refused": true,
+          "allow_g420_passed": false
+        },
+        {
+          "filename": "foo_exoo_g420_bar.json",
+          "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/foo_exoo_g420_bar.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+          "api_refused": true,
+          "cli_rc": 1,
+          "cli_refused": true,
+          "allow_g420_passed": false
+        },
+        {
+          "filename": "exoo_g420_copy.json",
+          "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420_copy.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+          "api_refused": true,
+          "cli_rc": 1,
+          "cli_refused": true,
+          "allow_g420_passed": false
+        }
+      ],
+      "dir_token_filename_k4": {
+        "path_pattern": "<tmpdir>/fake_exoo_g420_dir/k4.json",
+        "loaded_without_flag": true,
+        "raised": null,
+        "note": "Guard uses Path.name (filename), not the full path string."
+      },
+      "ordinary_k4": {
+        "api_n": 4,
+        "cli_rc": 0,
+        "stdout_head": "{\n  \"n\": 4,\n  \"n_edges\": 6,\n  \"min_degree\": 3,\n  \"max_degree\": 3,\n  \"regular\": true,\n  \"lengths_requested\": [\n    4\n  ],\n  \"per_length\": [\n    {\n      \"length\": 4,\n      \"status\": \"SAT\",\n      \"algorithm\": \"c4_common_neighbors\",\n      \"witness\": [\n        0,\n        2,\n        1,\n        3\n      ],\n",
+        "stderr_head": ""
+      }
+    }
+  },
+  "ran_exoo_g420": false,
+  "passed_allow_g420": false,
+  "treated_timeout_as_unsat_flag_always_false": true,
+  "brain_calls": 0,
+  "signaled_track_pids": false,
+  "status_unit_sha_after": "f0f5e8a748648f49e3a798a4e429782e9a7b5865303d96c36f759e6827f37ff7",
+  "status_orch_sha_after": "7c3c719f7244279ab4a1171017ade49eb672373a69208d7b952124e35c1d1503",
+  "status_unit_unchanged": true,
+  "status_orch_unchanged": true,
+  "live_sha_after": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+  "live_unchanged": true,
+  "pinned_unchanged": true,
+  "finished_cst": "2026-11-29 16:14:10 CST",
+  "wall_time_sec": 189.068,
+  "audit_pass": true,
+  "verdict_hint": "PASS",
+  "classification": "EMPIRICAL_OBSERVATION_CODE_AUDIT_ONLY_NOT_A_G420_RESULT"
+}

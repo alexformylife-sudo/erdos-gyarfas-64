@@ -1,0 +1,155 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R8-EXP-T-040",
+  "round": 8,
+  "research_window": 2,
+  "timestamp_asia_shanghai": "2026-11-29 14:30:43 CST",
+  "from": "ORCH",
+  "to": "EXPERIMENTER",
+  "task_id": "T-040",
+  "msg_type": "TASK_ASSIGNMENT",
+  "claim_level": "EMPIRICAL_OBSERVATION",
+  "priority": "P1",
+  "summary": "User t55u 2026-11-29 14:28 CST authorized 3 isolated compute tracks, max 2 threads each, reserve 2 cores. Track 1 = continue the already-running T-038 n=60 (PIDs 196191/196218); do NOT start a second n=60; do NOT kill it. Track 2 = one exact search, prefer Direction A n=16 δ≥3. Track 3 = finish Exoo g420 gold check in a NEW dir (T-012 never finished; pid 769199 dead; stdout only START), then switch to heuristic near-miss mining. No unlocked lemmas in any solver. TIMEOUT=INCONCLUSIVE. No n=62. No g450. No external brain. No OOM.",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0.0,
+  "timeout_min": 40,
+  "user_authorization_cst": "2026-11-29 14:28 CST, user in ORCH chat t55u, 3-track parallel upgrade",
+  "requires_gate": [
+    "VERIFIER"
+  ],
+  "payload": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "cpu_mem_policy": {
+      "nproc": 8,
+      "track_thread_cap": 2,
+      "reserve_cores": "cpus 6-7 for ORCH/VERIFIER/system",
+      "affinity": {
+        "track_1": "0-1",
+        "track_2": "2-3",
+        "track_3": "4-5"
+      },
+      "mem_available_now_approx_mib": 2700,
+      "swap": "none",
+      "prlimit_as_bytes_each_new_job": 900000000,
+      "refuse_new_launch_if_memavailable_below_mib": 1200,
+      "never_oom": true,
+      "do_not_restart_t038_to_add_threads": true
+    },
+    "dirs": {
+      "track_1": "/workspace/erdos64_workspace/runs/track_1_n60_bipartite",
+      "track_2": "/workspace/erdos64_workspace/runs/track_2_targeted_search",
+      "track_3": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden"
+    },
+    "isolation": [
+      "Each track writes ONLY under its own runs/track_*/ (work, logs, status, pids).",
+      "Do not write into another track dir, W2_T-038 work, T-008, T-020, or T-012.",
+      "Do not create dirs named dist/build/out/coverage/target.",
+      "Do not modify reports/FINAL_REPORT.md or start FINAL_REPORT_W2.md."
+    ],
+    "track_1": {
+      "action": "ADOPT_LIVE_T038_DO_NOT_RELAUNCH",
+      "live_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+      "runner_pid": 196191,
+      "child_pid": 196218,
+      "preloaded_blocking_clauses": 12884,
+      "confirm_inheritance": "Independently confirm child still running, resume_initial_cycles.json / reconstructed_blocking_cycles.jsonl still 12884 preload, n60_resume_result.json absent, no second n=60. Record into track_1/status/INHERITANCE_CONFIRM.json.",
+      "periodic_clause_disk": "Add a watcher ONLY if it does not attach to / interrupt the live solver. Preferred: every 5-10 min, READ-ONLY scan of W2 work/_gold_graph_*.json and copy a manifest+count+newest clause summary into track_1/status/clause_snapshot_*.json. Do not rewrite live gold files. Mid-run gold graphs are rejected models, not CEs. Optional: if the live child already persists blocking clauses besides gold json, report that path; do not inject a dump into the running process.",
+      "optional_taskset": "You may taskset -cp 0-1 on 196191 and 196218 only. Do not SIGKILL, SIGSTOP, or restart.",
+      "hard_end_cst": "2026-11-30 10:00:00",
+      "n62": "DENY",
+      "second_n60": "DENY"
+    },
+    "track_2": {
+      "action": "START_ONE_ISOLATED_EXACT_SEARCH",
+      "choose": "Prefer Direction A. Direction B is the weaker near-term slice because locked cubic CE lower bound is already 30 (Markström, n≤28) and cubic-bipartite n=60 is Track 1.",
+      "direction_A": {
+        "name": "general simple δ≥3, start at n=16 (locked classical frontier CE≥16 / n≤15 Royle via Markström 2004; do NOT treat PREPRINT n≤31/40 or Wikipedia n≤16/17 as locked)",
+        "suggested_slice": "Exact, isomorphism-aware or SAT, δ≥3, n=16 first. A Royle-style slice (C4-free + min-CE degree pattern: independent set of deg≥4 plus nonempty deg-3 set) is allowed as a clearly labeled SUBSEARCH, never as 'all n=16 graphs' unless the generator is actually exhaustive and independently checkable.",
+        "also_ok": "planar δ≥3 n=16+ only if A general n=16 cannot even start; say so in the receipt."
+      },
+      "direction_B": {
+        "name": "cubic n=30, or high-girth cubic bipartite independent of Track 1 n=60",
+        "only_if": "Direction A cannot be launched safely (OOM/tooling). Do not start another n=60. Do not start n=62. Do not encode Tranquilli/Ducoffe/Zenodo preprint bounds."
+      },
+      "cpu": "taskset 2-3, max 2 threads",
+      "hard_end_cst": "2026-11-30 10:00:00",
+      "timeout_policy": "TIMEOUT/ERROR/kill/incomplete enumeration = INCONCLUSIVE, never UNSAT, never a bound.",
+      "p0": "On SAT_CERTIFIED_CANDIDATE / gold accept of a δ≥3 graph with no 2^k cycle (k≥2), stop this track, write P0 receipt, do not keep excluding. Do not self-certify."
+    },
+    "track_3": {
+      "action": "FINISH_G420_GOLD_THEN_HEURISTIC",
+      "g420_status_orch_observed": {
+        "t012_dir": "/workspace/erdos64_workspace/code/runs/T-012",
+        "pid_file": "769199 DEAD",
+        "stdout": "gold sha ok; START exoo_g420.json sat_time_limit=None; no END, no gold_exoo_g420.json",
+        "stderr_empty": true,
+        "classification": "INCONCLUSIVE, not excluded, not a CE. Do not modify T-012 files."
+      },
+      "g420_input_readonly": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+      "g420_n": 420,
+      "g420_min_degree": 3,
+      "g420_regular": true,
+      "do_not_open_g450": true,
+      "run_in": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold",
+      "method": "Copy run_gold_one.py into track_3; call pinned gold_accept / independent_eg_verifier without editing them. Set an explicit sat_time_limit_sec (suggest 600) AND process wall (suggest 1800s) AND prlimit. Cycle-algo hits on C4/C8/C16/C32 may finish the toolchain check without SAT. SAT timeout is INCONCLUSIVE, not 'not a CE'.",
+      "after_g420": "Write g420 result json under track_3 only. If CERTIFIED_CANDIDATE -> P0 freeze. Else (REJECTED or INCONCLUSIVE) immediately switch Track 3 to heuristic/local search for near-miss graphs that avoid C4,C8,C16,C32 as far as possible. Dump near-misses periodically to track_3/work/near_misses/ as graph JSON + cycle profile. Label EMPIRICAL_OBSERVATION / near-miss, never CE, never a bound. Do not encode unlocked lemmas. Max 2 threads, cpus 4-5. Hard end 2026-11-30 10:00 CST.",
+      "do_not_feed_theorist_yourself": "ORCH will decide THEORIST handoff from near-miss files. Do not call THEORIST or the external brain."
+    },
+    "constraints_forbidden_all_tracks": [
+      "C2 refinements",
+      "C4 equality",
+      "Ducoffe strict >2/3",
+      "Lemma 2.1",
+      "Cor 2.2",
+      "Theorem 2.3",
+      "Theorem 2.5",
+      "DD (C2)/(C3)",
+      "PC1-PC4",
+      "any unpassed T-003/T-005 lemma as a hard SAT constraint",
+      "Zenodo/arXiv 2026 PREPRINT_CLAIM bounds as solver constraints or as locked bounds"
+    ],
+    "do_not_modify": [
+      "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold",
+      "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+      "/workspace/erdos64_workspace/code/runs/T-012",
+      "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+      "/workspace/erdos64_workspace/literature_registry.json",
+      "/workspace/erdos64_workspace/.env.secret"
+    ],
+    "required_live_sha256": {
+      "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+      "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+      "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+      "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "required_do_not_modify_sha256": {
+      "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f"
+    },
+    "honesty": {
+      "TIMEOUT_is_never_UNSAT": true,
+      "ERROR_empty_killed_max_models_incomplete_enum_is_never_UNSAT_or_a_bound": true,
+      "mid_run_gold_graphs_are_not_counterexamples": true,
+      "heuristic_non_discovery_is_not_absence_of_CE": true,
+      "do_not_encode_unlocked_lemmas": true,
+      "no_self_certification": true
+    }
+  },
+  "acceptance_criteria": [
+    "T-038 196191/196218 still the only n=60; no n=62; T-038 not killed or relaunched.",
+    "track_1/status/INHERITANCE_CONFIRM.json records preload 12884 still in force and live PIDs.",
+    "Track 2 launched in runs/track_2_targeted_search with chosen direction, PIDs, taskset 2-3, ≤2 threads, prlimit, hard_end, INCONCLUSIVE policy. Or documented refuse if RAM unsafe.",
+    "Track 3 g420 gold started under runs/track_3_heuristic_or_golden, T-012 byte-identical, g450 not opened, sat time limit set. On completion or timeout, write result then start heuristic in the same track dir (not before g420 process ends, unless g420 refused).",
+    "W1 FINAL sha256 unchanged. Pinned verifier/encoder/drat-trim hashes unchanged. No write across tracks.",
+    "Receipt inbox/ORCH_T-040_receipt.json + reports/W2_EXP_T-040_three_track.md within this task, including PIDs, CPU%, RSS, MemAvailable. Launch-only is EMPIRICAL_OBSERVATION, not VERIFIER PASS."
+  ],
+  "standing": {
+    "allow_external_brain": false,
+    "authorization_n62": "DENY",
+    "no_second_concurrent_n60": true,
+    "no_opus_retry": true,
+    "do_not_overwrite_window1_final_report": true
+  }
+}

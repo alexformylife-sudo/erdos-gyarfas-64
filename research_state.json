@@ -1,11 +1,11 @@
 {
   "project": "Erdos-Gyarfas-Conjecture-64",
   "schema_version": "2.0-RouteA-HybridBrain",
-  "current_phase": "PHASE_4_WINDDOWN",
-  "round": 6,
+  "current_phase": "WINDOW2_COMPLETED_EARLY",
+  "round": 12,
   "platform_mode": "ROUTE_A_GROK_BOTS_PLUS_EXT_API",
-  "updated_utc": "2026-11-29T03:01:15Z",
-  "updated_cst": "2026-11-29 11:01:15 CST",
+  "updated_utc": "2026-11-29T11:10:07.914509+00:00",
+  "updated_cst": "2026-11-29 19:10:07 CST",
   "time_budget": {
     "start_utc": "2026-11-28T15:15:00Z",
     "target_end_utc": "2026-11-29T03:30:00Z",
@@ -28,8 +28,8 @@
     "ext_api_total_usd": 100.0,
     "ext_api_soft_cap_usd": 95.0,
     "ext_api_emergency_reserve_usd": 5.0,
-    "ext_api_spent_usd": 5.1165,
-    "ext_api_remaining_soft_usd": 89.8835,
+    "ext_api_spent_usd": 16.06314,
+    "ext_api_remaining_soft_usd": 78.93686,
     "ext_api_phase_targets_usd": {
       "PHASE_1_LIT_LOCK": 8.0,
       "PHASE_2_EXPLORE": 32.0,
@@ -41,7 +41,9 @@
     "primary_reasoner": "gpt-6.2-sol",
     "independent_reviewer": "claude-opus-5-5",
     "grok_bot_quota_status": "HEALTHY",
-    "spend_source": "api_cost_ledger.jsonl cumulative_usd (verified 2026-11-29 10:44 CST); last row T-035 REFEREE claude-opus-5-5 high $2.69136 cumulative $5.1165; no --emergency, no retry. T-036/T-037 spent $0"
+    "spend_source": "SUM of estimated_usd in api_cost_ledger.jsonl, not cumulative_usd on EMPTY_CONTENT lines.",
+    "ext_api_remaining_hard_usd": 68.93686,
+    "authoritative_spend_usd_sum_estimated": 16.06314
   },
   "infrastructure": {
     "workspace": "/workspace/erdos64_workspace/",
@@ -1458,7 +1460,7 @@
       "t020_finished_cst": "2026-11-29 10:33:08"
     }
   ],
-  "last_checkpoint_id": "ckpt_R6_HB057",
+  "last_checkpoint_id": "research_state_pre_HB060_20261129_113204.json",
   "p0_candidate_counterexample": false,
   "round_1_strategy": "Cold-start lock: literature frontier + gold verifier + provisional minimal-counterexample structure drafts in parallel. No blind SAT/heuristic search until T-001 lock. No self-certification.",
   "inbound_since_last_dispatch": [],
@@ -1540,6 +1542,12 @@
       "severity": "INFO",
       "at_cst": "2026-11-29 10:37:35",
       "detail": "Independently confirmed T-020 natural end 10:33:08 CST: pids dead, status=TIMEOUT, treated_timeout_as_unsat=false, gold 4195, result sha256 2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12. TIMEOUT_INCONCLUSIVE, never UNSAT, not a bound. Do not start a second n=60."
+    },
+    {
+      "id": "GITHUB_UPLOAD_INDEPENDENTLY_CONFIRMED_HB058",
+      "severity": "INFO",
+      "at_cst": "2026-11-29 11:05:28 CST",
+      "detail": "Independently confirmed public repo https://github.com/alexformylife-sudo/erdos-gyarfas-64 (main @ 978b5db64e982042dd3504d187b7b1da34f71e6c, pushed 2026-11-29T03:01:19Z). reports/FINAL_REPORT.md blob sha1 db469b199bf9a5878fa6a5c919b5eaf90c393288 matches local; sha256 97c0e8cf... unchanged. Recursive tree has no .env.secret, .env, venv, or _gold_graph_*.json. HUMAN_ACTION for the empty-repo URL is closed."
     }
   ],
   "pending_artifacts": [
@@ -1772,62 +1780,33 @@
   "scout_note": "T-036 NO_MATERIAL_CHANGE at 2026-11-29 10:31:08 CST; problem still open; lock retained. Markström N≤52 wording already corrected to 未找到 (literature_registry + T-036 required fix).",
   "lit_lock_status": "LOCKED_REFRESHED_T036_NO_MATERIAL_CHANGE",
   "heartbeat": {
-    "routine_id": "eg64-heartbeat-cycle",
-    "routine_name": "HEARTBEAT_CYCLE 通宵心跳",
+    "routine_id": "heartbeat-cycle",
+    "routine_name": "HEARTBEAT_CYCLE 第二窗口心跳",
     "schedule": "@every 15m",
     "timing": "flexible",
     "earlyMinutes": 0,
     "lateMinutes": 5,
-    "deadline_cst": "2026-11-29 11:45",
-    "last_cycle_utc": "2026-11-29T02:51:53Z",
-    "last_cycle_cst": "2026-11-29 10:51",
-    "last_cycle_kind": "scheduled_heartbeat_phase4_submit_final_report",
-    "last_cycle_id": "HB-057-SCHEDULED",
-    "previous_deadline_cst": "2026-11-29 07:30",
-    "deadline_note": "Heartbeat extended to 11:45 CST so Phase 4 (10:20) can finish and FINAL_REPORT.md can be submitted by 11:30. Do not pause or delete this routine at the old 07:30 deadline.",
-    "previous_cycle_id": "HB-056-SCHEDULED"
+    "deadline_cst": "2026-11-30 11:45",
+    "window": 2,
+    "note": "Overnight research window authorized by user. Quiet if no new event."
   },
   "this_cycle": {
-    "id": "HB-057-SCHEDULED",
-    "kind": "scheduled_heartbeat_phase4_submit",
-    "ingested": [],
-    "reconciled": [
-      "T-035_ALREADY_INGESTED_104551"
-    ],
-    "independently_confirmed": [
-      "FINAL_REPORT_SHA256",
-      "LEDGER_CUMULATIVE_5_1165",
-      "T020_TIMEOUT_INCONCLUSIVE_GOLD_4195",
-      "T035_RECEIPT_AND_REPORT_SHA256",
-      "NO_LIVE_N60_PIDS",
-      "DEAD_ENDS_EMPTY",
-      "NO_P0"
-    ],
-    "new_dispatch": [],
-    "pending": [],
-    "spent_usd": 5.1165,
-    "t020_alive": false,
-    "t020_classification": "TIMEOUT_INCONCLUSIVE",
-    "t020_gold_final": 4195,
-    "n60_result_present": true,
-    "new_verified_results": [],
-    "new_dead_ends": [],
-    "final_report_submitted": true,
-    "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
-    "event_bits": [
-      "PHASE_4_WINDDOWN",
-      "T035_PENDING_GATES_RECONCILED",
-      "FINAL_REPORT_INDEPENDENTLY_RECHECKED",
-      "FINAL_REPORT_SUBMITTED_CANDIDATE_RESULT",
-      "NO_NEW_INBOUND",
-      "NO_NEW_DISPATCH",
-      "NO_NEW_VERIFIED_RESULTS",
-      "NO_NEW_DEAD_ENDS",
-      "NO_P0",
-      "NO_SECOND_N60",
-      "NO_EXTERNAL_BRAIN_CALL"
-    ],
-    "note": "HB-057 (Phase 4). No new inbox receipts after the 10:45 T-035 merge. Reconciled pending_gates T-035 from DISPATCHED_AWAITING_RECEIPT to INGESTED_OVERCLAIM_ONLY_NOT_PROMOTED. Independently rechecked FINAL_REPORT.md sha256 97c0e8cf..., ledger cumulative $5.1165 (14 rows, last T-035 $2.69136), T-020 result TIMEOUT / treated_timeout_as_unsat=false / certified_candidate=null / sha256 2cbc33c7... / models_seen=4195 / work _gold_graph_*.json count 4195 / wrapper sha256 de43b6a9... MATCH, no live n60 pids, dead_ends []. T-035 B-01..B-04 wording already applied; report left byte-identical. Submitted FINAL_REPORT.md as Phase 4 CANDIDATE_RESULT (not a locked theorem, no proof, no certified CE). No new dispatch, no external-brain call. GitHub upload still waiting on a user empty-repo URL."
+    "id": "W2-EMERGENCY-COMPLETED-EARLY",
+    "cst": "2026-11-29 19:10:07 CST",
+    "status": "COMPLETED_EARLY",
+    "spend_usd_sum_estimated": 16.06314,
+    "ledger_lines": 32,
+    "tracks_stopped": true,
+    "signal": "SIGTERM",
+    "sigkill": false,
+    "classification": "EARLY_STOP / INCONCLUSIVE, never UNSAT",
+    "t061_returned": false,
+    "locked": false,
+    "encoded": false,
+    "w1_final_unchanged": true,
+    "final_report_w2_sha256": "2f9538c2d7d104cf42df275804bf4a7cceff1f8676d36cd3c860cd3af4da42c3",
+    "github_w2_upload": "NOT_EXECUTED",
+    "note": "User t83u. Three tracks SIGTERM 19:07:44 CST and exited. Wrapper T-038 solver_status ERROR rc=-15 classified INCONCLUSIVE. Track 2/3 no result JSON, INCONCLUSIVE. Gold and near-misses preserved, not CEs. Heartbeat paused. No brain call. No SendToAgent."
   },
   "round_2_strategy": "Phase 2 open after lit lock + gold self-test. Gate T-003-RETRY and T-004; line-check Carr/Ducoffe; fix gold SAT timeout API. Do not authorize n=60/62 or hard-wire preprint inequalities until gates return.",
   "assets": {
@@ -1968,7 +1947,72 @@
         "B-04"
       ],
       "report_rewritten": false
-    }
+    },
+    "hb058_recheck": {
+      "cst": "2026-11-29 11:05:28 CST",
+      "sha256_unchanged": true,
+      "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "git_blob_sha1": "db469b199bf9a5878fa6a5c919b5eaf90c393288",
+      "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+      "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+      "github_default_branch": "main",
+      "github_public": true,
+      "remote_tree_entries": 492,
+      "remote_truncated": false,
+      "remote_forbidden_absent": [
+        ".env.secret",
+        ".env",
+        "venv",
+        "_gold_graph_*.json"
+      ],
+      "ledger_cumulative_usd": 5.1165,
+      "report_rewritten": false
+    },
+    "hb059_recheck": {
+      "cst": "2026-11-29 11:25:08 CST",
+      "sha256_unchanged": true,
+      "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "git_blob_sha1": "db469b199bf9a5878fa6a5c919b5eaf90c393288",
+      "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+      "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+      "github_default_branch": "main",
+      "github_public": true,
+      "remote_tree_entries": 492,
+      "remote_truncated": false,
+      "remote_forbidden_absent": [
+        ".env.secret",
+        ".env",
+        "venv",
+        "_gold_graph_*.json"
+      ],
+      "ledger_cumulative_usd": 5.1165,
+      "t020_gold_files": 4195,
+      "t020_result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+      "wrapper_sha256": "de43b6a952406fa9cf7ae6058881a2131bc489ab60c2cc2ef8963d143b06dadd",
+      "report_rewritten": false
+    },
+    "hb060_recheck": {
+      "cst": "2026-11-29 11:32:04 CST",
+      "sha256_unchanged": true,
+      "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "git_blob_sha1": "db469b199bf9a5878fa6a5c919b5eaf90c393288",
+      "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+      "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+      "github_default_branch": "main",
+      "github_public": true,
+      "origin_head_matches_local": true,
+      "ledger_cumulative_usd": 5.1165,
+      "t020_gold_files": 4195,
+      "t020_result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+      "wrapper_sha256": "de43b6a952406fa9cf7ae6058881a2131bc489ab60c2cc2ef8963d143b06dadd",
+      "t020_status": "TIMEOUT_INCONCLUSIVE",
+      "treated_timeout_as_unsat": false,
+      "report_rewritten": false,
+      "due_cst_reached": true,
+      "already_submitted_cst": "2026-11-29 10:51:53 CST"
+    },
+    "heartbeat_ended_cst": "2026-11-29 11:54:07 CST",
+    "heartbeat_end_reason": "deadline_passed"
   },
   "hb041_strategy": "Stay in PHASE_2_EXPLORE until 10:20 CST or $85. Leave T-011 and T-012 running. T-020 resume only via the already-armed watch after T-011 TIMEOUT/INCONCLUSIVE; do not launch while T-011 is alive. T-028 is already in flight; do not re-write or re-dispatch the envelope. T-029 is the VERIFIER half of the T-027 gate. Do not encode PC1-PC4 or unpromoted lemmas into n=60. FINAL_REPORT.md is a skeleton only. n=62 denied.",
   "candidate_results": {
@@ -2076,44 +2120,22 @@
     "note": "If no n60_resume_result.json or status is TIMEOUT/INCONCLUSIVE/kill, record INCONCLUSIVE, never UNSAT, never a bound."
   },
   "previous_cycle": {
-    "id": "HB-056-SCHEDULED",
-    "kind": "scheduled_heartbeat_phase4_ingest",
-    "ingested": [
-      "T-036"
-    ],
-    "independently_confirmed": [
-      "T-037_ALREADY_INGESTED",
-      "T-020_TIMEOUT_INCONCLUSIVE"
-    ],
-    "new_dispatch": [],
-    "pending": [
-      "T-035"
-    ],
-    "spent_usd": 2.4252,
-    "t020_alive": false,
-    "t020_classification": "TIMEOUT_INCONCLUSIVE",
-    "t020_gold_final": 4195,
-    "n60_result_present": true,
-    "new_verified_results": [],
-    "new_dead_ends": [],
-    "event_bits": [
-      "PHASE_4_WINDDOWN",
-      "T036_INGESTED_NO_MATERIAL_CHANGE",
-      "MARKSTROM_N52_WORDING_ALREADY_CORRECT_CONFIRMED",
-      "T037_PREVIOUSLY_INGESTED",
-      "T020_TIMEOUT_INCONCLUSIVE_CONFIRMED",
-      "FINAL_REPORT_DRAFT_UPDATED",
-      "T035_STILL_IN_FLIGHT",
-      "NO_P0",
-      "NO_NEW_DEAD_ENDS",
-      "NO_NEW_DISPATCH",
-      "NO_PROMOTION_OF_LEMMAS",
-      "NO_SECOND_N60"
-    ],
-    "note": "HB-056 ingested T-036 (NO_MATERIAL_CHANGE; problem still open; no locked team theorems). Independently confirmed the already-recorded T-020 natural end at 10:33:08 CST as TIMEOUT/INCONCLUSIVE (result sha256 2cbc33c7..., gold 4195, treated_timeout_as_unsat=false), never UNSAT, not a bound. T-037 inventory PASS was already ingested at 10:33:56. Markström N≤52 wording already 未找到; T-036 required the same fix. FINAL_REPORT.md remains a working draft pending T-035. Spend unchanged at $2.4252. No new dispatch, no external-brain call.",
-    "post_cycle_t035_ingest_cst": "2026-11-29 10:45:51 CST",
-    "post_cycle_t035_verdict": "OVERCLAIM_ONLY",
-    "note_amendment": "HB-056 this_cycle snapshot was left with T-035 pending and spend $2.4252. T-035 was ingested later the same morning at 2026-11-29 10:45:51 CST (OVERCLAIM_ONLY, not promoted); spend updated to $5.1165; FINAL_REPORT merged. HB-057 reconciles pending_gates and records that ingest."
+    "id": "W2-R12-T060-INGEST-T061",
+    "cst": "2026-11-29 19:00:56 CST",
+    "spend_usd_sum_estimated": 16.06314,
+    "ledger_lines": 32,
+    "t056": "INGESTED_CANDIDATE_REFEREE_GAP_REPAIRABLE_T058_CHOICE_I_T059_OVERCLAIM_ONLY",
+    "t057": "INGESTED_GAP_REPAIRABLE_CANDIDATE_NOT_LOCKED",
+    "t058": "INGESTED_CANDIDATE_REFEREE_OVERCLAIM_ONLY_NOT_LOCKED",
+    "t059": "INGESTED_OVERCLAIM_ONLY_CANDIDATE_NOT_LOCKED",
+    "t060": "INGESTED_CANDIDATE_CHOICE_B_AWAITING_T061_NOT_LOCKED",
+    "t061": "DISPATCHED",
+    "tracks_untouched": true,
+    "p0": false,
+    "g420_run": false,
+    "l42_wording_loop": "STOPPED",
+    "verified_results_theorems_and_lemmas": [],
+    "note": "Independently verified THEORIST T-060 Choice (b) CANDIDATE_RESULT. Did not lock or encode. Did not rewrite T-056, T-058, or T-060. Structure of a hypothetical bridged V-minimal CE in F3 does not forbid the bridge. Dispatched REFEREE T-061 claude-opus-5-5 high x1, zero-bias, max 1, no emergency, no retry, no model switch. Keep last_heartbeat_id as loaded. Mid-run gold_count is rejected SAT models, not CEs. Local reruns are not a proof. HB-026 spend display corrected: authoritative SUM estimated_usd."
   },
   "hb043_strategy": "Stay in PHASE_2_EXPLORE until 10:20 CST or $85. Leave T-020 running (pids 11428/11450; process-level expiry 09:42:09, wrapper ~09:44:09, hard_end 10:00). Do not restart T-011 or T-012. Do not start n=62, a second n=60, or g450. T-030/T-031 are empirical only. Do not encode unpromoted lemmas. TIMEOUT/kill is never UNSAT. Do not call the external brain idly.",
   "t020_live": {
@@ -2233,5 +2255,1961 @@
     "spent_usd": 5.1165,
     "next_heartbeats": "Watch only until 11:45 CST: no new research tracks, no opus retry, no second n=60. At or after 11:45 CST, pause or delete HEARTBEAT_CYCLE and tell the user the overnight heartbeat has ended.",
     "human_action": "GitHub upload still waiting on an empty-repo URL from the user; never upload .env.secret, venv, or EXT_API_KEY."
-  }
+  },
+  "hb058_strategy": {
+    "phase": "PHASE_4_WINDDOWN",
+    "focus": "Watch only until 11:45 CST. FINAL_REPORT already submitted; GitHub upload independently confirmed. No new hypotheses, no new dispatch, no opus retry, no second n=60.",
+    "report_status": "PHASE_4_SUBMITTED_CANDIDATE_RESULT",
+    "due_cst": "2026-11-29 11:30",
+    "heartbeat_deadline_cst": "2026-11-29 11:45",
+    "spent_usd": 5.1165,
+    "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+    "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+    "next_heartbeats": "Watch only until 11:45 CST. At or after 11:45 CST, pause or delete HEARTBEAT_CYCLE and tell the user the overnight heartbeat has ended.",
+    "human_action": "NONE"
+  },
+  "hb059_strategy": {
+    "phase": "PHASE_4_WINDDOWN",
+    "focus": "Watch only until 11:45 CST. FINAL_REPORT already submitted; GitHub upload independently confirmed. No new hypotheses, no new dispatch, no opus retry, no second n=60.",
+    "report_status": "PHASE_4_SUBMITTED_CANDIDATE_RESULT",
+    "due_cst": "2026-11-29 11:30",
+    "heartbeat_deadline_cst": "2026-11-29 11:45",
+    "spent_usd": 5.1165,
+    "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+    "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+    "next_heartbeats": "Watch only until 11:45 CST. At or after 11:45 CST, pause or delete HEARTBEAT_CYCLE and tell the user the overnight heartbeat has ended.",
+    "human_action": "NONE"
+  },
+  "hb060_strategy": {
+    "phase": "PHASE_4_WINDDOWN",
+    "focus": "Watch only until 11:45 CST. FINAL_REPORT already submitted (due 11:30, in since 10:51). GitHub HEAD reconfirmed. No new hypotheses, no new dispatch, no opus retry, no second n=60.",
+    "report_status": "PHASE_4_SUBMITTED_CANDIDATE_RESULT",
+    "due_cst": "2026-11-29 11:30",
+    "due_reached": true,
+    "heartbeat_deadline_cst": "2026-11-29 11:45",
+    "spent_usd": 5.1165,
+    "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+    "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+    "next_heartbeats": "Watch only until 11:45 CST. At or after 11:45 CST, pause or delete HEARTBEAT_CYCLE and tell the user the overnight heartbeat has ended.",
+    "human_action": "NONE"
+  },
+  "window1_archive": {
+    "preserved_research_state": "/workspace/erdos64_workspace/checkpoints/research_state_window1_close_20261129_122818.json",
+    "final_report_path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "do_not_overwrite_or_delete": true,
+    "t020_result": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work/n60_resume_result.json",
+    "t020_result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+    "t020_status": "TIMEOUT/INCONCLUSIVE",
+    "t020_treated_timeout_as_unsat": false,
+    "t020_certified_candidate": null,
+    "t011_gold_graphs": 8689,
+    "t020_gold_graphs": 4195,
+    "blocking_clauses_to_preload_expected": 12884,
+    "closed_cst": "2026-11-29 11:54:07 CST",
+    "closeout_this_cycle": {
+      "id": "HB-061-DEADLINE",
+      "kind": "deadline_passed_closeout",
+      "cst": "2026-11-29 11:54:07 CST",
+      "new_dispatch": [],
+      "new_verified_results": [],
+      "new_dead_ends": [],
+      "final_report_submitted": true,
+      "final_report_path": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+      "final_report_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+      "github_repo": "https://github.com/alexformylife-sudo/erdos-gyarfas-64",
+      "github_head_sha": "978b5db64e982042dd3504d187b7b1da34f71e6c",
+      "spent_usd": 5.1165,
+      "p0_candidate_counterexample": false,
+      "note": "Deadline 11:45 CST passed at closeout; routine HEARTBEAT_CYCLE deleted with reason=deadline_passed. No new research dispatch."
+    }
+  },
+  "research_window": 2,
+  "window2": {
+    "authorized_by": "user in ORCH chat answering widget t52s1, 2026-11-29 ~12:26 CST",
+    "relay_source": "dr eggbot message is not itself approval; user then said yes",
+    "start_cst": "2026-11-29 12:28:18 CST",
+    "window_start_planned_cst": "2026-11-29 11:50",
+    "phase4_cst": "2026-11-30 10:20",
+    "final_report_due_cst": "2026-11-30 11:30",
+    "heartbeat_end_cst": "2026-11-30 11:45",
+    "n60_hard_end_cst": "2026-11-30 10:00",
+    "final_report_path": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "final_report_status": "NOT_STARTED",
+    "do_not_overwrite_window1_final_report": true,
+    "authorization_n60": "ALLOW_ONE_RESUME_JOB_ONLY",
+    "authorization_n62": "DENY",
+    "no_second_concurrent_n60": true,
+    "no_opus_retry_unless_user_reauthorizes_in_person": false,
+    "tasks": {
+      "T-038": {
+        "bot": "EXPERIMENTER",
+        "status": "EARLY_STOP_INCONCLUSIVE_SIGTERM_NOT_UNSAT",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "not_a_gate_pass": true,
+        "runner_pid": 196191,
+        "child_pid": 196218,
+        "started_cst": "2026-11-29 12:33:29 CST",
+        "run_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+        "preloaded_blocking_clauses": 12884,
+        "unique_edge_sets": 12884,
+        "cycle_len_histogram_preload": {
+          "8": 12884
+        },
+        "bit_identical_to_live_clause_set": false,
+        "existence_sound": true,
+        "wall_timeout_sec": 77190.078027,
+        "hard_end_cst": "2026-11-30 10:00:00",
+        "result_json_present": false,
+        "certified_candidate": null,
+        "n62_started": false,
+        "note": "RUNNING is not UNSAT and not a bound. New _gold_graph_*.json under W2 work are rejected models, not CEs. Receipt is not VERIFIER PASS.",
+        "tmp_gold_graphs": 9026,
+        "last_gold_mtime_cst": "2026-11-29 18:47:33 CST",
+        "last_observed_cst": "2026-11-29 18:48:04 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "early_stop_cst": "2026-11-29 19:07:44 CST"
+      },
+      "T-039": {
+        "bot": "SCOUT",
+        "status": "INGESTED_NO_MATERIAL_CHANGE_NOT_A_NEW_LOCK",
+        "receipt_sha256": "f3104131527f5d2b703161f301dd345256e47391493468110e999eb62e65478c",
+        "report_path": "/workspace/erdos64_workspace/reports/W2_SCOUT_T-039_lit_refresh.md",
+        "report_sha256": "e1514f886e007bb4792d68bc7b3d4894122894ba7621954ad183e3c8992252a5",
+        "supplement": "/workspace/erdos64_workspace/literature_registry_w2_supplement.json",
+        "literature_registry_unchanged_sha256": "74f583d223dcd3c1144d85a5cf0e95824f5f521e8fa37c76e1f75aadf4e8c964",
+        "updated_utc_still": "2026-11-28T15:26:46Z",
+        "orch_web_spotcheck_cst": "2026-11-29 12:36:21 CST",
+        "orch_web_spotcheck": "erdosproblems.com/64 still shows the open question, $1000, Proof expositions (0). Did not independently re-verify forum/arXiv/GitHub/Zenodo item-by-item. Do not lock the 4 Zenodo PREPRINT_CLAIM records. Do not raise cubic CE bound from 30. Do not encode them into n=60.",
+        "window1_final_sha256_still": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f"
+      },
+      "T-040": {
+        "bot": "EXPERIMENTER",
+        "status": "EARLY_STOP_INCONCLUSIVE_TRACKS_2_3_SIGTERM_NOT_UNSAT",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "not_a_gate_pass": true,
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-040_receipt.json",
+        "report": "/workspace/erdos64_workspace/reports/W2_EXP_T-040_three_track.md",
+        "orch_independent_confirm_cst": "2026-11-29 14:43:08 CST",
+        "external_brain_called": false,
+        "spend_usd_still": 5.1165,
+        "p0": false,
+        "n62": false,
+        "second_n60": false,
+        "g450": false,
+        "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+        "t020_result_sha256": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+        "literature_registry_sha256_prefix": "74f583d223dcd3c1",
+        "hard_end_cst": "2026-11-30 10:00:00",
+        "tracks": {
+          "track_1": {
+            "dir": "/workspace/erdos64_workspace/runs/track_1_n60_bipartite",
+            "live": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+            "runner_pid": 196191,
+            "child_pid": 196218,
+            "watcher_pid": 241073,
+            "affinity": "0-1",
+            "preloaded_blocking_clauses": 12884,
+            "result_json": false,
+            "status": "RUNNING_NOT_UNSAT",
+            "w2_gold_orch_count_cst": "2026-11-29 14:43:08 CST",
+            "note": "W2 _gold_graph_*.json are rejected models, not CEs. /proc btime 13:42 is an artifact; fd ctime and launch record remain 12:33:29 CST. Not a relaunch."
+          },
+          "track_2": {
+            "dir": "/workspace/erdos64_workspace/runs/track_2_targeted_search",
+            "pid": 241098,
+            "affinity": "2-3",
+            "prlimit_as": 900000000,
+            "kind": "general_simple_delta_ge_3 n=16 SAT CEGAR, forbid_c4 + sb_pin_maxdeg_n0, NOT enumeration of all n=16 graphs",
+            "result_json": false,
+            "status": "RUNNING_NOT_UNSAT",
+            "encoding_review": "C4 cut and SB claimed existence-lossless by EXPERIMENTER; pending VERIFIER/REFEREE; do not promote to a bound. Unlocked lemmas not seen in source grep of forbidden list."
+          },
+          "track_3": {
+            "dir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden",
+            "supervisor_pid": 241076,
+            "heuristic_pid": 241371,
+            "affinity": "4-5",
+            "prlimit_as": 900000000,
+            "g420": {
+              "verdict": "INCONCLUSIVE_ERROR",
+              "classification": "INCONCLUSIVE",
+              "wall_s": 12.441,
+              "reason": "900MB AS: std::bad_alloc + MemoryError in independent_eg_verifier.find_cycle_sat CNF build; L unknown",
+              "not_excluded": true,
+              "not_ce": true,
+              "as_not_raised": true,
+              "t012_mtime_still": "2026-11-29 07:06",
+              "retry": "NOT_AUTHORIZED. Waiting on user. Do not raise AS on agent request. Heuristic continues."
+            },
+            "heuristic": "n=24 seed 0 2-switch SA near-miss; files are EMPIRICAL_OBSERVATION, still hitting C8 as of newest sample; not CEs; non-discovery is not absence"
+          }
+        },
+        "early_stop_cst": "2026-11-29 19:07:44 CST"
+      },
+      "T-041": {
+        "bot": "EXPERIMENTER",
+        "status": "INGESTED_EMPIRICAL_OBSERVATION_NOT_A_GATE_PASS",
+        "user_authorization": "widget t56s1 answer ~14:53 CST: pause Track 3 heuristic, retry g420 at 2GB AS, resume heuristic after finish or fail",
+        "envelope": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-041.json",
+        "envelope_sha256": "63c23294b97cf67daf419011ba0c376e8a2b03d207980941395ac180de75f147",
+        "dispatched_cst": "2026-11-29 14:53:59 CST",
+        "allow_external_brain": false,
+        "as_bytes": 2147483648,
+        "memavailable_mib_at_dispatch": 2844,
+        "launch_guard_memavailable_mib": 2400,
+        "do_not_signal_track1_track2": true,
+        "orch_confirm_cst": "2026-11-29 15:04:24 CST",
+        "g420_as2g": {
+          "pid": 261670,
+          "prlimit_as": 2147483648,
+          "launched_cst": "2026-11-29 14:55:44 CST",
+          "memavailable_mib_before": 2896.5,
+          "wall_s": 295.853,
+          "verdict": "INCONCLUSIVE_ERROR",
+          "classification": "INCONCLUSIVE",
+          "reason": "std::bad_alloc + MemoryError in find_cycle_sat / verify line 850; L unknown; not 600s SAT timeout; not 1800s wall",
+          "not_unsat": true,
+          "not_excluded": true,
+          "not_ce": true,
+          "p0": false,
+          "status_file": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/status/g420_result_as2g.json",
+          "previous_g420_result_still": "2026-11-29 14:37:59 CST",
+          "t012_mtime_still": "2026-11-29 07:06",
+          "do_not_rerun_or_raise_as_without_new_user_auth": true
+        },
+        "heuristic": {
+          "pid": 241371,
+          "sigstop_cst": "2026-11-29 14:55:35 CST",
+          "sigcont_cst": "2026-11-29 15:00:40 CST",
+          "orch_alive_running_cst": "2026-11-29 15:04:24 CST",
+          "same_pid": true
+        },
+        "track1_still": "196191/196218 RUNNING, preload 12884, no result",
+        "track2_still": "241098 RUNNING, C8 blocks only, not all n=16, no result",
+        "n62": false,
+        "second_n60": false,
+        "g450": false,
+        "brain": false,
+        "spend_usd": 5.1165
+      },
+      "T-042": {
+        "status": "INGESTED_CANDIDATE_RESULT_NOT_CLOSED_NOT_PROMOTED",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-042.json",
+        "envelope_sha256": "3ccfbe27e5afb7818bcf1317f8cba5234978fbb5e312d69155467ebc448fa50b",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 8.0,
+        "brain_model": "gpt-6.2-sol",
+        "dispatched_cst": "2026-11-29 15:47:04 CST",
+        "claim_level_cap": "CANDIDATE_RESULT",
+        "do_not_promote_without_gate": true,
+        "draft": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+        "orch_note": "File present 15:56:40 CST, CANDIDATE_RESULT, says contraction-scope residual NOT CLOSED. Do not gate or promote until receipt. Do not dispatch REFEREE on it yet.",
+        "orch_confirm_cst": "2026-11-29 15:58:16 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-042_receipt.json",
+        "receipt_sha256": "f8dc8af4ff2838b4555b0251aaac5f3eadf3aba922b0ed2bd923440d6f1b0914",
+        "proof": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+        "proof_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+        "selftest": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_selftest.py",
+        "selftest_sha256": "e0a3d6f22c08f819cfc331252d88c9d912790b174d4027db3174c0041900db90",
+        "orch_ran_selftest": "ALL_ASSERTIONS_PASSED exit 0. Boundary checks only, not a proof of L42, not a CE search.",
+        "brain_usd": 0.20419,
+        "primary_verdict": "Lemma 2.1 / Cor 2.2 contraction-scope residual NOT CLOSED. Cannot close without changing the published statement (bipartite has no odd cycle; cubic contraction creates deg 4). Call 1 phrase CLOSED for published scope was NOT adopted as closing the team residual.",
+        "L42": "CANDIDATE_LEMMA. Weak-closure class, V-minimal CE: if a bridge exists then G connected and both ends degree 3. Does not apply non-vacuously to cubic-restricted minimality. Do not encode. Do not claim literature-originality until SCOUT.",
+        "promoted": false,
+        "encoded": false,
+        "gate": [
+          "REFEREE T-047"
+        ]
+      },
+      "T-043": {
+        "status": "INGESTED_OVERCLAIM_ONLY_LOCAL_AUDIT_OPUS_EMPTY_NOT_PROMOTED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-043.json",
+        "envelope_sha256": "b7c26cfab670d61fb1b7a81464da275c1c4f2fdfccc348383b2b6daad66b5091",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 6.0,
+        "brain_model": "claude-opus-5-5",
+        "dispatched_cst": "2026-11-29 15:47:04 CST",
+        "claim_level_cap": "CANDIDATE_RESULT",
+        "do_not_promote_without_gate": true,
+        "orch_confirm_cst": "2026-11-29 15:57:31 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-043_receipt.json",
+        "receipt_sha256": "9d2fbca181dcaf208ddef2795e94e1e2cf44b437d89df703370ef29038cac1c2",
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-043_track2_sb_lossless.md",
+        "report_sha256": "6a3fcfde37b4955162da9b6e73e637cab116950ff5ba41f022fc3c21714c8adb",
+        "live_script_sha256_unchanged": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+        "pid_241098_not_signaled": true,
+        "opus_call": "EMPTY_CONTENT, no output file, $0 recorded, origin_billing_unknown. Not an opus audit.",
+        "local_verdicts_not_locked": {
+          "C4_cut_iff_simple_C4": "REFEREE SOUND, not independently re-proved by ORCH this beat",
+          "C4_forbid_lossless_for_CE_search": "REFEREE SOUND; not an enumeration of all n=16",
+          "sb_code_does_not_force_edges_inside_N0": "ORCH code-read agrees: only unit edges {0,1},{0,2},{0,3} and N(0) initial-segment implications plus deg(0)>=deg(v) CardEnc",
+          "docstring_every_finite_graph": "GAP. Delta<=2 graphs such as P4,C5,C6 are not the search class. Do not edit live script.",
+          "launch_nested_N0_edges": "FALSE as description of code. Do not copy that phrase into W2 report.",
+          "joint_delta3_C4_SB": "candidately SOUND, not locked; n=8,9 backtrack is not an n=16 statement",
+          "running_search": "NOT UNSAT, NOT a bound"
+        },
+        "promoted": false,
+        "encoded": false
+      },
+      "T-044": {
+        "status": "INGESTED_EMPIRICAL_OBSERVATION_CODE_TEST_NOT_N16_PROOF",
+        "orch_confirm_cst": "2026-11-29 16:03:59 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-044_receipt.json",
+        "receipt_sha256": "5ad2f2b2cef4cc298e7e511b3d2f6c0605059bb5b71bc82824d0d5089b8bc887",
+        "json": "/workspace/erdos64_workspace/verifiers/t044_repro/independent_t044_sb_code_test.json",
+        "json_sha256": "5e3284f2442100c69c94497fd43e2689456d6fd2ba6a7c1dec80e488690380e9",
+        "report": "/workspace/erdos64_workspace/reports/W2_VER_T-044_track2_sb_code_test.md",
+        "brain": 0,
+        "findings": {
+          "C4_cut_vs_labeled_C4": "PASS clause identity n=4..16; labeled exhaustive n<=7 zero divergence (VERIFIER claim; ORCH did not re-enumerate)",
+          "CardEnc_deg_equiv": "PASS exhaustive n=4,5,6; n=7..16 sample",
+          "SB_C4_existence": "n=6..9 vacuously no C4-free delta>=3 graphs; n=10 exactly 5 graphs, 5/5 have an SB+C4 labeling. n=16 = INCONCLUSIVE. Not a proof of losslessness at n=16.",
+          "live_script_unchanged": true,
+          "kill_0_liveness_only": true,
+          "search_not_unsat_not_bound": true,
+          "C4_n16_clause_count_claimed": "5460 unique / 10920 raw; ORCH did not re-enumerate",
+          "n10_geng_claimed": "A000088 12005168; geng -d3 5203135; geng -d3 -f C4-free 5; 5/5 SB labeling SAT. ORCH did not re-run geng.",
+          "status_unchanged": "INGESTED_EMPIRICAL_OBSERVATION_CODE_TEST_NOT_N16_PROOF. n16_losslessness_proof false."
+        },
+        "promoted": false,
+        "n16_losslessness_locked": false,
+        "agent_restated_cst": "2026-11-29 16:04 CST",
+        "report_sha256": "ca248a47e83f214c47b718fa0689cad0c49c4175c40f50806d89e279a91c107f",
+        "receipt_sha256_confirmed": "5ad2f2b2cef4cc298e7e511b3d2f6c0605059bb5b71bc82824d0d5089b8bc887"
+      },
+      "T-045": {
+        "status": "INGESTED_CANDIDATE_RESULT_UNIT_TESTS_ONLY_AWAITING_VERIFIER",
+        "to": "EXPERIMENTER",
+        "envelope": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-045.json",
+        "envelope_sha256": "830d49ec462f76f5c8e22cb0c55492f38e54228854fc538342193daa8817412e",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 8.0,
+        "brain_model": "gpt-6.2-sol",
+        "dispatched_cst": "2026-11-29 15:47:04 CST",
+        "claim_level_cap": "CANDIDATE_RESULT",
+        "do_not_promote_without_gate": true,
+        "orch_note": "Ledger lines EMPTY_CONTENT x2. Code exists under runs/g420_lowmem_exact. Do not run g420. Wait for receipt. Do not authorize further brain until receipt explains the EMPTY calls.",
+        "orch_confirm_cst": "2026-11-29 16:03:59 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-045_receipt.json",
+        "receipt_sha256": "4c044d7d3e5c7739458a5d2195c40360c5ee794d5cad2722c8ba7be618c66f5e",
+        "report": "/workspace/erdos64_workspace/reports/W2_EXP_T-045_g420_lowmem_design.md",
+        "code": "/workspace/erdos64_workspace/runs/g420_lowmem_exact/lowmem_exact.py",
+        "code_sha256": "3f2127cfbce6e18e4b2cd0ad7c5474ae6ba99e5c0a72800fad7cfc271287b910",
+        "test_sha256": "caa61b55ba326a1a27aeaea152926d48c91bfed70fe58e4f00aef5bc24459dc6",
+        "code_origin": "LOCAL fallback by EXPERIMENTER. Both gpt-6.2-sol high calls EMPTY_CONTENT. Not brain-generated.",
+        "unit_tests_experimenter": "15:58:17 CST pid 339180 13/13 OK, taskset 6-7, AS 900MB, peak RSS ~18MB. Not g420.",
+        "unit_tests_orch_rerun": "16:03:17 CST pid 346747 13/13 OK. status/orch_unit_test_rerun.json. Restored experimenter unit_test_result.json from snapshot.",
+        "ran_g420": false,
+        "do_not_run_g420_until_verifier_and_new_envelope_or_user_yes": true,
+        "t012_sha_check": "OK vs status/T012_sha256_before_T041.txt",
+        "pinned_hashes_ok": true
+      },
+      "T-046": {
+        "status": "INGESTED_EMPIRICAL_OBSERVATION_NOT_CE",
+        "to": "EXPERIMENTER",
+        "envelope": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-046.json",
+        "envelope_sha256": "3376e02e6e0453f84246d198f1edd080307e68d97264d21b638f9bd918589f37",
+        "allow_external_brain": false,
+        "api_budget_hint_usd": 0.0,
+        "brain_model": null,
+        "dispatched_cst": "2026-11-29 15:47:04 CST",
+        "claim_level_cap": "CANDIDATE_RESULT",
+        "do_not_promote_without_gate": true,
+        "orch_confirm_cst": "2026-11-29 15:57:31 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-046_receipt.json",
+        "receipt_sha256": "2989dd086bf2188136739deff4fa5c246d42fc54d7a1609969febd23dc68ef79",
+        "report": "/workspace/erdos64_workspace/reports/W2_EXP_T-046_near_miss_sample.md",
+        "exact_json_count_at_sample": 102006,
+        "sample_cst": "2026-11-29 15:48:22 CST",
+        "orch_spotcheck": "sample_06 n=24 mindeg 3, recorded hit C16 only, label near_miss_not_a_counterexample. Heuristic still PID 241371. No C4 recorded is not a proof of C4-freeness and not gold.",
+        "brain": 0,
+        "do_not_send_to_theorist_until_T042_receipt": true
+      },
+      "T-043B": {
+        "status": "INGESTED_OPUS_EMPTY_AGAIN_STOPPED_NO_THIRD_CALL",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-043B.json",
+        "envelope_sha256": "f0c1ec0e7a6186830f4d27c80b7d9ee7a166f4ac20f84518c6318345aabf1acd",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 6.0,
+        "brain_model": "claude-opus-5-5",
+        "dispatched_cst": "2026-11-29 15:57:31 CST",
+        "reason": "T-043 opus EMPTY_CONTENT; user t58u unlocked retry; one call only.",
+        "orch_confirm_cst": "2026-11-29 16:03:59 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-043B_receipt.json",
+        "receipt_sha256": "d034401b9a67d8420a877cb86a840ba5486f6aa0504e3aed1a42c53cbb044845",
+        "opus": "EMPTY_CONTENT 47.56s $0 origin_billing_unknown. Combined with T-043, two EMPTY opus calls on the Track 2 prompt. Do not loop. Local T-043 audit is not opus-backed.",
+        "promoted": false,
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-043B_track2_sb_opus.md",
+        "report_sha256": "fb9f770969cd0f405f8ddb6121934c48ffc850439f6d050edc9af12777270793",
+        "path_correction_cst": "2026-11-29 16:09:56 CST"
+      },
+      "T-047": {
+        "status": "INGESTED_GAP_REPAIRABLE_CANDIDATE_NOT_LOCKED_NOT_ENCODED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-047.json",
+        "envelope_sha256": "c5c95f2a108a37d84bf3197d52eb20a7c013d48f9b474ad783f35bf678bf4687",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 8.0,
+        "brain_model": "claude-opus-5-5",
+        "dispatched_cst": "2026-11-29 15:58:16 CST",
+        "order": "After T-043B",
+        "orch_note": "Ledger line 22 REFEREE T-047 claude-opus-5-5 $1.1463 at 2026-11-29T08:05:04Z. brain_io/T047_opus_high_out.md 7557 bytes sha 83cfc16d…. NOT EMPTY. Do not ingest as verdict. Peek is not a PASS/REJECT. Wait for inbox/ORCH_T-047_receipt.json.",
+        "orch_confirm_cst": "2026-11-29 16:09:29 CST",
+        "receipt_sha256": "e3423ec027c6c1dbac28e85711838371904c68c1eabde75b82a938647f3d7760",
+        "report_sha256": "500f1eedd70ad7f82fcba3d280338c28809707f105246a63d2eec3743b13661e",
+        "opus_out_sha256": "83cfc16dcfb3971499395b38e51d44825bfab5ae5f9b1786f226eb9497ae6c4a",
+        "t042_sha_unchanged": true,
+        "verdict": "GAP_REPAIRABLE",
+        "l42_status": "CANDIDATE_RESULT",
+        "approved_statement_wording": null,
+        "orch_checked": "Part A S10 at line 76 of T-042 writes delta(H)=delta(G). False on K4 sqcup K5 (component K5 has delta 4). Repair delta(H)>=3 still gives the connectedness argument. L42.1 S4 uses bridge without an explicit definition that deletion increases the number of components.",
+        "blocking": [
+          {
+            "issue_id": "T047-G1",
+            "severity": "MAJOR",
+            "exact_location": "Part A S10",
+            "counterexample_or_gap": "delta(H)=delta(G) false; K4 disjoint union K5 has a component of delta=4",
+            "required_fix": "Write delta(H)>=3. Do not lock S10."
+          },
+          {
+            "issue_id": "T047-G2",
+            "severity": "MAJOR",
+            "exact_location": "Part B S4 / L42.1",
+            "counterexample_or_gap": "Bridge undefined for disconnected G. S4 uses that a far component is a component of G-e.",
+            "required_fix": "Define bridge as an edge whose deletion increases the number of connected components."
+          },
+          {
+            "issue_id": "T047-G3",
+            "severity": "MINOR",
+            "exact_location": "Part B S6 cubic sentence",
+            "counterexample_or_gap": "Vacuous is the wrong word; the conclusion is tautological on cubic graphs.",
+            "required_fix": "Replace vacuous with tautological. Keep 'cubic class fails weak closure'."
+          },
+          {
+            "issue_id": "T047-G4",
+            "severity": "MINOR",
+            "exact_location": "section 0 / S15 / S17",
+            "counterexample_or_gap": "Transferred quantified lemma would be vacuous if no bipartite CE exists; the cycle conclusion is still false of every bipartite graph with an edge.",
+            "required_fix": "Add the quantifier sentence. Do not withdraw NOT CLOSED. Do not encode."
+          },
+          {
+            "issue_id": "T047-G5",
+            "severity": "MINOR",
+            "exact_location": "S14 / S17",
+            "counterexample_or_gap": "Cannot be closed must not be read as cubic conclusion refuted.",
+            "required_fix": "Say the published method does not transfer and no other argument is on file in this note."
+          },
+          {
+            "issue_id": "T047-R1",
+            "severity": "MAJOR",
+            "exact_location": "L42 status / any solver",
+            "counterexample_or_gap": "Opus and selftest are not a proof. Encoding would treat a candidate as a constraint.",
+            "required_fix": "Do not lock. Do not encode. Do not write verified_results."
+          }
+        ],
+        "opus_not_rubber_stamped": true,
+        "promoted": false,
+        "encoded": false,
+        "q1_not_closed": "REFEREE keeps NOT CLOSED. Do not withdraw. Do not encode L2.1/Cor 2.2 into cubic or bipartite searches.",
+        "t043_local_not_opus_reviewed": true
+      },
+      "T-048": {
+        "status": "INGESTED_CANDIDATE_NOTE_NONE_JUSTIFIED_NOT_LEMMA",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-048.json",
+        "envelope_sha256": "f9a7a715dac35e4577780f33d8ce30c393dfe64a5830b180adb9c4c993194f41",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 6.0,
+        "brain_model": "gpt-6.2-sol",
+        "dispatched_cst": "2026-11-29 15:58:16 CST",
+        "claim_level_cap": "CANDIDATE_RESULT",
+        "orch_note": "Ledger T-048 gpt $0.10432 at 16:01:57. brain_io/T048_gpt62sol_high_out.md exists. proofs/W2_THEO_T-048_selftest.py exists. No receipt yet. Do not ingest.",
+        "orch_confirm_cst": "2026-11-29 16:07:15 CST",
+        "receipt_sha256": "3dde426e944914ecf0488ea98403f512d32df138c218e9a8e30ba1db062f5323",
+        "note_sha256": "1c3ca8345dee9ecb56ba8e04dab5f9dacb91399832be2de4d3e39b64a87c946e",
+        "selftest_sha256": "282f4b193d01fe6c9e49dcd7f3ac1083eef160ef5b67af46e155a4241aa5043f",
+        "orch_selftest": "taskset 6-7 ALL_ASSERTIONS_PASSED exit 0; packet files only",
+        "orch_edge_sets": "Independently confirmed 8 samples = 2 unlabeled-as-sorted-edge-set graphs. 01-06 one set, 07-08 the other. ORCH hash prefixes differ from THEORIST's because of hash input format; grouping agrees.",
+        "cycle_counts": "THEORIST claims G_pref C4=0 C8=0 C16=207; G_c8 unique bridge, C8=17, no cycle >=14. ORCH did not independently recount. Not gold. Not CEs. Not a lemma.",
+        "candidate_statement": "NONE_JUSTIFIED",
+        "brain": "1 gpt-6.2-sol high $0.10432 OK. Call 2 unused.",
+        "encoded": false,
+        "promoted": false,
+        "do_not_dispatch_referee_for_non_statement": true
+      },
+      "T-049": {
+        "status": "INGESTED_EMPIRICAL_CODE_AUDIT_PASS_NOT_G420_NOT_AUTH_TO_RUN",
+        "to": "VERIFIER",
+        "envelope": "/workspace/erdos64_workspace/inbox/VERIFIER_T-049.json",
+        "envelope_sha256": "2048fb61515d1220164aa139c3bbf4ee0d152dcdb24d6e64542a57436f44d567",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 4.0,
+        "brain_required": false,
+        "dispatched_cst": "2026-11-29 16:03:59 CST",
+        "do_not_run_g420": true,
+        "orch_note": "2026-11-29 16:16:36 CST json on disk, live/copy sha match. Do NOT ingest. Do NOT run g420. Wait for receipt. Peek notes: MITM global stored vs per-start docstring (claimed not false UNSAT because cap returns completed=False and falls back to DFS); pinned find_cycle_dfs agreement AttributeError; CLI --lengths ValueError on non-2^k; load_graph_json checks Path.name only. failures=[]",
+        "orch_confirm_cst": "2026-11-29 16:17:05 CST",
+        "receipt_sha256": "aa58d1c91b7ed2365391fdd510bba48c1ce2c4651cb25bc84e1d2fff4bc6ce2f",
+        "audit_json": "runs/g420_lowmem_exact/T-049_audit/independent_t049_lowmem_audit.json",
+        "verdict": "PASS",
+        "claim_level": "EMPIRICAL_OBSERVATION",
+        "brain": 0,
+        "ran_exoo_g420": false,
+        "passed_allow_g420": false,
+        "authorization_to_run_n420": false,
+        "live_code_unchanged": true,
+        "unit_status_unchanged_pid": 339180,
+        "findings": {
+          "ast_no_pysat": true,
+          "c4_exhaustive_n4_to_7_zero_disagree": true,
+          "dfs_sb_vs_no_sb_oracle_small_n": "claimed zero disagreements; not a proof for n=420",
+          "mitm_cap_falls_back_to_dfs": true,
+          "timeout_rss_error_inconclusive": true,
+          "cli_refuses_filename_exoo_g420": true
+        },
+        "non_blocking": [
+          "search_graph/CLI --lengths raises ValueError on non-2^k rather than INCONCLUSIVE. T-045 spec is 2^k lengths. Algorithm search_length/find_cycle_dfs still run for any L>=3.",
+          "pinned find_cycle_dfs agreement skipped/error: AttributeError: 'NoneType' object has no attribute '__dict__'",
+          "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT.",
+          "load_graph_json checks only Path.name for 'exoo_g420', not the parent directory. A path like .../exoo_g420/graph.json would not be refused. Filename-only matches the envelope wording 'path whose name contains exoo_g420' if name means filename.",
+          "Listed candidates/T-012/ once and ran ls -l on the exoo_g420.json filename (metadata only: mode/size/mtime). Did not read, json-load, or run the file. Will not do that again.",
+          "Unit tests import the LIVE module because test_lowmem_exact.py inserts runs/g420_lowmem_exact on sys.path. Live sha equals copy equals envelope.",
+          "Did not use kill or kill -0. Track PID liveness via /proc only."
+        ],
+        "required_fixes": [],
+        "promoted": false,
+        "agent_restated_cst": "2026-11-29 16:17:42 CST",
+        "checklist_results": {
+          "1_origin_ast": {
+            "result": true,
+            "ast": {
+              "imported_top": [
+                "__future__",
+                "argparse",
+                "json",
+                "resource",
+                "sys",
+                "time",
+                "dataclasses",
+                "pathlib",
+                "typing"
+              ],
+              "pysat_imported": false,
+              "bad_calls": [],
+              "text_marks": [],
+              "mentions_real_g420_path": false,
+              "pass": true
+            }
+          },
+          "2_c4_bitset_iff": {
+            "result": true,
+            "exhaustive": {
+              "4": {
+                "labeled_graphs": 64,
+                "with_c4": 10,
+                "disagree": 0
+              },
+              "5": {
+                "labeled_graphs": 1024,
+                "with_c4": 476,
+                "disagree": 0
+              },
+              "6": {
+                "labeled_graphs": 32768,
+                "with_c4": 24784,
+                "disagree": 0
+              },
+              "7": {
+                "labeled_graphs": 2097152,
+                "with_c4": 1933712,
+                "disagree": 0
+              }
+            },
+            "samples": {
+              "8": {
+                "n_samples": 400,
+                "with_c4": 267,
+                "disagree": 0
+              },
+              "9": {
+                "n_samples": 400,
+                "with_c4": 310,
+                "disagree": 0
+              },
+              "10": {
+                "n_samples": 400,
+                "with_c4": 321,
+                "disagree": 0
+              },
+              "11": {
+                "n_samples": 400,
+                "with_c4": 332,
+                "disagree": 0
+              },
+              "12": {
+                "n_samples": 400,
+                "with_c4": 342,
+                "disagree": 0
+              },
+              "13": {
+                "n_samples": 200,
+                "with_c4": 183,
+                "disagree": 0
+              },
+              "14": {
+                "n_samples": 200,
+                "with_c4": 179,
+                "disagree": 0
+              },
+              "15": {
+                "n_samples": 200,
+                "with_c4": 186,
+                "disagree": 0
+              },
+              "16": {
+                "n_samples": 200,
+                "with_c4": 182,
+                "disagree": 0
+              }
+            },
+            "controls": [
+              {
+                "graph": "k4",
+                "expect_c4": true,
+                "got_c4": true,
+                "lm_wit": [
+                  0,
+                  2,
+                  1,
+                  3
+                ],
+                "ok": true
+              },
+              {
+                "graph": "k33",
+                "expect_c4": true,
+                "got_c4": true,
+                "lm_wit": [
+                  0,
+                  3,
+                  1,
+                  4
+                ],
+                "ok": true
+              },
+              {
+                "graph": "c4",
+                "expect_c4": true,
+                "got_c4": true,
+                "lm_wit": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "ok": true
+              },
+              {
+                "graph": "q3",
+                "expect_c4": true,
+                "got_c4": true,
+                "lm_wit": [
+                  0,
+                  1,
+                  3,
+                  2
+                ],
+                "ok": true
+              },
+              {
+                "graph": "petersen",
+                "expect_c4": false,
+                "got_c4": false,
+                "lm_wit": null,
+                "ok": true
+              },
+              {
+                "graph": "c5",
+                "expect_c4": false,
+                "got_c4": false,
+                "lm_wit": null,
+                "ok": true
+              },
+              {
+                "graph": "c16",
+                "expect_c4": false,
+                "got_c4": false,
+                "lm_wit": null,
+                "ok": true
+              },
+              {
+                "graph": "heawood",
+                "expect_c4": false,
+                "got_c4": false,
+                "lm_wit": null,
+                "ok": true
+              }
+            ],
+            "n_disagree": 0
+          },
+          "3_mitm_cap_not_unsat": {
+            "result": true,
+            "n_direct_flag_cases": 70,
+            "cap_incomplete_unsat": [
+              {
+                "graph": "c16",
+                "L": 8,
+                "cap": 1,
+                "mitm_wit": false,
+                "completed": false,
+                "search_status": "UNSAT",
+                "algo": "mitm_capped_then_dfs_bitmask",
+                "dfs_status": "UNSAT",
+                "oracle_exists": false
+              },
+              {
+                "graph": "c16",
+                "L": 8,
+                "cap": 2,
+                "mitm_wit": false,
+                "completed": false,
+                "search_status": "UNSAT",
+                "algo": "mitm_capped_then_dfs_bitmask",
+                "dfs_status": "UNSAT",
+                "oracle_exists": false
+              },
+              {
+                "graph": "c16",
+                "L": 8,
+                "cap": 5,
+                "mitm_wit": false,
+                "completed": false,
+                "search_status": "UNSAT",
+                "algo": "mitm_capped_then_dfs_bitmask",
+                "dfs_status": "UNSAT",
+                "oracle_exists": false
+              }
+            ],
+            "complete_vs_dfs": [
+              {
+                "graph": "q3",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "petersen",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "c16",
+                "L": 8,
+                "mitm_status": "UNSAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "c16",
+                "L": 16,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "prism_y5",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "wagner",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "k44",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "heawood",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "mobius8",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              },
+              {
+                "graph": "mobius12",
+                "L": 8,
+                "mitm_status": "SAT",
+                "algo": "mitm_capped",
+                "ok_vs_oracle": true
+              }
+            ],
+            "random": {
+              "n_checked": 100,
+              "disagree": 0
+            },
+            "global_stored_doc_mismatch": "find_cycle_mitm_capped uses a global `stored` counter across all starts; docstring says per-start. Cap still returns completed=False and search_length falls back to DFS, so this is a documentation mismatch, not by itself a false UNSAT."
+          },
+          "4_dfs_sb_existence_lossless": {
+            "result": true,
+            "exhaustive": {
+              "4": {
+                "labeled_graphs": 64,
+                "pairs_checked": 128,
+                "disagree": 0,
+                "stopped_early": false
+              },
+              "5": {
+                "labeled_graphs": 1024,
+                "pairs_checked": 3072,
+                "disagree": 0,
+                "stopped_early": false
+              },
+              "6": {
+                "labeled_graphs": 32768,
+                "pairs_checked": 131072,
+                "disagree": 0,
+                "stopped_early": false
+              },
+              "7_stride17": {
+                "pairs_checked": 616810,
+                "disagree": 0,
+                "stopped_early": false
+              }
+            },
+            "samples": {
+              "8": {
+                "n_graphs": 60,
+                "pairs_checked": 360,
+                "disagree": 0
+              },
+              "9": {
+                "n_graphs": 60,
+                "pairs_checked": 420,
+                "disagree": 0
+              },
+              "10": {
+                "n_graphs": 60,
+                "pairs_checked": 480,
+                "disagree": 0
+              },
+              "11": {
+                "n_graphs": 24,
+                "pairs_checked": 216,
+                "disagree": 0
+              },
+              "12": {
+                "n_graphs": 24,
+                "pairs_checked": 240,
+                "disagree": 0
+              }
+            },
+            "struct_pow2_lm": {
+              "k4": {
+                "4": "SAT"
+              },
+              "q3": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "petersen": {
+                "4": "UNSAT",
+                "8": "SAT"
+              },
+              "c5": {
+                "4": "UNSAT"
+              },
+              "c8": {
+                "4": "UNSAT",
+                "8": "SAT"
+              },
+              "c16": {
+                "4": "UNSAT",
+                "8": "UNSAT",
+                "16": "SAT"
+              },
+              "k33": {
+                "4": "SAT"
+              },
+              "prism_y5": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "k5": {
+                "4": "SAT"
+              },
+              "k4_apex": {
+                "4": "SAT"
+              },
+              "wagner": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "heawood": {
+                "4": "UNSAT",
+                "8": "SAT"
+              },
+              "y3_prism": {
+                "4": "SAT"
+              },
+              "mobius8": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "mobius12": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "k44": {
+                "4": "SAT",
+                "8": "SAT"
+              },
+              "k6": {
+                "4": "SAT"
+              },
+              "c7": {
+                "4": "UNSAT"
+              }
+            },
+            "counter_witness": null,
+            "oracle": "no-SB DFS + n<=8 subset permutation enumerator; NX simple_cycles on samples. Pinned DFS is agreement only."
+          },
+          "5_timeout_rss_error_inconclusive": {
+            "result": true,
+            "timeout_statuses": [
+              "INCONCLUSIVE"
+            ],
+            "rss_statuses": [
+              "INCONCLUSIVE"
+            ],
+            "exception": [
+              {
+                "status": "INCONCLUSIVE",
+                "detail": "error Boom: injected; INCONCLUSIVE, not UNSAT",
+                "algo": "dfs_bitmask"
+              }
+            ],
+            "range_L_gt_n": {
+              "status": "UNSAT",
+              "algo": "range",
+              "detail": "L out of range for this n; no simple L-cycle exists"
+            },
+            "global_timeout": {
+              "statuses": [
+                [
+                  4,
+                  "INCONCLUSIVE",
+                  "not_started"
+                ],
+                [
+                  8,
+                  "INCONCLUSIVE",
+                  "not_started"
+                ],
+                [
+                  16,
+                  "INCONCLUSIVE",
+                  "not_started"
+                ]
+              ],
+              "any_unsat_not_started": false
+            },
+            "treated_timeout_as_unsat_always_false": true
+          },
+          "6_cli_refuses_exoo_g420_without_flag": {
+            "result": true,
+            "fake_names_refused": [
+              {
+                "filename": "exoo_g420.json",
+                "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+                "api_refused": true,
+                "cli_rc": 1,
+                "cli_refused": true,
+                "allow_g420_passed": false
+              },
+              {
+                "filename": "EXOO_G420.json",
+                "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/EXOO_G420.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+                "api_refused": true,
+                "cli_rc": 1,
+                "cli_refused": true,
+                "allow_g420_passed": false
+              },
+              {
+                "filename": "foo_exoo_g420_bar.json",
+                "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/foo_exoo_g420_bar.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+                "api_refused": true,
+                "cli_rc": 1,
+                "cli_refused": true,
+                "allow_g420_passed": false
+              },
+              {
+                "filename": "exoo_g420_copy.json",
+                "api_raised": "SystemExit:REFUSED: path looks like Exoo g420 (/tmp/t049_cli_j2t38uyp/exoo_g420_copy.json). T-045 must not run it. Pass --allow-g420 only under a later authorized envelope.",
+                "api_refused": true,
+                "cli_rc": 1,
+                "cli_refused": true,
+                "allow_g420_passed": false
+              }
+            ],
+            "ordinary_k4_cli_rc": 0,
+            "passed_allow_g420": false,
+            "ran_exoo_g420": false,
+            "path_name_only_guard": {
+              "path_pattern": "<tmpdir>/fake_exoo_g420_dir/k4.json",
+              "loaded_without_flag": true,
+              "raised": null,
+              "note": "Guard uses Path.name (filename), not the full path string."
+            }
+          },
+          "7_unit_tests_rerun": {
+            "result": true,
+            "status": "PASS",
+            "n_ok": 13,
+            "log": "/workspace/erdos64_workspace/runs/g420_lowmem_exact/T-049_audit/unittest/unittest.stderr.log",
+            "log_sha256": "f5e4946a984dc056819318a7c6d09ec2d144f12a6b73e1766b185156fd8026a5",
+            "did_not_overwrite_status": true
+          },
+          "8_pinned_dfs_agreement": {
+            "result": true,
+            "n_rows": 73,
+            "n_fail": 0
+          }
+        },
+        "oracle": "Independent oracles claimed: no-SB DFS + n<=8 subset permutation. Pinned find_cycle_dfs is agreement only (same SB), 73/0. Not n=420.",
+        "status_unit_sha": "f0f5e8a748648f49e3a798a4e429782e9a7b5865303d96c36f759e6827f37ff7"
+      },
+      "T-050": {
+        "status": "INGESTED_CANDIDATE_REPAIR_AWAITING_REFEREE",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-050.json",
+        "envelope_sha256": "a2b646d31a71df2420381be49e146e49e0d2a60b7d2c1ca028c43c5033605379",
+        "allow_external_brain": true,
+        "api_budget_hint_usd": 6.0,
+        "brain_required": true,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "max_calls": 2,
+        "dispatched_cst": "2026-11-29 16:09:29 CST",
+        "do_not_rewrite_t042": true,
+        "do_not_lock_or_encode": true,
+        "orch_confirm_cst": "2026-11-29 16:16:36 CST",
+        "receipt_sha256": "71a1db243610c8e81676e2f5f751e91f83ab1d960305dd17ae03169389fd96f3",
+        "note_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+        "selftest_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+        "brain_sha256": "3d798f6065257cc8c23715b25545930b76725b726fa727b84f9d9f4d1bdbed82",
+        "t042_sha_unchanged": true,
+        "t042_selftest_unchanged": true,
+        "orch_selftest": "taskset 6-7 ALL_ASSERTIONS_PASSED exit 0. Boundary only. nx Graph.remove_edge only. No file writes, no signals.",
+        "orch_read": "D0 defines bridge as deletion strictly increasing the number of components. Status paragraph rewrites S10 as delta(H)>=3. L42 remains CANDIDATE. NOT CLOSED kept. Call 1 CLOSED not adopted.",
+        "brain": "1 gpt-6.2-sol high $0.08899 OK. Call 2 unused.",
+        "promoted": false,
+        "encoded": false
+      },
+      "T-051": {
+        "status": "INGESTED_OVERCLAIM_ONLY_CANDIDATE_NOT_LOCKED",
+        "orch_confirm_cst": "2026-11-29 16:26:43 CST",
+        "receipt_sha256": "f0644f7c4ec06d5bcf7160e23fb7112e8f3ec2c92b9bd073b281f48b524d2602",
+        "report_sha256": "1c8a731c3fecfd87127cd1731503f50a5a8560a3234f4ac586a330502ca6ed13",
+        "opus_out_sha256": "649eac76d05a8c201545a2f4851d2e2bddb9b729cf45bcd476efaea73c21c48a",
+        "verdict": "OVERCLAIM_ONLY",
+        "claim_level": "CANDIDATE_RESULT",
+        "approved_statement_wording": null,
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "orch_checked_W1": "T-050 section 7 line 163 requires weak closure, then line 168 says if in addition F satisfies strong closure then connected. That conjunction is not R1 (line 43), which needs only strong closure and therefore covers the cubic class. R6 already says cubic is strongly closed. Wording null is justified. Repaired steps live in T-050, not in unrepaired T-042 S10.",
+        "g1_g2": "REFEREE: repaired S10 delta(H)>=3 SOUND as candidate. D0 and L42.1 S4 under D0 SOUND as candidate. Not C1. Not locked. Not encoded.",
+        "blocking": [
+          {
+            "issue_id": "T051-W1",
+            "severity": "MINOR",
+            "exact_location": "Section 7, If in addition F satisfies strong closure",
+            "counterexample_or_gap": "R1 needs only strong closure; this sentence also requires weak, so it does not cover the cubic class, unlike R6.",
+            "required_fix": "Restate R1 on strong closure alone, or do not present the sentence as repaired S10. Wording stays null until then."
+          },
+          {
+            "issue_id": "T051-W2",
+            "severity": "MINOR",
+            "exact_location": "R21 either-way sentence",
+            "counterexample_or_gap": "If no bipartite CE exists, P is vacuously true.",
+            "required_fix": "Keep the two bullets. Keep NOT CLOSED. Do not encode. Do not treat P as a proof of nonexistence."
+          },
+          {
+            "issue_id": "T051-W3",
+            "severity": "MINOR",
+            "exact_location": "Section 7 non-implication paragraph",
+            "counterexample_or_gap": "Independence cannot be exhibited without a CE. equal sides is not defined here. Cubic sentence must not be applied to R1.",
+            "required_fix": "Write as does not claim / does not prove."
+          },
+          {
+            "issue_id": "T051-W4",
+            "severity": "MINOR",
+            "exact_location": "Addendum B1",
+            "counterexample_or_gap": "Code asserts some C4 in G, not C4 in each component.",
+            "required_fix": "Optional. Does not affect the lemma."
+          },
+          {
+            "issue_id": "T051-R1",
+            "severity": "MAJOR",
+            "exact_location": "L42 / repaired S10 / any solver / T-042 as cited alone",
+            "counterexample_or_gap": "Candidate only. T-042 still has the false S10 equality and the word vacuous.",
+            "required_fix": "Do not lock. Do not encode. Do not write verified_results. Cite T-050 for the repaired steps."
+          }
+        ],
+        "brain": "1 claude-opus-5-5 high $1.32602 OK. Not rubber-stamped.",
+        "promoted": false,
+        "encoded": false
+      },
+      "T-052": {
+        "status": "INGESTED_CANDIDATE_WORDING_REFEREE_OVERCLAIM_ONLY",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-052.json",
+        "envelope_sha256": "070981a916c2316283b387fab8f426a7ab7657d5e9d83735f144d705ccc4eeb9",
+        "allow_external_brain": true,
+        "brain_required": false,
+        "api_budget_hint_usd": 2.0,
+        "dispatched_cst": "2026-11-29 16:26:43 CST",
+        "do_not_rewrite_t042_t050": true,
+        "do_not_lock_or_encode": true,
+        "orch_confirm_cst": "2026-11-29 16:29:00 CST",
+        "receipt_sha256": "905ed6ad2a3e25bf0e8a2468ff10c72fe7a5194e7b19ef115d8af4db8c7532c4",
+        "note_sha256": "abefa325f973f9fb6d37082845cb8475a8aea7521af5da9cef51152ed27ca80e",
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t050_selftest_unchanged": true,
+        "brain": "not called, $0",
+        "orch_read": "Statement (A) L42.1/L42.2 under weak closure and D0 only. Statement (B) G connected under strong closure alone, cites T-050 R1-R5, covers F0/bipartite/cubic, does not forbid a bridge. Non-claims written as does not claim / does not prove. G4 two bullets kept. NOT CLOSED kept. Heading says CANDIDATE_LEMMA; that is not a promotion. approved_statement_wording remains null until REFEREE.",
+        "promoted": false,
+        "encoded": false
+      },
+      "T-053": {
+        "status": "INGESTED_OVERCLAIM_ONLY_CANDIDATE_NOT_LOCKED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-053.json",
+        "envelope_sha256": "4e4014953b54eef38b55f1f815621aa82c11122137faa0af92e874b363ac88fc",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 16:29:00 CST",
+        "do_not_lock_or_encode": true,
+        "orch_confirm_cst": "2026-11-29 16:43:01 CST",
+        "receipt_sha256": "f9a3d1f6ee2a8a09dbbf367ba3b3f4c0effe754256ea814ada8397e90d27d313",
+        "report_sha256": "0dfc9a5be3a143cef0a1a1561e1cbd84e4093039ea9ccace3004eb7a3d35361d",
+        "opus_out_sha256": "2fceb3d1082e639984d34c0bc76f438a45bcb056e089103e1f1c5583ffab8b47",
+        "brain": "one claude-opus-5-5 high OK, 285.25s, $1.52775, not EMPTY, not rubber-stamped",
+        "verdict": "OVERCLAIM_ONLY",
+        "claim_level": "CANDIDATE_RESULT",
+        "a_sound_as_candidate": true,
+        "b_sound_as_candidate": true,
+        "t051_w1_split_sound": true,
+        "b_covers_cubic": true,
+        "b_does_not_forbid_bridge": true,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "approved_statement_wording": {
+          "A": "**Hypothesis.** Let \\(\\mathcal{F}\\) be a class of finite simple undirected graphs that satisfies weak closure (D3), with bridge in the sense of D0. No strong-closure hypothesis is added. Let \\(G\\) be a V-minimal CE within \\(\\mathcal{F}\\) (D1, D2).\n\n**Conclusion.**\n\n1. **(L42.1)** If \\(G\\) has at least one D0-bridge, then \\(G\\) is connected.\n2. **(L42.2)** If \\(e=uv\\) is a D0-bridge of \\(G\\), then \\(\\deg_G(u)=\\deg_G(v)=3\\).",
+          "B": "**Hypothesis.** Let \\(\\mathcal{F}\\) be a class of finite simple undirected graphs that satisfies strong closure (D3). No weak-closure hypothesis is added. Let \\(G\\) be a V-minimal CE within \\(\\mathcal{F}\\).\n\n**Conclusion.** \\(G\\) is connected.",
+          "includes_headings_dependence_scope": false,
+          "still_candidate": true,
+          "verified_results": false,
+          "word_for_word_of": "T-052 Statement (A)/(B) Hypothesis and Conclusion only"
+        },
+        "approved_still_candidate": true,
+        "orch_independent": "ORCH confirmed hashes, that approved A/B hyp+concl is copied from T-052, and that line 106 forbids writing P as equivalent. ORCH does not adopt 'P iff no bipartite CE' as a theorem. T053-W2 remains MINOR. T053-W1/W3 MINOR. T053-R1 MAJOR standing.",
+        "l42_wording_loop": "STOPPED. Third REFEREE round on this chain (T-047, T-051, T-053). No further T-05x wording repair of T-052. Do not rewrite T-042, T-050, or T-052. Not written to dead_ends.json: substance of (A) and (B) is SOUND as candidate, not a FATAL_FLAW.",
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false
+      },
+      "T-054": {
+        "status": "INGESTED_CANDIDATE_OBSTRUCTION_REFEREE_OVERCLAIM_ONLY",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-054.json",
+        "envelope_sha256": "5224de598a5fad1dd5131b02809a068848269bf9a8bfdbec31fdc9dadae10faa",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 16:43:01 CST",
+        "do_not_lock_or_encode": true,
+        "not_l42_wording_repair": true,
+        "orch_confirm_cst": "2026-11-29 16:52:06 CST",
+        "receipt_sha256": "a0b722bef9639f30fc18f74b8e7d4027f1860218bfe4333a66e3193531f6f944",
+        "note_sha256": "89b6703c9d931b4b16cef3bf6e92efb48a424b08ba669465c1462bac2a8e47f5",
+        "gpt_out_sha256": "ed9269feda551e748c96cdebffbc93d8c184b5ffb42fa48e50e594ec2d7d95bb",
+        "brain": "one gpt-6.2-sol high OK, 116.4s, $0.24398, not EMPTY, not retried, no model switch",
+        "verdict_theorist": "OBSTRUCTION_NO_PROOF",
+        "claim_level": "CANDIDATE_RESULT",
+        "orch_read": "S2: after (A), each side of a D0-bridge has delta=2, so V-minimality does not fire on the side. S6: G-e, G-u, G-v fail delta; X=G[A minus u] has delta>=3 iff both neighbours of u in A have deg>=4. S7: if X disconnected, ux and uy are D0-bridges, so (A) gives both neighbours deg 3. S8: if X in F, in particular F0, then at least one neighbour has deg 3, else X would be a smaller CE. ORCH finds S8 locally coherent as a candidate given (A) and V-minimality, because X is an induced subgraph so it cannot acquire a 2^k-cycle G lacks. S7 D0 claim on ux/uy is for REFEREE. S7/S8 do not forbid the bridge and are not Corollary 2.2. Schematics contain C4, not CEs, gold 7-check not run. Forbidden tools stated as not used.",
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t052_unchanged": true,
+        "w1_unchanged": true,
+        "l42_wording_loop": "STOPPED",
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "referee_task": "T-055",
+        "referee_verdict": "OVERCLAIM_ONLY",
+        "not_locked": true,
+        "not_encoded": true,
+        "do_not_rewrite_from_t055": true
+      },
+      "T-055": {
+        "status": "INGESTED_OVERCLAIM_ONLY_CANDIDATE_NOT_LOCKED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-055.json",
+        "envelope_sha256": "bedcd8317f31d99ee241b2ead50f643f1744bf51efc58b5861a7c659f3b5e3de",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 16:52:06 CST",
+        "do_not_lock_or_encode": true,
+        "ingested_cst": "2026-11-29 17:11:39 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-055_receipt.json",
+        "receipt_sha256": "d501a854ea20bb5c5135ade0b081b28ff45a8e804ae51637c9f3130507d88d5e",
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-055_t054_bridge_obstruction.md",
+        "report_sha256": "f0039b7bfe257acb6fd5cb00656dcd782378ebe1a15d2b6e3c697f4f88abf3b1",
+        "opus_out": "/workspace/erdos64_workspace/brain_io/T055_opus_high_out.md",
+        "opus_out_sha256": "e934304dbfa48017fde5a4632365f6c2734eaae23d0b99e8c3db4bbf9091b950",
+        "envelope_sha256_at_ingest": "bedcd8317f31d99ee241b2ead50f643f1744bf51efc58b5861a7c659f3b5e3de",
+        "brain": "one claude-opus-5-5 high OK, wall 288.95s, estimated_usd 1.52171, not EMPTY, not retried, no emergency, no model switch",
+        "verdict": "OVERCLAIM_ONLY",
+        "claim_level": "CANDIDATE_RESULT",
+        "obstruction_no_proof": "ACCURATE_AS_CANDIDATE_FOR_REDUCTIONS_ON_FILE",
+        "anything_found_that_forbids_d0_bridge": false,
+        "s1_through_s8": "SOUND as candidate. S1 reason incomplete T055-W1 MINOR; conclusion true.",
+        "s6_table": "SOUND. T055-W2 MINOR on line 49 only-if wording.",
+        "s7_s8": "SOUND as candidate. Do not forbid a D0-bridge. Not Corollary 2.2. Not 2-edge-connectivity.",
+        "s9": "No silent contraction, suppression that adds an edge, Lemma 2.1, or Corollary 2.2.",
+        "s10_last_sentences": "SOUND: hypotheses do not, by the reductions on file, rule out a D0-bridge; not a proof a bridged CE exists; not a proof none exists.",
+        "t055_w3_minor": "S10 first sentence and status paragraph line 11 exhaustiveness not proved. Only the six-row S6 table was audited. Do not promote. Do not rewrite T-054.",
+        "t055_w4_minor_unaudited": "In F0 or a hereditary class, iterated ordinary vertex deletion of degree-less-than-3 vertices (3-core of each side, no edge added) would be a smaller CE if nonempty, so both sides would be 2-degenerate. Also no proper induced subgraph of a V-minimal CE in F0 has delta>=3. Still does not forbid a D0-bridge. Not Corollary 2.2. Do not encode. Do not lock. T-056 asks THEORIST to prove or refute this, then whether it plus (A)+(B)+S7+S8 forces a 2^k-cycle without contraction.",
+        "t055_w5_minor": "S7 closing even-less-of-a-CE empty wording. Ignore. Does not affect S7 lead.",
+        "t055_r1_major_standing": "Do not lock or encode S7, S8, (A), (B), Lemma 2.1, Corollary 2.2, or the 3-core constraint. Do not write verified_results. Do not cite unrepaired T-042 S10. Do not cite T-042 S12 as closing 2-edge-connectivity. Do not rewrite T-042/T-050/T-052/T-054/W1. Do not adopt Call 1 CLOSED. Keep NOT CLOSED. Do not retry Track 2. ORCH must not self-promote.",
+        "approved_statement_wording": {
+          "still_candidate": true,
+          "verified_results": false,
+          "S7_lead": "If \\(X\\) is disconnected, then \\(\\deg_G(x)=\\deg_G(y)=3\\).",
+          "S8_lead": "If \\(X\\in\\mathcal{F}\\), then at least one of \\(\\deg_G(x)\\) and \\(\\deg_G(y)\\) equals 3.",
+          "under_hypotheses": "T-054 section 0 and S1 through S6",
+          "S10_first_sentence": null,
+          "status_paragraph_exhaustiveness": null,
+          "includes_headings_or_s10_or_status": false,
+          "does_not_forbid_d0_bridge": true,
+          "not_corollary_22": true
+        },
+        "local_checks": "NOT opus-backed. 54 checks ALL_LOCAL True. No tested graph is a CE.",
+        "orch_independent": "Hashes of envelope, note, opus, report, receipt match. T-042/T-050/T-052/T-054/W1/Track2 sha unchanged. S7 and S8 lead sentences in T-054 match approved wording word for word. S1 written reason does not exclude a third component of G-e; such a component would already be a component of G, so conclusion stands (W1 MINOR). S7 D0 of ux/uy looks locally coherent: only edge leaving Cx is ux. S8 looks locally coherent: X induced, cannot acquire a 2^k-cycle G lacks. W3: line 11 and S10 first sentence claim exhaustiveness beyond the six-row table. W4 not treated as a lemma and not treated as forbidding a bridge. Ledger SUM estimated_usd matches 27 lines. No CE files. T-038 no result json. Tracks not signaled. Heartbeat W2-HB-019 observed the receipt; this cycle ingests it.",
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "l42_wording_loop": "STOPPED",
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t052_unchanged": true,
+        "t054_unchanged": true,
+        "w1_unchanged": true
+      },
+      "T-056": {
+        "status": "INGESTED_CANDIDATE_REFEREE_GAP_REPAIRABLE_T058_CHOICE_I_T059_OVERCLAIM_ONLY",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-056.json",
+        "envelope_sha256": "b7611006fb9f7bec6919d54392907246c50ed3e9f7c9a8969d3d6ed498866e91",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 17:11:39 CST",
+        "new_note": "/workspace/erdos64_workspace/proofs/W2_THEO_T-056_hereditary_3core.md",
+        "do_not_lock_or_encode": true,
+        "do_not_rewrite_t054": true,
+        "l42_wording_loop": "STOPPED",
+        "not_a_claim_that_3core_forbids_bridge": true,
+        "orch_confirm_cst": "2026-11-29 17:33:02 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-056_receipt.json",
+        "receipt_sha256": "404f9e3c587757521dc996763d0c533b575f21a7f19330e76753e7ad6bd92a94",
+        "note_sha256": "936daa1250830c090086a4babfa25621d0de5b9c20976455e294e895c21deb11",
+        "gpt_out_sha256": "3ad9eb7c9ecbf704f583d3b475c3367048ecbe7769d17f6bc355ac3f2429ad73",
+        "system_sha256": "a9b56444f07ec6ebbe24dd3c016a64afb365b5eca8c23fb7c784c07830e7fb63",
+        "prompt_sha256": "d2fdf411d1125437d4f7761e45bca955a35138d9300d667880668c5023cafc92",
+        "brain": "one gpt-6.2-sol high OK, 86.88s, $0.19421, prompt 2473 completion 4237, not EMPTY, not retried, no emergency, no model switch. Timestamp 2026-11-29T09:17:34.324447+00:00 (17:17:34 CST).",
+        "verdict_theorist": "PART1_OK_PART2_OBSTRUCTION",
+        "claim_level": "CANDIDATE_RESULT",
+        "requires_gate": [
+          "REFEREE"
+        ],
+        "orch_read": "NOT AUTHORITY. Do not put in the opus prompt. Part 1 S1: under D-H, every proper induced subgraph of a V-minimal CE is in F and has no 2^k-cycle, so cannot have delta>=3. S2: A and B are proper, so the 3-core of each side is empty / the side is 2-degenerate. Does not forbid a D0-bridge. S3: T-042 S6 stands. Boundary 2 {H,J} locally checked, both closures, 3-core of H is K4 not in F, not CEs. Cubic class is not hereditary; Part 1 does not apply to cubic-restricted minimality. Part 2 uses T-055 S7 and T-055 S8 inside S5. T-056 has no heading S7. T-056 S8 is cycle-cannot-use-e (T-054 S9), not the T-055 S8 degree lead. Under D-H plus S1, deg_G(u)=3 may already follow without (A), because only u drops degree in G[A]; THEORIST still uses (A) in S4. S4 also says or by L42.1 once a bridge is assumed. Attack that phrase. Boundary 3 written argument is a candidate and is not locally constructed; not a CE; has a cycle of length 16; does not prove every such graph has a 2^k-cycle. Local NetworkX ALL_LOCAL True, 79 OK, cores 6-7, AS 900MB, gold 7-check not run, no tested graph is a CE. Not locked. Not encoded.",
+        "part1_forbids_bridge": false,
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t052_unchanged": true,
+        "t054_unchanged": true,
+        "t055_report_unchanged": true,
+        "w1_unchanged": true,
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "local_checks": "/workspace/erdos64_workspace/brain_io/T057_orch_local_checks.py",
+        "local_checks_sha256": "3f2d08aa15e8c3f2772a5f16a96106cb7fb9ac3bd49be54887ec0d181e367736",
+        "local_out": "/workspace/erdos64_workspace/brain_io/T057_orch_local_out.txt",
+        "local_out_sha256": "63b1e72f72a66fc9fb7d034ef8de97fbb117cbd0a01025811f9c062d380c707d",
+        "local_all_true": true,
+        "gold_7_check_run": false,
+        "referee_t057": "GAP_REPAIRABLE",
+        "t056_unchanged": true
+      },
+      "T-057": {
+        "status": "INGESTED_GAP_REPAIRABLE_CANDIDATE_NOT_LOCKED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-057.json",
+        "envelope_sha256": "cb507f788b2b34247e3b25955718e4498dff9d9067978e3b565b193d6f06a182",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 17:33:02 CST",
+        "do_not_lock_or_encode": true,
+        "continues": "T-056",
+        "l42_wording_loop": "STOPPED",
+        "orch_confirm_cst": "2026-11-29 17:58:54 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-057_receipt.json",
+        "receipt_sha256": "c46c2fb5d7bd44840a7f0d957f79c57e47844736c6d2eb044bab9d14093b2bcf",
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-057_t056_hereditary_3core.md",
+        "report_sha256": "a95274d30211c87b94923671c69d58c17136cb647723dee76c982538468bcb10",
+        "opus_out_sha256": "248b0234e6b290c4b864c4d8573493ffae14a1fda5a90d2c6b3e2b667e4fa2d5",
+        "system_sha256": "4450cdd0f99e4776deddc4ecdc2f754ed91916086186018c33ccb29c9b275e37",
+        "prompt_sha256": "f4c31be4e1fd425b467f357701f3fcf93cc7979c03b4f59d4fae3a821d2d3154",
+        "target_note_sha256": "936daa1250830c090086a4babfa25621d0de5b9c20976455e294e895c21deb11",
+        "brain": "one claude-opus-5-5 high OK, 429.31s, $2.35070, prompt 61358 completion 43428, not EMPTY, not retried, no emergency, no model switch. Timestamp 2026-11-29T09:44:55.435495+00:00 (17:44:55 CST).",
+        "verdict": "GAP_REPAIRABLE",
+        "claim_level": "CANDIDATE_RESULT",
+        "part1_s1_s2": "SOUND_AS_CANDIDATE under D-H; S2 does not itself forbid a D0-bridge",
+        "part2": "obstruction accurate as candidate for written ordinary vertex-deletion reductions only",
+        "t057_g1": "MAJOR. R-W candidate in F0: no V-minimal CE in F0 has a D0-bridge. Not locked. Not encoded. Not ordinary vertex deletion. Not contraction of an edge of G. Leaves F3. Need not stay in general D-H. R-D only forces equal sides.",
+        "t057_g2": "MAJOR wording. Cubic class is not hereditary. Part 1 does apply to cubic-restricted V-minimality via F3.",
+        "t057_w1_w5": "MINOR",
+        "approved_statement_wording": "only S2 3-core empty sentences and four S10 hedge sentences, still CANDIDATE, word for word. Null for F0 nothing-produces-smaller-CE, cubic-restricted sentence, and R-W itself.",
+        "referee_retry_count_on_t056": 1,
+        "orch_read": "NOT AUTHORITY. Do not put in the gpt prompt. ORCH independently verified receipt/report/opus/note hashes, ledger SUM 13.82469 / 29 lines, T-057 opus 2.35070 OK not EMPTY. ORCH independently reran brain_io/T057_ref_rw_check.py on cores 6-7 AS 900MB: 24 OK, ALL_RW True. Not a proof. No tested graph is a CE. Gold 7-check not run. R-W as written by REFEREE looks locally coherent as a candidate in F0: two copies of G[A] identified at u; w cut vertex; cycles cannot meet both copies; order 2|A|-1; if |A|<=|B| strictly smaller; symmetric on B; deg w = 2(deg_G(u)-1) >= 4 so R-W leaves F3. R-D only forces |A|=|B| in F0 and does not forbid the bridge. If copy-identification / contracting the new R-D edge is declared forbidden contraction, R-W is out of scope. R-W need not stay in a general D-H class. R-W is not ordinary vertex deletion and is not contraction of an edge of G. Do not lock R-W. Do not encode it. Do not treat R-W as closing Corollary 2.2 or contraction-scope. NOT CLOSED kept. Call 1 CLOSED not adopted. G2: the class of 3-regular graphs is not hereditary; F3 = maximum degree at most 3 is hereditary, and its CEs of delta>=3 are exactly the cubic CEs. T-056 sentence 'Part 1 does not apply to cubic-restricted minimality' is false as stated if cubic-restricted V-minimality means V-minimality in F3. S1 and S2 remain SOUND as candidate under D-H and do not themselves forbid a D0-bridge. T-056 S8 is cycle-cannot-use-e, not T-055 S8. T-056 has no heading S7.",
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t052_unchanged": true,
+        "t054_unchanged": true,
+        "t055_report_unchanged": true,
+        "t056_unchanged": true,
+        "w1_unchanged": true,
+        "t2_unchanged": true,
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "local_rw_rerun_by_orch": "taskset -c 6-7 prlimit --as=900000000 venv/bin/python brain_io/T057_ref_rw_check.py ; 24 OK ALL_RW True; not a proof; no tested graph is a CE; gold not run",
+        "gold_7_check_run": false,
+        "chat_typo_not_stored": true
+      },
+      "T-058": {
+        "status": "INGESTED_CANDIDATE_REFEREE_OVERCLAIM_ONLY_NOT_LOCKED",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-058.json",
+        "envelope_sha256": "28cdd3fa7ad28e4933bec24de92d4b4d877311da8e745833da14baddf6c6e0c1",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 17:58:54 CST",
+        "new_note": "/workspace/erdos64_workspace/proofs/W2_THEO_T-058_rw_f0_f3.md",
+        "do_not_lock_or_encode": true,
+        "do_not_rewrite_t056": true,
+        "continues": "T-057",
+        "l42_wording_loop": "STOPPED",
+        "requires_gate": [
+          "REFEREE"
+        ],
+        "orch_confirm_cst": "2026-11-29 18:14:41 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-058_receipt.json",
+        "receipt_sha256": "a8e29ab885c4fb110e7f230838c8e324bb6c7e1b44eb1ac9d4fb59ef8e1ae219",
+        "note_sha256": "bb74e28dec4ae2bb9b8f8f282757e3cedc089437a915709e6315ae6500cb86a1",
+        "gpt_out_sha256": "d50f6ce1059baf7952fb6c295487a064ae386a4a471c3cf2385e854aeef723c7",
+        "system_sha256": "9bfb0066317f630b274152fe4872ddbe10fc5443cf08f853260a5ac2c0d3da07",
+        "prompt_sha256": "a7b8212b141605aad36615a23014ff8893d4cf6bb09eb0bb54bcff8dfb0099e8",
+        "brain": "one gpt-6.2-sol high OK, 78.11s, $0.25197, prompt 3189 completion 5502, not EMPTY, not retried, no emergency, no model switch. Timestamp 2026-11-29T10:05:25.600556+00:00 (18:05:25 CST).",
+        "verdict_theorist": "CHOICE_I / G1_CANDIDATE_RW_F0 / G2_F3_APPLIES",
+        "choice": "i",
+        "claim_level": "CANDIDATE_RESULT",
+        "orch_read": "NOT AUTHORITY. Do not put in the opus prompt. T-058 Choice (i), still CANDIDATE_RESULT. S1-S5 candidate in F0: W is simple, delta(W)>=3, every simple cycle of W is a cycle of H hence of G, |V(W)|=2a-1 < a+b <= n if a<=b, so W is a strictly smaller CE in F0, hence no V-minimal CE in F0 has a D0-bridge. Not every CE. Not that a CE exists. Not the conjecture. Not Corollary 2.2. Not 2-edge-connectivity of every CE. Does not close contraction-scope. R-W is not ordinary vertex deletion and not an induced subgraph of G. Auxiliary contraction of the R-D joining edge is not declared the forbidden contraction. S8 R-D forces a=b and n=a+b=2a for a hypothetical bridged V-minimal CE in F0; does not forbid the bridge. R-W always leaves F3. R-D of a cubic side stays cubic/F3. Remaining ordinary-deletion obstruction restricted to classes where R-W need not lie in F, and to F3. F0 reading of T-056 status withdrawn in the new note only. T-056 not rewritten. S1/S2 still do not themselves forbid, including in F3. G2: Part 1 does not apply to the cubic class; Part 1 S1 and S2 do apply when F=F3. (A) applies when F=F3; does not apply to the cubic class. T-052 not reworded. ORCH independently reran T057_ref_rw_check.py ALL_RW True 24/0 and T058_theo_local_checks.py ALL_LOCAL True 23/0 on cores 6-7 AS 900MB. Not a proof. No tested graph is a CE. Gold not run. Do not lock. Do not encode. Do not self-promote.",
+        "t056_unchanged": true,
+        "t057_report_unchanged": true,
+        "t042_unchanged": true,
+        "t050_unchanged": true,
+        "t052_unchanged": true,
+        "t054_unchanged": true,
+        "t055_report_unchanged": true,
+        "w1_unchanged": true,
+        "t2_unchanged": true,
+        "promoted": false,
+        "locked": false,
+        "encoded": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "local_rw_rerun_by_orch": "taskset -c 6-7 prlimit AS 900MB venv/bin/python brain_io/T057_ref_rw_check.py ; 24 OK ALL_RW True; not a proof; no tested graph is a CE; gold not run",
+        "local_t058_rerun_by_orch": "taskset -c 6-7 prlimit AS 900MB venv/bin/python brain_io/T058_theo_local_checks.py ; 23 OK ALL_LOCAL True; not a proof; no tested graph is a CE; gold not run",
+        "gold_7_check_run": false,
+        "referee_retry_count_on_t058": 0,
+        "max_referee_retries_before_dead_end": 2,
+        "t059_verdict": "OVERCLAIM_ONLY",
+        "t059_claim_level": "CANDIDATE_RESULT",
+        "t058_rewritten": false
+      },
+      "T-059": {
+        "status": "INGESTED_OVERCLAIM_ONLY_CANDIDATE_NOT_LOCKED",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-059.json",
+        "envelope_sha256": "4c6d190cffeaeecb9c265dd46f72d24f6273860ca339c91ee43f802fd19113d5",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 18:14:41 CST",
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-059_t058_rw_f0_f3.md",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-059_receipt.json",
+        "do_not_lock_or_encode": true,
+        "do_not_rewrite_t056": true,
+        "do_not_rewrite_t058": true,
+        "continues": "T-058",
+        "l42_wording_loop": "STOPPED",
+        "target_note_sha256": "bb74e28dec4ae2bb9b8f8f282757e3cedc089437a915709e6315ae6500cb86a1",
+        "referee_retry_count_on_t058": 0,
+        "max_referee_retries_before_dead_end": 2,
+        "orch_confirm_cst": "2026-11-29 18:33:34 CST",
+        "receipt_sha256": "dbab54fc6a14e7759860fe4f17cecbff8d8dab3c1d135c5c7f3f7a8e3bcf0400",
+        "report_sha256": "6b1225d5a315cf9a089b74fbaea2c032baa5b68aebfcc6a5f79538e25aa3f52e",
+        "opus_out_sha256": "e7303da1d371248c2ea88c118f1571b61e68d014c1a6e7581c25c4ba849360df",
+        "system_sha256": "e551abfa8276253768c51b40dcd8b9de15a9b79fe3716fc6885fa52bc90ecaa2",
+        "prompt_sha256": "f3f4e75ec64db7e2115abc83baf2cebf56f1e44a46eae0673c5445f2ba2d894f",
+        "brain": "one claude-opus-5-5 high OK, 266.82s, $1.63717, prompt 65397 completion 24580, not EMPTY, not retried, no emergency, no model switch. Timestamp 2026-11-29T10:22:32.340821+00:00 (18:22:32 CST).",
+        "verdict": "OVERCLAIM_ONLY",
+        "opus_verdict_not_adopted_as_blocking": "GAP_REPAIRABLE",
+        "claim_level": "CANDIDATE_RESULT",
+        "s1_through_s5": "SOUND as candidate; V-minimal CEs in F0 only",
+        "t059_w1_w2_w3": "MINOR wording only; T-058 not rewritten",
+        "t059_w4_w8": "optional MINOR",
+        "approved_statement_wording_still_candidate": true,
+        "local_rerun_by_orch": "taskset -c 6-7 prlimit AS 900MB: T059_ref_local_checks.py ALL_LOCAL True 228/0; T059_ref_s7_induced.py R-W iso to G[B] True on n=11 non-CE; T058_theo_local_checks.py ALL_LOCAL True 23/0. Not a proof. No tested graph is a CE. Gold not run. Not opus-backed.",
+        "locked": false,
+        "encoded": false,
+        "promoted": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "t056_rewritten": false,
+        "t058_rewritten": false,
+        "g420_run": false,
+        "track_pid_signaled": false,
+        "orch_read": "NOT AUTHORITY. Do not rubber-stamp. REFEREE T-059 OVERCLAIM_ONLY / CANDIDATE_RESULT on T-058 Choice (i). Not locked. Not encoded. Not verified_results. ORCH independently confirmed: T-058 note sha bb74e28d unchanged; T-056 sha 936daa12 unchanged; T-059 report sha 6b1225d5; receipt sha dbab54fc; one claude-opus-5-5 high OK estimated_usd 1.63717, not EMPTY, no emergency, no retry, no model switch. Ledger SUM estimated_usd 15.71383 / 31 lines. S1 through S5 SOUND as candidate only: as a candidate, no V-minimal CE in F0 has a D0-bridge. Not every CE. Not existence. Not the conjecture. Not Corollary 2.2. Not 2-edge-connectivity of every CE. Does not close contraction-scope. R-D does not forbid the bridge. R-W leaves F3 under delta>=3. T-056 S1 and S2 still do not themselves forbid, including in F3. T-056 not rewritten. T059-W1 MINOR: T-058 line 35 says contraction of any edge of G as in T-054 and T-056, but T-054 L22 and T-056 L26 forbid any edge contraction. S7 and S10 already do not declare the auxiliary contraction of the new R-D edge forbidden, and keep NOT CLOSED. Not a silent close. T059-W2 MINOR: S7 line 61 'It is not an induced subgraph of G' is false in general. ORCH reran T059_ref_s7_induced.py: n=11 non-CE, R-W iso to induced G[B] True. T059-W3 MINOR: line 87 overstates non-CE tests. Line 73 already says none is a CE and none exercises V-minimality. T059-W4 through W8 optional MINOR. Opus GAP_REPAIRABLE not adopted as blocking. ORCH reran T059_ref_local_checks.py ALL_LOCAL True N_OK 228 N_FAIL 0, T058_theo_local_checks.py ALL_LOCAL True 23/0, on cores 6-7 AS 900MB. Not a proof. No tested graph is a CE. Gold not run. Approved T-059 sentences still CANDIDATE. Do not lock. Do not encode. Do not self-promote. NOT CLOSED kept. Call 1 CLOSED not adopted."
+      },
+      "T-060": {
+        "status": "INGESTED_CANDIDATE_CHOICE_B_AWAITING_T061_NOT_LOCKED",
+        "to": "THEORIST",
+        "envelope": "/workspace/erdos64_workspace/inbox/THEORIST_T-060.json",
+        "envelope_sha256": "0332df784c2cfd1a53bd933231426be7e211ec4c0ee4192e1947f6511a964fd4",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 18:33:34 CST",
+        "new_note": "/workspace/erdos64_workspace/proofs/W2_THEO_T-060_f3_d0_bridge.md",
+        "do_not_lock_or_encode": true,
+        "do_not_rewrite_t056": true,
+        "do_not_rewrite_t058": true,
+        "continues": "T-059",
+        "l42_wording_loop": "STOPPED",
+        "requires_gate": [
+          "REFEREE"
+        ],
+        "orch_confirm_cst": "2026-11-29 19:00:56 CST",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-060_receipt.json",
+        "receipt_sha256": "c2ebaccd0f3eca1ad2d582f34bd5e473f9189c6eb284a5237c52fa4646168f18",
+        "note": "/workspace/erdos64_workspace/proofs/W2_THEO_T-060_f3_d0_bridge.md",
+        "note_sha256": "eb4305aa4fe3aabf25d0ecf37652fa2a43dacf16ae62c39d5a25cb1d754449c1",
+        "note_sha256_helper_first_write": "e7ac52c5adf74e0fd5edc90adb035b17c1e625163fd5c89fa23b32c4c2ce0bd5",
+        "gpt_out_sha256": "9144bed9e1b1e61f1146d315e39cc60235a7aad4e3e72d84bf91311301d631b8",
+        "system_sha256": "758ef5001ad62ef68cc4406a696fdae760ea13cf4d35bcc43db4ff54d9d1a391",
+        "prompt_sha256": "91904bc803b685b89a5ed5c10565a3c4a1337827bfa7bb2b7e60f1019d615418",
+        "local_script_sha256": "aae03838ce5a5e45642355b357aae7b329dfafdad4d40f3eb99d0b648833f21f",
+        "local_out_sha256": "0124fa69b09085319209c4861612bef4f06c6c61bb4a6afeb104549b8b231f83",
+        "brain": "one gpt-6.2-sol high OK, 154.97s, $0.34931, prompt 4243 completion 7672, not EMPTY, not retried, no emergency, no model switch. Timestamp 2026-11-29T10:42:19.538939+00:00 (18:42:19 CST).",
+        "verdict_theorist": "CHOICE_B / G1_CANDIDATE_STRUCTURE_DOES_NOT_FORBID / G2_W1_W3_RECORDED",
+        "choice": "b",
+        "choice_a_taken": false,
+        "choice_c_taken": false,
+        "does_not_forbid_bridge": true,
+        "locked": false,
+        "encoded": false,
+        "promoted": false,
+        "verified_results_written": false,
+        "not_closed_kept": true,
+        "call1_closed_adopted": false,
+        "t056_rewritten": false,
+        "t058_rewritten": false,
+        "t059_rewritten": false,
+        "t060_rewritten": false,
+        "local_rerun_by_orch": "taskset -c 6-7 prlimit AS 900MB: T060_theo_local_checks.py ALL_LOCAL True 37/0; T058_theo_local_checks.py 23/0; T059_ref_local_checks.py 228/0; T057_ref_rw_check.py ALL_RW 24/0; T059_ref_s7_induced.py R-W iso to G[B] True on n=11 non-CE. Not a proof. No tested graph is a CE. Gold not run. Not gpt-backed as a proof.",
+        "referee_retry_count_on_t060": 0,
+        "max_referee_retries_before_dead_end": 2
+      },
+      "T-061": {
+        "status": "DISPATCHED_NOT_RETURNED_AT_EMERGENCY_CLOSE",
+        "to": "REFEREE",
+        "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-061.json",
+        "envelope_sha256": "4ed9429f558eaef00a5c9e6d6059143200bac7393c98c9ddbd821ffb6b83464e",
+        "allow_external_brain": true,
+        "brain_required": true,
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "high",
+        "max_calls": 1,
+        "api_budget_hint_usd": 8.0,
+        "dispatched_cst": "2026-11-29 19:00:56 CST",
+        "report": "/workspace/erdos64_workspace/reports/W2_REF_T-061_t060_f3_d0_bridge.md",
+        "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-061_receipt.json",
+        "do_not_lock_or_encode": true,
+        "do_not_rewrite_t056": true,
+        "do_not_rewrite_t058": true,
+        "do_not_rewrite_t059": true,
+        "do_not_rewrite_t060": true,
+        "continues": "T-060",
+        "l42_wording_loop": "STOPPED",
+        "target_note_sha256": "eb4305aa4fe3aabf25d0ecf37652fa2a43dacf16ae62c39d5a25cb1d754449c1",
+        "referee_retry_count_on_t060": 0,
+        "max_referee_retries_before_dead_end": 2,
+        "do_not_chase": true
+      }
+    },
+    "last_heartbeat_id": "W2-HB-026",
+    "last_heartbeat_cst": "2026-11-29 18:48:04 CST",
+    "gold_graph_series": {
+      "W2-HB-001": {
+        "gold": 384,
+        "cst": "2026-11-29 12:45:38 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-002": {
+        "gold": 508,
+        "cst": "2026-11-29 12:54:05 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-003": {
+        "gold": 579,
+        "cst": "2026-11-29 13:04:43 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-004": {
+        "gold": 684,
+        "cst": "2026-11-29 13:17:46 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-005": {
+        "gold": 764,
+        "cst": "2026-11-29 13:35:57 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-006": {
+        "gold": 853,
+        "cst": "2026-11-29 13:47:47 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-007": {
+        "gold": 972,
+        "cst": "2026-11-29 14:04:51 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-008": {
+        "gold": 1158,
+        "cst": "2026-11-29 14:20:48 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-009": {
+        "gold": 1500,
+        "cst": "2026-11-29 14:32:34 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-010": {
+        "gold": 2066,
+        "cst": "2026-11-29 14:51:38 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-011": {
+        "gold": 2346,
+        "cst": "2026-11-29 15:01:17 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-012": {
+        "gold": 2697,
+        "cst": "2026-11-29 15:19:22 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-013": {
+        "gold": 3172,
+        "cst": "2026-11-29 15:34:40 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-014": {
+        "gold": 3616,
+        "cst": "2026-11-29 15:47:46 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-015": {
+        "gold": 4220,
+        "cst": "2026-11-29 16:08:47 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-016": {
+        "gold": 4594,
+        "cst": "2026-11-29 16:20:46 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-017": {
+        "gold": 5079,
+        "cst": "2026-11-29 16:38:54 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-018": {
+        "gold": 5344,
+        "cst": "2026-11-29 16:48:19 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-019": {
+        "gold": 6022,
+        "cst": "2026-11-29 17:09:08 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-020": {
+        "gold": 6212,
+        "cst": "2026-11-29 17:15:38 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-021": {
+        "gold": 6805,
+        "cst": "2026-11-29 17:33:02 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-022": {
+        "gold": 7227,
+        "cst": "2026-11-29 17:48:46 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-023": {
+        "gold": 7748,
+        "cst": "2026-11-29 18:03:42 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-024": {
+        "gold": 8338,
+        "cst": "2026-11-29 18:24:25 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-025": {
+        "gold": 8513,
+        "cst": "2026-11-29 18:30:22 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      },
+      "W2-HB-026": {
+        "gold": 9026,
+        "cst": "2026-11-29 18:48:04 CST",
+        "runner_alive": true,
+        "child_alive": true,
+        "result_present": false
+      }
+    },
+    "three_track_upgrade": {
+      "authorized_by": "user t55u in ORCH chat, 2026-11-29 14:28 CST",
+      "dispatch_cst": "2026-11-29 14:31:11 CST",
+      "task_id": "T-040",
+      "envelope": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-040.json",
+      "envelope_sha256": "b89097e574c813e9a96e725824e7d3f452dd80974110b0b48d56ddd6bb02dfeb",
+      "cpu_policy": {
+        "nproc": 8,
+        "threads_per_track_max": 2,
+        "affinity": {
+          "track_1": "0-1",
+          "track_2": "2-3",
+          "track_3": "4-5"
+        },
+        "reserve": "6-7",
+        "prlimit_as_new_jobs": 900000000,
+        "refuse_if_memavailable_mib_below": 1200
+      },
+      "still_in_force": {
+        "n62": "DENY",
+        "no_second_concurrent_n60": true,
+        "do_not_kill_t038": true,
+        "timeout_never_unsat": true,
+        "no_unlocked_lemmas_in_solvers": true,
+        "no_g450": true,
+        "do_not_lock_zenodo_preprints": true,
+        "cubic_ce_lower_bound_still": 30,
+        "general_ce_lower_bound_locked": 16,
+        "allow_external_brain_t040": false,
+        "no_opus_retry": true,
+        "w1_final_untouched": true
+      },
+      "tracks": {
+        "track_1_n60_bipartite": {
+          "dir": "/workspace/erdos64_workspace/runs/track_1_n60_bipartite",
+          "live": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+          "runner_pid": 196191,
+          "child_pid": 196218,
+          "watcher_pid": 241073,
+          "affinity": "0-1",
+          "preloaded_blocking_clauses": 12884,
+          "result_json": false,
+          "status": "RUNNING_NOT_UNSAT",
+          "w2_gold_orch_count_cst": "2026-11-29 14:43:08 CST",
+          "note": "W2 _gold_graph_*.json are rejected models, not CEs. /proc btime 13:42 is an artifact; fd ctime and launch record remain 12:33:29 CST. Not a relaunch."
+        },
+        "track_2_targeted_search": {
+          "dir": "/workspace/erdos64_workspace/runs/track_2_targeted_search",
+          "pid": 241098,
+          "affinity": "2-3",
+          "prlimit_as": 900000000,
+          "kind": "general_simple_delta_ge_3 n=16 SAT CEGAR, forbid_c4 + sb_pin_maxdeg_n0, NOT enumeration of all n=16 graphs",
+          "result_json": false,
+          "status": "RUNNING_NOT_UNSAT",
+          "encoding_review": "C4 cut and SB claimed existence-lossless by EXPERIMENTER; pending VERIFIER/REFEREE; do not promote to a bound. Unlocked lemmas not seen in source grep of forbidden list."
+        },
+        "track_3_heuristic_or_golden": {
+          "dir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden",
+          "supervisor_pid": 241076,
+          "heuristic_pid": 241371,
+          "affinity": "4-5",
+          "prlimit_as": 900000000,
+          "g420": {
+            "verdict": "INCONCLUSIVE_ERROR",
+            "classification": "INCONCLUSIVE",
+            "wall_s": 12.441,
+            "reason": "900MB AS: std::bad_alloc + MemoryError in independent_eg_verifier.find_cycle_sat CNF build; L unknown",
+            "not_excluded": true,
+            "not_ce": true,
+            "as_not_raised": true,
+            "t012_mtime_still": "2026-11-29 07:06",
+            "retry": "NOT_AUTHORIZED. Waiting on user. Do not raise AS on agent request. Heuristic continues."
+          },
+          "heuristic": "n=24 seed 0 2-switch SA near-miss; files are EMPIRICAL_OBSERVATION, still hitting C8 as of newest sample; not CEs; non-discovery is not absence"
+        }
+      },
+      "theorist_referee": "User authorized async theory+brain, but T-040 is compute-only with allow_external_brain false. No THEORIST/REFEREE dispatch this beat; no idle brain.",
+      "p0": false,
+      "status_cst": "2026-11-29 14:43:08 CST"
+    },
+    "opus_unlocked_by": "user t58u 2026-11-29 15:42 CST BUDGET_UNLOCK_DIRECTIVE; frequent claude-opus-5-5 and gpt-6.2-sol high authorized",
+    "brain_spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "brain_hard_stop_usd": 85.0,
+    "brain_idle_is_scheduling_failure": true,
+    "brain_no_slop": true,
+    "do_not_interrupt_tracks": true,
+    "budget_unlock": {
+      "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+      "opus_unlocked": true,
+      "models_authorized": [
+        "gpt-6.2-sol",
+        "claude-opus-5-5"
+      ],
+      "reasoning_effort_default": "high",
+      "spend_target_usd": [
+        40.0,
+        80.0
+      ],
+      "hard_stop_usd": 85.0,
+      "phase4_cst": "2026-11-30 10:20",
+      "do_not_interrupt_tracks": true
+    },
+    "last_orch_dispatch_cst": "2026-11-29 19:00:56 CST",
+    "authoritative_spend_usd_sum_estimated": 16.06314,
+    "ledger_note": "Use SUM of estimated_usd, not the cumulative_usd field on EMPTY_CONTENT lines. Those fields capture spend at process start and can lag concurrent OK lines. Origin billing of EMPTY_CONTENT is unknown.",
+    "empty_content_calls_w2": [
+      [
+        "REFEREE",
+        "T-005",
+        "2026-11-28T15:47:46.066078+00:00"
+      ],
+      [
+        "REFEREE",
+        "T-005",
+        "2026-11-28T15:51:21.581194+00:00"
+      ],
+      [
+        "EXPERIMENTER",
+        "T-045",
+        "2026-11-29T07:53:10.861152+00:00"
+      ],
+      [
+        "REFEREE",
+        "T-043",
+        "2026-11-29T07:53:16.209425+00:00"
+      ],
+      [
+        "EXPERIMENTER",
+        "T-045",
+        "2026-11-29T07:55:43.982232+00:00"
+      ]
+    ],
+    "heartbeat_w2_hb_015": {
+      "cst": "2026-11-29 16:08:47",
+      "note": "Spend $6.5713. Receipts through T-048 already ingested except T-047 which this cycle ingested. T-049 still no receipt. gold_count claimed 4220 rejected SAT models not CEs; ORCH did not re-count this cycle. Not P0. Tracks live.",
+      "user_pinged_for_hb": false
+    },
+    "heartbeat_w2_hb_016": {
+      "cst": "2026-11-29 16:20:46 CST",
+      "note": "Spend then $6.6603, now $7.98634. T-049/T-050 already ingested. T-051 ingested this cycle. gold_count claimed 4594 rejected SAT models, not CEs; ORCH did not recount. Not P0. Tracks live. No user ping for the heartbeat itself."
+    },
+    "l42_candidate": {
+      "status": "CANDIDATE_RESULT",
+      "not_verified_lemma": true,
+      "not_locked": true,
+      "not_encoded": true,
+      "A": "L42.1 and L42.2 under weak closure and D0 only",
+      "B": "V-minimal CE in a strongly closed class is connected; covers F0, bipartite, cubic; does not forbid a bridge",
+      "cite_repaired_step": "T-050 R1-R5, not unrepaired T-042 S10",
+      "contraction_scope": "NOT CLOSED",
+      "t053_w2_minor": "T-052 line 106. Optional, not dispatched.",
+      "call1_closed_adopted": false,
+      "t054_t055": "OBSTRUCTION_NO_PROOF accurate as candidate for reductions on file. REFEREE T-055 OVERCLAIM_ONLY. S7 and S8 leads approved word for word still CANDIDATE; do not forbid a D0-bridge; not Corollary 2.2. Exhaustiveness of ordinary reductions not proved (T055-W3). F0/hereditary 3-core / 2-degenerate sides unaudited and does not forbid a bridge (T055-W4).",
+      "t056": "THEORIST PART1_OK_PART2_OBSTRUCTION still CANDIDATE_RESULT, not locked, not encoded, not verified_results. Part 1 candidate under D-H only, including F0: S1 no proper induced subgraph of a V-minimal CE has delta>=3; S2 both sides of a D0-bridge have empty 3-core / are 2-degenerate. Does not forbid a bridge. Does not apply to the cubic class. T-042 S6 stands. Part 2 obstruction, not a proof. Under D-H, T-055 S8 gives delta(X)=2. 3-core process ends empty. Cycle cannot use the bridge. C4 not forced (Boundary 4 local). C8 not proved forced or avoidable among CEs. Boundary 3 existence schematic not locally constructed, not a CE, has C16. Exhaustiveness not proved (T055-W3). Not a proof a bridged CE exists or that none exists.",
+      "t057": "REFEREE T-057 GAP_REPAIRABLE still CANDIDATE_RESULT. Not locked. Not encoded. Not verified_results. S1 and S2 SOUND as candidate under D-H; S2 does not itself forbid a D0-bridge. Written ordinary vertex-deletion reductions still do not forbid a D0-bridge and do not force a 2^k-cycle. T057-G1: R-W (identify two copies of a side at the bridge end) is a candidate that no V-minimal CE in F0 has a D0-bridge. Not ordinary vertex deletion. Not contraction of an edge of G. Leaves F3. Need not stay in general D-H. If copy-identification is declared forbidden contraction, R-W is out of scope. R-D only forces |A|=|B| in F0. Do not treat R-W as closing Corollary 2.2 or contraction-scope. T057-G2: Part 1 does not apply when F is the class of cubic graphs; Part 1 does apply when F = F3. Approved word for word still CANDIDATE: S2 3-core empty sentences and four S10 hedge sentences only. NOT CLOSED kept. Call 1 CLOSED not adopted. L42 wording loop STOPPED. T-056 note not rewritten.",
+      "do_not_encode": "Do not encode S1, S2, T-055 S7, T-055 S8, (A), (B), the 3-core constraint, R-W, R-D, F3 cubic-restricted reading, T-058 Choice (i), T-059 OVERCLAIM_ONLY, T-060 Choice (b), T-060 S1-S18, Lemma 2.1, Corollary 2.2, Theorem 2.3, Theorem 2.5, L42, PC1-PC4, or C1-C4 into any solver.",
+      "t058": "THEORIST T-058 Choice (i) still CANDIDATE_RESULT. REFEREE T-059 OVERCLAIM_ONLY. Not locked. Not encoded. Not verified_results. R-W candidate in F0: if a<=b then W is a CE in F0 of order 2a-1 < a+b <= n, so no V-minimal CE in F0 has a D0-bridge. Not every CE. Not that a CE exists. Not the conjecture. Not Corollary 2.2. Not 2-edge-connectivity of every CE. Does not close contraction-scope. R-D forces a=b and n=a+b=2a for a hypothetical bridged V-minimal CE in F0; does not forbid the bridge. R-W always leaves F3 under delta>=3. Remaining ordinary-deletion obstruction restricted to classes where R-W need not lie in F, and to F3. F0 reading of T-056 status withdrawn in T-058 note only. T-056 not rewritten. S1/S2 still do not themselves forbid, including in F3. G2: Part 1 does not apply to the cubic class; Part 1 does apply when F=F3. (A) applies when F=F3, not to the cubic class. T059-W1/W2/W3 MINOR recorded for a later new note only. T-058 file not rewritten. NOT CLOSED kept. Call 1 CLOSED not adopted. L42 wording loop STOPPED.",
+      "t059": "REFEREE T-059 OVERCLAIM_ONLY / CANDIDATE_RESULT on T-058 Choice (i). Not locked. Not encoded. Not verified_results. S1-S5 SOUND as candidate: no V-minimal CE in F0 has a D0-bridge. Not every CE, not existence, not the conjecture, not Corollary 2.2, not 2-edge-connectivity of every CE, does not close contraction-scope. R-D does not forbid. R-W leaves F3 under delta>=3. T-056 S1/S2 still do not themselves forbid, including in F3. T-056 and T-058 not rewritten. T059-W1/W2/W3 MINOR wording. Opus GAP_REPAIRABLE not adopted as blocking. NOT CLOSED kept. Call 1 CLOSED not adopted.",
+      "t060": "THEORIST T-060 Choice (b) still CANDIDATE_RESULT. Awaiting REFEREE T-061. Not locked. Not encoded. Not verified_results. If a V-minimal CE in F3 has a D0-bridge, then as a candidate: G cubic; connected; sides equal odd order, n=2a equiv 2 mod 4; unique D0-bridge; H-u and G[B]-v connected; both sides empty 3-core / 2-degenerate. R-D stays in F3 and does not forbid. S9 copy-and-glue of H-u is further structure of order n-2, not a shrinking CE, does not forbid. R-W leaves F3, not used as an F3 reduction. Not Corollary 2.2. Not 2-edge-connectivity of every CE. Does not close contraction-scope. T059-W1/W2/W3 recorded in the new note only. T-056 and T-058 not rewritten. NOT CLOSED kept. Call 1 CLOSED not adopted."
+    },
+    "status": "COMPLETED_EARLY",
+    "completion_status": "COMPLETED_EARLY",
+    "completed_early_cst": "2026-11-29 19:10:07 CST",
+    "completed_early_reason": "User t83u EMERGENCY_WINDDOWN Grok quota 95 percent. SIGTERM tracks. No new tasks. No new brain. No SendToAgent.",
+    "final_report_w2_path": "reports/FINAL_REPORT_W2.md",
+    "final_report_w2_sha256": "2f9538c2d7d104cf42df275804bf4a7cceff1f8676d36cd3c860cd3af4da42c3",
+    "w1_final_sha256_must_remain": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "tracks_stopped": true,
+    "p0_candidate_counterexample": false,
+    "github_w2_upload": "NOT_EXECUTED_EMERGENCY_QUOTA",
+    "heartbeat_routine": "paused user_asked t83u"
+  },
+  "w2_hb_strategy": {
+    "phase": "WINDOW2_PHASE_2_THREE_TRACK_PLUS_BRAIN",
+    "focus": "Watch the single W2 n=60 job under code/runs/W2_T-038_n60_resume. Do not start n=62 or a second n=60. Do not encode unlocked lemmas. Quiet if no new event.",
+    "final_report_path": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "phase4_cst": "2026-11-30 10:20",
+    "final_report_due_cst": "2026-11-30 11:30",
+    "heartbeat_end_cst": "2026-11-30 11:45",
+    "n60_hard_end_cst": "2026-11-30 10:00",
+    "spent_usd": 16.0631,
+    "human_action": "NONE"
+  },
+  "status": "COMPLETED_EARLY"
 }

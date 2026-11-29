@@ -1,0 +1,36 @@
+{
+  "track": "track_2_targeted_search",
+  "task_id": "T-040",
+  "kind": "LAUNCH_STATUS",
+  "written_cst": "2026-11-29 14:41:20 CST",
+  "direction": "A_general_simple_delta_ge_3_n16",
+  "direction_b_used": false,
+  "planar_fallback_used": false,
+  "not_an_enumeration_of_all_n16_graphs": true,
+  "encoding_note": "CardEnc.atleast(3) per vertex; complete C4 cut (pair of vertices at most one common neighbor). C4 is itself a 2^k-cycle, so forbidding C4 is existence-lossless for a CE search, not an enumeration of all n=16 graphs. sb_pin_maxdeg_n0 forces N(0) contains {1,2,3}, nested N(0) edges, and deg(0) >= deg(v). Documented as existence-lossless; pending REFEREE/VERIFIER review; not a bound. First SB used the wrong CardEnc direction and was fixed before launch; live PID is the fixed script.",
+  "pid": 241098,
+  "started_cst": "2026-11-29 14:37:48 CST",
+  "wall_timeout_sec": 69732,
+  "seed": 0,
+  "taskset_cpus": "2-3",
+  "prlimit_as_bytes": 900000000,
+  "memavailable_mib_at_launch": 6421,
+  "refuse_threshold_mib": 1200,
+  "solver_status": "RUNNING",
+  "n16_cegar_result_present": false,
+  "partial": {
+    "iterations": 1860,
+    "blocking_clauses_added": 1860,
+    "certified_candidate": false,
+    "blocked_cycle_len_histogram": {
+      "8": 1860
+    },
+    "wall_time_sec": 211.321,
+    "solver_status_in_partial": null
+  },
+  "mid_run_gold_graph_count": 1870,
+  "mid_run_golds_are_not_counterexamples": true,
+  "treated_timeout_as_unsat": false,
+  "n60_started": false,
+  "n62_started": false
+}

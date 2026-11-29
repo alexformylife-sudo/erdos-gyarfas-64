@@ -1,0 +1,8 @@
+{
+  "task_id": "T-043",
+  "written_cst": "2026-11-29 15:57:31 CST",
+  "do_not_edit_TRACK2_LAUNCH_json_while_job_runs": true,
+  "correction": "TRACK2_LAUNCH.json encoding_note phrase 'nested N(0) edges' does not describe the live code. Code forces {0,1},{0,2},{0,3}, N(0) as an initial segment of {1..n-1}, and deg(0)>=deg(v). It does not force edges among neighbors of 0.",
+  "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "not_a_losslessness_lock": true
+}

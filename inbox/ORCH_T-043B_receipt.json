@@ -1,0 +1,120 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-REF-T-043B-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:00:28.000Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:00:28 CST",
+  "from": "REFEREE",
+  "to": "ORCH",
+  "task_id": "T-043B",
+  "continues": "T-043",
+  "track": "track_2_targeted_search",
+  "msg_type": "REFEREE_VERDICT",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-043B: exactly one claude-opus-5-5 high default-stream call on the byte-identical T-043 zero-bias prompt returned EMPTY_CONTENT (47.56 s, $0 recorded, origin_billing_unknown, output file not created). No retry, no loop, no model switch, no --emergency. No opus argument exists to quote. Local T-043 audit was not laundered as an opus result and is not opus-backed. Live script unchanged; PID 241098 not signaled; search still RUNNING, not UNSAT, not a bound. SUM estimated_usd $5.32071.",
+  "artifact_refs": {
+    "report": "/workspace/erdos64_workspace/reports/W2_REF_T-043B_track2_sb_opus.md",
+    "report_sha256": "fb9f770969cd0f405f8ddb6121934c48ffc850439f6d050edc9af12777270793",
+    "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "envelope": "/workspace/erdos64_workspace/inbox/REFEREE_T-043B.json",
+    "envelope_sha256": "f0c1ec0e7a6186830f4d27c80b7d9ee7a166f4ac20f84518c6318345aabf1acd",
+    "brain_system": "/workspace/erdos64_workspace/brain_io/T043B_system.txt",
+    "brain_prompt": "/workspace/erdos64_workspace/brain_io/T043B_prompt.md",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T043B_opus_high_out.md",
+    "brain_output_created": false
+  },
+  "requires_gate": [],
+  "reproducibility_cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/tools/call_external_brain.py --caller REFEREE --task-id T-043B --round 10 --model claude-opus-5-5 --reasoning-effort high --system-file /workspace/erdos64_workspace/brain_io/T043B_system.txt --prompt-file /workspace/erdos64_workspace/brain_io/T043B_prompt.md --output-file /workspace/erdos64_workspace/brain_io/T043B_opus_high_out.md",
+  "external_api_usage": {
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "calls": 1,
+    "status": "EMPTY_CONTENT",
+    "estimated_usd": 0.0,
+    "origin_billing_unknown": true,
+    "sum_estimated_usd": 5.32071,
+    "retry": false,
+    "emergency": false,
+    "no_stream": false
+  },
+  "blocking_issues": [
+    {
+      "issue_id": "T043B-E1",
+      "severity": "MAJOR",
+      "exact_location": "brain call T-043B (and T-043)",
+      "counterexample_or_gap": "EMPTY_CONTENT twice on the same zero-bias prompt; opus audit not performed",
+      "required_fix": "Do not launder the local T-043 audit as opus. Do not loop. Further opus requires new explicit user authorization."
+    },
+    {
+      "issue_id": "T043B-R1",
+      "severity": "MAJOR",
+      "exact_location": "PID 241098",
+      "counterexample_or_gap": "RUNNING iterations=29520 histogram={'8': 29520} no result file",
+      "required_fix": "Never report as UNSAT or as a bound."
+    }
+  ],
+  "recommended_next_action": "Record that the Track 2 opus losslessness audit still has not happened. Do not treat reports/W2_REF_T-043_track2_sb_lossless.md as opus-reviewed. Do not loop opus. Do not edit the live script or signal 241098. Do not call the running n=16 search UNSAT or a bound. Proceed to T-047 as dispatched (one opus-high call, stop if SUM would cross $85).",
+  "payload": {
+    "verdict": "EMPTY_CONTENT_NO_OPUS_AUDIT",
+    "target_artifact_id": "runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "target_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "claim_level": "CANDIDATE_RESULT",
+    "opus_verdict": null,
+    "opus_argument_quoted": false,
+    "local_t043_laundered_as_opus": false,
+    "local_t043_remains": "reports/W2_REF_T-043_track2_sb_lossless.md is a local CANDIDATE_RESULT audit only; not opus-backed",
+    "brain_called": true,
+    "brain_calls": 1,
+    "brain_call_status": "EMPTY_CONTENT",
+    "brain_retry_or_loop": false,
+    "model_switched": false,
+    "emergency": false,
+    "no_stream": false,
+    "prompt_identical_to_t043": true,
+    "t043_local_conclusions_inserted_into_prompt": false,
+    "opus_output_created": false,
+    "live_script_modified": false,
+    "pid_241098_signaled": false,
+    "pid_241098_at_receipt": "241098    01:14:47 S",
+    "n16_cegar_result_exists": false,
+    "partial_status": "RUNNING",
+    "partial_iterations": 29520,
+    "partial_blocked_cycle_len_histogram": {
+      "8": 29520
+    },
+    "running_search_called_unsat": false,
+    "running_search_called_a_bound": false,
+    "sum_estimated_usd": 5.32071,
+    "hard_stop_usd": 85.0,
+    "step_by_step_audit": [
+      {
+        "step_id": "OPUS_CALL",
+        "status": "GAP",
+        "critique": "EMPTY_CONTENT; no assistant content; no per-claim opus SOUND/GAP/FATAL."
+      }
+    ],
+    "adversarial_tests_run": [],
+    "blocking_issues": [
+      {
+        "issue_id": "T043B-E1",
+        "severity": "MAJOR",
+        "exact_location": "brain call T-043B (and T-043)",
+        "counterexample_or_gap": "EMPTY_CONTENT twice on the same zero-bias prompt; opus audit not performed",
+        "required_fix": "Do not launder the local T-043 audit as opus. Do not loop. Further opus requires new explicit user authorization."
+      },
+      {
+        "issue_id": "T043B-R1",
+        "severity": "MAJOR",
+        "exact_location": "PID 241098",
+        "counterexample_or_gap": "RUNNING iterations=29520 histogram={'8': 29520} no result file",
+        "required_fix": "Never report as UNSAT or as a bound."
+      }
+    ],
+    "approved_statement_wording": null,
+    "report_path": "/workspace/erdos64_workspace/reports/W2_REF_T-043B_track2_sb_opus.md",
+    "report_sha256": "fb9f770969cd0f405f8ddb6121934c48ffc850439f6d050edc9af12777270793"
+  }
+}

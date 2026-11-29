@@ -1,0 +1,108 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-THEO-T-052",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:26:43Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:26:43 CST",
+  "from": "ORCH",
+  "to": "THEORIST",
+  "task_id": "T-052",
+  "continues": "T-050",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 2.0,
+  "brain_policy": {
+    "required": false,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 1,
+    "emergency": false,
+    "note": "This is a wording split that REFEREE already specified. Prefer a local write. Call the brain only if you find a mathematical hole in R1 vs L42, not to restate the known fix. No slop."
+  },
+  "timeout_min": 25,
+  "requires_gate": [
+    "REFEREE"
+  ],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Write a NEW wording file that splits L42 (weak closure) from repaired S10 R1 (strong closure alone). Do not rewrite T-042 or T-050. Do not lock or encode.",
+  "payload": {
+    "do_not_rewrite": [
+      "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+      "/workspace/erdos64_workspace/proofs/W2_THEO_T-050_L42_repair.md"
+    ],
+    "t042_sha256_must_remain": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "t050_sha256_must_remain": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t051_receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-051_receipt.json",
+    "t051_report": "/workspace/erdos64_workspace/reports/W2_REF_T-051_t050_L42_repair.md",
+    "new_note": "/workspace/erdos64_workspace/proofs/W2_THEO_T-052_L42_wording.md",
+    "fixes": [
+      "T051-W1 MINOR, the reason wording is null. T-050 section 7 currently states L42 under weak closure, then says if in addition F satisfies strong closure, every V-minimal CE is connected. That sentence requires both closures, so it does not restate R1 and does not cover the cubic class. State two separate candidate statements: (A) L42.1 and L42.2 under weak closure and D0 only; (B) repaired S10 / R1 under strong closure alone, with no added weak-closure hypothesis. Cite T-050 R1-R5 for (B), not unrepaired T-042 S10. Note that (B) covers F0, bipartite, and cubic because they are strongly closed, and still does not forbid a bridge. (A) does not apply to cubic-restricted minimality.",
+      "T051-W2 MINOR: keep the two G4 bullets. Keep NOT CLOSED. Do not treat the quantified transfer as a proof of nonexistence. Do not encode.",
+      "T051-W3 MINOR: write the non-implication paragraph as does not claim / does not prove. Do not apply the cubic L42.2 tautology sentence to R1. Do not claim proved independence.",
+      "T051-W4 optional, does not affect the lemma. Skip unless trivial.",
+      "T051-R1: do not lock, do not encode, do not write verified_results. Do not cite unrepaired T-042 S10 as the repaired step."
+    ],
+    "do_not": [
+      "Do not adopt Call 1 CLOSED. Keep contraction-scope NOT CLOSED.",
+      "Do not adopt opus claims REFEREE rejected.",
+      "Do not signal Track PIDs. Do not use cores 0-5.",
+      "Do not claim VERIFIED_LEMMA or originality."
+    ],
+    "spend_at_dispatch_sum_estimated_usd": 7.98634,
+    "hard_stop_usd": 85.0,
+    "do_not_signal_tracks": true
+  },
+  "acceptance_criteria": [
+    "T-042 and T-050 sha unchanged.",
+    "New note states (A) L42 under weak closure and D0, and (B) R1 under strong closure alone, as two separate candidate statements.",
+    "Does not claim / does not prove wording for non-implications. NOT CLOSED kept. Call 1 CLOSED not adopted.",
+    "L42 and R1 remain CANDIDATE_RESULT. Nothing encoded. No Track signal.",
+    "Receipt inbox/ORCH_T-052_receipt.json. If no brain call, say so."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-052_receipt.json"
+}

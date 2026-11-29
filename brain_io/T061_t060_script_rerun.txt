@@ -1,0 +1,47 @@
+OK B1 order 10 cubic connected D0-bridge 
+OK B1 deleting joining edge raises component count 1 to 2 
+OK B1 sides order 5 and 5, both odd 
+OK B1 n=10 equiv 2 mod 4 
+OK B1 side handshaking at both ends 
+OK B1 has cycle of length 4, not a CE 
+OK B1 sides empty 3-core 
+OK B1 H-u connected and H has no bridge 
+OK B1 in F3 
+OK B1 R-W order 9 deg w=4 leaves F3, has cycle of length 4, not CE, simple, delta>=3 
+OK B1 R-D order 10 cubic in F3, has cycle of length 4, not CE 
+OK B1 S14 both pairings: order 8, cubic, in F3, has cycle of length 4, not CE, simple, connected 
+OK B4-file order 18 cubic connected, D0-bridge 
+OK B4-file sides order 9 and 9, both odd 
+OK B4-file n=18 equiv 2 mod 4 
+OK B4-file side handshaking, e(H)=13 
+OK B4-file no cycle of length 4, has cycle of length 8, not a CE 
+OK B4-file sides empty 3-core 
+OK B4-file H-u connected 
+OK B4-file R-W order 17 deg w=4 leaves F3, has cycle of length 8, not CE 
+OK B4-file R-D order 18 cubic in F3, has cycle of length 8, not CE 
+OK B4-file S14 both pairings: order 16, cubic, has a cycle of length 8 or 4, not CE 
+INFO B4-file S14 parallel cycle lengths [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] has4 False has8 True
+INFO B4-file S14 crossed cycle lengths [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] has4 False has8 True
+INFO B4-file H bridges []
+INFO brain-B4 cycle lengths in G [3, 5, 6, 7, 8, 9]
+INFO brain-B4 cycle lengths in side [3, 5, 6, 7, 8, 9]
+INFO brain-B4 degrees [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+INFO brain-B4 side degrees [2, 3, 3, 3, 3, 3, 3, 3, 3]
+OK brain-B4 order 18 cubic connected, sides 9,9, n equiv 2 mod 4 
+OK brain-B4 side handshaking and empty 3-core 
+OK brain-B4 no cycle of length 4 
+OK brain-B4 has cycle of length 8, not a CE 
+OK brain-B4 suppression of attachment creates a cycle of length 4 
+OK brain-B4 S14 both pairings have a cycle of length 8, order 16 cubic, not CE 
+OK B1 u K4 order 14 cubic disconnected, component count 2, deleting bridge yields 3 
+OK B1 u K4 sides still 5,5 odd; A union B is not V(G); n != a+b 
+OK B1 u K4 side handshaking unchanged; other K4 does not enter the sum 
+OK B1 u K4 n=14 equiv 2 mod 4 coincidentally, has cycle of length 4, not a CE 
+OK J mixed degrees, not in F3, sides 4 (even) and 5, has cycle of length 4, not a CE 
+OK J even side shows oddness needs cubicity: 2e != 3a-1 on the K4 side if one wrongly used cubic formula with deg_H(u)=2 
+OK no simple side of order 1 or 3 with the cubic-side degree list 
+OK max simple degree on 1 or 3 vertices is too small for a degree-3 vertex 
+OK ordinary deletion in B1 stays in F3 and drops min degree below 3, not a CE 
+N_OK 37
+N_FAIL 0
+ALL_LOCAL True

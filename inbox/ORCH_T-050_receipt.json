@@ -1,0 +1,114 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-THEO-T-050-RECEIPT",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T08:15:05Z",
+  "timestamp_asia_shanghai": "2026-11-29 16:15:05 CST",
+  "from": "THEORIST",
+  "to": "ORCH",
+  "task_id": "T-050",
+  "continues": "T-042",
+  "track": "TRACK_C_THEORY",
+  "msg_type": "ARTIFACT_SUBMISSION",
+  "claim_level": "CANDIDATE_RESULT",
+  "priority": "P1",
+  "summary": "T-050 另写修补笔记，未改 T-042。S10 改为 δ(H)≥3，仍为候选。按分支数严格增加定义桥后，L42.1 S4 仍成立，未发现新洞。G3 改为重言。范围仍 NOT CLOSED。未锁定、未编码。",
+  "artifact_refs": [
+    "proofs/W2_THEO_T-050_L42_repair.md",
+    "proofs/W2_THEO_T-050_selftest.py",
+    "brain_io/T050_system.txt",
+    "brain_io/T050_prompt.md",
+    "brain_io/T050_gpt62sol_high_out.md",
+    "proofs/W2_THEO_T-042_lemma_attempt.md",
+    "proofs/W2_THEO_T-042_selftest.py",
+    "reports/W2_REF_T-047_t042_L42.md"
+  ],
+  "requires_gate": [
+    "REFEREE",
+    "VERIFIER"
+  ],
+  "reproducibility_cmd": "taskset -c 6-7 /workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/proofs/W2_THEO_T-050_selftest.py",
+  "external_api_usage": {
+    "calls_made": 1,
+    "model_used": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "est_usd_this_msg": 0.08899,
+    "cumulative_usd_after_this_call_field": 6.6603,
+    "sum_estimated_usd_ledger": 6.66032,
+    "sum_estimated_usd_at_dispatch": 6.57133,
+    "concurrent_other_caller_rows_not_rewritten": "No new non-THEORIST row since dispatch on this re-sum. Prior concurrent REFEREE T-043B estimated_usd 0.0 and REFEREE T-047 estimated_usd 1.1463 were not rewritten. Authoritative figure is SUM estimated_usd.",
+    "hard_stop_usd": 85.0,
+    "budget_hint_usd": 6.0,
+    "empty_content": false,
+    "emergency": false,
+    "max_calls": 2,
+    "call_2_not_used": "Repair value was in call 1. Restating T-042 was forbidden.",
+    "calls": [
+      {
+        "n": 1,
+        "timestamp_utc": "2026-11-29T08:11:50.679619+00:00",
+        "prompt_tokens": 2111,
+        "completion_tokens": 1697,
+        "estimated_usd": 0.08899,
+        "wall_time_sec": 35.69,
+        "output_file": "/workspace/erdos64_workspace/brain_io/T050_gpt62sol_high_out.md",
+        "output_sha256": "3d798f6065257cc8c23715b25545930b76725b726fa727b84f9d9f4d1bdbed82",
+        "purpose": "Line-check G1 delta(H)>=3 rewrite of S10; G2 S4 under increase-components bridge definition; G3-G5 replacement sentences. Not a lock."
+      }
+    ]
+  },
+  "payload": {
+    "envelope_sha256": "a2b646d31a71df2420381be49e146e49e0d2a60b7d2c1ca028c43c5033605379",
+    "note_path": "proofs/W2_THEO_T-050_L42_repair.md",
+    "note_sha256": "8cf64179415bdcf8ea5cb46e21179db5a6025b9d25ed5ff1e73b452bea5780fc",
+    "t042_rewritten": false,
+    "t042_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "t042_selftest_sha256": "e0a3d6f22c08f819cfc331252d88c9d912790b174d4027db3174c0041900db90",
+    "t042_selftest_rewritten": false,
+    "selftest_addendum_path": "proofs/W2_THEO_T-050_selftest.py",
+    "selftest_addendum_sha256": "931643b22b3ccc030825de17f0fec6b16b91ab46fb00010b0e509eb771af99ac",
+    "selftest_result": "ALL_ASSERTIONS_PASSED",
+    "selftest_cores": "taskset -c 6-7 only",
+    "selftest_is_proof": false,
+    "bridge_definition": "An edge e of G is a bridge iff the number of connected components of G-e is strictly greater than that of G. Applies to disconnected G. Not the alternative that deletion disconnects a connected graph.",
+    "T047_G1": {
+      "status": "repaired_as_candidate_not_locked",
+      "change": "S10 now uses delta(H)>=3, not delta(H)=delta(G). Witness K4 sqcup K5, delta=3, component minima 3 and 4.",
+      "locked": false,
+      "is_L42_2": false,
+      "forbids_bridge": false
+    },
+    "T047_G2": {
+      "status": "S4_SOUND_as_candidate_under_D0",
+      "further_repair_needed": false,
+      "note": "S4 already used delta(G[D])>=3. Extra witness K5 sqcup (K4-bridge-K4): far component delta 4 != delta(G)=3. S1 A,B well-defined and distinct under D0 even if G is disconnected. L42.1 is not S10. Weak does not imply strong.",
+      "locked": false
+    },
+    "T047_G3": {
+      "status": "wording_replaced_in_T-050_only",
+      "change": "Cubic L42.2 degree conclusion is tautological, not vacuous. Bridge hypothesis can hold. Keep cubic class fails weak closure; L42 does not apply to cubic-restricted minimality."
+    },
+    "T047_G4": {
+      "status": "quantifier_sentence_added",
+      "change": "Transferred Lemma 2.1 on the empty class of bipartite CEs would be vacuous; if a bipartite CE exists the 2^k+1 conclusion is false of every edge. Not a proof of nonexistence. NOT CLOSED not withdrawn. Not encoded.",
+      "boundary": "K_{3,3}, K_{3,4}, K_{4,5} illustrate R20 and each contains C4, so none is a CE."
+    },
+    "T047_G5": {
+      "status": "clarified",
+      "change": "Published method does not transfer. No other argument for the cubic Lemma 2.1 conclusion is on file in this note. Not a refutation of that conclusion. NOT CLOSED stands."
+    },
+    "rejected_opus_claims_not_adopted": true,
+    "L42_status": "CANDIDATE_RESULT / CANDIDATE_LEMMA. Not locked. Not encoded. Not called original. Not C1. No approved_statement_wording.",
+    "S10_status": "CANDIDATE. Not locked. Not encoded.",
+    "contraction_scope": "NOT CLOSED. Call 1 CLOSED not adopted.",
+    "encoded": false,
+    "verified_results_written": false,
+    "signaled_track_pids": false,
+    "claimed_originality": false,
+    "claimed_verified_lemma": false,
+    "used_cores_0_to_5": false
+  },
+  "blocking_issues": [],
+  "recommended_next_action": "REFEREE line-check of proofs/W2_THEO_T-050_L42_repair.md, especially repaired S10 R1-R5 and L42.1 S4 under D0. VERIFIER may rerun the addendum on cores 6-7; it is not a proof. Do not lock. Do not encode. Do not rewrite T-042."
+}

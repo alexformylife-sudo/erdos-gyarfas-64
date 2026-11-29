@@ -1,0 +1,45 @@
+{
+  "gold_workdirs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work"
+  ],
+  "per_dir": {
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work": {
+      "workdir": "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+      "gold_graph_files_seen": 8689,
+      "unique_edge_sets": 8689,
+      "duplicate_gold_files": 0,
+      "unreadable": 0
+    },
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work": {
+      "workdir": "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work",
+      "gold_graph_files_seen": 4195,
+      "unique_edge_sets": 4195,
+      "duplicate_gold_files": 0,
+      "unreadable": 0
+    }
+  },
+  "gold_graph_files_seen_total": 12884,
+  "unique_edge_sets": 12884,
+  "unique_processed": 12884,
+  "duplicate_or_cross_dir_skipped": 0,
+  "unreadable_gold_files": [],
+  "blocking_cycles_recovered": 12884,
+  "cycle_len_histogram": {
+    "8": 12884
+  },
+  "graphs_with_no_recovered_cycle": [],
+  "gold_fallback_used": 0,
+  "certified_candidates": [],
+  "existence_lossless": true,
+  "bit_identical_to_live_clause_set": false,
+  "t020_n60_resume_result_present": true,
+  "t020_result_status": "TIMEOUT",
+  "t020_result_exact_blocked_cycles": 4195,
+  "t020_status_note": "T-020 solver_status is recorded as-is. TIMEOUT/INCONCLUSIVE is never UNSAT and is not a bound. Exact models_seen.blocked_cycle records are counted but preload uses one DFS/gold cycle per unique gold edge set, as T-038 specified.",
+  "method_note": "reconstructing existence-sound clauses from _gold_graph_*.json in both T-008_n60_scaffold/work and T-020_n60_resume/work; one cycle per unique edge set. Not bit-identical to any live Cadical clause set. Mid-run gold graphs are rejected SAT models, not counterexamples.",
+  "wall_time_sec": 2.428432,
+  "treated_timeout_as_unsat": false,
+  "mid_run_gold_graphs_are_not_counterexamples": true,
+  "jsonl_path": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume/work/reconstructed_blocking_cycles.jsonl"
+}

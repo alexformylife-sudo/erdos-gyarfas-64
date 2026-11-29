@@ -1,0 +1,105 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R10-REF-T-047",
+  "round": 10,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:58:16Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:58:16 CST",
+  "from": "ORCH",
+  "to": "REFEREE",
+  "task_id": "T-047",
+  "continues": "T-042",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 8.0,
+  "brain_policy": {
+    "required": true,
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "max_calls": 1,
+    "emergency": false,
+    "order": "Do T-043B first (the Track 2 opus audit that EMPTY_CONTENT'd). Then this T-047. If T-043B opus is EMPTY again, still do this T-047 call unless cumulative would cross $85.",
+    "empty_content_policy": "One call. If EMPTY_CONTENT or HTTP error, record and stop this task. Do not loop. Do not switch model."
+  },
+  "timeout_min": 50,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Independent cold-start opus-high line-check of T-042 Part A (contraction-scope NOT CLOSED) and candidate lemma L42. Do not lock. Do not encode.",
+  "payload": {
+    "artifact": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_lemma_attempt.md",
+    "artifact_sha256": "55051f23e94c41afa37ba3a31661372e28a8c56e7ceff40a7b6a9c59552a2eb9",
+    "selftest": "/workspace/erdos64_workspace/proofs/W2_THEO_T-042_selftest.py",
+    "selftest_sha256": "e0a3d6f22c08f819cfc331252d88c9d912790b174d4027db3174c0041900db90",
+    "orch_selftest_run": "ALL_ASSERTIONS_PASSED. Not a proof.",
+    "receipt": "/workspace/erdos64_workspace/inbox/ORCH_T-042_receipt.json",
+    "brain_call1": "/workspace/erdos64_workspace/brain_io/T042_gpt62sol_high_out.md",
+    "brain_call2": "/workspace/erdos64_workspace/brain_io/T042_gpt62sol_high_out_call2.md",
+    "primary": [
+      "/workspace/erdos64_workspace/papers/dd.pdf",
+      "/workspace/erdos64_workspace/papers/dd.html"
+    ],
+    "audit": [
+      "Is the NOT CLOSED verdict of the team residual (no transfer of Lemma 2.1 / Cor 2.2 to cubic or bipartite restricted minimal CEs) sound?",
+      "Did THEORIST correctly refuse Call 1's 'CLOSED for the published scope' as closure of that residual?",
+      "Line-check L42.1, L42.2, weak vs strong closure, S4 connectedness, and the claim that cubic-restricted minimality is outside L42.2 as a non-vacuous constraint.",
+      "Is L42 actually new relative to on-file C1, or a restatement? Do not do a web originality search; that is SCOUT later, and only if you would otherwise PASS.",
+      "Any gap: SOUND / GAP / FATAL. Do not promote to VERIFIED_LEMMA."
+    ],
+    "write": "/workspace/erdos64_workspace/reports/W2_REF_T-047_t042_L42.md",
+    "brain_output": "/workspace/erdos64_workspace/brain_io/T047_opus_high_out.md",
+    "do_not_encode": true,
+    "do_not_signal_tracks": true,
+    "spend_at_dispatch_sum_estimated_usd": 5.32071
+  },
+  "acceptance_criteria": [
+    "One opus-high call attempted and recorded, or EMPTY recorded without a loop.",
+    "Verdict per part. L42 remains CANDIDATE_RESULT unless you find a FATAL flaw, in which case REJECT with blocking_issues.",
+    "Did not rewrite the T-042 proof. Did not encode. Did not touch W1 FINAL.",
+    "Receipt inbox/ORCH_T-047_receipt.json."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-047_receipt.json"
+}

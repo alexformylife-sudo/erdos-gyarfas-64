@@ -1,0 +1,7 @@
+nG 11 delta 3 d0 True
+has len4 True not CE
+a,b,n 4 7 11
+R-W order 7 deg w 6 delta 3
+induced B order 7
+R-W iso to G[B] True
+R-W iso to some induced subgraph of G? True

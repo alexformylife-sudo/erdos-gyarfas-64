@@ -1,0 +1,91 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R9-VER-T-044",
+  "round": 9,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T07:47:04Z",
+  "timestamp_asia_shanghai": "2026-11-29 15:47:04 CST",
+  "from": "ORCH",
+  "to": "VERIFIER",
+  "task_id": "T-044",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "CANDIDATE_RESULT",
+  "allow_external_brain": true,
+  "api_budget_hint_usd": 4.0,
+  "brain_policy": {
+    "required": false,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 1,
+    "emergency": false,
+    "note": "Prefer the code test. Brain only if needed."
+  },
+  "timeout_min": 35,
+  "requires_gate": [],
+  "user_authorization": {
+    "source": "user t58u in ORCH chat, 2026-11-29 15:42 CST, BUDGET_UNLOCK_DIRECTIVE",
+    "opus_unlocked": true,
+    "models_authorized": [
+      "gpt-6.2-sol",
+      "claude-opus-5-5"
+    ],
+    "reasoning_effort_default": "high",
+    "spend_target_usd": [
+      40.0,
+      80.0
+    ],
+    "hard_stop_usd": 85.0,
+    "phase4_cst": "2026-11-30 10:20",
+    "do_not_interrupt_tracks": true
+  },
+  "summary": "Independent code-level test of Track 2 C4 cut + sb_pin_maxdeg_n0 existence-losslessness. Read-only on the live script and PID. Do not self-certify the running search.",
+  "payload": {
+    "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+    "live_script_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+    "live_pid_readonly": 241098,
+    "scratch": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/T-044_audit",
+    "method": [
+      "Copy the script into scratch. Do not edit the live file. Confirm /proc/241098/cmdline still points at the live script and that its on-disk sha256 equals the envelope.",
+      "Prove or refute by code+small-n test: (1) C4 cut is violated iff the simple graph has a 4-cycle; (2) the CardEnc deg constraint is equivalent to deg(0)>=deg(v); (3) every C4-free simple δ≥3 graph on n=6,7,8,9,10 (exhaustive if feasible under prlimit AS 900MB and taskset 6-7 only; otherwise a clearly stated incomplete sample) has at least one labeling that satisfies sb_pin_maxdeg_n0 together with the C4 cut. A single unlabeled graph with no such labeling is a GAP.",
+      "Do not use cores 0-5. Do not start another n=16 CEGAR. Do not write into the live work/gold files."
+    ],
+    "brain": "Optional. Call gpt-6.2-sol high at most once only if the small-n test does not settle the claim or you found a GAP and need a precise mathematical write-up of why. Do not call the brain merely to restate the docstring.",
+    "write": "/workspace/erdos64_workspace/reports/W2_VER_T-044_track2_sb_code_test.md"
+  },
+  "acceptance_criteria": [
+    "Concrete PASS/FAIL/INCONCLUSIVE for C4-cut iff, deg CardEnc equivalence, and SB+C4 existence-losslessness on the n actually tested.",
+    "Incomplete n is INCONCLUSIVE for that n, never a proof of losslessness for n=16.",
+    "Did not modify live script or signal 241098. Did not use cores 0-5.",
+    "Receipt inbox/ORCH_T-044_receipt.json. This is not a bound and not a search PASS."
+  ],
+  "standing": {
+    "secret_rule": "Never read, cat, grep, or print /workspace/erdos64_workspace/.env.secret, and never echo EXT_API_KEY.",
+    "python": "/workspace/erdos64_workspace/venv/bin/python",
+    "do_not_signal_or_restart": [
+      196191,
+      196218,
+      241073,
+      241098,
+      241076,
+      241371
+    ],
+    "do_not_interrupt_tracks": true,
+    "n62": "DENY",
+    "second_n60": false,
+    "g450": false,
+    "do_not_rerun_g420_sat_or_raise_as": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "do_not_overwrite_w1_final": true,
+    "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "w2_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT_W2.md",
+    "claim_self_cert_forbidden": true,
+    "timeout_never_unsat": true,
+    "hard_stop_usd": 85.0,
+    "no_emergency": true,
+    "check_cumulative_before_each_call": true,
+    "no_slop": "Every brain call must have a clear proof, repair, audit, or refutation value. Do not call to reformat, summarize, or repeat a closed review."
+  },
+  "receipt_to": "/workspace/erdos64_workspace/inbox/ORCH_T-044_receipt.json",
+  "current_spend_usd_at_dispatch": 5.1165
+}

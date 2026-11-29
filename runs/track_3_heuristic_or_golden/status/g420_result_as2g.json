@@ -1,0 +1,95 @@
+{
+  "task_id": "T-041",
+  "track": "track_3",
+  "kind": "g420_gold_as2g",
+  "written_cst": "2026-11-29 15:00:41 CST",
+  "input_readonly": "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+  "workdir": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g",
+  "previous_g420_result_not_overwritten": true,
+  "t012_modified": false,
+  "g450_opened": false,
+  "prlimit_as_bytes": 2147483648,
+  "sat_time_limit_sec": 600.0,
+  "process_wall_cap_sec": 1800.0,
+  "taskset_cpus": "4-5",
+  "used_supervisor_launch": false,
+  "mem_available_mib_immediately_before_launch": 2896.5078125,
+  "refuse_below_mib": 2400.0,
+  "treated_timeout_as_unsat": false,
+  "cmd": [
+    "taskset",
+    "-c",
+    "4-5",
+    "prlimit",
+    "--as=2147483648",
+    "--",
+    "/workspace/erdos64_workspace/venv/bin/python",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g/run_gold_one.py",
+    "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+    "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g",
+    "600.0"
+  ],
+  "run": {
+    "status": "EXITED",
+    "returncode": 0,
+    "pid": 261670,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-5",
+      "prlimit",
+      "--as=2147483648",
+      "--",
+      "/workspace/erdos64_workspace/venv/bin/python",
+      "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g/run_gold_one.py",
+      "/workspace/erdos64_workspace/candidates/T-012/exoo_g420.json",
+      "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g",
+      "600.0"
+    ],
+    "wall_time_sec": 295.853,
+    "treated_timeout_as_unsat": false
+  },
+  "gold_accept": {
+    "classification": "INCONCLUSIVE",
+    "verdict": "INCONCLUSIVE_ERROR",
+    "is_certified_candidate": false,
+    "treated_timeout_as_unsat": false,
+    "gold_exit_code": 1,
+    "wall_time_sec_in_gold": 295.786302,
+    "validated_cycle_lengths": [],
+    "stderr_tail": "terminate called after throwing an instance of 'std::bad_alloc'\n  what():  std::bad_alloc\nMemoryError\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1147, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 1135, in main\n    result = verify(\n        vertices=data.get(\"vertices\"),\n    ...<2 lines>...\n        sat_time_limit_sec=args.sat_time_limit,\n    )\n  File \"/workspace/erdos64_workspace/verifiers/independent_eg_verifier.py\", line 850, in verify\n    sat_out = find_cycle_sat(vlist, adj_lists, L, time_limit_sec=sat_time_limit_sec)\nMemoryError\n",
+    "notes": [
+      "gold verifier process failed; this is INCONCLUSIVE, not UNSAT"
+    ],
+    "gold_json_path": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/g420_gold_as2g/gold_exoo_g420.json"
+  },
+  "classification": "INCONCLUSIVE",
+  "is_certified_candidate": false,
+  "p0_freeze_path": null,
+  "mem_available_mib_after": 6590.26953125,
+  "stdout_path": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/logs/g420_gold_as2g.stdout.log",
+  "stderr_path": "/workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/logs/g420_gold_as2g.stderr.log",
+  "heuristic_resume": {
+    "resume_attempt_cst": "2026-11-29 15:00:40 CST",
+    "before": {
+      "pid": 241371,
+      "alive": true,
+      "state": "T (stopped)",
+      "ppid": 241076,
+      "vmrss": "21832 kB",
+      "cpus_allowed": "4-5",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+    },
+    "action": "SIGCONT",
+    "signals": "SIGCONT only; no SIGTERM/SIGKILL",
+    "after": {
+      "pid": 241371,
+      "alive": true,
+      "state": "R (running)",
+      "ppid": 241076,
+      "vmrss": "21832 kB",
+      "cpus_allowed": "4-5",
+      "cmd": "/workspace/erdos64_workspace/venv/bin/python /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work/heuristic_near_miss.py --workdir /workspace/erdos64_workspace/runs/track_3_heuristic_or_golden/work --timeout-sec 69715.242408 --seed 0 --n 24"
+    }
+  }
+}

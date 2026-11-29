@@ -1,0 +1,30 @@
+{
+  "written_cst": "2026-11-29 19:07:32 CST",
+  "reason": "User t83u EMERGENCY_WINDDOWN grok quota 95 percent. Graceful SIGTERM of live tracks. Do not treat as UNSAT.",
+  "p0_candidate_counterexample": false,
+  "t038_n60_resume_result_present": false,
+  "t038_w2_gold_graph_count": 9571,
+  "t038_snapshot_gold_count_field": 9439,
+  "t2_n16_result_present": false,
+  "t2_partial_status": "RUNNING",
+  "t2_iterations": 83120,
+  "t2_blocking_clauses_added": 83120,
+  "t2_blocked_cycle_len_histogram": {
+    "8": 83120
+  },
+  "t2_gold_graph_count": 83131,
+  "t3_near_miss_json_count": 462445,
+  "t3_g420_900mb_classification": "INCONCLUSIVE",
+  "t3_g420_as2g_classification": "INCONCLUSIVE",
+  "mid_run_gold_graphs_are_not_counterexamples": true,
+  "near_misses_are_not_counterexamples": true,
+  "w1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+  "pids_pre_term": {
+    "t1_runner": 196191,
+    "t1_child": 196218,
+    "t1_watcher": 241073,
+    "t2": 241098,
+    "t3_supervisor": 241076,
+    "t3_heuristic": 241371
+  }
+}

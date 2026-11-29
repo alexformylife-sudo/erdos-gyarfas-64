@@ -1,0 +1,81 @@
+{
+  "from": "ORCH",
+  "via_task": "T-038",
+  "prepared_by": "EXPERIMENTER",
+  "task_id": "T-038",
+  "research_window": 2,
+  "authorization_n60": "ALLOW_ONE_RESUME_JOB_ONLY",
+  "authorization_n60_scope": "W2_RESUME_FROM_T011_AND_T020_GOLD_ONLY",
+  "authorization_n62": "DENY",
+  "n": 60,
+  "written_utc": "2026-11-29T04:32:59Z",
+  "written_cst": "2026-11-29 12:32:59",
+  "orch_envelope": "/workspace/erdos64_workspace/inbox/EXPERIMENTER_T-038.json",
+  "orch_claimed_user_authorization_cst": "2026-11-29 ~12:26 CST (as recorded by ORCH in the T-038 envelope; EXPERIMENTER did not independently witness the user utterance)",
+  "graph_class": "cubic_bipartite",
+  "forbid_c4": true,
+  "sb_pin_n0": true,
+  "seed": 0,
+  "hard_end_cst": "2026-11-30 10:00:00",
+  "hard_end_note": "Runner computes wall_timeout_sec at launch as seconds remaining until 2026-11-30 10:00:00 Asia/Shanghai, capped at wall_timeout_sec_cap=78000. grace_sec=120 means the wrapper SIGKILL of THIS job's own child, if any, is at hard_end+120s (about 10:02 CST). A remaining budget under 120s is a refuse, not a launch. That kill is TIMEOUT, never UNSAT.",
+  "wall_timeout_sec_cap": 78000,
+  "grace_sec": 120,
+  "per_solve_timeout_sec": null,
+  "gold_sat_time_limit_sec": null,
+  "max_models": null,
+  "export_proof": true,
+  "check_proof": true,
+  "allow_large_n": true,
+  "n62_started": false,
+  "new_run_dir": "/workspace/erdos64_workspace/code/runs/W2_T-038_n60_resume",
+  "preload_gold_dirs": [
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold/work",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume/work"
+  ],
+  "expected_gold_counts": {
+    "t011": 8689,
+    "t020": 4195,
+    "sum": 12884
+  },
+  "do_not_modify": [
+    "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "/workspace/erdos64_workspace/code/runs/T-008_n60_scaffold",
+    "/workspace/erdos64_workspace/code/runs/T-020_n60_resume",
+    "/workspace/erdos64_workspace/code/runs/T-012"
+  ],
+  "constraints_forbidden": [
+    "C2 refinements",
+    "C4 equality",
+    "Ducoffe strict >2/3",
+    "Lemma 2.1",
+    "Cor 2.2",
+    "Theorem 2.3",
+    "Theorem 2.5",
+    "DD (C2)/(C3)",
+    "PC1-PC4",
+    "any unpassed T-003/T-005 lemma as a hard SAT constraint"
+  ],
+  "honesty": {
+    "TIMEOUT_is_never_UNSAT": true,
+    "ERROR_empty_killed_max_models_is_never_UNSAT_or_a_bound": true,
+    "mid_run_gold_graphs_are_not_counterexamples": true,
+    "unverified_DRAT_is_not_a_certificate": true,
+    "do_not_encode_unlocked_lemmas": true,
+    "reconstruction_from_gold_graphs_is_existence_sound_not_bit_identical": true,
+    "never_signal_historical_pids": true
+  },
+  "required_live_sha256": {
+    "verifiers/independent_eg_verifier.py": "3a0da8d366fc10b0b62acc3ec471b68e4f8f528f6475759bd3b2968e6d142aef",
+    "code/gold_accept.py": "a55ce7383eb8102edf468ad84a7129901329e4f193ad2e14d658604595d369e5",
+    "code/cubic_bipartite_cegar.py": "bb57032505bc400bc7524fd1f2d84c19c2feaa0f75999498850bba9917687e2c",
+    "tools/checkers/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+  },
+  "required_do_not_modify_sha256": {
+    "reports/FINAL_REPORT.md": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "code/runs/T-020_n60_resume/work/n60_resume_result.json": "2cbc33c753130e2535924e4e0db1e155f94e6d2dfe9e25f1d9471fa238b0ee12",
+    "code/runs/T-020_n60_resume/run_n60_resume.py": "eb32dcf493fb06e2a4f2ff9629eafbd76b7d2837b81473d373a038957086b442",
+    "code/runs/T-020_n60_resume/reconstruct_blocking_clauses.py": "2fa64bcaf5c1991b47ca6e50c008dd422e4598f52e1a591144723065e6ae1168",
+    "code/runs/T-020_n60_resume/resume_cegar.py": "31fec1441b6285b8002797d8c504c38f77db32131ac4f4b0f2ec6b0a97e2e1ef",
+    "code/runs/T-020_n60_resume/launch_n60_resume.sh": "963c339fb5efd8b1c8333d4b28fa3950c32b5ffa98d3422ac6fcc44a64d375c0"
+  }
+}

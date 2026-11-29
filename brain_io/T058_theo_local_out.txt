@@ -1,0 +1,26 @@
+OK  B1 not CE, has cycle of length 4
+OK  B1 in F3 / cubic
+OK  B1 R-W not in F3, deg w=4, delta>=3, order 9
+OK  B1 R-W simple, no cycle meets both copies, has cycle of length 4, not CE
+OK  B1 R-D in F3 cubic order 10, not CE
+OK  S11 G order 14, connected? False, has cycle of length 4, not CE
+OK  S11 sides order 5,5; A union B is not V(G)
+OK  S11 R-W order 9 < 14, R-D order 10 < 14, both have cycle of length 4, not CE
+OK  S11 2a-1 < a+b <= n
+OK  B5 smaller side order 5, has cycle of length 4
+OK  B5 smaller side sum binom(deg,2) >= 13 > 10
+OK  B5 R-W order 9 delta>=3 deg w=4, R-D order 10, both have cycle of length 4, not CE
+OK  J order 9, ends deg 4 and 5, has cycle of length 4, not CE
+OK  J sides K4 order 4 and K5 order 5
+OK  J R-W order 7 deg w=6 delta>=3; R-D order 8; both have cycle of length 4, not CE
+OK  J R-W and R-D not iso to K4, K5, or J
+OK  two K4 joined: Delta=4, ends deg 4, has cycle of length 4, not CE
+OK  R-W deg w=6 leaves Delta<=4, has cycle of length 4, not CE
+OK  K33 join order 12 bipartite, has cycle of length 4, not CE
+OK  R-W order 11 deg w=6 bipartite has cycle of length 4, not CE
+OK  R-D order 12 bipartite, ends restored to deg 4, Delta=4, leaves F3, has cycle of length 4, not CE
+OK  B1 R-D order equals n equals a+b equals 2a
+OK  B1 side in F3 (Delta<=3) but not cubic
+N_OK 23
+N_FAIL 0
+ALL_LOCAL True

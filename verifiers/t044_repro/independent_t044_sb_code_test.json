@@ -1,0 +1,1221 @@
+{
+  "task": "T-044",
+  "started_cst": "2026-11-29 15:54:34",
+  "live_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+  "copy_script": "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/T-044_audit/general_n16_cegar.py",
+  "checks": {
+    "c4_cut_iff": {
+      "4": {
+        "n": 4,
+        "n_c4_clauses_raw": 6,
+        "n_c4_clauses_set": 3,
+        "n_independent_c4_edge_quads": 3,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 64,
+          "n_has_c4": 10,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "5": {
+        "n": 5,
+        "n_c4_clauses_raw": 30,
+        "n_c4_clauses_set": 15,
+        "n_independent_c4_edge_quads": 15,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 1024,
+          "n_has_c4": 476,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "6": {
+        "n": 6,
+        "n_c4_clauses_raw": 90,
+        "n_c4_clauses_set": 45,
+        "n_independent_c4_edge_quads": 45,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 32768,
+          "n_has_c4": 24784,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "7": {
+        "n": 7,
+        "n_c4_clauses_raw": 210,
+        "n_c4_clauses_set": 105,
+        "n_independent_c4_edge_quads": 105,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 2097152,
+          "n_has_c4": 1933712,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "8": {
+        "n": 8,
+        "n_c4_clauses_raw": 420,
+        "n_c4_clauses_set": 210,
+        "n_independent_c4_edge_quads": 210,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 2947,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "9": {
+        "n": 9,
+        "n_c4_clauses_raw": 756,
+        "n_c4_clauses_set": 378,
+        "n_independent_c4_edge_quads": 378,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 2991,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "10": {
+        "n": 10,
+        "n_c4_clauses_raw": 1260,
+        "n_c4_clauses_set": 630,
+        "n_independent_c4_edge_quads": 630,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "11": {
+        "n": 11,
+        "n_c4_clauses_raw": 1980,
+        "n_c4_clauses_set": 990,
+        "n_independent_c4_edge_quads": 990,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "12": {
+        "n": 12,
+        "n_c4_clauses_raw": 2970,
+        "n_c4_clauses_set": 1485,
+        "n_independent_c4_edge_quads": 1485,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "13": {
+        "n": 13,
+        "n_c4_clauses_raw": 4290,
+        "n_c4_clauses_set": 2145,
+        "n_independent_c4_edge_quads": 2145,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "14": {
+        "n": 14,
+        "n_c4_clauses_raw": 6006,
+        "n_c4_clauses_set": 3003,
+        "n_independent_c4_edge_quads": 3003,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "15": {
+        "n": 15,
+        "n_c4_clauses_raw": 8190,
+        "n_c4_clauses_set": 4095,
+        "n_independent_c4_edge_quads": 4095,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      },
+      "16": {
+        "n": 16,
+        "n_c4_clauses_raw": 10920,
+        "n_c4_clauses_set": 5460,
+        "n_independent_c4_edge_quads": 5460,
+        "clause_set_equals_all_simple_c4_edge_quads": true,
+        "all_clauses_4_negative_edge_lits": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_has_c4": 3002,
+          "n_cut_vs_c4_disagree": 0,
+          "n_two_oracles_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "clause-set identity for this n is complete; labeled evaluation is sampled, not exhaustive"
+      }
+    },
+    "cardenc_deg_equiv": {
+      "4": {
+        "n": 4,
+        "n_forced_unit_clauses": 0,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 0,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 90,
+        "complementary_pair_present": true,
+        "forced_clauses": [],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 64,
+          "n_cardenc_sat_and_deg_ok": 30,
+          "n_cardenc_unsat_and_deg_fail": 34,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "forced_match_note": "units present in SB CNF; already present in δ≥3 base because n=4 δ≥3 iff K4"
+      },
+      "5": {
+        "n": 5,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 1,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 228,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 1024,
+          "n_cardenc_sat_and_deg_ok": 369,
+          "n_cardenc_unsat_and_deg_fail": 655,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "6": {
+        "n": 6,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 2,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 340,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "EXHAUSTIVE_LABELED",
+          "n_graphs": 32768,
+          "n_cardenc_sat_and_deg_ok": 9730,
+          "n_cardenc_unsat_and_deg_fail": 23038,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true
+      },
+      "7": {
+        "n": 7,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 3,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 570,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 772,
+          "n_cardenc_unsat_and_deg_fail": 2231,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "8": {
+        "n": 8,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 4,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 826,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 689,
+          "n_cardenc_unsat_and_deg_fail": 2314,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "9": {
+        "n": 9,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 5,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 1320,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 555,
+          "n_cardenc_unsat_and_deg_fail": 2448,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "10": {
+        "n": 10,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 6,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 1323,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 500,
+          "n_cardenc_unsat_and_deg_fail": 2503,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "11": {
+        "n": 11,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 7,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 1620,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 485,
+          "n_cardenc_unsat_and_deg_fail": 2518,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "12": {
+        "n": 12,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 8,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 2079,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 409,
+          "n_cardenc_unsat_and_deg_fail": 2594,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "13": {
+        "n": 13,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 9,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 2892,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 347,
+          "n_cardenc_unsat_and_deg_fail": 2656,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "14": {
+        "n": 14,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 10,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 3276,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 324,
+          "n_cardenc_unsat_and_deg_fail": 2679,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "15": {
+        "n": 15,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 11,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 3682,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 325,
+          "n_cardenc_unsat_and_deg_fail": 2678,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      },
+      "16": {
+        "n": 16,
+        "n_forced_unit_clauses": 3,
+        "forced_0_1_0_2_0_3_match": true,
+        "n_implication_clauses": 12,
+        "implication_chain_match": true,
+        "n_card_or_aux_clauses": 4485,
+        "complementary_pair_present": true,
+        "forced_clauses": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "impl_clauses_ok": true,
+        "evaluation": {
+          "mode": "SAMPLE_PLUS_STRUCTURE",
+          "n_graphs": 3003,
+          "n_cardenc_sat_and_deg_ok": 337,
+          "n_cardenc_unsat_and_deg_fail": 2666,
+          "n_encoder_card_vs_deg_disagree": 0,
+          "n_fresh_cardenc_vs_deg_disagree": 0,
+          "examples_disagree": []
+        },
+        "pass": true,
+        "pass_scope": "forced/impl clause identity complete; CardEnc SAT vs deg sampled, not exhaustive labeled"
+      }
+    },
+    "kmtotalizer_complementary_micro": [
+      {
+        "n": 4,
+        "mode": "EXHAUSTIVE_IDENTIFIED_EDGE",
+        "n_ok": 32,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 5,
+        "mode": "EXHAUSTIVE_IDENTIFIED_EDGE",
+        "n_ok": 128,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 6,
+        "mode": "EXHAUSTIVE_IDENTIFIED_EDGE",
+        "n_ok": 512,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 7,
+        "mode": "EXHAUSTIVE_IDENTIFIED_EDGE",
+        "n_ok": 2048,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 8,
+        "mode": "SAMPLE",
+        "n_ok": 4000,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 9,
+        "mode": "SAMPLE",
+        "n_ok": 4000,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 10,
+        "mode": "SAMPLE",
+        "n_ok": 4000,
+        "n_bad": 0,
+        "pass": true
+      },
+      {
+        "n": 11,
+        "mode": "SAMPLE",
+        "n_ok": 4000,
+        "n_bad": 0,
+        "pass": true
+      }
+    ],
+    "sb_c4_existence_lossless": {
+      "6": {
+        "n": 6,
+        "geng_all_count": 156,
+        "a000088_match": true,
+        "indep_delta3_from_geng_all": 19,
+        "geng_d3_count": 19,
+        "geng_d3_equals_indep_delta3_filter": true,
+        "geng_d3f_count": 0,
+        "indep_delta3_in_geng_d3": 19,
+        "indep_d3_with_c4": 19,
+        "indep_d3_c4free": 0,
+        "geng_d3f_equals_indep_c4free_set": true,
+        "c4_oracles_disagree": 0,
+        "exhaustive_labeled": {
+          "n_labeled": 32768,
+          "n_labeled_delta3": 1858,
+          "n_labeled_d3_c4free": 0,
+          "agrees_unlabeled_empty_or_nonempty": true
+        },
+        "graphs": [],
+        "n_ok_labelings": 0,
+        "n_gap": 0,
+        "status": "PASS",
+        "vacuous": true,
+        "reason": "independently found ZERO C4-free simple δ≥3 graphs on this n; claim holds vacuously",
+        "wall_sec": 0.058
+      },
+      "7": {
+        "n": 7,
+        "geng_all_count": 1044,
+        "a000088_match": true,
+        "indep_delta3_from_geng_all": 150,
+        "geng_d3_count": 150,
+        "geng_d3_equals_indep_delta3_filter": true,
+        "geng_d3f_count": 0,
+        "indep_delta3_in_geng_d3": 150,
+        "indep_d3_with_c4": 150,
+        "indep_d3_c4free": 0,
+        "geng_d3f_equals_indep_c4free_set": true,
+        "c4_oracles_disagree": 0,
+        "exhaustive_labeled": {
+          "n_labeled": 2097152,
+          "n_labeled_delta3": 236926,
+          "n_labeled_d3_c4free": 0,
+          "agrees_unlabeled_empty_or_nonempty": true
+        },
+        "graphs": [],
+        "n_ok_labelings": 0,
+        "n_gap": 0,
+        "status": "PASS",
+        "vacuous": true,
+        "reason": "independently found ZERO C4-free simple δ≥3 graphs on this n; claim holds vacuously",
+        "wall_sec": 5.018
+      },
+      "8": {
+        "n": 8,
+        "geng_all_count": 12346,
+        "a000088_match": true,
+        "indep_delta3_from_geng_all": 2590,
+        "geng_d3_count": 2590,
+        "geng_d3_equals_indep_delta3_filter": true,
+        "geng_d3f_count": 0,
+        "indep_delta3_in_geng_d3": 2590,
+        "indep_d3_with_c4": 2590,
+        "indep_d3_c4free": 0,
+        "geng_d3f_equals_indep_c4free_set": true,
+        "c4_oracles_disagree": 0,
+        "exhaustive_labeled": null,
+        "exhaustive_labeled_note": "INCOMPLETE labeled space; unlabeled via geng (A000088 count match) + independent δ and C4 filter",
+        "graphs": [],
+        "n_ok_labelings": 0,
+        "n_gap": 0,
+        "status": "PASS",
+        "vacuous": true,
+        "reason": "independently found ZERO C4-free simple δ≥3 graphs on this n; claim holds vacuously",
+        "labeled_space": "INCOMPLETE",
+        "notes_scope": "unlabeled enumeration relies on geng completeness checked against A000088 and independent δ/C4 filters; not a labeled 2^{C(n,2)} sweep",
+        "wall_sec": 0.084
+      },
+      "9": {
+        "n": 9,
+        "geng_all_count": 274668,
+        "a000088_match": true,
+        "indep_delta3_from_geng_all": 84245,
+        "geng_d3_count": 84245,
+        "geng_d3_equals_indep_delta3_filter": true,
+        "geng_d3f_count": 0,
+        "indep_delta3_in_geng_d3": 84245,
+        "indep_d3_with_c4": 84245,
+        "indep_d3_c4free": 0,
+        "geng_d3f_equals_indep_c4free_set": true,
+        "c4_oracles_disagree": 0,
+        "exhaustive_labeled": null,
+        "exhaustive_labeled_note": "INCOMPLETE labeled space; unlabeled via geng (A000088 count match) + independent δ and C4 filter",
+        "graphs": [],
+        "n_ok_labelings": 0,
+        "n_gap": 0,
+        "status": "PASS",
+        "vacuous": true,
+        "reason": "independently found ZERO C4-free simple δ≥3 graphs on this n; claim holds vacuously",
+        "labeled_space": "INCOMPLETE",
+        "notes_scope": "unlabeled enumeration relies on geng completeness checked against A000088 and independent δ/C4 filters; not a labeled 2^{C(n,2)} sweep",
+        "wall_sec": 2.697
+      },
+      "10": {
+        "n": 10,
+        "geng_all_count": 12005168,
+        "a000088_match": true,
+        "indep_delta3_from_geng_all": 5203135,
+        "geng_d3_count": 5203135,
+        "geng_d3_equals_indep_delta3_filter": true,
+        "geng_d3f_count": 5,
+        "indep_delta3_in_geng_d3": 5203135,
+        "indep_d3_with_c4": 5203130,
+        "indep_d3_c4free": 5,
+        "geng_d3f_equals_indep_c4free_set": true,
+        "c4_oracles_disagree": 0,
+        "exhaustive_labeled": null,
+        "exhaustive_labeled_note": "INCOMPLETE labeled space; unlabeled via geng (A000088 count match) + independent δ and C4 filter",
+        "graphs": [
+          {
+            "graph6": "I?qa``eeO",
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4
+            ],
+            "sb_labeling_perm": [
+              8,
+              1,
+              2,
+              5,
+              6,
+              0,
+              3,
+              4,
+              7,
+              9
+            ],
+            "combinatorial_sb": true,
+            "c4_cut_violated_on_labeling": false,
+            "full_encoder_sat_on_labeling": true,
+            "still_c4_free": true,
+            "still_delta3": true,
+            "ok": true
+          },
+          {
+            "graph6": "ICOf@pSb?",
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "sb_labeling_perm": [
+              0,
+              3,
+              6,
+              9,
+              1,
+              2,
+              4,
+              5,
+              7,
+              8
+            ],
+            "combinatorial_sb": true,
+            "c4_cut_violated_on_labeling": false,
+            "full_encoder_sat_on_labeling": true,
+            "still_c4_free": true,
+            "still_delta3": true,
+            "ok": true
+          },
+          {
+            "graph6": "ICOedPKL?",
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "sb_labeling_perm": [
+              0,
+              3,
+              6,
+              7,
+              1,
+              2,
+              4,
+              5,
+              8,
+              9
+            ],
+            "combinatorial_sb": true,
+            "c4_cut_violated_on_labeling": false,
+            "full_encoder_sat_on_labeling": true,
+            "still_c4_free": true,
+            "still_delta3": true,
+            "ok": true
+          },
+          {
+            "graph6": "ICOedO[X?",
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "sb_labeling_perm": [
+              0,
+              3,
+              6,
+              7,
+              1,
+              2,
+              4,
+              5,
+              8,
+              9
+            ],
+            "combinatorial_sb": true,
+            "c4_cut_violated_on_labeling": false,
+            "full_encoder_sat_on_labeling": true,
+            "still_c4_free": true,
+            "still_delta3": true,
+            "ok": true
+          },
+          {
+            "graph6": "ICOedO[X_",
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              3,
+              3,
+              4
+            ],
+            "sb_labeling_perm": [
+              6,
+              0,
+              1,
+              3,
+              9,
+              2,
+              4,
+              5,
+              7,
+              8
+            ],
+            "combinatorial_sb": true,
+            "c4_cut_violated_on_labeling": false,
+            "full_encoder_sat_on_labeling": true,
+            "still_c4_free": true,
+            "still_delta3": true,
+            "ok": true
+          }
+        ],
+        "n_ok_labelings": 5,
+        "n_gap": 0,
+        "status": "PASS",
+        "vacuous": false,
+        "reason": "every independently filtered C4-free δ≥3 unlabeled graph has an SB+C4 labeling on which the copied encoder is SAT",
+        "labeled_space": "INCOMPLETE",
+        "notes_scope": "unlabeled enumeration relies on geng completeness checked against A000088 and independent δ/C4 filters; not a labeled 2^{C(n,2)} sweep",
+        "wall_sec": 165.094
+      }
+    },
+    "positive_controls": {
+      "K33_all_labelings_c4_cut_violated": {
+        "n_labelings": 720,
+        "n_cut_not_violated": 0,
+        "has_c4_indep": true,
+        "pass": true
+      },
+      "C4_n4_cut_violated": true,
+      "P5_c4_free_cut_not_violated": true,
+      "cardenc_unsat_when_deg0_lt_deg1": true,
+      "cardenc_sat_when_deg0_is_n-1": true
+    }
+  },
+  "gaps": [],
+  "notes": [
+    "PASS on n=6..10 does not prove existence-losslessness at n=16. Not a bound. Not a search PASS."
+  ],
+  "signals_sent": false,
+  "live_modified": false,
+  "imported_code_dir": false,
+  "n16_cegar_started": false,
+  "cores_claimed": "taskset 6-7, prlimit AS 900MB (invoker)",
+  "live_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "copy_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "envelope_sha256": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "live_sha_match_envelope": true,
+  "copy_sha_match_live": true,
+  "pid_241098": {
+    "alive": true,
+    "pid": 241098,
+    "cmdline": [
+      "/workspace/erdos64_workspace/venv/bin/python",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+      "--n",
+      "16",
+      "--timeout-sec",
+      "69732",
+      "--seed",
+      "0",
+      "--workdir",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work",
+      "--json-out",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_result.json"
+    ],
+    "points_at_live": true,
+    "status_state": "R (running)"
+  },
+  "verdict_c4_cut_iff": "PASS",
+  "verdict_cardenc_deg_equiv": "PASS",
+  "cardenc_exhaustive_n": [
+    4,
+    5,
+    6
+  ],
+  "c4_exhaustive_labeled_n": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "verdict_sb_c4_existence_by_n": {
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PASS",
+    "9": "PASS",
+    "10": "PASS"
+  },
+  "verdict_sb_c4_existence": "PASS",
+  "n16_losslessness_proof": false,
+  "positive_controls_pass": true,
+  "verdict": "PASS",
+  "lemma_verdict": "NONE",
+  "submitted_bound": false,
+  "search_pass": false,
+  "pid_241098_after": {
+    "alive": true,
+    "pid": 241098,
+    "cmdline": [
+      "/workspace/erdos64_workspace/venv/bin/python",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/general_n16_cegar.py",
+      "--n",
+      "16",
+      "--timeout-sec",
+      "69732",
+      "--seed",
+      "0",
+      "--workdir",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work",
+      "--json-out",
+      "/workspace/erdos64_workspace/runs/track_2_targeted_search/work/n16_cegar_result.json"
+    ],
+    "points_at_live": true,
+    "status_state": "R (running)"
+  },
+  "live_sha256_after": "37140090028b830a173c65d68b6a6967a4a897b517bc264674733f82b1cf3e94",
+  "live_unchanged": true,
+  "wall_sec": 314.842,
+  "finished_cst": "2026-11-29 15:59:49",
+  "n4_forced_unit_addendum": {
+    "explanation": "First-pass n=4 forced_match=False was a harness artifact: extra=sb.clauses-base.clauses. For n=4, CardEnc.atleast(deg,3) already forces all three edges of vertex 0 (only K4 is δ≥3), so SB units [e(0,1)],[e(0,2)],[e(0,3)] are already in the δ≥3 base CNF. They ARE present in the SB CNF. Implication chain range(4,4) is empty. Encoder CardEnc vs deg(0)>=deg(v) had 0 disagreements on all 64 labeled n= ind graphs.",
+    "forced_in_base_n4": [
+      true,
+      true,
+      true
+    ],
+    "forced_in_sb_n4_to_n16": {
+      "4": [
+        true,
+        true,
+        true
+      ],
+      "5": [
+        true,
+        true,
+        true
+      ],
+      "6": [
+        true,
+        true,
+        true
+      ],
+      "7": [
+        true,
+        true,
+        true
+      ],
+      "8": [
+        true,
+        true,
+        true
+      ],
+      "9": [
+        true,
+        true,
+        true
+      ],
+      "10": [
+        true,
+        true,
+        true
+      ],
+      "11": [
+        true,
+        true,
+        true
+      ],
+      "12": [
+        true,
+        true,
+        true
+      ],
+      "13": [
+        true,
+        true,
+        true
+      ],
+      "14": [
+        true,
+        true,
+        true
+      ],
+      "15": [
+        true,
+        true,
+        true
+      ],
+      "16": [
+        true,
+        true,
+        true
+      ]
+    },
+    "impl_all_in_sb_n4_to_n16": {
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true,
+      "11": true,
+      "12": true,
+      "13": true,
+      "14": true,
+      "15": true,
+      "16": true
+    },
+    "n4_delta3_sat_labeled_graphs": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "cardenc_n4_disagreements": 0
+  },
+  "harness_n4_false_fail_corrected": true,
+  "kill_0_used": true,
+  "kill_0_note": "One `kill -0 241098` was issued at ~16:00 CST after the test as a liveness check. Signal 0 does not kill, stop, or continue the process. PID 241098 still alive afterward with same lstart 2026-11-29 14:45:40 CST and same cmdline. No SIGTERM/SIGKILL/SIGINT/SIGSTOP/SIGCONT. Subsequent liveness via /proc only.",
+  "addendum_cst": "2026-11-29 16:01:22"
+}

@@ -1,0 +1,15 @@
+{
+  "track": "track_3",
+  "classification": "EARLY_STOP / INCONCLUSIVE, never UNSAT, near-misses are not CEs, g420 not excluded",
+  "written_cst": "2026-11-29 19:09:51 CST",
+  "detail": {
+    "heuristic_result_present": false,
+    "near_miss_json_count_after_stop": 462828,
+    "near_miss_label": "near_miss_not_a_counterexample; cycle_detect is not gold",
+    "g420_as_900mb": "INCONCLUSIVE",
+    "g420_as_2gb": "INCONCLUSIVE (std::bad_alloc / MemoryError)",
+    "n420_lowmem_run": false,
+    "g450_opened": false,
+    "orch_classification": "EARLY_STOP / INCONCLUSIVE. Near-misses are not counterexamples. g420 not excluded."
+  }
+}

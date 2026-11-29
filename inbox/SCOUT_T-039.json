@@ -1,0 +1,42 @@
+{
+  "protocol_version": "2.0",
+  "msg_id": "W2R1-SCOUT-T-039",
+  "round": 7,
+  "research_window": 2,
+  "timestamp_utc": "2026-11-29T04:28:45Z",
+  "timestamp_asia_shanghai": "2026-11-29 12:28:45 CST",
+  "from": "ORCH",
+  "to": "SCOUT",
+  "task_id": "T-039",
+  "continues": "T-036",
+  "track": "LIT_LOCK",
+  "msg_type": "TASK_DISPATCH",
+  "priority": "P1",
+  "claim_level_cap": "LITERATURE_LOCK_REFRESH",
+  "allow_external_brain": false,
+  "api_budget_hint_usd": 0,
+  "timeout_min": 40,
+  "goal": "Window 2 literature-boundary refresh before any originality claim. Re-check the official page and deltas since T-036 (2026-11-29 10:31 CST). Do not rewrite window-1 FINAL_REPORT.md or literature_registry science locks unless you add a clearly separated window-2 supplement file. Do not call the external brain. Do not touch n=60 jobs or T-011/T-012/T-020 artifacts.",
+  "inputs": {
+    "official_url": "https://www.erdosproblems.com/64",
+    "window1_final_report": "/workspace/erdos64_workspace/reports/FINAL_REPORT.md",
+    "window1_final_report_sha256_must_remain": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+    "t036_report": "/workspace/erdos64_workspace/reports/R06_SCOUT_T-036_originality.md",
+    "t022_refresh": "/workspace/erdos64_workspace/reports/R06_SCOUT_T-022_lit_refresh.md",
+    "literature_registry": "/workspace/erdos64_workspace/literature_registry.json",
+    "lit_lock": "/workspace/erdos64_workspace/reports/R01-SCOUT-001_lit_lock.json"
+  },
+  "acceptance_criteria": [
+    "Fetch https://www.erdosproblems.com/64. Record whether still open, displayed prize, and any material new claim since T-036. If none, say NO_MATERIAL_CHANGE explicitly.",
+    "Check arXiv / forum / obvious public deltas since 2026-11-29 10:31 CST related to Erdős–Gyárfás / Problem 64 / cubic bipartite 2^k cycles. Cite only real URLs/arXiv/DOI you actually opened. Do not invent citations.",
+    "Do not lock 2026 preprints, forum n<=62 claims, or author-reported computations as team theorems. Do not raise the cubic CE lower bound from 30 on the basis of Markström N<=52 data-page '未找到'. n<=15 / n<=28 remain author-reported as in the window-1 report.",
+    "Do not describe C1-C4, Thm 2.3 after-q=2, Thm 2.5 reconstruction, or PC1-PC4 as locked team theorems.",
+    "Do not edit reports/FINAL_REPORT.md. Write reports/W2_SCOUT_T-039_lit_refresh.md and inbox/ORCH_T-039_receipt.json. Optional supplement only: literature_registry_w2_supplement.json (do not rewrite literature_registry.json in place unless the change is a non-destructive additive window2 key AND you backup first; prefer the supplement file).",
+    "Never read .env.secret. Do not call the external brain. Do not start or kill solvers."
+  ],
+  "standing": {
+    "allow_external_brain": false,
+    "do_not_overwrite_window1_final_report": true,
+    "no_opus_retry": true
+  }
+}

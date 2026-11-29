@@ -1,0 +1,8 @@
+{
+  "started_cst": "2026-11-29 14:37:59 CST",
+  "timeout_sec": 69715.242408,
+  "n": 24,
+  "seed": 0,
+  "taskset": "4-5",
+  "prlimit_as": 900000000
+}

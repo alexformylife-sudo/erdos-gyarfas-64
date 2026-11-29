@@ -1,0 +1,14 @@
+{
+  "cycle_id": "W2-R1",
+  "cst": "2026-11-29 12:29:23 CST",
+  "phase": "WINDOW2_PHASE_2_TRACK_A_RESUME_AND_LIT_REFRESH",
+  "dispatched": [
+    "T-038 EXPERIMENTER n=60 resume new dir",
+    "T-039 SCOUT lit refresh"
+  ],
+  "allow_external_brain": false,
+  "spent_usd": 5.1165,
+  "window1_final_sha256": "97c0e8cf962056be488c99f38040d357aa5f1bb64f390d2213e1ccd3657c7c2f",
+  "n60_live_at_dispatch": false,
+  "n62": "DENY"
+}
